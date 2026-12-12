@@ -69,9 +69,24 @@ fn (mut editor Editor) begin_folder_file_picker() {
 	editor.begin_file_picker_at(folder, label) or { editor.report(err.msg()) }
 }
 
-fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
+fn (editor &Editor) file_picker_files(root string) !editorapp.ProjectFiles {
 	mut files := editorapp.project_files(root)!
 	files.seed_recent_paths(&editor.recent_files)
+	return files
+}
+
+fn (mut editor Editor) refresh_file_picker() ! {
+	// Read first so a failed refresh leaves the current results usable.
+	files := editor.file_picker_files(editor.file_picker.files.root.clone())!
+	editor.file_picker.files = files
+	reviewing := editor.file_picker.reviewing_marks
+	editor.reset_file_matches()
+	editor.file_picker.reviewing_marks = reviewing
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
+	files := editor.file_picker_files(root)!
 	if editor.prompt != .file_picker {
 		editor.file_picker = FilePicker{
 			open_path: editor.tabs[editor.active_tab].document.path.clone()

@@ -223,6 +223,15 @@ xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard 'zcomment.v'
 xdotool key --clearmodifiers Escape
 printf 'X11 application: Alt+Home returns Find File to the project and Back revisits the subfolder\n'
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'scope-refresh'
+printf 'created during search\n' > "$project_directory/scope-refresh.txt"
+# Xvfb's F5 is keycode 71. By name, xdotool also presses Alt on this keymap.
+xdotool key --clearmodifiers 71 ctrl+alt+shift+c
+wait_for_clipboard 'scope-refresh.txt'
+xdotool key --clearmodifiers Escape
+rm -- "$project_directory/scope-refresh.txt"
+printf 'X11 application: F5 refreshes Find File without retyping the query\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return

@@ -96,6 +96,7 @@ fn check_file_picker(root &string) {
 	check_folder_file_picker(root) or { panic(err) }
 	check_file_picker_enters_folder(root) or { panic(err) }
 	check_file_picker_folder_history(root) or { panic(err) }
+	check_file_picker_refresh(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -913,6 +914,61 @@ fn check_file_picker_folder_history(root &string) ! {
 	send(mut standalone, enter, 0, '')
 	assert standalone.prompt == .none && standalone.document().text() == 'top'
 	println('editor integration: Alt+Home restores the default Find File folder and keeps marked locations')
+}
+
+fn check_file_picker_refresh(root &string) ! {
+	project := os.join_path(*root, 'picker-refresh')
+	source := os.join_path(project, 'src')
+	original := os.join_path(source, 'report-old.txt')
+	updated := os.join_path(source, 'report-new.txt')
+	os.mkdir_all(source)!
+	os.write_file(original, 'old')!
+	os.write_file(os.join_path(project, 'top.txt'), 'top')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	shift := platform.mod_shift
+	refresh := platform.key_f5
+
+	open_picker(mut editor, 'src/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'report:1:3')
+	finish_file_scan(mut editor)
+	os.mv(original, updated)!
+	send(mut editor, refresh, 0, '')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(updated)
+	assert editor.document().cursor == 2
+	// Shift+Enter can advance to the macOS Create File row.
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, shift, '')
+	send(mut editor, refresh, 0, '')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_left, platform.mod_alt, '')
+	send(mut editor, 0, 0, './top.txt')
+	send(mut editor, enter, shift, '')
+	assert editor.document().text() == 'top'
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'old' && editor.document().cursor == 2
+
+	open_picker(mut editor, 'src/')
+	send(mut editor, enter, 0, '')
+	// An explicit position keeps the active file selected on macOS.
+	send(mut editor, 0, 0, 'report:1:2')
+	finish_file_scan(mut editor)
+	away := os.join_path(project, 'away')
+	os.mv(source, away)!
+	send(mut editor, refresh, 0, '')
+	assert editor.prompt == .file_picker && editor.status.contains('src')
+	os.mv(away, source)!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(updated)
+	assert editor.document().cursor == 1
+	println('editor integration: Find File refresh keeps queries, marks, history, and results on failure')
 }
 
 fn check_file_picker_previews(root &string) ! {

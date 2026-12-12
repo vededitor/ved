@@ -863,6 +863,9 @@ skips unavailable folders and remembers them in case they return. If no
 folder in that direction opens, the current search stays in place. Opening
 another folder after going back replaces the forward history. Closing
 Find File clears this history.
+Press **F5** to rescan the current search folder after files change on disk.
+The picker keeps your query, marked files, and folder history. If the folder
+cannot be read, the previous results remain available.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1375,6 +1378,10 @@ Alt+Home in Find File passed integration, live AppKit, ownership checks,
 and ASan/UBSan with upstream **V 0.5.3 f09cab2** at source revision
 `f09cab266aaa8b5a3f807b8b60b057d48004b7db`. Linux arm64 X11 passed on
 rerun after the first run stopped in Recently Closed Tabs.
+
+F5 refresh in Find File passed editor integration, live AppKit and Linux
+arm64 X11, ownership checks, and ASan/UBSan with upstream **V 0.5.3 f09cab2**
+at source revision `f09cab266aaa8b5a3f807b8b60b057d48004b7db`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

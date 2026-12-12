@@ -1996,6 +1996,17 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	assert editor.document().cursor == 5
 	println('editor integration: AppKit Option+Home returns Find File to the project')
+
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, './late.txt:1:3')
+	os.write_file(os.join_path(project, 'late.txt'), 'late arrival')!
+	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'late arrival'
+	assert editor.document().cursor == 2
+	println('editor integration: AppKit F5 resolves a newly created Find File target')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

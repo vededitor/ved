@@ -315,6 +315,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		if key == `y` && modifiers == 0 { editor.clear_navigation_history() }
 		return
 	}
+	if editor.prompt == .file_picker && key == editorplatform.key_f5 && modifiers == 0 {
+		editor.refresh_file_picker() or { editor.report(err.msg()) }
+		return
+	}
 	if editor.prompt == .file_picker && key == `c` {
 		primary := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 		copy_modifiers := primary | editorplatform.mod_alt
