@@ -139,7 +139,8 @@ xdotool type --clearmodifiers --delay 15 'Copy Relative Path'
 xdotool key --clearmodifiers Return
 wait_for_clipboard 'src/nested.txt'
 for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:4' './src/nested.txt#L1C4' \
-    'src/nested.txt:1:4: error: unknown name' '"src/nested.txt":1:4' '"./src/nested.txt#L1C4"'; do
+    'src/nested.txt:1:4: error: unknown name' '"src/nested.txt":1:4' '"./src/nested.txt#L1C4"' \
+    'src/nested.txt(1,4): error: unknown name' './src/nested.txt(1:4)'; do
     printf '%s' "$reference" | xclip -selection clipboard -in
     xdotool key --clearmodifiers ctrl+l ctrl+v
     sleep 0.2

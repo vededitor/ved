@@ -54,7 +54,10 @@ fn digit_end(text &string, start int, unicode UnicodeHooks) int {
 	return pos
 }
 
-fn paren_position(text &string, open int, unicode UnicodeHooks) PositionCapture {
+// paren_position captures a parenthesized location at open. On success,
+// file_end is the byte offset immediately after the closing parenthesis.
+pub fn paren_position(text &string, open int, unicode UnicodeHooks) PositionCapture {
+	if open < 0 || open >= text.len || (*text)[open] != `(` { return PositionCapture{} }
 	row_start := open + 1
 	row_end := digit_end(text, row_start, unicode)
 	if row_end == row_start || row_end >= text.len { return PositionCapture{} }

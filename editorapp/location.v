@@ -120,6 +120,23 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+pub fn parenthesized_line_address(text &string, open int) ?string {
+	// Coordinates use ASCII digits. The hook runs only for non-ASCII runes.
+	position := utilpaths.paren_position(text, open, utilpaths.UnicodeHooks{
+		is_decimal_digit: fn (_ rune) bool { return false }
+	})
+	if !position.matched { return none }
+	// Only a diagnostic separator may follow the closing parenthesis.
+	mut end := position.file_end
+	for end < text.len && (*text)[end] in [` `, `\t`] { end++ }
+	if end < text.len && ((*text)[end] != `:`
+		|| (end + 1 < text.len && (*text)[end + 1] !in [` `, `\t`])) { return none }
+	line := range_line_number(text, position.row_start, position.row_end) or { return none }
+	if position.column_start == position.column_end { return '${line}' }
+	column := range_line_number(text, position.column_start, position.column_end) or { return none }
+	return '${line}:${column}'
+}
+
 // Go to Line also accepts fragments and diagnostic messages after a quoted
 // path. The caller checks the resulting path against the active document.
 pub fn unquote_line_reference(reference &string) ?string {
@@ -128,7 +145,7 @@ pub fn unquote_line_reference(reference &string) ?string {
 	for end in 2 .. reference.len {
 		if (*reference)[end] != quote { continue }
 		if end == reference.len - 1 { return (*reference)[1..end] }
-		if (*reference)[end + 1] in [`:`, `#`] {
+		if (*reference)[end + 1] in [`:`, `#`, `(`] {
 			return (*reference)[1..end] + (*reference)[end + 1..]
 		}
 	}

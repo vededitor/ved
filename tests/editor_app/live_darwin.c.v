@@ -453,6 +453,16 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['notes.txt(5)', '5'],
+		['./notes.txt(1,3): error TS123: unknown name', '1:3'],
+		['"${active}"(1:1) : warning: unused', '1:1'],
+		['notes.txt:(1,2)', '1:2'],
+		['notes.txt(1,２)', 'notes.txt(1,２)'],
+		['notes.txt(1,0)', 'notes.txt(1,0)'],
+		['notes.txt(4294967296)', 'notes.txt(4294967296)'],
+		['notes.txt(1,2).bak', 'notes.txt(1,2).bak'],
+		['notes.txt(1,2', 'notes.txt(1,2'],
+		['other.txt(1,2)', 'other.txt(1,2)'],
 		['"${active}":1:3: error: unknown "name"', '1:3'],
 		['"./notes.txt:1-3"', '1-3'],
 		["'notes.txt'#L1C2", '1:2'],

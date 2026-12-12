@@ -216,7 +216,7 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 
 fn (editor &Editor) match_file_address(text &string) ?string {
 	path := &editor.tabs[editor.active_tab].document.path
-	if path.len == 0 || (!text.contains(':') && !text.contains('#L')) { return none }
+	if path.len == 0 || (!text.contains(':') && !text.contains('#L') && !text.contains('(')) { return none }
 	if editorapp.is_file_url_reference(text) {
 		return editor.document().local_link_address(text)
 	}
@@ -233,6 +233,10 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 		length = start + relative.len
 	}
 	if length >= text.len { return none }
+	if (*text)[length] == `(` { return editorapp.parenthesized_line_address(text, length) }
+	if (*text)[length] == `:` && length + 1 < text.len && (*text)[length + 1] == `(` {
+		return editorapp.parenthesized_line_address(text, length + 1)
+	}
 	suffix := (*text)[length + 1..]
 	if (*text)[length] == `#` { return editorapp.fragment_address(&suffix) }
 	if (*text)[length] != `:` { return none }
