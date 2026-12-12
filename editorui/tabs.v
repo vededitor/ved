@@ -135,7 +135,10 @@ fn (editor &Editor) tab_for_path(path &string) ?int {
 	if !os.exists(*path) { return none }
 	for index in 0 .. editor.tabs.len {
 		tab_path := editor.tabs[index].document.path.clone()
-		if tab_path.len > 0 && (os.same_file(tab_path.clone(), path.clone()) or { false }) {
+		// A replacement link does not turn the original buffer into an alias
+		// of its new destination. Keep ordinary hard-link matching intact.
+		if tab_path.len > 0 && (os.same_file(tab_path.clone(), path.clone()) or { false })
+			&& editorapp.is_canonical_path(&tab_path) {
 			return index
 		}
 	}

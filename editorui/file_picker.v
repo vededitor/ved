@@ -88,7 +88,7 @@ fn (editor &Editor) file_picker_files(root string) !(editorapp.ProjectFiles, map
 		document := &editor.tabs[index].document
 		if document.path.len == 0 { continue }
 		if info := os.stat(document.path) {
-			if info.get_filetype() != .directory { continue }
+			if info.get_filetype() != .directory && editorapp.is_canonical_path(&document.path) { continue }
 			labels[document.path.clone()] = 'Tab only'
 		} else {
 			labels[document.path.clone()] = if document.has_saved_file() { 'Missing' } else { 'New' }
@@ -447,12 +447,11 @@ fn (mut editor Editor) refresh_mark_labels() {
 	for index in 0 .. editor.file_picker.marked.len {
 		path := &editor.file_picker.marked[index].path
 		if info := os.stat(*path) {
-			if info.get_filetype() == .directory {
-				editor.file_picker.row_labels[path.clone()] = if editor.tab_for_path(path) != none {
-					'Tab only'
-				} else {
-					'Folder'
-				}
+			folder := info.get_filetype() == .directory
+			if (folder || !editorapp.is_canonical_path(path)) && editor.tab_for_path(path) != none {
+				editor.file_picker.row_labels[path.clone()] = 'Tab only'
+			} else if folder {
+				editor.file_picker.row_labels[path.clone()] = 'Folder'
 			} else {
 				editor.file_picker.row_labels.delete(*path)
 			}
@@ -636,7 +635,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		if index := mark {
 			// A retry can return to the same direct path without a rescan.
 			path := &editor.file_picker.marked[index].path
-			if *path in editor.file_picker.row_labels && os.is_file(*path) {
+			if *path in editor.file_picker.row_labels && os.is_file(*path) && editorapp.is_canonical_path(path) {
 				editor.file_picker.row_labels.delete(*path)
 			}
 			editor.file_picker.remove_mark(index)

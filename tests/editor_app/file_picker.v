@@ -87,6 +87,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_direct_paths(root) or { panic(err) }
 	check_file_picker_path_prefixes(root) or { panic(err) }
 	check_file_picker_quoted_paths(root) or { panic(err) }
+	check_file_picker_replacement_link(root) or { panic(err) }
 	check_file_picker_unsaved_paths(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
@@ -325,6 +326,37 @@ fn check_file_picker_quoted_paths(root &string) ! {
 		assert editor.prompt == .none && editor.document().path == os.real_path(literal)
 	}
 	println('editor integration: Find File opens quoted paths and local links while preserving literal filenames')
+}
+
+fn check_file_picker_replacement_link(root &string) ! {
+	project := os.join_path(*root, 'picker-link-replacement')
+	original := os.join_path(project, 'notes.txt')
+	destination := os.join_path(*root, 'replacement-target.txt')
+	os.mkdir_all(project)!
+	os.write_file(original, 'original')!
+	os.write_file(destination, 'destination')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
+	editor.open_path(project.clone())!
+	editor.open_path(original.clone())!
+	send(mut editor, 0, 0, 'edited ')
+	open_picker(mut editor, 'notes.txt:1:3')
+	os.rm(original)!
+	os.symlink(destination, original)!
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, './notes.txt:1:5')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'destination'
+	assert editor.document().path == os.real_path(destination) && editor.document().cursor == 4
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'edited original'
+	assert editor.document().cursor == 2 && editor.document().is_dirty()
+	assert os.is_link(original) && os.read_file(destination)! == 'destination'
+	println('editor integration: Find File keeps an edited tab separate from a replacement link destination')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {

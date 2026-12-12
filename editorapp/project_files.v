@@ -136,7 +136,11 @@ fn visible_file_path(relative &string) bool {
 fn visible_recent_file(path &string, relative &string) bool {
 	if !visible_file_path(relative) { return false }
 	// A formerly local ancestor may have been replaced with a symlink.
-	if project_entry_type(path) != .regular { return false }
+	return project_entry_type(path) == .regular && is_canonical_path(path)
+}
+
+// A stored document path may now resolve elsewhere through a replacement link.
+pub fn is_canonical_path(path &string) bool {
 	canonical := os.real_path(*path)
 	defer { unsafe { canonical.free() } }
 	return canonical == *path
