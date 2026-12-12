@@ -356,6 +356,29 @@ fn check_file_picker_unsaved_paths(root &string) ! {
 	assert editor.prompt == .none && editor.document().cursor == 2
 	assert editor.document().is_dirty() && !os.exists(draft)
 	println('editor integration: fuzzy Find File matches named unsaved tabs in scope and keeps their marks')
+
+	removed := os.join_path(folder, 'minutes.txt')
+	os.write_file(removed, 'original')!
+	editor.open_path(removed.clone())!
+	send(mut editor, 0, 0, 'edited ')
+	editor.open_path(draft.clone())!
+	open_picker(mut editor, 'mnts:1:4')
+	finish_file_scan(mut editor)
+	os.rm(removed)!
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'edited original'
+	assert editor.document().cursor == 3 && editor.document().is_dirty()
+	assert !os.exists(removed)
+
+	editor.open_path(draft.clone())!
+	open_picker(mut editor, 'mnts:1:2')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'edited original'
+	assert editor.document().cursor == 1 && !os.exists(removed)
+	println('editor integration: deleted files with open tabs remain searchable after F5 and reopening Find File')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {

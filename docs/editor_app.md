@@ -869,8 +869,10 @@ Find File clears this history.
 Press **F5** to rescan the current search folder after files change on disk.
 The picker keeps your query, marked files, and folder history. It restores
 the highlighted file if it still appears in the results, unless you move
-the selection while the scan runs. If the file disappears or falls out of
-the top 50 as more matches arrive, the picker leaves the results unselected.
+the selection while the scan runs. If a file is deleted outside the editor,
+you can still search for its open tab by name. Opening that tab preserves
+your edits without recreating the file. If the selected result disappears
+or falls out of the top 50, the picker leaves the results unselected.
 Press **F5** to retry, **Down** to select the first available result, or
 click a result to open it. Enter still opens marked files. If the folder
 cannot be read, the previous results remain available.
