@@ -615,7 +615,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				return
 			}
 			if editor.prompt == .go_to_line && event.button == 1 && !secondary {
-				editor.press_line_prompt(event.x, event.y, event.modifiers & editorplatform.mod_shift != 0)!
+				editor.press_line_prompt(event)!
 				return
 			}
 			if event.button == 1 && editor.prompt == .none && editor.press_status_bar(event.x, event.y)! { return }

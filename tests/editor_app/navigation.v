@@ -606,6 +606,7 @@ fn check_go_to_line_preview() ! {
 	check_line_draft_selection()!
 	check_line_address_selection()!
 	check_line_address_drag()!
+	check_line_address_clicks()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -1013,6 +1014,34 @@ fn check_line_address_drag() ! {
 		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, scenario + 1)
 	}
 	println('editor integration: Go to Line address drag and Shift+click replace only the selected column')
+}
+
+fn check_line_address_clicks() ! {
+	queries := ['00:3', '12:00', '+12:3', '12-10', '12:00']
+	prefixes := ['0', '12:0', '+1', '12-1', '12:0']
+	replacements := ['4', '5', '2', '14', '6']
+	rows := [3, 11, 2, 11, 5]
+	columns := [2, 4, 2, 0, 0]
+	for i, query in queries {
+		mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(20))!, platform.headless(480, 359)!, 480, 359)!
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		editor.frame()!
+		x := $if macos { 57 + editor.window.measure_ui_text(&prefixes[i], 14)!.width } $else {
+			58 + editor.window.measure_text(&prefixes[i], editorui.default_editor_font_size)!.width
+		}
+		y := $if macos { 96.0 } $else { 130.0 }
+		clicks := if i == 4 { 3 } else { 2 }
+		for count in 1 .. clicks + 1 {
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y, click_count: count })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		}
+		send(mut editor, 0, 0, replacements[i].clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(rows[i], columns[i]), 'case ${i}'
+		if i == 3 { assert editor.document().anchor == editor.document().line_start(14) }
+	}
+	println('editor integration: double-click selects Go to Line address components and triple-click selects all')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

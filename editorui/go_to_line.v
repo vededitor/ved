@@ -348,16 +348,31 @@ fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
 		width: fmax(1, bounds.width - 16), height: 30 }
 }
 
-fn (mut editor Editor) press_line_prompt(x f64, y f64, extend bool) ! {
+fn (mut editor Editor) press_line_prompt(event &editorplatform.Event) ! {
 	// Mouse events use the placement from the last drawn frame.
 	bounds := editor.line_prompt_frame or { editor.line_prompt_bounds(none) }
-	if !contains_point(bounds, x, y) {
+	if !contains_point(bounds, event.x, event.y) {
 		editor.cancel_prompt()
 		return
 	}
 	field := line_prompt_input(bounds)
-	if !contains_point(field, x, y) { return }
-	editor.position_line_prompt(x, extend)!
+	if !contains_point(field, event.x, event.y) { return }
+	extend := event.modifiers & editorplatform.mod_shift != 0
+	if !extend && event.click_count >= 3 {
+		editor.select_line_prompt(0, editor.prompt_text.len)
+		return
+	}
+	editor.position_line_prompt(event.x, extend)!
+	if !extend && event.click_count == 2 {
+		// Hit testing returns the nearest insertion point on either side of
+		// a digit. Leave signs and separators in place when replacing it.
+		mut start := editor.prompt_cursor
+		mut end := start
+		for start > 0 && editor.prompt_text[start - 1].is_digit() { start-- }
+		for end < editor.prompt_text.len && editor.prompt_text[end].is_digit() { end++ }
+		editor.select_line_prompt(start, end)
+		return
+	}
 	editor.line_prompt_dragging = true
 }
 
