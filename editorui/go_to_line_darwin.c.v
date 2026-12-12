@@ -22,6 +22,14 @@ fn (mut editor Editor) draw_zed_line_prompt(bounds editorplatform.Rect, cursor e
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
 	editor.window.push_clip(bounds)!
+	if editor.prompt_selection_end > 0 {
+		before := text[..editor.prompt_selection_start]
+		through := text[..editor.prompt_selection_end]
+		start := if before.len == 0 { 0.0 } else { editor.window.measure_ui_text(&before, 14)!.width }
+		end := editor.window.measure_ui_text(&through, 14)!.width
+		editor.window.fill_rect(editorplatform.Rect{ x: input.x + 8 + start, y: input.y + 4,
+			width: end - start, height: math.round(zed_label_line_height) }, editor.theme.selection)!
+	}
 	// GoToLine's editor draws its text in editor.foreground.
 	editor.draw_ui_field(&text, &placeholder, input.x + 8, input.y + 4, zed_label_line_height, 0.5, editor.theme.buffer_foreground)!
 	help := editor.line_prompt_help(cursor, preview)

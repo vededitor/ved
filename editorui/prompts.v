@@ -408,6 +408,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.search_bar_handoff = ''
 		return
 	}
+	if editor.prompt == .go_to_line && modifiers in [0, editorplatform.mod_shift]
+		&& key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_home, editorplatform.key_end] {
+		editor.move_line_prompt_cursor(key, shift)!
+		return
+	}
 	if editor.prompt == .go_to_line && modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
 		editor.step_line_history(key == editorplatform.key_up)
 		return

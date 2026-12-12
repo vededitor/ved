@@ -69,6 +69,31 @@ fn (mut editor Editor) complete_line_prompt() {
 	}
 }
 
+fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool) ! {
+	selected := editor.prompt_selection_end > 0
+	anchor := if !selected { editor.prompt_cursor } else if editor.prompt_cursor == editor.prompt_selection_start {
+		editor.prompt_selection_end
+	} else { editor.prompt_selection_start }
+	left := key == editorplatform.key_left
+	target := if key == editorplatform.key_home {
+		0
+	} else if key == editorplatform.key_end {
+		editor.prompt_text.len
+	} else if selected && !extend {
+		if left { editor.prompt_selection_start } else { editor.prompt_selection_end }
+	} else {
+		editor.window.cluster_boundary(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 })!
+	}
+	editor.prompt_cursor = target
+	editor.prompt_selection_start = 0
+	editor.prompt_selection_end = 0
+	if extend && target != anchor {
+		editor.prompt_selection_start = imin(anchor, target)
+		editor.prompt_selection_end = imax(anchor, target)
+	}
+	editor.needs_redraw = true
+}
+
 struct LineDraftSelection implements Copy {
 	cursor int
 	start  int

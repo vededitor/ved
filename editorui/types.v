@@ -190,8 +190,7 @@ mut:
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selection_end int
-	// Where the prompt's selection starts: 0 but after a regex query's
-	// brackets wrap it.
+	// Byte offsets are ordered even when the caret is at the left edge.
 	prompt_selection_start int
 	// The search bar's query while a shortcut closes the bar to run.
 	search_bar_handoff string

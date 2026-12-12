@@ -604,6 +604,7 @@ fn check_go_to_line_preview() ! {
 	check_selected_line_completion()!
 	check_line_address_history()!
 	check_line_draft_selection()!
+	check_line_address_selection()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -947,6 +948,40 @@ fn check_line_draft_selection() ! {
 		assert editor.prompt == .none && editor.document().cursor == expected
 	}
 	println('editor integration: Go to Line history restores the draft cursor and selection')
+}
+
+fn check_line_address_selection() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '5')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '12:34')
+	send(mut editor, platform.key_left, 0, '')
+	editor.frame()!
+	plain := editor.window.pixel_checksum()!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != plain
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	send(mut editor, 0, 0, '2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(11, 1)
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '12:3')
+	send(mut editor, platform.key_home, platform.mod_shift, '')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	send(mut editor, 0, 0, '0:4')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(9, 3)
+	println('editor integration: Go to Line highlights and restores partial address selections')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

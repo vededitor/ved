@@ -533,11 +533,10 @@ fn (mut editor Editor) draw_prompt_input(bounds editorplatform.Rect, size f64, p
 	scroll := prompt_input_scroll(bounds.width, caret)
 	x := bounds.x + 2 - scroll
 	if editor.prompt_selection_end > 0 {
-		mut start := 0.0
+		start := editor.window.caret_x(&text, size, editor.prompt_selection_start)!
 		end := if editor.prompt_selection_end == text.len {
 			editor.window.measure_text(&text, size)!.width
 		} else {
-			start = editor.window.caret_x(&text, size, 0)!
 			editor.window.caret_x(&text, size, editor.prompt_selection_end)!
 		}
 		editor.window.fill_rect(editorplatform.Rect{ x: x + fmin(start, end), y: bounds.y + 1,
