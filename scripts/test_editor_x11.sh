@@ -195,6 +195,22 @@ xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard 'src/nested.txt'
 xdotool key --clearmodifiers Escape
 printf 'X11 application: Find File Backspace stops at the project folder and Alt+Left/Right revisit folders\n'
+mkdir "$project_directory/transient"
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'transient/'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 '../src/'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 './nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'nested.txt'
+rmdir "$project_directory/transient"
+xdotool key --clearmodifiers ctrl+a BackSpace alt+Left
+xdotool type --clearmodifiers --delay 15 './src/nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src/nested.txt'
+xdotool key --clearmodifiers Escape
+printf 'X11 application: Find File skips a deleted folder in history\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return

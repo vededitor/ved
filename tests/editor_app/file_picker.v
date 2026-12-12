@@ -836,6 +836,47 @@ fn check_file_picker_folder_history(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'top' && editor.document().cursor == 1
 	println('editor integration: Find File navigates folder history, branches after Back, and preserves marks')
+
+	// A missing folder and one replaced by a file must not block either direction.
+	transient := os.join_path(project, 'transient')
+	replaced := os.join_path(project, 'replaced')
+	os.mkdir(transient)!
+	os.mkdir(replaced)!
+	open_picker(mut editor, 'transient/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, '../replaced/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, '../src/')
+	send(mut editor, enter, 0, '')
+	os.rmdir(transient)!
+	os.rmdir(replaced)!
+	os.write_file(replaced, 'file')!
+	send(mut editor, left, alt, '')
+	send(mut editor, 0, 0, './top.txt:1:3')
+	send(mut editor, enter, shift, '')
+	assert editor.document().text() == 'top' && editor.document().cursor == 2
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, right, alt, '')
+	send(mut editor, 0, 0, './inner.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'inner'
+
+	// If no destination opens, keep the current position for a retry.
+	os.mkdir(transient)!
+	open_picker(mut editor, 'transient/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, left, alt, '')
+	os.rmdir(transient)!
+	send(mut editor, right, alt, '')
+	assert editor.prompt == .file_picker && editor.status.contains('transient')
+	os.mkdir(transient)!
+	os.write_file(os.join_path(transient, 'restored.txt'), 'restored')!
+	send(mut editor, right, alt, '')
+	send(mut editor, 0, 0, './restored.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	println('editor integration: Find File skips unavailable history entries and retries restored folders')
 }
 
 fn check_file_picker_previews(root &string) ! {

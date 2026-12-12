@@ -105,10 +105,18 @@ fn (mut editor Editor) switch_file_picker_folder(folder string) ! {
 }
 
 fn (mut editor Editor) navigate_file_picker_folder(delta int) ! {
-	next := editor.file_picker.folder_index + delta
-	if next < 0 || next >= editor.file_picker.folder_history.len { return }
-	editor.show_file_picker_folder(editor.file_picker.folder_history[next].clone())!
-	editor.file_picker.folder_index = next
+	// Keep unavailable folders in history so a later visit can retry them.
+	mut first_error := ''
+	for next := editor.file_picker.folder_index + delta; next >= 0 && next < editor.file_picker.folder_history.len; next += delta {
+		if editor.file_picker.folder_history[next] == editor.file_picker.files.root { continue }
+		editor.show_file_picker_folder(editor.file_picker.folder_history[next].clone()) or {
+			if first_error.len == 0 { first_error = err.msg() }
+			continue
+		}
+		editor.file_picker.folder_index = next
+		return
+	}
+	if first_error.len > 0 { return error(first_error) }
 }
 
 fn (mut editor Editor) show_file_picker_folder(folder string) ! {

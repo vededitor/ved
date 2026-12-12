@@ -856,7 +856,9 @@ With an empty query, press **Backspace** to move up one folder while
 keeping marked files. Backspace stops at the default search folder.
 To go above it, enter `../`.
 With the query empty, **Alt+Left** and **Alt+Right** (Option on macOS)
-move back and forward through folders visited in this picker. Opening
+move back and forward through folders visited in this picker. Find File
+skips unavailable folders and remembers them in case they return. If no
+folder in that direction opens, the current search stays in place. Opening
 another folder after going back replaces the forward history. Closing
 Find File clears this history.
 On macOS, press **Option+Enter** to open the selected file in the reusable
@@ -1361,6 +1363,11 @@ Find File folder history passed editor integration, Linux arm64 X11,
 ownership checks, and ASan/UBSan with upstream **V 0.5.3 d8099d1** at
 source revision `d8099d135107f01b1621531dbe28badd095fedc3`. The full
 macOS suite passed on rerun after an AppKit window activation failure.
+
+Skipping unavailable folders in Find File history passed editor integration,
+live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan with
+upstream **V 0.5.3 f09cab2** at source revision
+`f09cab266aaa8b5a3f807b8b60b057d48004b7db`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
