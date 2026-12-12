@@ -596,7 +596,9 @@ fn check_file_picker_marked_results(root &string) ! {
 	assert editor.prompt == .file_picker && editor.status.starts_with('2 files failed to open.')
 	assert editor.status.contains('retry-a.txt') && editor.document().path.ends_with('selection-d.txt')
 	editor.frame()!
-	send(mut editor, platform.key_down, 0, '')
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: -1 })!
+	assert editor.status.starts_with('2 files failed to open.')
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: 1, wheel_y: 1 })!
 	assert editor.status.contains('NUL')
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.status.len == 0
@@ -1234,6 +1236,8 @@ fn check_file_picker_refresh(root &string) ! {
 	send(mut editor, refresh, 0, '')
 	finish_file_scan(mut editor)
 	editor.frame()!
+	// Horizontal movement must leave both Tab and Enter inactive.
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: 1 })!
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0

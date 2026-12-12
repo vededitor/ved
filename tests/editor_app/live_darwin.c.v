@@ -2061,11 +2061,13 @@ fn check_live_folder_search(directory &string) ! {
 	os.rm(os.join_path(project, 'choice-a.txt'))!
 	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
 	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_send_scroll(1, 0) != 0
+	pump_appkit(mut editor, .scroll)
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'second'
 	send(mut editor, platform.key_escape, 0, '')
-	println('editor integration: AppKit F5 leaves Create File unselected after deletion')
+	println('editor integration: AppKit horizontal scrolling leaves Create File unselected after deletion and F5')
 
 	editor.open_path(outside.clone())!
 	open_picker(mut editor, 'choice-b.txt:1:3')

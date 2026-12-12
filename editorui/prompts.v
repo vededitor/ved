@@ -222,6 +222,8 @@ fn (editor &Editor) picker_page_rows() int {
 }
 
 fn (mut editor Editor) move_prompt_result(rows int) {
+	// A horizontal scroll must not select a replacement for a missing result.
+	if rows == 0 { return }
 	match editor.prompt {
 		.command_palette { editor.commands.move_selection(rows) }
 		.tab_picker, .closed_tab_picker, .recent_file_picker { editor.tab_picker.move_selection(rows) }
