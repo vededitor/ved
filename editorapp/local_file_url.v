@@ -18,11 +18,18 @@ pub fn (d &Document) caret_location_url() !string {
 
 pub fn (d &Document) file_location_url() !string {
 	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
-	rows := d.selected_rows()
-	if rows.first == rows.last {
-		return local_file_url(&d.path, FileLocation{ line: u32(rows.first + 1) })
+	mut links := []string{cap: d.selection_count()}
+	for selection in d.selections() {
+		rows := d.rows_for_range(selection.range())
+		first := u32(rows.first + 1)
+		location := if rows.first == rows.last {
+			FileLocation{ line: first }
+		} else {
+			FileLocation{ line: first, end_line: u32(rows.last + 1) }
+		}
+		links << local_file_url(&d.path, location)!
 	}
-	return local_file_url(&d.path, FileLocation{ line: u32(rows.first + 1), end_line: u32(rows.last + 1) })
+	return links.join('\n')
 }
 
 pub fn local_file_url(filename &string, location ?FileLocation) !string {

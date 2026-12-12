@@ -1698,10 +1698,25 @@ fn check_copy_project_paths(root &string) ! {
 	selected.set_selections(&ranges)
 	name := 'outside.txt'
 	assert selected.caret_location_label(&name) == 'outside.txt:1:1\noutside.txt:1:14'
+	assert selected.file_location_label(&name) == 'outside.txt:1\noutside.txt:1'
 	links := selected.caret_location_url()!
 	assert links.contains('/outside.txt#L1\nfile://') && links.ends_with('/outside.txt#L1C14')
 	assert selected.cursor == 0 && selected.anchor == 8 && selected.selection_count() == 2
 	println('editor integration: caret copies use the moving ends of forward and backward selections')
+	multiline := os.join_path(other_project, 'ranges.txt')
+	os.write_file(multiline, 'one\ntwo\nthree\nfour\nfive\nsix')!
+	mut lines := editorapp.open_document(multiline.clone())!
+	line_ranges := [
+		editorapp.SelectionState{ anchor: lines.line_start(3), cursor: lines.line_start(5), id: 1 },
+		editorapp.SelectionState{ anchor: lines.line_start(2), cursor: 1, id: 2 },
+	]
+	lines.set_selections(&line_ranges)
+	label := 'ranges.txt'
+	assert lines.file_location_label(&label) == 'ranges.txt:1-2\nranges.txt:4-5'
+	line_links := lines.file_location_url()!
+	assert line_links.contains('/ranges.txt#L1-L2\nfile://') && line_links.ends_with('/ranges.txt#L4-L5')
+	assert lines.cursor == 1 && lines.anchor == lines.line_start(2) && lines.selection_count() == 2
+	println('editor integration: copied ranges exclude column-zero endpoints in both directions')
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	open_command_palette(mut editor, 'copy path')

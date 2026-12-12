@@ -161,8 +161,9 @@ fn (mut editor Editor) copy_file_location(at_caret bool) ! {
 	location := if at_caret { document.caret_location_label(&path) } else { document.file_location_label(&path) }
 	defer { drop_owned(location) }
 	editor.window.set_clipboard(&location)!
-	editor.report(if at_caret && document.has_other_selections() {
-		'Copied ${document.selection_count()} caret locations.'
+	editor.report(if document.has_other_selections() {
+		kind := if at_caret { 'caret' } else { 'file' }
+		'Copied ${document.selection_count()} ${kind} locations.'
 	} else if at_caret { 'Copied caret location.' } else { 'Copied file location.' })
 }
 
@@ -171,7 +172,7 @@ fn (mut editor Editor) copy_local_file_link(at_caret bool) ! {
 	link := if at_caret { document.caret_location_url()! } else { document.file_location_url()! }
 	defer { drop_owned(link) }
 	editor.window.set_clipboard(&link)!
-	editor.report(if at_caret && document.has_other_selections() {
+	editor.report(if document.has_other_selections() {
 		'Copied ${document.selection_count()} local file links.'
 	} else { 'Copied local file link.' })
 }

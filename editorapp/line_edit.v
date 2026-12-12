@@ -31,9 +31,12 @@ struct RetainedLine implements Copy {
 	offset int
 }
 
-// A selection ending at column zero leaves that final line untouched.
 fn (d &Document) selected_rows() LineRows {
-	range := d.selection_range()
+	return d.rows_for_range(d.selection_range())
+}
+
+// A selection ending at column zero leaves that final line untouched.
+fn (d &Document) rows_for_range(range SelectionRange) LineRows {
 	first := d.position(range.start).row
 	mut last := d.position(range.end).row
 	if last > first && range.end == d.line_start(last) { last-- }

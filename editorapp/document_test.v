@@ -633,7 +633,7 @@ fn test_copied_file_line_ranges_resolve_and_keep_literal_names_working() {
 		target_without_range := resolve_open_target(&reference) or { panic(err) }
 		assert target_without_range.location == none && os.file_name(target_without_range.path) == os.file_name(reference)
 	}
-	os.write_file(label, 'literal filename') or { panic(err) }
+	os.write_file(label.clone(), 'literal filename') or { panic(err) }
 	literal := resolve_open_target(&label) or { panic(err) }
 	assert literal.path == os.real_path(label) && literal.location == none
 }

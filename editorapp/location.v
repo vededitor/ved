@@ -46,10 +46,13 @@ pub fn (d &Document) caret_location_label(path &string) string {
 }
 
 pub fn (d &Document) file_location_label(path &string) string {
-	rows := d.selected_rows()
-	first := rows.first + 1
-	if rows.first == rows.last { return '${*path}:${first}' }
-	return '${*path}:${first}-${rows.last + 1}'
+	mut labels := []string{cap: d.selection_count()}
+	for selection in d.selections() {
+		rows := d.rows_for_range(selection.range())
+		first := rows.first + 1
+		labels << if rows.first == rows.last { '${*path}:${first}' } else { '${*path}:${first}-${rows.last + 1}' }
+	}
+	return labels.join('\n')
 }
 
 pub fn parse_line_location(text &string) ?FileLocation {

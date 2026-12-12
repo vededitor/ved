@@ -554,6 +554,15 @@ fn check_live_copy_paths(directory &string) ! {
 	assert caret_links.ends_with('/caret%20%231.txt#L2C3'), caret_links
 	assert editor.document().selections() == before
 	println('editor integration: AppKit copies every caret in document order without changing selections')
+	open_command_palette(mut editor, 'Copy File Location')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_clipboard_matches(c'caret #1.txt:1\ncaret #1.txt:2') != 0, live_clipboard()
+	open_command_palette(mut editor, 'Copy Local File Link')
+	send(mut editor, platform.key_enter, 0, '')
+	line_links := live_clipboard()
+	assert line_links.contains('/caret%20%231.txt#L1\nfile://') && line_links.ends_with('/caret%20%231.txt#L2')
+	assert editor.document().selections() == before
+	println('editor integration: AppKit copies file locations and links for every selected line')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {
