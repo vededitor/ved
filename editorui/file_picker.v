@@ -599,12 +599,19 @@ fn (editor &Editor) resolve_picker_path(relative &string) string {
 	return resolved
 }
 
-fn (mut editor Editor) copy_marked_file_paths() ! {
+fn (mut editor Editor) copy_marked_file_paths(relative bool) ! {
 	// Copy saved paths in opening order, even if a file has since moved.
 	count := editor.file_picker.marked.len
 	mut paths := []string{cap: count}
 	for mark in editor.file_picker.marked {
-		paths << mark.path.clone()
+		if relative {
+			path := editor.file_picker.files.path_relative_to_root(&mark.path) or {
+				return error('Marked path is outside the Find File search folder. ${mark.path}')
+			}
+			paths << path
+		} else {
+			paths << mark.path.clone()
+		}
 	}
 	text := paths.join('\n')
 	defer { drop_owned(text) }

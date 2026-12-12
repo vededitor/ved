@@ -458,6 +458,19 @@ fn check_live_copy_paths(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	expected := '${file}\n${active}'
 	assert C.zp_test_clipboard_matches(expected.str) != 0, live_clipboard()
+	assert C.zp_test_post_key(c'r', 15, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, 0, 0, './src/')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	assert C.zp_test_post_key(c'r', 15, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status.contains('outside the Find File search folder') && editor.status.contains('notes.txt')
+	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
+	println('editor integration: AppKit copies relative marks and preserves the clipboard outside the current scope')
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.document().path == file && editor.document().cursor == 1
