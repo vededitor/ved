@@ -18,6 +18,7 @@ struct ZedFinderLayout {
 	list_h   f64
 	first    int
 	rows     int
+	page_rows int
 	footer_y f64
 }
 
@@ -33,12 +34,13 @@ fn (editor &Editor) zed_finder_layout() ZedFinderLayout {
 		height: height
 	}
 	list_top := rect.y + 1 + zed_palette_query_height + 1
-	whole := int((list_h - 2 * zed_palette_list_padding) / zed_finder_row_height)
+	whole := imax(1, int((list_h - 2 * zed_palette_list_padding) / zed_finder_row_height))
 	selected := editor.file_picker.visible_selection()
 	return ZedFinderLayout{
 		rect: rect
 		list_top: list_top
 		list_h: list_h
+		page_rows: whole
 		first: if selected >= whole { selected - whole + 1 } else { 0 }
 		rows: int(math.ceil((list_h - 2 * zed_palette_list_padding) / zed_finder_row_height))
 		footer_y: list_top + list_h

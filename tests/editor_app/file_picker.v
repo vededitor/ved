@@ -92,6 +92,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
 	check_file_picker_direct_marks(root) or { panic(err) }
+	check_file_picker_pages(root) or { panic(err) }
 	check_file_picker_mark_review(root) or { panic(err) }
 	check_file_picker_copy_path(root) or { panic(err) }
 	check_folder_file_picker(root) or { panic(err) }
@@ -685,6 +686,40 @@ fn check_file_picker_direct_marks(root &string) ! {
 	assert editor.prompt == .file_picker && editor.document().cursor == 2
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: Find File marks absolute paths and local links, shares marks, and retains locations')
+}
+
+fn check_file_picker_pages(root &string) ! {
+	project := os.join_path(*root, 'picker-pages')
+	os.mkdir_all(project)!
+	for index in 0 .. 19 {
+		os.write_file(os.join_path(project, 'item-${index:02}.txt'), 'row ${index}')!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 600)!, 760, 600)!
+	editor.open_path(project.clone())!
+	// At this height the Mac finder also shows a partially clipped row.
+	page := $if macos { 13 } $else { 9 }
+	open_picker(mut editor, 'item:1:3')
+	for _ in 0 .. 19 { send(mut editor, platform.key_tab, 0, '') }
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	send(mut editor, platform.key_page_down, platform.mod_alt, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_page_down, 0, '')
+	editor.frame()!
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().text() == 'row 0' && editor.document().cursor == 2
+	// Opening the moved mark leaves its successor at the same index.
+	send(mut editor, platform.key_page_up, 0, '')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().text() == 'row 1'
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_page_up, platform.mod_alt, '')
+	send(mut editor, platform.key_home, 0, '')
+	for _ in 0 .. 16 - page { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().text() == 'row 18'
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: Find File moves marks by full visible pages and keeps locations')
 }
 
 fn check_file_picker_mark_review(root &string) ! {

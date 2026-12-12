@@ -308,6 +308,10 @@ xdotool key --clearmodifiers alt+End Home ctrl+alt+shift+c
 wait_for_clipboard 'src/zz-batch-a.txt'
 xdotool key --clearmodifiers End alt+Home ctrl+alt+shift+c
 wait_for_clipboard 'src/zz-batch-skip.txt'
+xdotool key --clearmodifiers alt+Page_Down Home ctrl+alt+shift+c
+wait_for_clipboard 'src/zz-batch-a.txt'
+xdotool key --clearmodifiers End alt+Page_Up ctrl+alt+shift+c
+wait_for_clipboard 'src/zz-batch-skip.txt'
 xdotool key --clearmodifiers Tab Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c

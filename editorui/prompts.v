@@ -213,6 +213,14 @@ fn (mut editor Editor) prompt_text_changed() {
 	}
 }
 
+fn (editor &Editor) picker_page_rows() int {
+	$if macos {
+		if editor.prompt == .file_picker { return editor.zed_finder_layout().page_rows }
+	}
+	row_height := if editor.prompt == .project_search { project_search_row_height } else { picker_row_height }
+	return editor.picker_layout(0, row_height).rows
+}
+
 fn (mut editor Editor) move_prompt_result(rows int) {
 	match editor.prompt {
 		.command_palette { editor.commands.move_selection(rows) }
@@ -395,12 +403,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		}
 	}
 	if editor.is_picker_prompt() {
-		row_height := if editor.prompt == .project_search { project_search_row_height } else { picker_row_height }
 		rows := match key {
 			editorplatform.key_up { -1 }
 			editorplatform.key_down { 1 }
-			editorplatform.key_page_up { -editor.picker_layout(0, row_height).rows }
-			editorplatform.key_page_down { editor.picker_layout(0, row_height).rows }
+			editorplatform.key_page_up { -editor.picker_page_rows() }
+			editorplatform.key_page_down { editor.picker_page_rows() }
 			else { 0 }
 		}
 		if editor.prompt == .file_picker && editor.file_picker.reviewing_marks {
@@ -413,8 +420,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				}
 				return
 			}
-			if modifiers == editorplatform.mod_alt && key in [editorplatform.key_up, editorplatform.key_down] {
-				editor.reorder_file_mark(editor.file_picker.review_selected + rows)
+			if modifiers == editorplatform.mod_alt && rows != 0 {
+				target := editor.file_picker.review_selected + rows
+				editor.reorder_file_mark(imax(0, imin(target, editor.file_picker.marked.len - 1)))
 				return
 			}
 		}
