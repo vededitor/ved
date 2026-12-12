@@ -447,6 +447,8 @@ whole location. For example, `"src/my file.v":12:3` and `"src/my file.v:12:3"`
 both become `12:3` when that file is active.
 You can also paste a single compiler diagnostic for the active file.
 For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
+For Rust diagnostics, you can paste the location line including its
+`-->` or `:::` marker, as in `--> src/main.rs:12:3`.
 Go to Line also accepts parenthesized locations such as `src/main.v(12)`,
 `src/main.v(12,3)`, and `src/main.v(12:3)`.
 References to other files stay as text. Go to Line never switches files.
