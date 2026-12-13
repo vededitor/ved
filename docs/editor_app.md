@@ -347,6 +347,8 @@ variants such as `Straße` and `STRASSE` and replace the original text.
 
 In macOS Find and Replace and Project Search, click to place the caret in
 the query or replacement. Drag to select text across one or more lines.
+Hold the pointer at the top or bottom edge while dragging to scroll through
+hidden rows.
 Double-click to select a word or triple-click to select a logical line,
 including its trailing newline. Drag after either gesture
 to extend the selection by whole words or lines.

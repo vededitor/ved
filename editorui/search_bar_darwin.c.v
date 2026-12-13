@@ -4,6 +4,7 @@ module editorui
 import editorapp
 import editorplatform
 import math
+import time
 
 // Zed 1.31.0's BufferSearchBar: the query input (480 points in a 760-point
 // pane, as the mode column keeps its 256-point minimum) with its case,
@@ -117,15 +118,44 @@ fn (mut editor Editor) drag_search_input(drag SearchInputDrag, x f64, y f64) ! {
 	defer { drop_owned(text) }
 	hit := if input.height <= 32 {
 		editor.search_input_range(&text, 0, text.len, x - input.x - search_query_text_left + drag.scroll, drag.mode)!
-	} else if y < input.y {
-		editorapp.SelectionRange{}
-	} else if y >= input.y + input.height {
-		editorapp.SelectionRange{ start: text.len, end: text.len }
 	} else {
 		width := if drag.replace { editor.search_replacement_width() } else { editor.search_query_width() }
 		rows := editor.search_query_row_list(&text, width)!
 		defer { drop_owned(rows) }
-		editor.search_row_hit(&text, &rows, drag.first, input, x, y, drag.mode)!
+		last := imax(0, rows.len - search_query_max_rows)
+		mut first := imin(drag.first, last)
+		// Mouse-up uses the last displayed viewport without scheduling another tick.
+		if editor.search_input_drag != none {
+			mut direction := if y < input.y + document_drag_scroll_edge && first > 0 {
+				-1
+			} else if y >= input.y + input.height - document_drag_scroll_edge && first < last {
+				1
+			} else { 0 }
+			now := time.sys_mono_now()
+			mut next_tick := drag.next_tick
+			if direction != drag.direction {
+				next_tick = now + document_drag_scroll_interval
+			} else if direction != 0 && now >= next_tick {
+				first += direction
+				next_tick = now + document_drag_scroll_interval
+				if first == 0 || first == last { direction = 0 }
+			}
+			editor.search_input_drag = SearchInputDrag{
+				...drag
+				first: first
+				direction: direction
+				next_tick: next_tick
+				x: x
+				y: y
+			}
+		}
+		if y < input.y && first == 0 {
+			editorapp.SelectionRange{}
+		} else if y >= input.y + input.height && first == last {
+			editorapp.SelectionRange{ start: text.len, end: text.len }
+		} else {
+			editor.search_row_hit(&text, &rows, first, input, x, y, drag.mode)!
+		}
 	}
 	if drag.mode == .character {
 		editor.select_prompt_range(drag.origin.start, hit.start)

@@ -12,6 +12,7 @@ fn check_search_bar() ! {
 	check_search_bar_selections()!
 	check_search_field_clicks()!
 	check_search_field_drag()!
+	check_search_field_drag_scroll()!
 	check_search_field_multi_click()!
 	check_search_field_keys()!
 	check_search_field_column()!
@@ -254,6 +255,27 @@ fn check_search_field_multi_click() ! {
 	send(mut editor, platform.key_backspace, 0, '')
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'one\nfour'
+}
+
+fn check_search_field_drag_scroll() ! {
+	for up in [true, false] {
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 520)!, 760, 520)!
+		send(mut editor, `f`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'a\nb\nc\nd\ne\nf\ng\nh')
+		if !up { send(mut editor, platform.key_up, platform.mod_super, '') }
+		editor.frame()!
+		x, center := editor.search_field_center(false)
+		start := if up { center + 27 } else { center - 27 }
+		edge := if up { center - 44 } else { center + 44 }
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: start })!
+		editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: edge })!
+		hold_document_drag(mut editor, 2)!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: edge })!
+		hold_document_drag(mut editor, 1)!
+		send(mut editor, 0, 0, '!')
+		expected := if up { 'a\nb\nc!' } else { 'a!\ng\nh' }
+		assert editor.search_text() == expected, editor.search_text()
+	}
 }
 
 fn check_search_field_drag() ! {

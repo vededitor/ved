@@ -9,14 +9,18 @@ import time
 
 pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 
-// Keep the pressed field and its viewport fixed while selecting text.
+// Keep the pressed field and selection anchor while scrolling its viewport.
 struct SearchInputDrag implements Copy {
 	input editorplatform.Rect
 	replace bool
 	mode MouseSelectionMode
 	origin editorapp.SelectionRange
-	first int
 	scroll f64
+	first int
+	direction int
+	next_tick i64
+	x f64
+	y f64
 }
 
 pub enum PromptKind {
@@ -492,6 +496,13 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
 			editor.advance_project_search()
+			$if macos {
+				if drag := editor.search_input_drag {
+					if drag.direction != 0 && time.sys_mono_now() >= drag.next_tick {
+						editor.drag_search_input(drag, drag.x, drag.y)!
+					}
+				}
+			}
 			editor.advance_tab_drag_scroll()
 			editor.advance_document_drag_scroll()!
 		}
