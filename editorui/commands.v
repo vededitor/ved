@@ -333,7 +333,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_project_move(command == .move_project_entry)
 			return
 		}
-		.save { editor.save_document() }
+		.save {
+			editor.save_document()
+			return
+		}
 		.save_all {
 			editor.start_save_all()
 			return
@@ -342,7 +345,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_save_as()
 			return
 		}
-		.save_as_path { editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone()) }
+		.save_as_path {
+			editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone())
+			return
+		}
 		.reload {
 			editor.focus_document()
 			editor.request_reload()

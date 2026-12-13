@@ -13,7 +13,58 @@ fn submit_save_path(mut editor editorui.Editor, path &string) {
 	send(mut editor, platform.key_enter, 0, '')
 }
 
+fn check_save_viewport(root &string) ! {
+	path := os.join_path(*root, 'save-viewport.txt')
+	other := os.join_path(*root, 'save-existing.txt')
+	text := ('0123456789abcdef'.repeat(16) + '\n').repeat(60)
+	os.write_file(path, text.clone())!
+	os.write_file(other, 'keep')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	control := platform.mod_control
+	scroll := platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8, wheel_x: 4 }
+	send(mut editor, 0, 0, 'added')
+	editor.frame()!
+	editor.handle_event(&scroll)!
+	scrolled := navigation_view_checksum(mut editor, 480, 359)!
+	send(mut editor, `s`, control, '')
+	assert os.read_file(path)! == 'added' + text && !editor.document().is_dirty()
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+
+	send(mut editor, `s`, control | platform.mod_shift, '')
+	assert editor.prompt == .save_as
+	send(mut editor, platform.key_escape, 0, '')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	open_command_palette(mut editor, 'Save to a Path')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.frame()!
+	submit_save_path(mut editor, &other)
+	assert editor.prompt == .confirm_overwrite
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && os.read_file(other)! == 'keep'
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+
+	send(mut editor, `l`, control | platform.mod_shift, '')
+	send(mut editor, `c`, 0, '')
+	assert editor.document().line_ending_label() == 'CRLF'
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	send(mut editor, `s`, control, '')
+	assert os.read_file(path)! == 'added' + text.replace('\n', '\r\n')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+
+	send(mut editor, 0, 0, ' local')
+	editor.frame()!
+	editor.handle_event(&scroll)!
+	before_error := navigation_view_checksum(mut editor, 480, 359)!
+	os.write_file(path, 'external')!
+	send(mut editor, `s`, control, '')
+	assert editor.status.contains('changed on disk') && editor.document().is_dirty()
+	assert os.read_file(path)! == 'external'
+	assert navigation_view_checksum(mut editor, 480, 359)! == before_error
+	println('editor integration: save, canceled save dialogs and disk conflicts preserve manual scrolling')
+}
+
 fn check_save_all(root &string) ! {
+	check_save_viewport(root)!
 	first := os.join_path(*root, 'save-all-first.txt')
 	second := os.join_path(*root, 'save-all-second.txt')
 	last := os.join_path(*root, 'save-all-clean.txt')
