@@ -6,6 +6,7 @@ import editorplatform
 import os
 import time
 
+const project_match_changed_message = 'This match changed. Press F5 to refresh the results.'
 const project_search_limit = 100
 // Probe one extra match to distinguish a complete page from truncated results.
 const project_search_probe_limit = project_search_limit + 1
@@ -513,16 +514,19 @@ fn (mut editor Editor) open_project_match() {
 	// disk result, but the original in-memory document is still available.
 	if exact_tab < 0 && (buffer < 0 || editor.project_search.buffers[buffer].absolute_path != target)
 		&& !editorapp.is_canonical_path(&target) {
-		editor.report('This match changed. Edit the query to search again.')
+		editor.report(project_match_changed_message)
 		return
 	}
 	query := editor.project_search.searched.clone()
 	options := editor.project_search_options
-	origin := editor.navigation_location()
 	index := if buffer >= 0 { -1 } else { editor.tab_for_path(&target) or { -1 } }
+	// Polling pauses during search. Reload clean tabs before validating the
+	// result and capturing the navigation origin in the updated document.
+	if index >= 0 { editor.check_tab_disk(index) }
+	origin := editor.navigation_location()
 	if index >= 0 {
 		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {
-			editor.report('This match changed. Edit the query to search again.')
+			editor.report(project_match_changed_message)
 			return
 		}
 		editor.promote_preview_tab(index)
@@ -531,7 +535,7 @@ fn (mut editor Editor) open_project_match() {
 		// Validate before transferring ownership. A stale result must
 		// leave its unsaved document in the search tab.
 		if buffer >= 0 && !editor.project_search.buffers[buffer].document.project_match_is_current(&result, &query, options) {
-			editor.report('This match changed. Edit the query to search again.')
+			editor.report(project_match_changed_message)
 			return
 		}
 		tab := editor.read_file_tab_with_buffer(target, false, buffer) or {
@@ -540,7 +544,7 @@ fn (mut editor Editor) open_project_match() {
 		}
 		if buffer < 0 && !tab.document.project_match_is_current(&result, &query, options) {
 			drop_owned(tab)
-			editor.report('This match changed. Edit the query to search again.')
+			editor.report(project_match_changed_message)
 			return
 		}
 		editor.insert_tab(tab, editor.tabs.len)

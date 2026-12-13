@@ -508,14 +508,14 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 		&editor.project_search.buffers[buffer].absolute_path
 	}
 	if !editorapp.is_canonical_path(path) {
-		return error('This match changed. Edit the query to search again.')
+		return error(project_match_changed_message)
 	}
 	if tab >= 0 {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
 		editor.check_tab_disk(tab)
 	} else {
 		if !editor.project_search.buffers[buffer].document.has_saved_file() {
-			return error('This match changed. Edit the query to search again.')
+			return error(project_match_changed_message)
 		}
 		if editor.project_search.buffers[buffer].document.check_disk() { editor.needs_redraw = true }
 	}
@@ -572,7 +572,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 			editor.project_search.buffers[buffer].document.project_match_is_current(result, &query, editor.project_search_options)
 		}
 		if !current {
-			editor.report('This match changed. Edit the query to search again.')
+			editor.report(project_match_changed_message)
 			return
 		}
 	}

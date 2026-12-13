@@ -342,7 +342,37 @@ fn check_project_search_refresh(root &string) ! {
 	assert editor.document().is_dirty() && editor.document().disk_status() == .changed
 }
 
+fn check_open_project_match_disk_changes(root &string) ! {
+	project := os.join_path(*root, 'open changed result')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'note.txt')
+	os.write_file(path, 'needle')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+	editor.open_path(project.clone())!
+	editor.open_path(path.clone())!
+	find_project_text(mut editor, 'needle')
+	os.write_file(path, 'needle with tail')!
+	open_project_match(mut editor)
+	assert editor.prompt == .none && editor.document().text() == 'needle with tail'
+	assert editor.document().selected_text() == 'needle'
+	find_project_text(mut editor, 'needle')
+	os.write_file(path, 'moved needle')!
+	open_project_match(mut editor)
+	assert editor.prompt == .project_search && editor.status.contains('F5'), editor.status
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().text() == 'moved needle' && editor.document().selected_text() == 'needle'
+	send(mut editor, 0, 0, 'draft')
+	find_project_text(mut editor, 'draft')
+	os.write_file(path, 'external edit')!
+	open_project_match(mut editor)
+	assert editor.document().text() == 'moved draft' && editor.document().selected_text() == 'draft'
+	assert editor.document().is_dirty() && editor.document().disk_status() == .changed
+}
+
 fn check_project_text_search(root &string) ! {
+	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
 	project := os.join_path(*root, 'text-search')

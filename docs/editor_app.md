@@ -1095,6 +1095,10 @@ Enter opens the match and selects its text. If the file was in a preview
 tab, it stays open as a regular tab. The list shows up to 100 matches with
 their relative paths, line numbers, columns, and excerpts.
 
+Opening a result checks the target tab for disk changes and preserves unsaved
+edits. If the match has moved or disappeared, search stays open. Press **F5**
+to update the results.
+
 Project search uses the same Whole Word and Match Case shortcuts as Find and
 Replace. These settings are remembered for project searches in the window.
 Opening a result brings its query and settings into the tab for Find Next and
