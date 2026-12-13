@@ -90,7 +90,6 @@ fn (mut editor Editor) reopen_closed_tab() ! {
 fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 	origin := editor.navigation_location()
 	index := if existing := editor.tab_for_path(&editor.closed_tabs[history_index].path) {
-		editor.closed_tabs.delete(history_index)
 		editor.promote_preview_tab(existing)
 		editor.activate_tab(existing)
 		editor.focus_document()
@@ -99,10 +98,15 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		path := editor.closed_tabs[history_index].path.clone()
 		tab := editor.read_file_tab(path, false)!
 		target := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
-		editor.closed_tabs.delete(history_index)
 		editor.insert_tab(tab, target)
 		editor.clamp_reopened_viewport() or {}
 		target
+	}
+	editor.closed_tabs.delete(history_index)
+	// A replaced path can resolve to a tab with its own closed entry.
+	// Consume both only after restoring the target's state.
+	if resolved := editor.closed_tab_for_path(&editor.tabs[index].document.path) {
+		editor.closed_tabs.delete(resolved)
 	}
 	editor.record_navigation(origin)
 	editor.remember_recent_file(index)

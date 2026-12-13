@@ -1024,12 +1024,42 @@ fn check_reopen_closed_tabs(root &string) ! {
 	send(mut editor, `t`, reopen_key, '')
 	assert editor.document().text() == 'third'
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
+	for live in [false, true] {
+		check_reopen_retargeted_tab(root, live)!
+	}
 	check_reopen_closed_tab_viewport(root)!
 	check_reopen_closed_selections(root)!
 	check_reopen_read_only_tab(root)!
 	check_reopen_closed_tab_search(root)!
 	check_reopen_closed_tab_bookmarks(root)!
 	check_open_restores_recent_tab(root)!
+}
+
+fn check_reopen_retargeted_tab(root &string, live bool) ! {
+	older := os.join_path(*root, 'older-tab.txt')
+	target := os.join_path(*root, 'target-tab.txt')
+	source := os.join_path(*root, 'source-tab.txt')
+	os.write_file(older, 'older')!
+	os.write_file(target, 'target')!
+	os.write_file(source, 'source')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
+	control := platform.mod_control
+	for path in [older.clone(), target.clone(), source.clone()] {
+		editor.open_path(path.clone())!
+		send(mut editor, `w`, control, '')
+	}
+	os.rm(source)!
+	os.symlink(target, source)!
+	defer { os.rm(source) or {} }
+	if live {
+		editor.open_path(target.clone())!
+		send(mut editor, 0, 0, 'edited ')
+	}
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().text() == if live { 'edited target' } else { 'target' }
+	// The resolved target should not consume a second reopen command.
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().text() == 'older'
 }
 
 fn check_reopen_closed_selections(root &string) ! {
