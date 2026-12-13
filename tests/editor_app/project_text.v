@@ -1863,6 +1863,7 @@ fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, s
 			assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
 			assert editor.prompt == .project_search && editor.search_tab_unsaved()
 			assert os.read_file(*saved)! == 'hare' && os.read_file(*pending)! == 'external'
+			check_reload_search_conflict(mut editor, pending, saved)!
 			return
 		}
 		os.write_file(*pending, 'cat')!
@@ -1870,6 +1871,34 @@ fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, s
 		assert editor.status == 'Saved 1 file.', editor.status
 		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
 		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'owl'
+	}
+}
+
+fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, saved &string) ! {
+	$if macos {
+		editor.open_path(pending.clone())!
+		reload := platform.mod_control | platform.mod_shift
+		send(mut editor, `r`, reload, '')
+		assert editor.prompt == .confirm_reload
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.prompt == .none && editor.document().text() == 'fox'
+		assert editor.document().is_dirty() && editor.search_tab_unsaved()
+
+		send(mut editor, `r`, reload, '')
+		send(mut editor, `r`, 0, '')
+		assert editor.prompt == .none && editor.document().text() == 'external'
+		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
+
+		// Reload sets the new save point but keeps the local replacement undoable.
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		assert editor.search_tab_unsaved()
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'external' && !editor.document().is_dirty()
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.status == 'No unsaved files.', editor.status
+		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
 	}
 }
 
