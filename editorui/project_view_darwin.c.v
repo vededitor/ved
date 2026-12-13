@@ -197,6 +197,19 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		}
 		return true
 	}
+	if editor.project_search.results_focused && modifiers == 0
+		&& key in [editorplatform.key_left, editorplatform.key_right] {
+		selected := editor.project_search.selected
+		if selected >= 0 && selected < editor.project_search.matches.len {
+			path := &editor.project_search.matches[selected].path
+			if (*path in editor.project_search.folded) != (key == editorplatform.key_left) {
+				editor.project_search.chosen = true
+				editor.toggle_search_file_fold(path.clone())
+				editor.reveal_search_view_match()
+			}
+		}
+		return true
+	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == 0 {
 		up := key == editorplatform.key_up
 		// In the query and the filters, Up and Down recall their history; in

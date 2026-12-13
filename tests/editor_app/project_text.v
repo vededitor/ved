@@ -220,6 +220,15 @@ fn check_project_search_pending_folds(root &string) ! {
 		send(mut editor, platform.key_enter, toggle, '')
 		settle_project_search(mut editor)
 		assert editor.folded_search_files().len == 0
+		// An explicit expansion survives Collapse All's remaining batches.
+		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, platform.key_enter, toggle, '')
+		editor.handle_event(&platform.Event{ kind: .none })!
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		settle_project_search(mut editor)
+		assert editor.folded_search_files().len == 39
+		assert 'file0.txt' !in editor.folded_search_files()
 	}
 }
 
@@ -246,7 +255,16 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.project_match_paths() == ['README.md', 'src/main.rs']
 		// The status bar shows the selected match as Zed's results editor selects it.
 		assert editor.cursor_position_label() == '1:8 (5 characters)'
+		send(mut editor, platform.key_left, 0, '')
+		assert editor.folded_search_files().len == 0
+		send(mut editor, platform.key_right, 0, '')
 		send(mut editor, platform.key_enter, 0, '')
+		for _ in 0 .. 2 { send(mut editor, platform.key_left, 0, '') }
+		assert editor.folded_search_files() == ['README.md']
+		assert editor.cursor_position_label() == '2:1 (8 characters)'
+		for _ in 0 .. 2 { send(mut editor, platform.key_right, 0, '') }
+		assert editor.folded_search_files().len == 0
+		assert editor.cursor_position_label() == '1:8 (5 characters)'
 		send(mut editor, 0, 0, 'x')
 		assert (editor.search_tab_title() or { '' }) == 'words' && editor.project_match_paths().len == 2
 		send(mut editor, platform.key_down, 0, '')
