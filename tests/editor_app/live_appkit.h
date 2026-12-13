@@ -12,6 +12,7 @@ int zp_test_send_scroll(int horizontal, int vertical, double x, double y);
 int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began, double x, double y);
 int zp_test_end_touch(void);
 int zp_test_begin_momentum(int horizontal, int vertical, double x, double y);
+int zp_test_continue_momentum(int vertical, double x, double y);
 int zp_test_cancel_scroll(void);
 int zp_test_end_momentum(int vertical);
 int zp_test_cycle_window_focus(void);

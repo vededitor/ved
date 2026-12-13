@@ -441,6 +441,7 @@ static int send_scroll(int horizontal, int vertical, NSPoint point, CGScrollEven
         if (!event || event.hasPreciseScrollingDeltas != (unit == kCGScrollEventUnitPixel)) return 0;
         if (phase == kCGScrollPhaseBegan && !(event.phase & NSEventPhaseBegan)) return 0;
         if (momentum == kCGMomentumScrollPhaseBegin && !(event.momentumPhase & NSEventPhaseBegan)) return 0;
+        if (momentum == kCGMomentumScrollPhaseContinue && !(event.momentumPhase & NSEventPhaseChanged)) return 0;
         if (phase == kCGScrollPhaseEnded && !(event.phase & NSEventPhaseEnded)) return 0;
         if (phase == kCGScrollPhaseCancelled && !(event.phase & NSEventPhaseCancelled)) return 0;
         if (momentum == kCGMomentumScrollPhaseEnd && !(event.momentumPhase & NSEventPhaseEnded)) return 0;
@@ -464,6 +465,10 @@ int zp_test_end_touch(void) {
 
 int zp_test_begin_momentum(int horizontal, int vertical, double x, double y) {
     return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseBegin);
+}
+
+int zp_test_continue_momentum(int vertical, double x, double y) {
+    return send_scroll(0, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseContinue);
 }
 
 int zp_test_cancel_scroll(void) {

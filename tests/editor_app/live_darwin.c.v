@@ -21,6 +21,7 @@ fn C.zp_test_send_scroll(int, int, f64, f64) int
 fn C.zp_test_send_trackpad_scroll(int, int, int, f64, f64) int
 fn C.zp_test_end_touch() int
 fn C.zp_test_begin_momentum(int, int, f64, f64) int
+fn C.zp_test_continue_momentum(int, f64, f64) int
 fn C.zp_test_cancel_scroll() int
 fn C.zp_test_end_momentum(int) int
 fn C.zp_test_cycle_window_focus() int
@@ -307,6 +308,18 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	check_scroll_after_interruption(mut editor)
 	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
 	assert C.zp_test_cycle_window_focus() != 0
+	check_scroll_after_interruption(mut editor)
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
+	assert editor.document().position(editor.document().anchor).row == 5
+	// Only the third delta completes a row. Momentum still belongs to the
+	// original location even after the pointer moves.
+	assert C.zp_test_send_trackpad_scroll(0, -4, 1, 120, 150) != 0
+	assert C.zp_test_end_touch() != 0
+	assert C.zp_test_begin_momentum(0, -6, 180, 160) != 0
+	assert C.zp_test_continue_momentum(-8, 180, 160) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: -1.0 / 3.0 })
+	// Direct input interrupts momentum without an explicit end or begin.
 	check_scroll_after_interruption(mut editor)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
