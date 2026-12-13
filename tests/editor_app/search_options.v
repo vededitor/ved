@@ -109,7 +109,30 @@ fn check_search_scope_history() ! {
 	assert highlights.count() == 1 && highlights.range(0).start == 20
 }
 
+fn check_scoped_replace_advance() ! {
+	mut doc := editorapp.new_document('cat catcatcat cat')!
+	doc.select_range(4, 13)
+	mut highlights := editorapp.SearchHighlights{}
+	highlights.search_selection(&doc)
+	query := 'cat'
+	replacement := 'bobcat'
+	options := editorapp.SearchOptions{}
+	highlights.prepare(&doc, &query, options)
+	// The replacement ends in a match immediately before the next one.
+	doc.replace_match(highlights.range(0), &query, &replacement, options, mut highlights)!
+	assert doc.anchor == 10 && doc.cursor == 13
+	doc.replace_match(highlights.range(1), &query, &query, options, mut highlights)!
+	assert doc.anchor == 13 && doc.cursor == 16
+	// Removing the last match wraps to the first one inside the scope.
+	empty := ''
+	doc.replace_match(highlights.range(2), &query, &empty, options, mut highlights)!
+	assert doc.text() == 'cat bobcatcat cat' && doc.anchor == 7 && doc.cursor == 10
+	assert doc.undo() && doc.anchor == 13 && doc.cursor == 16
+	assert doc.redo() && doc.anchor == 7 && doc.cursor == 10
+}
+
 fn check_search_options() ! {
+	check_scoped_replace_advance()!
 	check_search_scope_history()!
 	check_replace_next_selections()!
 	check_replace_all_selections()!

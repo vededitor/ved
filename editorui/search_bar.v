@@ -228,7 +228,10 @@ fn (mut editor Editor) replace_search_match(all bool) {
 		if index < 0 { return }
 		target := editor.tabs[active].search_highlights.range(index)
 		editor.tabs[active].document.replace_match(target, &query, &replacement, options,
-			mut editor.tabs[active].search_highlights) or { editor.report(err.msg()) }
+			mut editor.tabs[active].search_highlights) or {
+			editor.report(err.msg())
+			return
+		}
 		editor.tabs[active].preferred_x = -1
 		editor.tabs[active].caret_at_wrap_end = false
 	} else if editor.tabs[active].search_highlights.has_scope() {
@@ -236,7 +239,8 @@ fn (mut editor Editor) replace_search_match(all bool) {
 	} else {
 		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
 	}
-	if editor.document().revision() != revision { editor.changed() }
+	// An identical replacement still advances the selection.
+	if !all || editor.document().revision() != revision { editor.changed() }
 }
 
 // Replace all matches inside the ranges captured by Toggle Search Selection.

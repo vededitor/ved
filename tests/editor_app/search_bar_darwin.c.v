@@ -109,7 +109,22 @@ fn check_replace_next_history() ! {
 	}
 }
 
+fn check_scoped_replace_wrap() ! {
+	cmd := platform.mod_super
+	mut editor := editorui.new_editor(editorapp.new_document('one one one one')!, platform.headless(760, 359)!, 760, 359)!
+	for _ in 0 .. 3 { send(mut editor, `d`, cmd, '') }
+	send(mut editor, `f`, cmd, '')
+	send(mut editor, `l`, cmd | platform.mod_alt, '')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'someone')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'one one someone one' && editor.document().anchor == 0
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'someone one someone one' && editor.document().anchor == 8
+}
+
 fn check_search_bar_selections() ! {
+	check_scoped_replace_wrap()!
 	check_replace_next_history()!
 	cmd := platform.mod_super
 	mut editor := editorui.new_editor(editorapp.new_document('one one alone one')!, platform.headless(760, 359)!, 760, 359)!

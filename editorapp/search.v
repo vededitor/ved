@@ -105,10 +105,24 @@ fn (d &Document) adjacent_match_range(query &string, backwards bool, options Sea
 		}
 		return matches[matches.len - 1]
 	}
-	for found in matches {
-		if found.start >= range.end { return found }
+	return forward_match(&matches, range.end)
+}
+
+// Skip matches inside the replacement, including one ending at the caret.
+// Wrap only among the matches supplied by the current search scope.
+fn forward_match(matches &[]SelectionRange, offset int) ?SelectionRange {
+	if matches.len == 0 { return none }
+	mut first := 0
+	mut upper := matches.len
+	for first < upper {
+		middle := (first + upper) / 2
+		if matches[middle].start < offset {
+			first = middle + 1
+		} else {
+			upper = middle
+		}
 	}
-	return matches[0]
+	return matches[if first == matches.len { 0 } else { first }]
 }
 
 pub fn (mut d Document) replace_next(query &string, replacement &string, options SearchOptions) !bool {
@@ -149,15 +163,9 @@ pub fn (mut d Document) replace_match(target SelectionRange, query &string, repl
 		}
 		d.break_undo_group()
 	}
-	if highlights.has_scope() {
-		highlights.prepare(&d, query, options)
-		index := highlights.active_index(cursor)
-		if index >= 0 {
-			next := highlights.range(index)
-			d.select_range(next.start, next.end)
-		}
-	} else {
-		d.find_next(query, false, options)
+	highlights.prepare(&d, query, options)
+	if next := forward_match(&highlights.ranges, cursor) {
+		d.select_range(next.start, next.end)
 	}
 	if id := transaction {
 		d.transaction_history[id.key()].after = SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
