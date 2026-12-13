@@ -316,6 +316,51 @@ fn check_paste_preserves_viewport() ! {
 	println('editor integration: pending and empty pastes preserve selections and scrolling')
 }
 
+fn check_paste_focus_loss() ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (_ string) bool { return true }
+		clipboard_text: fn () ?string { return 'replacement' }
+	}
+	mut document := editorapp.new_document('original text')!
+	document.select_range(8, 0)
+	mut editor := editorui.new_editor(document, platform.hosted(480, 359, services)!, 480, 359)!
+	blur := platform.Event{ kind: .focus, focused: false }
+	focus := platform.Event{ kind: .focus, focused: true }
+	send(mut editor, `v`, shortcut, '')
+	editor.handle_event(&blur)!
+	editor.handle_event(&focus)!
+	editor.run_step()!
+	assert editor.document().text() == 'original text'
+	assert editor.document().selected_text() == 'original'
+
+	// Retrying before the canceled request drains must not accept its error.
+	send(mut editor, `v`, shortcut, '')
+	assert editor.window.poll(0)!.kind == .clipboard
+	editor.handle_event(&blur)!
+	editor.handle_event(&focus)!
+	send(mut editor, `v`, shortcut, '')
+	assert editor.window.pending_events() == 0
+	assert editor.status == 'A clipboard request is still pending.'
+	editor.handle_event(&platform.Event{ kind: .input_error, clipboard_reply: true, text: 'Expired' })!
+	assert editor.status == 'A clipboard request is still pending.'
+
+	// Drain a canceled prompt paste while inactive, then accept a fresh paste.
+	open_command_palette(mut editor, 'Toggle Line Numbers')
+	send(mut editor, `a`, shortcut, '')
+	send(mut editor, `v`, shortcut, '')
+	editor.handle_event(&blur)!
+	editor.run_step()!
+	editor.handle_event(&focus)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Line numbers hidden'
+	send(mut editor, `v`, shortcut, '')
+	editor.run_step()!
+	assert editor.document().text() == 'replacement text'
+	println('editor integration: focus loss cancels delayed document and prompt pastes and their errors')
+}
+
 fn check_cut_line_without_clipboard() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control

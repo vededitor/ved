@@ -1129,10 +1129,10 @@ macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native fon
 fallback. V UI presents the finished raster; see [V UI window host](#v-ui-window-host).
 
 Clipboard operations use the platform clipboard through V UI. Failed, unsupported or timed-out
-transfers are recoverable input events. Only one paste request can be pending;
-editing, navigation or changing document/prompt cancels its destination. The
-response is drained before another request can start, so delayed text cannot
-silently arrive in a different document or field.
+transfers are recoverable input events. Only one paste request can be pending.
+Editing, navigating, changing documents or prompts, or switching away from the
+window cancels the paste. The editor waits for the canceled request to finish
+before accepting another paste and discards any late text or error message.
 
 When the editor has no selection, **Copy** and **Cut** use the current line.
 Clipboard text includes the line break when present. Cut removes the line

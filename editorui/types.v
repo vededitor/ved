@@ -416,6 +416,13 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 }
 
 fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
+	// Drain canceled replies before they can interrupt a new prompt interaction.
+	if event.kind == .clipboard || (event.kind == .input_error && event.clipboard_reply && editor.paste_waiting) {
+		accepted := editor.paste_waiting && editor.paste_valid && editor.prompt == editor.paste_target
+		editor.paste_waiting = false
+		editor.paste_valid = false
+		if !accepted { return }
+	}
 	active := editor.active_tab
 	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_digit_edit = .none }
 	if editor.line_prompt_dragging {
@@ -496,6 +503,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			editor.mouse_selection = MouseSelection{}
 			editor.cancel_text_drag()
 			if !event.focused {
+				editor.cancel_paste()
 				editor.cancel_tab_drag()
 				if editor.is_context_menu() { editor.cancel_prompt() }
 				$if macos {
@@ -511,18 +519,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				if editor.prompt == .tab_switcher { editor.tab_switcher_modifiers(event.modifiers) }
 			}
 		}
-		.input_error {
-			if event.clipboard_reply {
-				editor.paste_waiting = false
-				editor.paste_valid = false
-			}
-			editor.report(event.text.clone())
-		}
+		.input_error { editor.report(event.text.clone()) }
 		.clipboard {
-			accepted := editor.paste_waiting && editor.paste_valid && editor.prompt == editor.paste_target
-			editor.paste_waiting = false
-			editor.paste_valid = false
-			if !accepted { return }
 			if editor.paste_mode == .file_marks {
 				if editor.prompt == .file_picker {
 					editor.paste_file_marks(&event.text) or { editor.report(err.msg()) }
