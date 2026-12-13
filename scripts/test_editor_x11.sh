@@ -1728,21 +1728,34 @@ for cancel_drag in escape tab_bar source; do
     wait_for_clipboard_bytes $'café move\nsecond\n'
 done
 printf 'X11 application: Escape and drops over the tab bar or source preserve the selection and text\n'
+check_drag_history() {
+    local dropped_text="$1" extend="$2" extended_drop="$3" extended_source="$4" step
+    wait_for_tab 'text-drag.txt *'
+    # The source and copy have identical text. Extend from the active end
+    # to verify which occurrence is selected and which way it faces.
+    for step in drop redo; do
+        if [[ "$step" == redo ]]; then xdotool key --clearmodifiers ctrl+shift+z; fi
+        xdotool key --clearmodifiers ctrl+s ctrl+c
+        wait_for_file_bytes "$drag_file" "$dropped_text"
+        wait_for_clipboard_bytes 'café move'
+        xdotool key --clearmodifiers "$extend" ctrl+c
+        wait_for_clipboard_bytes "$extended_drop"
+        xdotool key --clearmodifiers ctrl+z ctrl+s ctrl+c
+        wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
+        wait_for_clipboard_bytes 'café move'
+        xdotool key --clearmodifiers shift+Right ctrl+c
+        wait_for_clipboard_bytes "$extended_source"
+    done
+}
 xdotool key --clearmodifiers ctrl+Home shift+End
 xdotool mousemove --window "$window_id" 322 118 mousedown 1 mousemove --window "$window_id" 300 146 mouseup 1
-wait_for_tab 'text-drag.txt *'
-xdotool key --clearmodifiers ctrl+c ctrl+s
-wait_for_clipboard 'café move'
-wait_for_file_bytes "$drag_file" $'\ncafé movesecond\n'
-xdotool key --clearmodifiers ctrl+z ctrl+s
-wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
-xdotool mousemove --window "$window_id" 322 118 mousedown 1 sleep 0.1 keydown Control_L
-xdotool mousemove --window "$window_id" 300 146 sleep 0.1 mouseup 1 keyup Control_L
-wait_for_tab 'text-drag.txt *'
-xdotool key --clearmodifiers ctrl+s
-wait_for_file_bytes "$drag_file" $'café move\ncafé movesecond\n'
-xdotool key --clearmodifiers ctrl+z ctrl+s
-wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
+check_drag_history $'\ncafé movesecond\n' shift+Right 'café moves' $'café move\n'
+# Select backwards so the copied caret should land at the start of line two.
+xdotool key --clearmodifiers ctrl+Home End shift+Home
+xdotool mousemove --window "$window_id" 322 118 mousedown 1 keydown Control_L
+xdotool mousemove --window "$window_id" 300 146 mouseup 1 keyup Control_L
+check_drag_history $'café move\ncafé movesecond\n' shift+Left $'\ncafé move' 'afé move'
+printf 'X11 application: Undo and Redo restore the position and direction of moved and copied selections\n'
 drag_scroll_file="$test_directory/drag-scroll.txt"
 for row in $(seq 1 60); do printf 'row %02d\n' "$row"; done > "$drag_scroll_file"
 xdotool key --clearmodifiers ctrl+o
