@@ -1111,9 +1111,12 @@ when following file links.
 
 Press **F5** in Find in Project or Find in Folder to rescan the current folder
 and rerun the query. This picks up new, moved, and deleted files. Refresh
-keeps the selected match if it still starts at the same position in the same
-file. Selecting another match during the scan overrides that choice. F5 also
-checks open tabs in that folder for disk changes, preserving unsaved edits
+follows a match to a new line when its excerpt and column uniquely identify
+it in the same file before and after the scan. Otherwise it looks for a match
+at the original byte offset. Selecting another match during the scan takes
+precedence.
+
+F5 also checks open tabs in that folder for disk changes, preserving unsaved edits
 and flagging conflicts. On macOS, the search tab keeps its filters and
 replacement text.
 If a regular expression is invalid, the macOS search tab keeps the previous

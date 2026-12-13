@@ -29,6 +29,8 @@ mut:
 	// F5 can change the order of files and the number of matches.
 	refresh_path string
 	refresh_start int
+	refresh_excerpt string
+	refresh_column u32
 	// macOS's search tab: its scroll offset in points, whether the results
 	// have the keyboard, and the files it shows that no tab has open.
 	scroll          f64
@@ -159,8 +161,16 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		editor.project_search.refresh_path = ''
 	} else if selected >= 0 && selected < editor.project_search.matches.len
 		&& (editor.project_search.refresh_path.len == 0 || editor.project_search.chosen) {
-		editor.project_search.refresh_path = editor.project_search.matches[selected].path.clone()
-		editor.project_search.refresh_start = editor.project_search.matches[selected].range.start
+		result := &editor.project_search.matches[selected]
+		editor.project_search.refresh_path = result.path.clone()
+		editor.project_search.refresh_start = result.range.start
+		editor.project_search.refresh_column = result.location.column
+		// Replaced matches retain the old excerpt. Only track a move when
+		// the original context identifies one unreplaced occurrence.
+		editor.project_search.refresh_excerpt = if result.replacement == none
+			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column) == selected {
+			result.excerpt.clone()
+		} else { ''.to_owned() }
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false
@@ -410,17 +420,39 @@ fn (mut editor Editor) advance_project_search() {
 	}
 }
 
+fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32) int {
+	mut found := -1
+	for index, result in search.matches {
+		if result.location.column != column || result.path != *path || result.excerpt != *excerpt { continue }
+		if found >= 0 { return -1 }
+		found = index
+	}
+	return found
+}
+
 fn (mut editor Editor) restore_project_match() {
-	defer { editor.project_search.refresh_path = '' }
+	defer {
+		editor.project_search.refresh_path = ''
+		editor.project_search.refresh_excerpt = ''
+	}
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }
-	for index, result in editor.project_search.matches {
-		if result.path != editor.project_search.refresh_path
-			|| result.range.start != editor.project_search.refresh_start { continue }
-		editor.project_search.selected = index
-		$if macos { editor.reveal_search_view_match() }
-		return
+	mut selected := -1
+	if editor.project_search.refresh_excerpt.len > 0 {
+		selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
+			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column)
 	}
+	if selected < 0 {
+		for index, result in editor.project_search.matches {
+			if result.path != editor.project_search.refresh_path
+				|| result.range.start != editor.project_search.refresh_start { continue }
+			selected = index
+			break
+		}
+	}
+	if selected < 0 { return }
+	editor.project_search.selected = selected
+	$if macos { editor.reveal_search_view_match() }
 }
 
 fn project_hard_link_key(path &string) ?string {

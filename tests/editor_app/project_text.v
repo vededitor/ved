@@ -409,7 +409,45 @@ fn check_project_refresh_selection(root &string) ! {
 	assert editor.prompt == .none && editor.document().anchor == 'needle then '.len
 }
 
+fn check_project_refresh_moved_match(root &string) ! {
+	project := os.join_path(*root, 'refresh moved match')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'notes.txt')
+	first := 'needle first\n'
+	line := 'needle then needle\n'
+	os.write_file(path, first + line)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+	editor.open_path(project.clone())!
+	find_project_text(mut editor, 'needle')
+	$if macos {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	// Another occurrence now occupies the exact old byte offset.
+	inserted := 'needle plus needle\n'
+	os.write_file(path, first + inserted + line)!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().anchor == first.len + inserted.len + 'needle then '.len
+	assert editor.document().selected_text() == 'needle'
+	// Two copies of the original line make the context ambiguous.
+	find_project_text(mut editor, 'needle')
+	$if macos {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
+	os.write_file(path, first + line + inserted + line)!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().anchor == first.len + line.len + 'needle plus '.len
+	assert editor.document().selected_text() == 'needle'
+}
+
 fn check_project_text_search(root &string) ! {
+	check_project_refresh_moved_match(root)!
 	check_project_refresh_selection(root)!
 	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
