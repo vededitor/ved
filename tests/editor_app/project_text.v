@@ -1658,7 +1658,7 @@ fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict',
-			'partial external', 'partial edit', 'partial undo'] {
+			'partial external', 'partial edit', 'partial undo', 'partial undo pending'] {
 			partial := action.starts_with('partial ')
 			if partial && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'reopened replacements ' + action)
@@ -1698,6 +1698,10 @@ fn check_reopened_project_replacements(root &string) ! {
 					assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'cat'
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && !history.document().is_dirty()
+					if action == 'partial undo pending' {
+						check_undo_pending_replacement(mut history, &path, &alias)!
+						continue
+					}
 				}
 				if action in ['partial edit', 'partial undo'] {
 					// A new edit makes the previously saved tab part of the retry.
@@ -1807,6 +1811,30 @@ fn check_reopened_project_replacements(root &string) ! {
 				assert os.read_file(path)! == 'owl' && os.read_file(alias)! == 'fox'
 			}
 		}
+	}
+}
+
+// Undoing the last pending replacement leaves nothing to save. A no-op
+// Save All must preserve the replacement's redo history in the reopened tab.
+fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, saved &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		send(mut editor, `t`, cmd | platform.mod_shift, '')
+		assert editor.document().path == os.real_path(pending.clone())
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'cat' && !editor.document().is_dirty()
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status == 'No unsaved files.', editor.status
+		assert os.read_file(*pending)! == 'cat' && os.read_file(*saved)! == 'owl'
+
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status == 'Saved 1 file.', editor.status
+		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'owl'
 	}
 }
 
