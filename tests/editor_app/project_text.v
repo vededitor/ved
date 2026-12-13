@@ -1649,10 +1649,21 @@ fn check_project_replacement_alias(root &string) ! {
 		assert batch.document().text() == 'cat'
 		batch.open_path(path.clone())!
 		assert batch.document().path == os.real_path(path) && batch.document().text() == 'fox'
+	}
+}
 
-		// Reopening one hard link must leave the other's unsaved search
-		// replacement reachable through the next closed-tab entry.
-		for save_first in [false, true] {
+// Reopening one hard link must leave the other's unsaved search replacement
+// reachable. Each save scenario needs a fresh pair because saving splits it.
+fn check_reopened_project_replacements(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for action in ['undo', 'save', 'save all'] {
+			project := os.join_path(*root, 'reopened replacements ' + action)
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'a.txt')
+			alias := os.join_path(project, 'b.txt')
+			os.write_file(path, 'cat')!
+			os.link(path, alias)!
 			mut history := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			history.open_path(project.clone())!
 			for file in [path.clone(), alias.clone()] {
@@ -1667,7 +1678,21 @@ fn check_project_replacement_alias(root &string) ! {
 			send(mut history, `t`, cmd | platform.mod_shift, '')
 			assert history.document().path == os.real_path(alias)
 			assert history.document().text() == 'fox' && history.document().is_dirty()
-			if save_first {
+			if action == 'save all' {
+				// Distinguish the live tab's edit from the pending search edit.
+				send(mut history, `a`, cmd, '')
+				send(mut history, 0, 0, 'owl')
+				send(mut history, `s`, cmd | platform.mod_alt, '')
+				assert history.status == 'Saved 2 files.', history.status
+				assert history.document().path == os.real_path(alias)
+				assert !history.document().is_dirty() && !history.search_tab_unsaved()
+				assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'fox'
+				send(mut history, `t`, cmd | platform.mod_shift, '')
+				assert history.document().path == os.real_path(path)
+				assert history.document().text() == 'fox' && !history.document().is_dirty()
+				continue
+			}
+			if action == 'save' {
 				// Atomic save splits the hard links. The pending replacement
 				// must keep the other file's original disk baseline.
 				send(mut history, `s`, cmd, '')
@@ -1685,7 +1710,7 @@ fn check_project_replacement_alias(root &string) ! {
 			send(mut history, `z`, cmd, '')
 			assert history.document().text() == 'cat' && !history.document().is_dirty()
 			assert !history.search_tab_unsaved()
-			if save_first {
+			if action == 'save' {
 				send(mut history, `a`, cmd, '')
 				send(mut history, 0, 0, 'owl')
 				send(mut history, `s`, cmd, '')
@@ -1966,6 +1991,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	check_refresh_replacements(root)!
 	check_project_replacement_alias(root)!
+	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
