@@ -2075,9 +2075,9 @@ for drag_mode in move copy; do
     check_drag_source_close "$drag_mode" clean empty_file
 done
 printf 'X11 application: closing a drag source preserves the next tab and reopening restores selection and disk contents\n'
-# Keep a known selection in the previous closed tab. A failed reopen
-# should consume only the failed entry, even after its file is restored.
-check_failed_drag_reopen() {
+# Keep a known selection in the previous closed tab. Reopening
+# should consume only the most recent entry, even after its file is restored.
+check_drag_reopen_history() {
     local drag_mode="$1" replacement="$2" source_file="$test_directory/drag-reopen.txt"
     printf '%s' "$drag_original" > "$source_file"
     xdotool key --clearmodifiers ctrl+shift+t
@@ -2101,6 +2101,12 @@ check_failed_drag_reopen() {
             ;;
         # A blocking read would stall the editor because there is no writer.
         fifo) mkfifo "$source_file" ;;
+        symlink)
+            # Switch away from the dirty target so a failed reopen cannot pass.
+            ln -s text-drag.txt "$source_file"
+            xdotool key --clearmodifiers ctrl+End x ctrl+Home shift+End ctrl+n
+            wait_for_tab Untitled
+            ;;
         *) cp "$replacement" "$source_file" ;;
     esac
     xdotool key --clearmodifiers ctrl+shift+t ctrl+c
@@ -2114,6 +2120,19 @@ check_failed_drag_reopen() {
             rmdir "$source_file"
             ;;
         fifo) [[ -p "$source_file" ]] ;;
+        symlink)
+            [[ "$(readlink "$source_file")" == text-drag.txt ]]
+            wait_for_tab 'text-drag.txt *'
+            xdotool key --clearmodifiers ctrl+a ctrl+c
+            wait_for_clipboard_bytes $'café move\nsecond\nx'
+            wait_for_file_bytes "$source_file" $'café move\nsecond\n'
+            xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+            wait_for_clipboard_bytes $'café move\nsecond\n'
+            xdotool key --clearmodifiers ctrl+Tab
+            wait_for_tab Untitled
+            xdotool key --clearmodifiers ctrl+w
+            wait_for_tab text-drag.txt
+            ;;
         *) cmp "$replacement" "$source_file" ;;
     esac
     mv "$source_file.original" "$source_file"
@@ -2128,13 +2147,14 @@ check_failed_drag_reopen() {
 printf 'before\xffafter' > "$test_directory/invalid-utf8"
 printf 'before\0after' > "$test_directory/embedded-nul"
 for drag_mode in move copy; do
-    check_failed_drag_reopen "$drag_mode" missing
-    check_failed_drag_reopen "$drag_mode" directory
-    check_failed_drag_reopen "$drag_mode" fifo
-    check_failed_drag_reopen "$drag_mode" "$test_directory/invalid-utf8"
-    check_failed_drag_reopen "$drag_mode" "$test_directory/embedded-nul"
+    check_drag_reopen_history "$drag_mode" missing
+    check_drag_reopen_history "$drag_mode" directory
+    check_drag_reopen_history "$drag_mode" fifo
+    check_drag_reopen_history "$drag_mode" symlink
+    check_drag_reopen_history "$drag_mode" "$test_directory/invalid-utf8"
+    check_drag_reopen_history "$drag_mode" "$test_directory/embedded-nul"
 done
-printf 'X11 application: failed drag source reopens preserve the active selection and previous closed tab\n'
+printf 'X11 application: reopening replaced drag sources preserves the selection and previous closed tab\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
