@@ -1829,7 +1829,8 @@ xdotool key --clearmodifiers Return
 wait_for_tab drag-break.txt
 # Switch tabs while holding the mouse over a valid drop target in both
 # documents. Releasing must leave each tab's own selection intact.
-for drag_mode in move copy; do
+check_tab_switch_drag() {
+    local drag_mode="$1" release_tab="$2"
     xdotool key --clearmodifiers ctrl+Home Down shift+End ctrl+shift+Tab
     wait_for_tab text-drag.txt
     xdotool key --clearmodifiers ctrl+Home shift+End
@@ -1842,8 +1843,19 @@ for drag_mode in move copy; do
         xdotool key ctrl+Tab
     fi
     wait_for_tab drag-break.txt
+    if [[ "$release_tab" == source ]]; then
+        # Reactivating the unchanged source and moving again must not
+        # revive the drag, even though its original selection still matches.
+        xdotool key --clearmodifiers ctrl+shift+Tab
+        wait_for_tab text-drag.txt
+        xdotool mousemove --window "$window_id" 314 146
+    fi
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    if [[ "$release_tab" == source ]]; then
+        xdotool key --clearmodifiers ctrl+Tab
+        wait_for_tab drag-break.txt
+    fi
     xdotool key --clearmodifiers ctrl+c
     wait_for_clipboard_bytes 'second'
     xdotool key --clearmodifiers ctrl+a ctrl+c
@@ -1856,6 +1868,10 @@ for drag_mode in move copy; do
     wait_for_clipboard_bytes $'café move\nsecond\n'
     xdotool key --clearmodifiers ctrl+Tab
     wait_for_tab drag-break.txt
+}
+for drag_mode in move copy; do
+    check_tab_switch_drag "$drag_mode" other
+    check_tab_switch_drag "$drag_mode" source
 done
 printf 'X11 application: switching tabs during a move or copy preserves both selections and documents\n'
 drag_selected_text() {
