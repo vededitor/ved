@@ -42,6 +42,7 @@ assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
 # Bind the non-ASCII characters this test types before the editor reads the keymap.
 cc -o "$test_directory/bind-keysyms" scripts/x11_bind_keysyms.c -lX11
+cc -o "$test_directory/wait-tab-scroll" scripts/x11_wait_tab_scroll.c -lX11
 mapfile -t code_points < <(python3 -c 'import sys
 text = open(sys.argv[1], encoding="utf-8").read()
 print("\n".join(f"{ord(c):x}" for c in sorted({c for c in text if ord(c) > 0x7f})))' "$0")
@@ -655,19 +656,21 @@ xdotool mousemove --window "$window_id" 746 48 click 1
 xdotool type --clearmodifiers --delay 15 'save-all-named'
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-named.txt
+# With three tabs and two visible slots, scrolling once hides the dragged
+# tab. Wait for the rendered change in each direction before dropping it.
+"$test_directory/wait-tab-scroll" "$window_id" 2
 xdotool mousemove --window "$window_id" 540 48 mousedown 1
 xdotool mousemove --window "$window_id" 690 48
-# Hovering the scroll arrow scrolls one tab after 180 ms and another after
-# 360 ms; pause between them so exactly one scroll happens.
-sleep 0.27
+"$test_directory/wait-tab-scroll" "$window_id" 0
 xdotool mousemove --window "$window_id" 270 48 mouseup 1
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab save-all-named.txt
+"$test_directory/wait-tab-scroll" "$window_id" 1
 xdotool mousemove --window "$window_id" 270 48 mousedown 1
 xdotool mousemove --window "$window_id" 716 48
-sleep 0.27
+"$test_directory/wait-tab-scroll" "$window_id" 0
 xdotool mousemove --window "$window_id" 540 48 mouseup 1
 wait_for_tab save-all-named.txt
 xdotool mousemove --window "$window_id" 540 48 click 2

@@ -214,7 +214,15 @@ fn tick_loop() {
 		if isnil(host) || host.closed { return }
 		time.sleep((if host.buttons != 0 { 16 } else { 30 }) * time.millisecond)
 		if isnil(g_host) || host.closed { return }
-		if host.tick_queued { continue }
+		if host.tick_queued {
+			$if linux {
+				// A post between UI2 draining tasks and starting a frame can
+				// lose its wake to that frame. Wake the loop again without
+				// adding more callbacks while the UI thread is busy.
+				ui.request_paint()
+			}
+			continue
+		}
 		host.tick_queued = true
 		$if macos {
 			editorplatform.main_async(run_tick, unsafe { nil })
