@@ -1649,6 +1649,29 @@ fn check_project_replacement_alias(root &string) ! {
 		assert batch.document().text() == 'cat'
 		batch.open_path(path.clone())!
 		assert batch.document().path == os.real_path(path) && batch.document().text() == 'fox'
+
+		// Reopening one hard link must leave the other's unsaved search
+		// replacement reachable through the next closed-tab entry.
+		mut history := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		history.open_path(project.clone())!
+		for file in [path.clone(), alias.clone()] {
+			history.open_path(file.clone())!
+			send(mut history, `w`, cmd, '')
+		}
+		find_project_text(mut history, 'cat')
+		send(mut history, `h`, cmd | platform.mod_shift, '')
+		send(mut history, 0, 0, 'fox')
+		send(mut history, platform.key_enter, cmd, '')
+		send(mut history, `1`, cmd, '')
+		for file in [alias.clone(), path.clone()] {
+			send(mut history, `t`, cmd | platform.mod_shift, '')
+			assert history.document().path == os.real_path(file)
+			assert history.document().text() == 'fox' && history.document().is_dirty()
+			send(mut history, `z`, cmd, '')
+			assert history.document().text() == 'cat' && !history.document().is_dirty()
+		}
+		assert !history.search_tab_unsaved()
+		assert os.read_file(path)! == 'cat' && os.read_file(alias)! == 'cat'
 	}
 }
 
