@@ -1732,7 +1732,8 @@ printf 'X11 application: five pixels collapse the selection and six start a text
 # Leave one edit available to Redo. Each canceled drag must preserve it
 # along with the selected text, even after the mouse button is released.
 xdotool key --clearmodifiers ctrl+End x ctrl+z
-for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source source_end resize resize_copy; do
+for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source source_end \
+    resize resize_copy focus focus_copy; do
     xdotool key --clearmodifiers ctrl+Home shift+End
     xdotool mousemove --window "$window_id" 322 118 mousedown 1
     if [[ "$cancel_drag" == *_copy ]]; then xdotool keydown Control_L; fi
@@ -1747,8 +1748,12 @@ for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source s
         # the original dimensions during the Ctrl-drag.
         resize) resize_window 800 520 ;;
         resize_copy) resize_window 760 500 ;;
+        # X11 window ID 0 (None) removes keyboard focus without moving
+        # the pointer away from the valid drop target.
+        focus|focus_copy) xdotool windowfocus --sync 0 ;;
     esac
     xdotool mouseup 1
+    if [[ "$cancel_drag" == focus* ]]; then xdotool windowfocus --sync "$window_id"; fi
     if [[ "$cancel_drag" == *_copy ]]; then xdotool keyup Control_L; fi
     xdotool key --clearmodifiers ctrl+c
     wait_for_clipboard_bytes "$drag_selection"
