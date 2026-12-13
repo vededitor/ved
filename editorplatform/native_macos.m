@@ -292,16 +292,23 @@ static uint64_t key_code(NSEvent *event) {
 - (void)rightMouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP button:3]; }
 
 - (void)scrollWheel:(NSEvent *)event {
-    // The editor consumes wheel steps. Preserve trackpad movement below one
-    // step so that a series of small deltas still scrolls a full row.
     static const double pixels_per_step = 32;
-    _pendingRows -= event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 3 / pixels_per_step : 3);
-    double rows = trunc(_pendingRows);
-    _pendingRows -= rows;
-    double dx = -event.scrollingDeltaX / (event.hasPreciseScrollingDeltas ? pixels_per_step : 1);
-    if (dx || rows) {
+    BOOL precise = event.hasPreciseScrollingDeltas;
+    double dx = -event.scrollingDeltaX / (precise ? pixels_per_step : 1);
+    double dy = -event.scrollingDeltaY;
+    if (precise) {
+        // Accumulate trackpad pixels until they cover a whole editor row.
+        _pendingRows += dy * 3 / pixels_per_step;
+        double rows = trunc(_pendingRows);
+        _pendingRows -= rows;
+        dy = rows / 3;
+    } else if (dy) {
+        // A vertical wheel step starts a new scroll without trackpad residue.
+        _pendingRows = 0;
+    }
+    if (dx || dy) {
         NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
-        [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = rows / 3,
+        [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = dy,
                                     .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
     }
 }

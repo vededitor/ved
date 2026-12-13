@@ -423,15 +423,16 @@ int zp_test_send_primary_drag(double x, double y, int option) {
     return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES, option ? NSEventModifierFlagOption : 0);
 }
 
-int zp_test_send_scroll(int horizontal, int vertical) {
+int zp_test_send_scroll(int horizontal, int vertical, int precise) {
     @autoreleasepool {
         NSView *view = test_editor_window().contentView;
         if (!view) return 0;
-        CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, -vertical, -horizontal);
+        CGScrollEventUnit unit = precise ? kCGScrollEventUnitPixel : kCGScrollEventUnitLine;
+        CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, unit, 2, -vertical, -horizontal);
         if (!wheel) return 0;
         NSEvent *event = [NSEvent eventWithCGEvent:wheel];
         CFRelease(wheel);
-        if (!event) return 0;
+        if (!event || event.hasPreciseScrollingDeltas != (precise != 0)) return 0;
         [view scrollWheel:event];
         return 1;
     }
