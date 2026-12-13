@@ -17,7 +17,7 @@ fn C.zp_test_post_drag(f64, f64) int
 fn C.zp_test_post_mouse_move(f64, f64) int
 fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
-fn C.zp_test_send_scroll(int, int) int
+fn C.zp_test_send_scroll(int, int, f64, f64) int
 fn C.zp_test_send_trackpad_scroll(int, int, int) int
 fn C.zp_test_begin_momentum(int) int
 fn C.zp_test_post_right_click(f64, f64) int
@@ -115,11 +115,18 @@ fn appkit_pointer(mut editor editorui.Editor, kind platform.EventKind, x f64, y 
 	})
 }
 
-// The test bridge sends discrete wheel steps on each axis.
-fn appkit_scroll(mut editor editorui.Editor, horizontal int, vertical int) {
-	assert C.zp_test_send_scroll(horizontal, vertical) != 0
+@[params]
+struct AppKitScrollLocation {
+	x f64 = 120
+	y f64 = 150
+}
+
+fn appkit_scroll(mut editor editorui.Editor, horizontal int, vertical int, at AppKitScrollLocation) {
+	assert C.zp_test_send_scroll(horizontal, vertical, at.x, at.y) != 0
 	pump_appkit_until(mut editor, &platform.Event{
 		kind: .scroll
+		x: at.x
+		y: at.y
 		wheel_x: horizontal
 		wheel_y: vertical
 	})
@@ -133,21 +140,23 @@ fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
 		if event.kind != expected.kind { continue }
+		if event.kind in [.scroll, .mouse_down, .mouse_up, .mouse_move] {
+			// AppKit converts between view and window coordinates.
+			if math.abs(event.x - expected.x) > 0.5 || math.abs(event.y - expected.y) > 0.5 { continue }
+		}
 		if event.kind == .key_down {
 			if event.key != expected.key || event.modifiers != expected.modifiers { continue }
 			if event.key == 0 && event.text != expected.text { continue }
 		} else if event.kind == .scroll {
 			if event.wheel_x != expected.wheel_x || event.wheel_y != expected.wheel_y { continue }
 		} else if event.kind in [.mouse_down, .mouse_up, .mouse_move] {
-			// AppKit converts between view and window coordinates.
 			if event.button != expected.button || event.modifiers != expected.modifiers
-				|| event.click_count != expected.click_count || math.abs(event.x - expected.x) > 0.5
-				|| math.abs(event.y - expected.y) > 0.5 { continue }
+				|| event.click_count != expected.click_count { continue }
 		}
 		return
 	}
 	if expected.kind == .scroll {
-		panic('Missing AppKit scroll: horizontal=${expected.wheel_x} vertical=${expected.wheel_y}')
+		panic('Missing AppKit scroll: horizontal=${expected.wheel_x} vertical=${expected.wheel_y} at (${expected.x}, ${expected.y})')
 	}
 	panic('Missing AppKit event: ${expected.kind} key=${expected.key} text=${expected.text.bytes()} modifiers=${expected.modifiers} button=${expected.button} clicks=${expected.click_count} at (${expected.x}, ${expected.y})')
 }
@@ -243,7 +252,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	editor.frame() or { panic(err) }
 	// A smaller queued wheel event must not finish the wait. Hit-test
 	// synchronously so another poll cannot consume a missed scroll.
-	assert C.zp_test_send_scroll(0, 1) != 0
+	assert C.zp_test_send_scroll(0, 1, 120, 150) != 0
 	appkit_scroll(mut editor, 0, 100)
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 36, y: 123 }) or { panic(err) }
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 36, y: 123 }) or { panic(err) }
@@ -1293,10 +1302,12 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	// Expand through AppKit and scroll several rows out of view.
 	appkit_pointer(mut editor, .mouse_down, left + 52, 85)
 	appkit_pointer(mut editor, .mouse_up, left + 52, 85)
-	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 52, y: 129, wheel_y: 2 })!
-	editor.frame()!
-	appkit_pointer(mut editor, .mouse_down, left + 52, 85)
-	appkit_pointer(mut editor, .mouse_up, left + 52, 85)
+	// An identical wheel step over the document must not finish the sidebar wait.
+	assert C.zp_test_send_scroll(0, 2, 120, 129) != 0
+	appkit_scroll(mut editor, 0, 2, x: left + 52, y: 129)
+	// Hit-test before another poll could deliver a missed sidebar scroll.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left + 52, y: 85 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: left + 52, y: 85 })!
 	assert editor.document().path.len == 0
 	appkit_pointer(mut editor, .mouse_down, left + 52, 109)
 	appkit_pointer(mut editor, .mouse_up, left + 52, 109)

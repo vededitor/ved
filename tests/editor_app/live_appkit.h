@@ -8,7 +8,7 @@ int zp_test_post_drag(double x, double y);
 int zp_test_post_mouse_move(double x, double y);
 int zp_test_send_primary_click(double x, double y, int pressed, int option);
 int zp_test_send_primary_drag(double x, double y, int option);
-int zp_test_send_scroll(int horizontal, int vertical);
+int zp_test_send_scroll(int horizontal, int vertical, double x, double y);
 int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began);
 int zp_test_begin_momentum(int vertical);
 int zp_test_post_right_click(double x, double y);
