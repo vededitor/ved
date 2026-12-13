@@ -11,6 +11,7 @@ import time
 #flag darwin @VMODROOT/tests/editor_app/live_appkit.m
 #include "@VMODROOT/tests/editor_app/live_appkit.h"
 
+fn C.zp_test_png_region_matches(&char, &char, int, int, int, int) int
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
@@ -1337,12 +1338,19 @@ fn check_live_project_tooltip(directory &string) ! {
 	editor.run_step()!
 	visible := os.join_path(*directory, 'project-path-tooltip.png')
 	editor.window.save_png(&visible)!
-	assert os.read_bytes(visible)! != os.read_bytes(before)!
+	// This long tooltip flips left over the document. Sample below the
+	// hovered row, away from the title bar and the blinking caret.
+	scale := editor.window.scale()
+	x := int((left - 200) * scale)
+	y := int(110 * scale)
+	width := int(200 * scale)
+	height := int(100 * scale)
+	assert C.zp_test_png_region_matches(before.str, visible.str, x, y, width, height) == 0
 	// Into the text, below the toolbar, whose buttons highlight on hover.
 	appkit_pointer(mut editor, .mouse_move, left - 200, 160, button: 0)
 	after := os.join_path(*directory, 'project-after-hover.png')
 	editor.window.save_png(&after)!
-	assert os.read_bytes(after)! == os.read_bytes(before)!
+	assert C.zp_test_png_region_matches(before.str, after.str, x, y, width, height) == 1
 	assert editor.document().path.len == 0 && editor.prompt == .none
 	println('editor integration: AppKit pointer motion shows and dismisses the project path tooltip')
 }

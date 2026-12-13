@@ -3,6 +3,28 @@
 #import <objc/runtime.h>
 #include "live_appkit.h"
 
+// Compare decoded pixels from the top left. An invalid comparison must
+// fail both equality and inequality assertions.
+int zp_test_png_region_matches(const char *first, const char *second, int x, int y, int width, int height) {
+    @autoreleasepool {
+        NSData *firstData = [NSData dataWithContentsOfFile:@(first)];
+        NSData *secondData = [NSData dataWithContentsOfFile:@(second)];
+        if (!firstData || !secondData) return -1;
+        NSBitmapImageRep *a = [NSBitmapImageRep imageRepWithData:firstData];
+        NSBitmapImageRep *b = [NSBitmapImageRep imageRepWithData:secondData];
+        if (!a.bitmapData || !b.bitmapData || a.isPlanar || b.isPlanar ||
+            a.bitsPerPixel != 32 || b.bitsPerPixel != 32 || a.bitmapFormat != b.bitmapFormat ||
+            a.pixelsWide != b.pixelsWide || a.pixelsHigh != b.pixelsHigh ||
+            x < 0 || y < 0 || width <= 0 || height <= 0 ||
+            x > a.pixelsWide - width || y > a.pixelsHigh - height) return -1;
+        for (NSInteger row = y; row < y + height; row++) {
+            if (memcmp(a.bitmapData + row * a.bytesPerRow + x * 4,
+                       b.bitmapData + row * b.bytesPerRow + x * 4, width * 4)) return 0;
+        }
+        return 1;
+    }
+}
+
 static NSPasteboard *private_clipboard;
 static IMP original_general_pasteboard;
 
