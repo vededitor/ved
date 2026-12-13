@@ -1773,6 +1773,30 @@ xdotool mousemove --window "$window_id" 322 118 mousedown 1 keydown Control_L
 xdotool mousemove --window "$window_id" 300 146 mouseup 1 keyup Control_L
 check_drag_history $'café move\ncafé movesecond\n' shift+Left $'\ncafé move' 'afé move'
 printf 'X11 application: Undo and Redo restore the position and direction of moved and copied selections\n'
+# A single glyph puts the selected line break just inside the next cell.
+# Clipboard selections use LF while the saved document must retain CRLF.
+break_file="$test_directory/drag-break.txt"
+printf 'a\r\nsecond\r\nlast\r\n' > "$break_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$break_file"
+xdotool key --clearmodifiers Return
+wait_for_tab drag-break.txt
+xdotool key --clearmodifiers ctrl+Home End shift+Right
+xdotool mousemove --window "$window_id" 314 118 mousedown 1 mousemove --window "$window_id" 300 170 mouseup 1
+wait_for_tab 'drag-break.txt *'
+xdotool key --clearmodifiers ctrl+s ctrl+c
+wait_for_file_bytes "$break_file" $'asecond\r\n\r\nlast\r\n'
+wait_for_clipboard_bytes $'\n'
+xdotool key --clearmodifiers shift+Right ctrl+c
+wait_for_clipboard_bytes $'\nl'
+xdotool key --clearmodifiers ctrl+z ctrl+s ctrl+c
+wait_for_file_bytes "$break_file" $'a\r\nsecond\r\nlast\r\n'
+wait_for_clipboard_bytes $'\n'
+xdotool key --clearmodifiers shift+Right ctrl+c
+wait_for_clipboard_bytes $'\ns'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab text-drag.txt
+printf 'X11 application: moving a selected line break and undoing it preserve CRLF on disk\n'
 drag_scroll_file="$test_directory/drag-scroll.txt"
 for row in $(seq 1 60); do printf 'row %02d\n' "$row"; done > "$drag_scroll_file"
 xdotool key --clearmodifiers ctrl+o
