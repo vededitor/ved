@@ -326,6 +326,10 @@ fn main() {
 	check_disk_monitor(&root) or { panic(err) }
 	check_mouse_selection() or { panic(err) }
 	check_document_context_menu() or { panic(err) }
+	$if macos {
+		check_occurrences_across_save_and_tabs(&root) or { panic(err) }
+		check_line_commands_at_each_selection(&root) or { panic(err) }
+	}
 	check_keyboard_context_menu_at_wrap_boundary() or { panic(err) }
 	check_text_drag() or { panic(err) }
 	check_text_drag_copy() or { panic(err) }

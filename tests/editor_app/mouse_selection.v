@@ -448,11 +448,10 @@ fn check_occurrences_after_copy_and_zoom() ! {
 	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
 }
 
-fn check_occurrences_across_save_and_tabs() ! {
+fn check_occurrences_across_save_and_tabs(root &string) ! {
 	cmd := platform.mod_super
-	path := os.join_path(os.temp_dir(), 'zed-v-occurrences-${os.getpid()}.txt')
+	path := os.join_path(*root, 'selection-occurrences.txt')
 	os.write_file(path, 'one alone one alone one')!
-	defer { os.rm(path) or {} }
 	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, 'one ')
 	send(mut editor, `d`, cmd, '')
@@ -529,7 +528,6 @@ fn check_occurrence_edit_history() ! {
 
 fn check_select_next_occurrence() ! {
 	check_occurrence_edit_history()!
-	check_occurrences_across_save_and_tabs()!
 	check_occurrences_after_copy_and_zoom()!
 	check_keyboard_occurrence_history()!
 	check_mouse_occurrence_history()!
@@ -671,7 +669,6 @@ fn check_multiple_cursors() ! {
 		editor.frame()!
 		assert editor.document().selection_count() == 2 && editor.selection_occurrence_count() == 0
 		check_line_and_word_keys()!
-		check_line_commands_at_each_selection()!
 	}
 	println('editor integration: carets above and below, editing at each, and Select All Matches follow Zed')
 }
@@ -714,12 +711,11 @@ fn check_line_and_word_keys() ! {
 // check_line_commands_at_each_selection runs line commands at every caret
 // as one undo step: comments and Tab per line, duplicates per caret, and
 // Delete Line once for carets on touching rows.
-fn check_line_commands_at_each_selection() ! {
+fn check_line_commands_at_each_selection(root &string) ! {
 	$if macos {
-		path := os.join_path(os.temp_dir(), 'zed-v-lines-${os.getpid()}.rs')
+		path := os.join_path(*root, 'selection-lines.rs')
 		text := 'fn a() {\n    one();\n    two();\n}\n'
 		os.write_file(path, text)!
-		defer { os.rm(path) or {} }
 		mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 		editor.go_to_location(editorapp.FileLocation{ line: 2, column: 5 })
 		send(mut editor, platform.key_down, platform.mod_super | platform.mod_alt, '')
