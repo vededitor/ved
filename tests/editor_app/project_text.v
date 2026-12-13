@@ -1825,12 +1825,25 @@ fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, s
 		send(mut editor, `z`, cmd, '')
 		assert editor.document().text() == 'cat' && !editor.document().is_dirty()
 		assert !editor.search_tab_unsaved()
+
+		// An external edit while the tab is clean must survive Save All.
+		// Redo must still compare against the original disk contents.
+		os.write_file(*pending, 'external')!
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status == 'No unsaved files.', editor.status
-		assert os.read_file(*pending)! == 'cat' && os.read_file(*saved)! == 'owl'
+		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'owl'
 
 		send(mut editor, `z`, cmd | platform.mod_shift, '')
 		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.'), editor.status
+		assert editor.status.contains('a.txt') && editor.status.contains('changed on disk'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'owl'
+
+		editor.open_path(pending.clone())!
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		os.write_file(*pending, 'cat')!
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status == 'Saved 1 file.', editor.status
 		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
