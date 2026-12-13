@@ -1825,9 +1825,26 @@ for drag_mode in move copy; do
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
     check_drag_history "$dropped_bytes" shift+Right $'\nl' $'\ns'
 done
+printf 'X11 application: moving and copying a line break preserve CRLF and selection history\n'
+# Select backwards from la|st to sec|ond. Moving the selection joins the
+# remaining fragments, and dropping after "a" splits the first line.
+drag_selection=$'ond\nla'
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home Down Down Right Right shift+Home shift+Left shift+Left shift+Left shift+Left
+    xdotool mousemove --window "$window_id" 300 170 mousedown 1
+    if [[ "$drag_mode" == copy ]]; then
+        xdotool keydown Control_L
+        dropped_bytes=$'aond\r\nla\r\nsecond\r\nlast\r\n'
+    else
+        dropped_bytes=$'aond\r\nla\r\nsecst\r\n'
+    fi
+    xdotool mousemove --window "$window_id" 314 118 mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    check_drag_history "$dropped_bytes" shift+Left $'aond\nla' $'nd\nla'
+done
+printf 'X11 application: multiline moves and copies preserve CRLF and backward selection history\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
-printf 'X11 application: moving and copying a line break preserve CRLF and selection history\n'
 drag_scroll_file="$test_directory/drag-scroll.txt"
 for row in $(seq 1 60); do printf 'row %02d\n' "$row"; done > "$drag_scroll_file"
 xdotool key --clearmodifiers ctrl+o
