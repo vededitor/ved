@@ -44,13 +44,11 @@ fn C.zp_test_finish_alerts(&char, &char, int, int) int
 fn C.zp_test_restore_trashed_fixture(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
-	pump_appkit_until(mut editor, kind, 0, 0)
+	pump_appkit_until(mut editor, kind, 0, 0, '')
 }
 
-// Post an ASCII shortcut using the AppKit test bridge's modifier bits.
-// AppKit maps Return and Backspace to the platform key identities.
-fn appkit_shortcut(mut editor editorui.Editor, characters string, virtual_key u32, modifiers u32) {
-	assert characters.len == 1
+// Post one native key and wait for the corresponding platform event.
+fn appkit_key(mut editor editorui.Editor, characters string, virtual_key u32, modifiers u32) {
 	mut flags := 0
 	if modifiers & platform.mod_super != 0 { flags |= 1 }
 	if modifiers & platform.mod_shift != 0 { flags |= 2 }
@@ -59,23 +57,38 @@ fn appkit_shortcut(mut editor editorui.Editor, characters string, virtual_key u3
 	key := match characters {
 		'\x7f' { platform.key_backspace }
 		'\r' { platform.key_enter }
-		else { u64(characters[0]) }
+		'\t', '\x19' { platform.key_tab }
+		'\x1b' { platform.key_escape }
+		'\uf700' { platform.key_up }
+		'\uf701' { platform.key_down }
+		'\uf702' { platform.key_left }
+		'\uf703' { platform.key_right }
+		'\uf708' { platform.key_f5 }
+		'\uf70d' { platform.key_f10 }
+		'\uf729' { platform.key_home }
+		'\uf72b' { platform.key_end }
+		else { if characters.len == 1 { u64(characters[0]) } else { u64(0) } }
 	}
 	assert C.zp_test_post_key(characters.str, virtual_key, flags) != 0
-	pump_appkit_until(mut editor, .key_down, key, modifiers)
+	// insertText commits the shifted character itself. Only a direct space
+	// retains its modifiers for sidebar commands.
+	committed := key < 0xff00 && modifiers & (platform.mod_super | platform.mod_control) == 0
+	expected := if committed && key != ` ` { u32(0) } else { modifiers }
+	pump_appkit_until(mut editor, .key_down, key, expected, characters)
 }
 
 // Dispatch intervening events, including other shortcuts on the same key.
-fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, key u64, modifiers u32) {
+fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, key u64, modifiers u32, characters string) {
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
 		event := editor.window.poll(10) or { panic(err) }
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
-		if event.kind == kind && (key == 0
-			|| (event.key == key && event.modifiers == modifiers)) { return }
+		if event.kind != kind { continue }
+		if characters.len == 0 { return }
+		if event.key == key && event.modifiers == modifiers && (key != 0 || event.text == characters) { return }
 	}
-	if key != 0 { panic('Missing AppKit key ${key} with modifiers ${modifiers}') }
+	if characters.len > 0 { panic('Missing AppKit input ${characters.bytes()} (key ${key}, modifiers ${modifiers})') }
 	panic('Missing AppKit event: ${kind}')
 }
 
@@ -183,14 +196,10 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert C.zp_test_send_primary_click(status_x, status_y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.prompt == .go_to_line
-	assert C.zp_test_post_key(c'2', 19, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'-', 27, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'3', 20, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, 0)
+	appkit_key(mut editor, '-', 27, 0)
+	appkit_key(mut editor, '3', 20, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().selected_text() == 'scroll row\nscroll row\n'
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '4:2')
@@ -261,8 +270,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		check_line_paste(mut editor, &pair[0], &pair[1])
 	}
 	println('editor integration: AppKit preserves explicit first columns in pasted local links')
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 }
 
 fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! {
@@ -306,12 +314,12 @@ fn check_live_project_cut_paste(directory &string) ! {
 	editor.frame()!
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
-	appkit_shortcut(mut editor, 'x', 7, platform.mod_super)
+	appkit_key(mut editor, 'x', 7, platform.mod_super)
 	canonical := os.real_path(original.clone())
 	assert os.exists(original), editor.status
 	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
-	appkit_shortcut(mut editor, 'v', 9, platform.mod_super)
+	appkit_key(mut editor, 'v', 9, platform.mod_super)
 	moved := os.join_path(folder, 'notes.txt')
 	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
 	assert editor.document().text() == 'notes draft' && !os.exists(original)
@@ -321,34 +329,34 @@ fn check_live_project_cut_paste(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	revised := os.join_path(folder, revised_stem + '.txt')
 	assert editor.document().path == os.real_path(revised) && editor.document().is_dirty()
-	appkit_shortcut(mut editor, 's', 1, platform.mod_super)
+	appkit_key(mut editor, 's', 1, platform.mod_super)
 	assert os.read_file(revised.clone())! == 'notes draft'
 	reveal_active_project_file(mut editor)
 	for path in [&moved, &original] {
-		appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+		appkit_key(mut editor, 'z', 6, platform.mod_super)
 		assert editor.document().path == os.real_path((*path).clone()), editor.status
 		assert os.read_file((*path).clone())! == 'notes draft'
 	}
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' saved again')
-	appkit_shortcut(mut editor, 's', 1, platform.mod_super)
+	appkit_key(mut editor, 's', 1, platform.mod_super)
 	reveal_active_project_file(mut editor)
 	for path in [&moved, &revised] {
-		appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+		appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 		assert editor.document().path == os.real_path((*path).clone()), editor.status
 		assert os.read_file((*path).clone())! == 'notes draft saved again'
 	}
-	appkit_shortcut(mut editor, '\x7f', 51, platform.mod_super)
+	appkit_key(mut editor, '\x7f', 51, platform.mod_super)
 	assert !os.exists(revised)
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(revised), editor.status
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert !os.exists(revised) && os.read_file(moved)! == 'notes draft saved again'
 	send(mut editor, platform.key_f2, 0, '')
 	send(mut editor, 0, 0, 'kept')
 	send(mut editor, platform.key_enter, 0, '')
-	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert editor.status == 'No project action to redo.'
 	assert editor.document().path == os.real_path(os.join_path(folder, 'kept.txt'))
 	println('editor integration: AppKit Undo and Redo interleave Cut and Paste, Rename, Save, and Trash without losing edits')
@@ -375,25 +383,25 @@ fn check_live_project_trash(directory &string) ! {
 	reveal_active_project_file(mut editor)
 	editor.frame()!
 	C.zp_test_answer_alerts(0, 0)
-	appkit_shortcut(mut editor, '\x7f', 51, 0)
+	appkit_key(mut editor, '\x7f', 51, 0)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert os.exists(file)
-	appkit_shortcut(mut editor, '\x7f', 51, platform.mod_super)
+	appkit_key(mut editor, '\x7f', 51, platform.mod_super)
 	assert !os.exists(file) && editor.document().disk_status() == .missing
 	os.write_file(file, 'new occupant')!
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.status.contains('Cannot restore'), editor.status
 	assert os.read_file(file.clone())! == 'new occupant'
 	os.rm(file)!
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(file), editor.status
 	assert os.read_file(file.clone())! == 'file'
 	assert editor.document().disk_status() == .current
 	C.zp_test_answer_alerts(0, 0)
-	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && os.exists(file)
 	C.zp_test_answer_alerts(1, 0)
-	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && !os.exists(file)
 
 	editor.open_path(nested.clone())!
@@ -412,12 +420,12 @@ fn check_live_project_trash(directory &string) ! {
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert !os.exists(folder) && editor.document().disk_status() == .missing
 	assert editor.document().is_dirty() && editor.document().text() == 'folder draft'
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(nested), editor.status
 	assert os.read_file(nested.clone())! == 'folder'
 	assert editor.document().disk_status() == .current && editor.document().text() == 'folder draft'
 	assert !os.exists(file)
-	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert os.read_file(file.clone())! == 'file'
 	println('editor integration: AppKit Trash, Undo, and Redo preserve open edits and refuse to overwrite existing files')
 }
@@ -440,11 +448,11 @@ fn check_live_project_paste(directory &string) ! {
 	// Queue End first. It selects notes.txt, the last entry, and must
 	// not satisfy the wait for Copy.
 	assert C.zp_test_post_key(c'\uf72b', 119, 0) != 0
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super)
+	appkit_key(mut editor, 'c', 8, platform.mod_super)
 	canonical := os.real_path(original)
 	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
-	appkit_shortcut(mut editor, 'v', 9, platform.mod_super)
+	appkit_key(mut editor, 'v', 9, platform.mod_super)
 	assert editor.project_duplicate_pending()
 	wait_for_project_duplicate(mut editor)!
 	assert os.read_file(os.join_path(destination, 'notes.txt'))! == 'saved notes'
@@ -665,17 +673,17 @@ fn check_live_copy_paths(directory &string) ! {
 	assert editor.project_focused()
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.project_focused()
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
 	assert C.zp_test_clipboard_matches(source.str) != 0, live_clipboard()
 	// A queued absolute copy must not satisfy the relative copy's wait.
 	assert C.zp_test_post_key(c'c', 8, 5) != 0
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src') != 0, live_clipboard()
 
 	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 85) != 0
 	pump_appkit(mut editor, .mouse_down)
 	send(mut editor, platform.key_escape, 0, '')
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料') != 0, live_clipboard()
 
 	// The report's tab, between the untitled one and the active notes, below
@@ -689,7 +697,7 @@ fn check_live_copy_paths(directory &string) ! {
 		// Panel and Open in Terminal after the two Copy entries.
 		send(mut editor, platform.key_end, 0, '')
 		for _ in 0 .. item + 3 { send(mut editor, platform.key_up, 0, '') }
-		appkit_shortcut(mut editor, '\r', 36, 0)
+		appkit_key(mut editor, '\r', 36, 0)
 		expected := if item == 1 { c'src/資料/report #50%.txt' } else { &char(file.str) }
 		assert C.zp_test_clipboard_matches(expected) != 0, live_clipboard()
 		assert editor.document().path == active && editor.document().text() == 'notes draft'
@@ -697,15 +705,15 @@ fn check_live_copy_paths(directory &string) ! {
 	}
 	println('editor integration: macOS copy shortcuts and inactive tab menus put the selected paths on the pasteboard without switching tabs')
 
-	appkit_shortcut(mut editor, 'p', 35, platform.mod_super)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	assert editor.prompt == .file_picker
 	send(mut editor, 0, 0, 'report:1:2')
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
 	assert C.zp_test_clipboard_matches(file.str) != 0
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt') != 0
-	appkit_shortcut(mut editor, 'a', 0, platform.mod_super)
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super)
+	appkit_key(mut editor, 'a', 0, platform.mod_super)
+	appkit_key(mut editor, 'c', 8, platform.mod_super)
 	assert C.zp_test_clipboard_matches(c'report:1:2') != 0
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_escape, 0, '')
@@ -719,21 +727,21 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_tab, platform.mod_shift, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, platform.key_up, platform.mod_alt, '')
-	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_shift)
 	expected := '${file}\n${active}'
 	assert C.zp_test_clipboard_matches(expected.str) != 0, live_clipboard()
-	appkit_shortcut(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, `a`, platform.mod_super, '')
 	send(mut editor, 0, 0, './src/')
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	send(mut editor, platform.key_tab, platform.mod_shift, '')
-	appkit_shortcut(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
 	assert editor.status.contains('outside the Find File search folder') && editor.status.contains('notes.txt')
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
 	println('editor integration: AppKit copies relative marks and preserves the clipboard outside the current scope')
-	appkit_shortcut(mut editor, 'l', 37, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'l', 37, platform.mod_super | platform.mod_shift)
 	locations := '資料/report #50%.txt:1:2\n${active}:1-3'
 	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
 	println('editor integration: AppKit copies marked columns and ranges across search folders')
@@ -760,7 +768,7 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, platform.key_home, 0, '')
 	println('editor integration: AppKit pastes marked locations and preserves the batch on an invalid line')
-	appkit_shortcut(mut editor, 'u', 32, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'u', 32, platform.mod_super | platform.mod_shift)
 	links := live_clipboard()
 	assert links.starts_with('file://') && links.contains('/report%20%2350%25.txt#L1C2\nfile://'), links
 	assert links.ends_with('/notes.txt#L1-L3'), links
@@ -823,9 +831,9 @@ fn check_live_copy_paths(directory &string) ! {
 	assert line_links.contains('/caret%20%231.txt#L1\nfile://') && line_links.ends_with('/caret%20%231.txt#L2')
 	assert editor.document().selections() == before
 	println('editor integration: AppKit copies file locations and links for every selected line')
-	appkit_shortcut(mut editor, 'w', 13, platform.mod_super)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.document().path != caret_file
-	appkit_shortcut(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
 	assert editor.document().path == caret_file && editor.document().selections() == before
 	println('editor integration: AppKit Cmd+W and Cmd+Shift+T preserve all carets')
 }
@@ -838,8 +846,7 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	editor.open_path(root.clone())!
 	editor.frame()!
 	C.zp_test_capture_finder_selection()
-	assert C.zp_test_post_key(c'r', 15, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'r', 15, platform.mod_super | platform.mod_alt)
 	assert C.zp_test_finish_finder_selection(root.str) != 0
 
 	folder := os.join_path(root, 'src', '資料')
@@ -895,8 +902,7 @@ fn check_live_open_in_default_app(directory &string) ! {
 	editor.open_path(root.clone())!
 	editor.frame()!
 	C.zp_test_capture_default_app_open(1)
-	assert C.zp_test_post_key(c'\r', 36, 10) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_shift | platform.mod_control)
 	assert C.zp_test_finish_default_app_open(notes.str) != 0
 	assert editor.document().text() == 'saved and edited' && editor.document().is_dirty()
 	assert os.read_file(notes.clone())! == 'saved'
@@ -952,15 +958,13 @@ fn check_live_open_panel(directory &string) ! {
 	editor.frame()!
 
 	C.zp_test_schedule_open_cancel()
-	assert C.zp_test_post_key(c'o', 31, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'o', 31, platform.mod_super)
 	assert C.zp_test_did_cancel_open_panel() != 0
 	assert editor.prompt == .none && editor.document().is_dirty()
 	assert editor.document().cursor == cursor && editor.document().text() == 'unsaved original'
 
 	C.zp_test_select_open_paths(folder.str, first.str, last.str)
-	assert C.zp_test_post_key(c'o', 31, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'o', 31, platform.mod_super)
 	initial_directory := os.real_path(*directory)
 	assert C.zp_test_finish_open_selection(initial_directory.str) != 0
 	assert editor.prompt == .none && editor.document().path == os.real_path(last)
@@ -991,15 +995,11 @@ fn check_live_open_panel(directory &string) ! {
 	// Reopen a collapsed branch by activating its tab with AppKit input.
 	send(mut editor, `e`, platform.mod_super | platform.mod_shift, '')
 	send(mut editor, platform.key_f5, 0, '')
-	assert C.zp_test_post_key(c'2', 19, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().path == os.real_path(first)
-	assert C.zp_test_post_key(c'e', 14, 3) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c' ', 49, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'e', 14, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, '\uf701', 125, 0)
+	appkit_key(mut editor, ' ', 49, 0)
 	assert editor.document().path == os.real_path(last)
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
 }
@@ -1022,8 +1022,7 @@ fn check_live_project_folder_folding(directory &string) ! {
 	// Unfold Directory follows New File, New Folder, Reveal in Finder, Open in
 	// Default App, Open in Terminal and Find in Folder in Zed's menu.
 	for _ in 0 .. 7 { send(mut editor, platform.key_down, 0, '') }
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none
 	assert C.zp_test_send_primary_click(x, 109, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -1069,20 +1068,14 @@ fn check_live_compact_project(directory &string) ! {
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, ` `, 0, ' ')
 	assert editor.document().path == os.real_path(peer)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .rename_project_entry
-	assert C.zp_test_post_key(c'x', 7, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'x', 7, 0)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && os.exists(peer)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'x', 7, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
+	appkit_key(mut editor, 'x', 7, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	renamed_peer := os.join_path(project, 'x.txt')
 	assert !os.exists(peer) && editor.document().path == os.real_path(renamed_peer)
 	editor.open_path(file.clone())!
@@ -1099,47 +1092,36 @@ fn check_live_compact_project(directory &string) ! {
 	updated := os.join_path(project, 'platform', 'mac', 'window', 'preview.txt')
 	assert editor.prompt == .none && os.exists(updated) && !os.exists(file)
 	assert editor.document().path == os.real_path(updated)
-	assert C.zp_test_post_key(c'n', 45, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'n', 45, platform.mod_super | platform.mod_alt)
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'tools')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	tools := os.join_path(project, 'platform', 'tools')
 	assert editor.prompt == .none && os.is_dir(tools)
-	assert C.zp_test_post_key(c'n', 45, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'n', 45, platform.mod_super)
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'fixtures/unit/created.txt')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	created := os.join_path(tools, 'fixtures', 'unit', 'created.txt')
 	assert editor.document().path == os.real_path(created) && os.exists(created)
-	assert C.zp_test_post_key(c'e', 14, 3) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'n', 45, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'e', 14, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'n', 45, platform.mod_super)
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'examples/資料/')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(created)
 	assert os.is_dir(os.join_path(tools, 'fixtures', 'unit', 'examples', '資料'))
 	reveal_active_project_file(mut editor)
-	assert C.zp_test_post_key(c'n', 45, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'n', 45, platform.mod_super)
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'created.txt')
 	assert editor.status.contains('already exists')
 	editor.frame()!
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && editor.status.len == 0
 	assert editor.document().path == os.real_path(created) && os.read_file(created)! == ''
-	assert C.zp_test_post_key(c'd', 2, 1) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'd', 2, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'd', 2, platform.mod_super)
+	appkit_key(mut editor, 'd', 2, platform.mod_super)
 	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
@@ -1148,8 +1130,7 @@ fn check_live_compact_project(directory &string) ! {
 	assert os.exists(unnumbered_copy) && os.exists(numbered_copy)
 	assert editor.document().path in [os.real_path(unnumbered_copy), os.real_path(numbered_copy)]
 	send(mut editor, 0, 0, 'snapshot')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(os.join_path(os.dir(created), 'snapshot.txt'))
 	assert os.exists(created)
 	assert os.exists(unnumbered_copy) != os.exists(numbered_copy)
@@ -1157,8 +1138,7 @@ fn check_live_compact_project(directory &string) ! {
 	editor.open_path(created.clone())!
 	reveal_active_project_file(mut editor)
 	os.rm(created)!
-	assert C.zp_test_post_key(c'd', 2, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'd', 2, platform.mod_super)
 	wait_for_project_duplicate(mut editor)!
 	failure := editor.project_copy_failure()
 	assert editor.prompt == .none && failure.contains('Cannot duplicate') && failure.contains('created.txt')
@@ -1287,8 +1267,7 @@ fn check_live_recursive_project_expansion(directory &string) ! {
 	defer { editor.window.drop() }
 	editor.open_path(project.clone())!
 	editor.frame()!
-	assert C.zp_test_post_key(c'\uf703', 124, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_super)
 	wait_for_project_expansion(mut editor)!
 	left := project_left(editor.window.width)
 	assert C.zp_test_send_primary_click(left + 72, 133, 1, 0) != 0
@@ -1321,125 +1300,88 @@ fn check_live_project_preview_tabs(directory &string) ! {
 		pump_appkit(mut editor, .mouse_up)
 		assert editor.document().selected_text() == selections[index]
 	}
-	assert C.zp_test_post_key(c'2', 19, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().text() == 'b.txt'
-	assert C.zp_test_post_key(c'-', 27, 8) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '-', 27, platform.mod_control)
 	assert editor.document().selected_text() == 'a.txt'
-	assert C.zp_test_post_key(c'2', 19, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().text() == 'a.txt'
-	assert C.zp_test_post_key(c'_', 27, 10) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '_', 27, platform.mod_shift | platform.mod_control)
 	assert editor.document().text() == 'b.txt', editor.status
-	assert C.zp_test_post_key(c'e', 14, 3) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c' ', 49, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'e', 14, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, '\uf701', 125, 0)
+	appkit_key(mut editor, ' ', 49, platform.mod_shift)
 	assert editor.document().text() == 'b.txt'
-	assert C.zp_test_post_key(c' ', 49, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, ' ', 49, 0)
 	assert editor.document().text() == 'c.txt'
-	assert C.zp_test_post_key(c'2', 19, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().text() == 'c.txt'
-	assert C.zp_test_post_key(c' ', 49, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, ' ', 49, platform.mod_shift)
 	assert editor.document().text() == ' c.txt'
 	println('editor integration: AppKit clicks, Space, and navigation history reuse the project preview tab')
 	for name in ['a.txt', 'b.txt'] {
-		assert C.zp_test_post_key(c'p', 35, 1) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, 'p', 35, platform.mod_super)
 		assert editor.prompt == .file_picker
 		path := if name == 'a.txt' { os.join_path(project, name) } else { './${name}' }
 		query := if name == 'a.txt' { '${path}:1:2' } else { '"${path}":1:2' }
 		send(mut editor, 0, 0, query)
-		assert C.zp_test_post_key(c'\r', 36, 4) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, '\r', 36, platform.mod_alt)
 		assert editor.prompt == .none && editor.document().text() == name
 		assert editor.document().cursor == 1
 	}
-	assert C.zp_test_post_key(c'3', 20, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '3', 20, platform.mod_super)
 	assert editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Option+Enter previews quoted Find File paths at their locations')
-	assert C.zp_test_post_key(c'1', 18, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '1', 18, platform.mod_super)
 	assert editor.document().path.len == 0
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	assert editor.prompt == .file_picker
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Find File reopens the newest recent file with an empty query')
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, 'a.txt')
-	assert C.zp_test_post_key(c'\r', 36, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_shift)
 	assert editor.prompt == .file_picker && editor.document().text() == 'a.txt'
-	assert C.zp_test_post_key(c'a', 0, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, platform.mod_super)
 	send(mut editor, 0, 0, 'b.txt')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Shift+Enter keeps Find File open for the next query')
 	os.write_file(os.join_path(project, 'batch-a.txt'), 'first marked file')!
 	os.write_file(os.join_path(project, 'batch-b.txt'), 'second marked file')!
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, 'batch-b')
-	assert C.zp_test_post_key(c'\t', 48, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'a', 0, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, 0)
+	appkit_key(mut editor, 'a', 0, platform.mod_super)
 	send(mut editor, 0, 0, os.join_path(project, 'batch-a.txt'))
-	assert C.zp_test_post_key(c'\t', 48, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, 0)
 	assert editor.prompt == .file_picker && editor.document().text() == 'b.txt'
-	assert C.zp_test_post_key(c'\t', 48, 2) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\t', 48, 2) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf700', 126, 4) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf72b', 119, 4) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf729', 115, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf72b', 119, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, platform.mod_shift)
+	appkit_key(mut editor, '\uf701', 125, 0)
+	appkit_key(mut editor, '\x1b', 53, 0)
+	appkit_key(mut editor, '\t', 48, platform.mod_shift)
+	appkit_key(mut editor, '\uf700', 126, platform.mod_alt)
+	appkit_key(mut editor, '\uf72b', 119, platform.mod_alt)
+	appkit_key(mut editor, '\uf729', 115, 0)
+	appkit_key(mut editor, '\uf72b', 119, 0)
 	marked_path := os.join_path(project, 'batch-a.txt')
 	os.rm(marked_path)!
-	assert C.zp_test_post_key(c'\r', 36, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_alt)
 	assert editor.prompt == .file_picker && editor.status.contains('batch-a.txt')
 	assert editor.document().text() == 'b.txt'
 	os.symlink(os.join_path(project, 'batch-b.txt'), marked_path)!
-	assert C.zp_test_post_key(c'\r', 36, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_alt)
 	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
 	assert editor.document().text() == 'b.txt'
 	os.rm(marked_path)!
 	os.write_file(marked_path, 'first marked file')!
-	assert C.zp_test_post_key(c'\r', 36, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_shift)
 	assert editor.prompt == .file_picker && editor.document().text() == 'first marked file'
 	println('editor integration: AppKit resumes the second mark after Escape and keeps it through Option+Up and a failed preview')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'second marked file'
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.document().text() == 'first marked file'
 	println('editor integration: native AppKit Shift+Tab reviews marked Find File results')
 
@@ -1449,15 +1391,12 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(failed_path)!
 	os.symlink(marked_path, failed_path)!
-	assert C.zp_test_post_key(c'\r', 36, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_alt)
 	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
 	os.rm(failed_path)!
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .file_picker && editor.status.contains('batch-retry.txt')
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .file_picker
 	os.write_file(failed_path, 'restored')!
 	send(mut editor, platform.key_enter, 0, '')
@@ -1485,23 +1424,20 @@ fn check_live_save_panel(directory &string) ! {
 	editor.frame()!
 
 	C.zp_test_schedule_save_cancel()
-	assert C.zp_test_post_key(c's', 1, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 's', 1, platform.mod_super)
 	assert C.zp_test_did_cancel_save_panel() != 0
 	assert editor.prompt == .none && editor.document().path.len == 0
 	assert editor.document().text() == 'unsaved text' && editor.document().is_dirty()
 
 	C.zp_test_select_save_paths(first.str, unsafe { nil }, 1)
-	assert C.zp_test_post_key(c's', 1, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 's', 1, platform.mod_super)
 	assert C.zp_test_finish_save_selection(root.str, c'Untitled', 1) != 0
 	assert editor.document().path == os.real_path(first) && !editor.document().is_dirty()
 	assert os.read_file(first)! == 'unsaved text'
 
 	send(mut editor, 0, 0, ' updated')
 	C.zp_test_select_save_paths(replacement.str, unsafe { nil }, 1)
-	assert C.zp_test_post_key(c's', 1, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 's', 1, platform.mod_super | platform.mod_shift)
 	filename := os.file_name(first.clone())
 	assert C.zp_test_finish_save_selection(root.str, filename.str, 1) != 0
 	assert editor.prompt == .none && editor.document().path == os.real_path(replacement)
@@ -1641,8 +1577,7 @@ fn check_live_file_confirmations(directory &string) ! {
 	assert os.read_file(destination)! == 'changed on disk'
 
 	send(mut editor, 0, 0, 'discarded ')
-	assert C.zp_test_post_key(c'q', 12, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'q', 12, platform.mod_super)
 	assert editor.prompt == .confirm_discard
 	C.zp_test_answer_alerts(2, 0)
 	editor.run_step()!
@@ -1661,37 +1596,28 @@ fn check_live_macos(path &string) {
 	check_live_macos_appearance(mut editor, &directory) or { panic(err) }
 
 	open_command_palette(mut editor, 'Save Location')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.status == 'Location saved to navigation history.'
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, 0)
 	next_line := editor.document().line_start(1)
 	assert editor.document().cursor == next_line
-	assert C.zp_test_post_key(c'-', 27, 8) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '-', 27, platform.mod_control)
 	assert editor.document().cursor == 0
-	assert C.zp_test_post_key(c'_', 27, 10) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '_', 27, platform.mod_shift | platform.mod_control)
 	assert editor.document().cursor == next_line && editor.document().text() == initial
 	open_command_palette(mut editor, 'Clear Navigation History')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .confirm_clear_navigation_history
-	assert C.zp_test_post_key(c'y', 16, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'y', 16, 0)
 	assert editor.status == 'Navigation history cleared.' && editor.document().cursor == next_line
-	assert C.zp_test_post_key(c'-', 27, 8) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '-', 27, platform.mod_control)
 	assert editor.status == 'No earlier location available.' && editor.document().cursor == next_line
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 	send(mut editor, platform.key_end, platform.mod_shift, '')
-	assert C.zp_test_post_key(c'\uf70d', 109, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf70d', 109, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .document_menu
 	assert editor.document().selected_text() == 'First line'
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && editor.document().selected_text() == 'First line'
 	// Inside the selected first line, below the title bar, tab bar and toolbar.
 	assert C.zp_test_post_right_click(editor.text_left() + 20, 123) != 0
@@ -1701,91 +1627,69 @@ fn check_live_macos(path &string) {
 	// its eight language server items, Format Buffer, Show Code Actions and
 	// Add to Agent Thread.
 	for _ in 0 .. 12 { send(mut editor, platform.key_down, 0, '') }
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == '\nSecond line\n'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 
-	assert C.zp_test_post_key(c']', 30, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, ']', 30, platform.mod_super)
 	assert editor.document().text() == '\tFirst line\nSecond line\n'
 	assert editor.document().cursor == 1 && !editor.document().has_selection()
-	assert C.zp_test_post_key(c'[', 33, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '[', 33, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
 	send(mut editor, 0, 0, '      ')
-	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x7f', 51, 0)
 	assert editor.document().text() == '    First line\nSecond line\n'
 	assert editor.document().cursor == 4
-	assert C.zp_test_post_key(c'[', 33, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '[', 33, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'J', 38, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'J', 38, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == 'First lineSecond line\n'
 	assert editor.document().cursor == 'First line'.len
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'\uf703', 124, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_shift)
 	assert editor.document().selected_text() == 'F'
-	assert C.zp_test_post_key(c'"', 39, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '"', 39, platform.mod_shift)
 	assert editor.document().text() == '"F"irst line\nSecond line\n'
 	assert editor.document().selected_text() == 'F'
 	open_command_palette(mut editor, 'Remove Enclosing Delimiters')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'F'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == '"F"irst line\nSecond line\n'
 	assert editor.document().selected_text() == 'F'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'F'
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 
 	open_command_palette(mut editor, 'Toggle Read-Only Mode')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().read_only
-	assert C.zp_test_post_key(c'a', 0, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, 0)
 	assert editor.document().text() == initial && editor.status == 'The document is read-only.'
 	open_command_palette(mut editor, 'Toggle Read-Only Mode')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert !editor.document().read_only
 
 	background_save := os.join_path(os.dir(*path), 'appkit-save-all.txt')
 	editor.open_path(background_save.clone()) or { panic(err) }
-	assert C.zp_test_post_key(c'a', 0, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, 0)
 	editor.open_path(path.clone()) or { panic(err) }
-	assert C.zp_test_post_key(c's', 1, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 's', 1, platform.mod_super | platform.mod_alt)
 	assert os.read_file(background_save) or { panic(err) } == 'a'
 	assert editor.document().text() == initial && editor.status == 'Saved 1 file.'
-	assert C.zp_test_post_key(c'p', 35, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_alt)
 	assert editor.document().path == os.real_path(background_save) && editor.document().text() == 'a'
-	assert C.zp_test_post_key(c'p', 35, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_alt)
 	assert editor.document().path == os.real_path(*path) && editor.document().text() == initial
-	assert C.zp_test_post_key(c'9', 25, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '9', 25, platform.mod_super)
 	assert editor.document().path == os.real_path(background_save)
-	assert C.zp_test_post_key(c'1', 18, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '1', 18, platform.mod_super)
 	assert editor.document().path == os.real_path(*path) && editor.document().text() == initial
 	// AppKit can filter a synthetic first click while the CLI window is inactive.
 	assert C.zp_test_post_click(editor.tab_x(1, 0.5), 51, 2, 1) != 0
@@ -1796,38 +1700,27 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_click(editor.tab_x(0, 0.2), 51, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().path == os.real_path(background_save)
-	assert C.zp_test_post_key(c'p', 35, 3) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c's', 1, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'w', 13, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'i', 34, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 's', 1, 0)
+	appkit_key(mut editor, 'w', 13, 0)
+	appkit_key(mut editor, 'i', 34, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .tab_picker
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == initial
 	assert C.zp_test_post_right_click(editor.tab_x(0, 0.5), 51) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	// Zed's tab menu opens without a selection; Close is its first item.
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == initial
 	os.rm(background_save) or { panic(err) }
 
-	assert C.zp_test_post_key(c'p', 35, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .command_palette
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && editor.document().text() == initial
 
 	other := os.join_path(os.dir(*path), 'appkit-reopen.txt')
@@ -1838,47 +1731,36 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_middle_click(editor.tab_x(1, 0.5), 51, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == initial
-	assert C.zp_test_post_key(c'p', 35, 3) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'r', 15, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'e', 14, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_shift)
+	appkit_key(mut editor, 'r', 15, 0)
+	appkit_key(mut editor, 'e', 14, 0)
 	// "recc": "rec" alone ranks the shorter Fold Recursive first.
 	for _ in 0 .. 2 {
-		assert C.zp_test_post_key(c'c', 8, 0) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, 'c', 8, 0)
 	}
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .closed_tab_picker
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().text() == 'Reopen sample\n'
 	assert C.zp_test_post_right_click(editor.tab_x(1, 0.5), 51) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	for _ in 0 .. 3 {
-		assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, '\uf701', 125, 0)
 	}
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'Reopen sample\n'
-	assert C.zp_test_post_key(c't', 17, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == initial
 	editor.open_path(other.clone()) or { panic(err) }
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.document().text() == initial
 	os.rm(other) or { panic(err) }
 
 	// The first line's middle, below the title bar, tab bar and toolbar. The
 	// gutter grows with the font, so each click is measured in its layout.
 	for _ in 0 .. 12 {
-		assert C.zp_test_post_key(c'=', 24, 1) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, '=', 24, platform.mod_super)
 	}
 	zoomed := 'Fi'
 	// Each Cmd+= adds a point.
@@ -1889,8 +1771,7 @@ fn check_live_macos(path &string) {
 	assert editor.document().selected_text() == 'First'
 	assert C.zp_test_post_click(zoomed_x, 123, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_post_key(c'0', 29, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '0', 29, platform.mod_super)
 	probe := 'First l'
 	default_x := editor.text_left() + (editor.window.measure_text(&probe, editorui.default_editor_font_size) or { panic(err) }).width
 	assert C.zp_test_post_click(default_x, 123, 2, 1) != 0
@@ -1904,11 +1785,9 @@ fn check_live_macos(path &string) {
 	assert editor.document().selected_text() == 'First'
 	assert C.zp_test_post_click(editor.text_left() + 10, 123, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_post_key(c'i', 34, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'i', 34, platform.mod_super)
 	assert editor.document().selected_text() == 'First line\n'
-	assert C.zp_test_post_key(c'i', 34, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'i', 34, platform.mod_super)
 	assert editor.document().selected_text() == initial
 	assert C.zp_test_post_click(editor.text_left() + 10, 123, 3, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -1936,8 +1815,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_send_primary_click(editor.text_left() + 1, gutter_y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == '\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
 	assert C.zp_test_send_primary_click(editor.text_left() + 20, 123, 1, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -1946,297 +1824,213 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_send_primary_click(editor.text_left() + 1, gutter_y, 0, 1) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == 'First line\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
 	editor.go_to_location(editorapp.FileLocation{ line: 1, end_line: 2 })
 	check_live_selection_drag_scroll(mut editor, path)
 	assert editor.document().text() == initial && editor.document().selected_text() == initial
 
-	assert C.zp_test_post_key(c'n', 45, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'n', 45, platform.mod_super)
 	assert editor.document().text() == ''
-	assert C.zp_test_post_key(c'(', 25, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '(', 25, platform.mod_shift)
 	assert editor.document().text() == '()' && editor.document().cursor == 1
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().text() == '(\n\t\n)' && editor.document().cursor == 3
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == '()' && editor.document().cursor == 1
-	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x7f', 51, 0)
 	assert editor.document().text() == ''
-	assert C.zp_test_post_key(c'[', 33, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '[', 33, 0)
 	assert editor.document().text() == '[]' && editor.document().cursor == 1
-	assert C.zp_test_post_key(c']', 30, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, ']', 30, 0)
 	assert editor.document().text() == '[]' && editor.document().cursor == 2
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == ''
-	assert C.zp_test_post_key(c'(', 25, 2) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf702', 123, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '(', 25, platform.mod_shift)
+	appkit_key(mut editor, '\uf702', 123, 0)
 	assert editor.document().cursor == 0
-	assert C.zp_test_post_key(c'|', 42, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '|', 42, platform.mod_super | platform.mod_shift)
 	assert editor.document().cursor == 1
-	assert C.zp_test_post_key(c'\\', 42, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\\', 42, platform.mod_super | platform.mod_shift)
 	assert editor.document().cursor == 0
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == ''
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.running && editor.document().text() == initial
 
 	// Cmd+Shift+L is Zed's Select All Matches; line endings use Ctrl+Shift+L.
-	assert C.zp_test_post_key(c'l', 37, 10) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'l', 37, platform.mod_shift | platform.mod_control)
 	assert editor.prompt == .line_ending
-	assert C.zp_test_post_key(c'c', 8, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'c', 8, 0)
 	assert editor.document().line_ending_label() == 'CRLF' && editor.document().is_dirty()
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().line_ending_label() == 'LF' && !editor.document().is_dirty()
 
-	assert C.zp_test_post_key(c'z', 6, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super | platform.mod_alt)
 	assert editor.status == 'Soft wrap on' && !editor.document().is_dirty()
-	assert C.zp_test_post_key(c'z', 6, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super | platform.mod_alt)
 	assert editor.status == 'Soft wrap off' && !editor.document().is_dirty()
 
 	// Zed's search bar: Find seeds the word at the caret and selects it.
 	// With Whole Word (Alt+Cmd+W) on, "i" has no match and Enter leaves the
 	// selection; with it off, the bar selects the first "i".
 	send(mut editor, platform.key_up, platform.mod_super, '')
-	assert C.zp_test_post_key(c'f', 3, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'f', 3, platform.mod_super)
 	assert editor.document().selected_text() == 'First'
-	assert C.zp_test_post_key(c'w', 13, 5) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'i', 34, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super | platform.mod_alt)
+	appkit_key(mut editor, 'i', 34, 0)
 	assert editor.prompt == .find
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().selected_text() == 'First'
-	assert C.zp_test_post_key(c'w', 13, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super | platform.mod_alt)
 	assert editor.document().selected_text() == 'i'
 	previous_match := editor.document().anchor
 	// Enter steps to the next match, which ignores case.
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().selected_text() == 'i' && editor.document().anchor != previous_match
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none
 
 	// Project search opens its tab; Alt+Enter opens the selected match.
-	assert C.zp_test_post_key(c'f', 3, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'f', 3, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .project_search
-	assert C.zp_test_post_key(c'I', 34, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'I', 34, platform.mod_shift)
 	settle_project_search(mut editor)
 	// Other checks' files share the folder; the tab lists files in path order.
 	select_project_match_in(mut editor, os.file_name(*path), 0)
-	assert C.zp_test_post_key(c'\r', 36, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_alt)
 	assert editor.prompt == .none && editor.document().text() == initial
 	assert editor.document().selected_text() == 'i'
 	// Close the search tab, which follows the file.
-	assert C.zp_test_post_key(c'}', 30, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '}', 30, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .project_search
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.prompt == .none && editor.document().text() == initial
 
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	assert editor.prompt == .file_picker
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && editor.document().text() == initial
 
-	assert C.zp_test_post_key(c'g', 5, 8) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'g', 5, platform.mod_control)
 	assert editor.prompt == .go_to_line
-	assert C.zp_test_post_key(c'1', 18, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '1', 18, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'j', 38, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'j', 38, platform.mod_super)
 	assert editor.document().text() == 'First line Second line\n'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
-	assert C.zp_test_post_key(c'k', 40, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'k', 40, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == 'Second line\n'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'\r', 36, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_super)
 	assert editor.document().text() == 'First line\n\nSecond line\n'
 	assert editor.document().cursor == 'First line\n'.len
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
+	appkit_key(mut editor, '\r', 36, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == '\n' + initial && editor.document().cursor == 0
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'\t', 48, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, 0)
 	assert editor.document().text() == '\t' + initial && editor.document().cursor == 1
-	assert C.zp_test_post_key(c'\uf729', 115, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf729', 115, 0)
 	assert editor.document().cursor == 0
-	assert C.zp_test_post_key(c'\uf729', 115, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf729', 115, 0)
 	assert editor.document().cursor == 1
-	assert C.zp_test_post_key(c'\uf729', 115, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf729', 115, platform.mod_shift)
 	assert editor.document().cursor == 0 && editor.document().selected_text() == '\t'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
-	assert C.zp_test_post_key(c'\uf701', 125, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, platform.mod_super)
 	assert editor.document().cursor == editor.document().len()
-	assert C.zp_test_post_key(c'\uf700', 126, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf700', 126, platform.mod_super | platform.mod_shift)
 	assert editor.document().cursor == 0 && editor.document().selected_text() == initial
-	assert C.zp_test_post_key(c'\uf700', 126, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf700', 126, platform.mod_super)
 	assert editor.document().cursor == 0 && !editor.document().has_selection()
 
 	// Alt moves by words; Zed's Alt+Cmd with the arrows switches tabs.
-	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_alt)
 	assert editor.document().cursor == 'First'.len
-	assert C.zp_test_post_key(c'\uf702', 123, 6) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf702', 123, platform.mod_alt | platform.mod_shift)
 	assert editor.document().selected_text() == 'First' && editor.document().cursor == 0
-	assert C.zp_test_post_key(c'\uf702', 123, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf702', 123, platform.mod_alt)
 	assert editor.document().cursor == 0 && !editor.document().has_selection()
 
-	assert C.zp_test_post_key(c'e', 14, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'e', 14, platform.mod_super)
 	assert editor.prompt == .none && editor.document().cursor == 0 && !editor.document().has_selection()
-	assert C.zp_test_post_key(c'g', 5, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'g', 5, platform.mod_super)
 	assert editor.document().selected_text() == 'First'
-	assert C.zp_test_post_key(c'\uf700', 126, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf700', 126, platform.mod_super)
 	assert editor.document().cursor == 0 && !editor.document().has_selection()
 
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 9 })
-	assert C.zp_test_post_key(c'g', 5, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'g', 5, platform.mod_super | platform.mod_alt)
 	assert editor.document().selected_text() == 'line' && editor.document().anchor == 'First '.len
-	assert C.zp_test_post_key(c'g', 5, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'g', 5, platform.mod_super | platform.mod_alt)
 	assert editor.document().selected_text() == 'line' && editor.document().anchor == editor.document().line_start(1) + 'Second '.len
-	assert C.zp_test_post_key(c'g', 5, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'g', 5, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert editor.document().anchor == 'First '.len
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
 
-	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_alt)
 	assert editor.document().cursor == 'First'.len
-	assert C.zp_test_post_key(c'\uf703', 124, 6) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_alt | platform.mod_shift)
 	assert editor.document().selected_text() == ' line'
-	assert C.zp_test_post_key(c'\x7f', 51, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x7f', 51, platform.mod_alt)
 	assert editor.document().text() == 'First\nSecond line\n'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == ' line'
 
-	assert C.zp_test_post_key(c'f', 3, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'f', 3, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .project_search
 	// The search tab closes like any tab, returning to the file.
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.prompt == .none && editor.document().text() == initial
-	assert C.zp_test_post_key(c'\uf701', 125, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, platform.mod_alt)
 	assert editor.document().text() == 'Second line\nFirst line\n'
-	assert C.zp_test_post_key(c'\uf700', 126, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf700', 126, platform.mod_alt)
 	assert editor.document().text() == initial
-	assert C.zp_test_post_key(c'\uf701', 125, 6) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf701', 125, platform.mod_alt | platform.mod_shift)
 	assert editor.document().text() == 'First line\n' + initial
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial
 
-	assert C.zp_test_post_key(c'a', 0, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, platform.mod_super)
 	assert editor.document().selected_text() == initial
-	assert C.zp_test_post_key(c'\t', 48, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, 0)
 	assert editor.document().text() == '\tFirst line\n\tSecond line\n'
-	assert C.zp_test_post_key(c'\x19', 48, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x19', 48, platform.mod_shift)
 	assert editor.document().text() == initial
-	assert C.zp_test_post_key(c'/', 44, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '/', 44, platform.mod_super)
 	assert editor.document().text() == '// First line\n// Second line\n'
-	assert C.zp_test_post_key(c'/', 44, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '/', 44, platform.mod_super)
 	assert editor.document().text() == initial
-	assert C.zp_test_post_key(c'é', 14, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'é', 14, 0)
 	assert editor.document().text() == 'é'
-	assert C.zp_test_post_key(c's', 1, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 's', 1, platform.mod_super)
 	assert os.read_file(path.clone()) or { panic(err) } == 'é'
 
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial
 	os.write_file(path.clone(), 'refreshed\n') or { panic(err) }
-	assert C.zp_test_post_key(c'r', 15, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
 	assert editor.prompt == .confirm_reload
-	assert C.zp_test_post_key(c'r', 15, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'r', 15, 0)
 	assert editor.prompt == .none && editor.document().text() == 'refreshed\n'
 	assert !editor.document().is_dirty()
 	os.write_file(path.clone(), 'external\n') or { panic(err) }
 	editor.check_disk_changes()
 	editor.frame() or { panic(err) }
 	assert editor.document().text() == 'external\n' && !editor.document().is_dirty()
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == 'refreshed\n' && editor.document().is_dirty()
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().is_dirty()
 	project := os.join_path(os.dir(*path), 'appkit-project')
 	source := os.join_path(project, 'src')
@@ -2252,8 +2046,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_right_click(divider - 18, 50) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert C.zp_test_send_primary_click(divider - 36, 90, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_drag(divider, 90, 0) != 0
@@ -2266,39 +2059,29 @@ fn check_live_macos(path &string) {
 	assert editor.prompt == .project_menu && editor.document().is_dirty()
 	// New Folder follows New File in Zed's menu.
 	for _ in 0 .. 2 {
-		assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, '\uf701', 125, 0)
 	}
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .new_project_folder
-	assert C.zp_test_post_key(c'a', 0, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && os.is_dir(os.join_path(source, 'a'))
-	assert C.zp_test_post_key(c'\uf70d', 109, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf70d', 109, platform.mod_shift)
 	assert editor.prompt == .project_menu
-	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none
 	assert C.zp_test_post_right_click(editor.tab_x(0, 0.5), 51) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	// Close Others, after Close in Zed's tab menu.
 	for _ in 0 .. 2 {
-		assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_key(mut editor, '\uf701', 125, 0)
 	}
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .confirm_discard && editor.document().is_dirty()
-	assert C.zp_test_post_key(c'd', 2, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'd', 2, 0)
 	assert editor.running && editor.prompt == .none && editor.document().path.len == 0
-	assert C.zp_test_post_key(c't', 17, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == 'external\n'
 	assert C.zp_test_post_click(58, 51, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -2313,24 +2096,19 @@ fn check_live_macos(path &string) {
 	assert editor.document().text() == 'external\n'
 	// Zed's tab bar has no overflow list button; Switch Tab lists the tabs.
 	open_command_palette(mut editor, 'Switch Tab')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .tab_picker
 	send(mut editor, 0, 0, 'untitled')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path.len == 0
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'w', 13, platform.mod_super)
 	assert editor.document().text() == 'external\n'
-	assert C.zp_test_post_key(c'a', 0, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'a', 0, 0)
 	assert editor.document().is_dirty()
 	assert C.zp_test_request_close() != 0
 	pump_appkit(mut editor, .close)
 	assert editor.running && editor.prompt == .confirm_discard
-	assert C.zp_test_post_key(c'd', 2, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'd', 2, 0)
 	assert !editor.running
 	println('editor integration: live AppKit input, editing, saving, undo, tab dragging and switching, tab close commands, and context menus passed')
 }
@@ -2352,14 +2130,12 @@ fn check_live_folder_search(directory &string) ! {
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_click(left + 20, 85, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_post_key(c'f', 3, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'f', 3, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert editor.prompt == .project_search
 	send(mut editor, 0, 0, 'needle')
 	settle_project_search(mut editor)
 	// Alt+Enter opens the selected match from the search tab.
-	assert C.zp_test_post_key(c'\r', 36, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_alt)
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	println('editor integration: the native macOS folder search shortcut opens a match from the selected sidebar folder')
 
@@ -2371,71 +2147,56 @@ fn check_live_folder_search(directory &string) ! {
 	// runs on the folder the menu selected.
 	send(mut editor, platform.key_escape, 0, '')
 	open_command_palette(mut editor, 'Find File in Folder')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .file_picker
 	send(mut editor, 0, 0, './inside.txt:1:4')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 3
 	println('editor integration: AppKit sidebar selection scopes Find File in Folder with folder-relative paths')
 
 	editor.open_path(outside.clone())!
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, 'src/')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
 	send(mut editor, 0, 0, './inside.txt:1:5')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 4
 	println('editor integration: AppKit Find File enters a typed folder and opens a relative file')
 
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, 'src/')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\uf702', 123, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
+	appkit_key(mut editor, '\x7f', 51, 0)
+	appkit_key(mut editor, '\uf702', 123, platform.mod_alt)
 	send(mut editor, 0, 0, './inside.txt:1:2')
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.prompt == .file_picker && editor.document().cursor == 1
 	send(mut editor, `a`, platform.mod_super, '')
 	send(mut editor, platform.key_backspace, 0, '')
-	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf703', 124, platform.mod_alt)
 	send(mut editor, 0, 0, './outside.txt:1:3')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	assert editor.document().cursor == 2
 	println('editor integration: AppKit Find File navigates via Backspace and Option+Left/Right')
 
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, 'src/')
 	send(mut editor, platform.key_enter, 0, '')
-	assert C.zp_test_post_key(c'\uf729', 115, 4) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf729', 115, platform.mod_alt)
 	send(mut editor, 0, 0, './outside.txt:1:6')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	assert editor.document().cursor == 5
 	println('editor integration: AppKit Option+Home returns Find File to the project')
 
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'p', 35, platform.mod_super)
 	send(mut editor, 0, 0, './late.txt:1:3')
 	os.write_file(os.join_path(project, 'late.txt'), 'late arrival')!
-	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf708', 96, 0)
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'late arrival'
 	assert editor.document().cursor == 2
@@ -2448,11 +2209,9 @@ fn check_live_folder_search(directory &string) ! {
 	os.symlink(outside, late)!
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'late.txt') != 0, live_clipboard()
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'late arrival'
 	assert editor.document().cursor == 3
 	println('editor integration: AppKit copies and opens the original tab after a late link replacement')
@@ -2461,13 +2220,10 @@ fn check_live_folder_search(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(late)!
 	os.symlink(inside, late)!
-	assert C.zp_test_post_key(c'\t', 48, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\t', 48, 0)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/inside.txt') != 0, live_clipboard()
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 2
 	println('editor integration: AppKit copies and opens the updated link destination after unmarking')
@@ -2476,12 +2232,10 @@ fn check_live_folder_search(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(late)!
 	os.symlink(outside, late)!
-	assert C.zp_test_post_key(c'\r', 36, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_shift)
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 4
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'outside.txt') != 0, live_clipboard()
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: AppKit Shift+Enter opens the saved mark and refreshes the path for copying')
@@ -2490,11 +2244,9 @@ fn check_live_folder_search(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(late)!
 	os.symlink(inside, late)!
-	assert C.zp_test_post_key(c'\x1b', 53, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\x1b', 53, platform.mod_shift)
 	assert editor.prompt == .file_picker && editor.document().cursor == 4
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/inside.txt') != 0, live_clipboard()
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: AppKit Shift+Escape clears marks while searching')
@@ -2502,23 +2254,21 @@ fn check_live_folder_search(directory &string) ! {
 	os.write_file(os.join_path(project, 'choice-a.txt'), 'first')!
 	os.write_file(os.join_path(project, 'choice-b.txt'), 'second')!
 	open_picker(mut editor, 'choice')
-	send(mut editor, platform.key_down, 0, '')
-	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	// The queued Down must move the highlight before the F5 wait finishes.
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	appkit_key(mut editor, '\uf708', 96, 0)
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().text() == 'second'
 	println('editor integration: AppKit F5 keeps the highlighted Find File result')
 
 	open_picker(mut editor, 'choice-a.txt')
 	os.rm(os.join_path(project, 'choice-a.txt'))!
-	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf708', 96, 0)
 	assert C.zp_test_send_scroll(1, 0) != 0
 	pump_appkit(mut editor, .scroll)
 	assert C.zp_test_send_scroll(0, 1) != 0
 	pump_appkit(mut editor, .scroll)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .file_picker && editor.document().text() == 'second'
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: AppKit scrolling leaves Create File unselected after deletion and F5')
@@ -2526,28 +2276,23 @@ fn check_live_folder_search(directory &string) ! {
 	editor.open_path(outside.clone())!
 	open_picker(mut editor, 'choice-b.txt:1:3')
 	os.rm(os.join_path(project, 'choice-b.txt'))!
-	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf708', 96, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'second'
 	assert editor.document().cursor == 2 && !os.exists(editor.document().path)
 	println('editor integration: AppKit F5 keeps an open tab searchable after external deletion')
 	os.mkdir(os.join_path(project, 'choice-b.txt'))!
 	editor.open_path(outside.clone())!
 	open_picker(mut editor, 'choice-b.txt:1:4')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'second'
 	assert editor.document().cursor == 3 && os.is_dir(editor.document().path)
 	println('editor integration: AppKit Find File reopens a tab after a folder replaces its file')
 
 	open_picker(mut editor, 'proposal')
 	os.write_file(os.join_path(project, 'proposal-old.txt'), 'other')!
-	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\uf708', 96, 0)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().path == os.join_path(project, 'proposal')
 	assert editor.document().text().len == 0 && !os.exists(editor.document().path)
 	println('editor integration: AppKit F5 keeps Create File selected when another match appears')
@@ -2555,27 +2300,23 @@ fn check_live_folder_search(directory &string) ! {
 	send(mut editor, 0, 0, 'unsaved')
 	os.rm(os.join_path(project, 'proposal-old.txt'))!
 	open_picker(mut editor, 'proposal:1:3')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	assert editor.document().cursor == 2 && !os.exists(editor.document().path)
 	println('editor integration: AppKit Create File honors the location in an unsaved tab')
 	open_picker(mut editor, './proposal:1:5')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().cursor == 4
 	assert editor.document().text() == 'unsaved' && !os.exists(editor.document().path)
 	println('editor integration: AppKit Find File resolves explicit paths to unsaved tabs')
 	open_picker(mut editor, 'file://${project.replace(' ', '%20')}/proposal#L1')
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().cursor == 0
 	assert editor.document().text() == 'unsaved' && !os.exists(editor.document().path)
 	println('editor integration: AppKit Find File resolves local links to unsaved tabs')
 	open_picker(mut editor, 'prps:1:4')
 	finish_file_scan(mut editor)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().cursor == 3
 	assert editor.document().text() == 'unsaved' && !os.exists(editor.document().path)
 	println('editor integration: AppKit fuzzy Find File opens a named unsaved tab')
@@ -2606,15 +2347,13 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	assert C.zp_test_send_primary_click(left + 60, 109, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == 'another file'
-	assert C.zp_test_post_key(c'2', 19, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
 	println('editor integration: a project search result keeps the tab through a native AppKit preview click')
 	open_command_palette(mut editor, 'Switch Tab')
 	send(mut editor, platform.key_enter, 0, '')
 	send(mut editor, 0, 0, 'b.txt')
-	assert C.zp_test_post_key(c'\r', 36, 2) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '\r', 36, platform.mod_shift)
 	assert editor.prompt == .none && editor.document().text() == 'another file'
 	assert C.zp_test_send_primary_click(left + 60, 133, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -2622,8 +2361,7 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == 'last file'
 	// The search tab follows the file it was opened from.
-	assert C.zp_test_post_key(c'4', 21, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_key(mut editor, '4', 21, platform.mod_super)
 	assert editor.document().text() == 'another file'
 	println('editor integration: native AppKit Shift+Enter keeps a preview from Switch Tab')
 }
