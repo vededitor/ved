@@ -1652,26 +1652,47 @@ fn check_project_replacement_alias(root &string) ! {
 
 		// Reopening one hard link must leave the other's unsaved search
 		// replacement reachable through the next closed-tab entry.
-		mut history := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
-		history.open_path(project.clone())!
-		for file in [path.clone(), alias.clone()] {
-			history.open_path(file.clone())!
-			send(mut history, `w`, cmd, '')
-		}
-		find_project_text(mut history, 'cat')
-		send(mut history, `h`, cmd | platform.mod_shift, '')
-		send(mut history, 0, 0, 'fox')
-		send(mut history, platform.key_enter, cmd, '')
-		send(mut history, `1`, cmd, '')
-		for file in [alias.clone(), path.clone()] {
+		for save_first in [false, true] {
+			mut history := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			history.open_path(project.clone())!
+			for file in [path.clone(), alias.clone()] {
+				history.open_path(file.clone())!
+				send(mut history, `w`, cmd, '')
+			}
+			find_project_text(mut history, 'cat')
+			send(mut history, `h`, cmd | platform.mod_shift, '')
+			send(mut history, 0, 0, 'fox')
+			send(mut history, platform.key_enter, cmd, '')
+			send(mut history, `1`, cmd, '')
 			send(mut history, `t`, cmd | platform.mod_shift, '')
-			assert history.document().path == os.real_path(file)
+			assert history.document().path == os.real_path(alias)
+			assert history.document().text() == 'fox' && history.document().is_dirty()
+			if save_first {
+				// Atomic save splits the hard links. The pending replacement
+				// must keep the other file's original disk baseline.
+				send(mut history, `s`, cmd, '')
+				assert !history.document().is_dirty() && history.search_tab_unsaved()
+				assert os.read_file(alias)! == 'fox'
+			} else {
+				send(mut history, `z`, cmd, '')
+				assert history.document().text() == 'cat' && !history.document().is_dirty()
+				assert os.read_file(alias)! == 'cat'
+			}
+			assert os.read_file(path)! == 'cat'
+			send(mut history, `t`, cmd | platform.mod_shift, '')
+			assert history.document().path == os.real_path(path)
 			assert history.document().text() == 'fox' && history.document().is_dirty()
 			send(mut history, `z`, cmd, '')
 			assert history.document().text() == 'cat' && !history.document().is_dirty()
+			assert !history.search_tab_unsaved()
+			if save_first {
+				send(mut history, `a`, cmd, '')
+				send(mut history, 0, 0, 'owl')
+				send(mut history, `s`, cmd, '')
+				assert !history.document().is_dirty()
+				assert os.read_file(path)! == 'owl' && os.read_file(alias)! == 'fox'
+			}
 		}
-		assert !history.search_tab_unsaved()
-		assert os.read_file(path)! == 'cat' && os.read_file(alias)! == 'cat'
 	}
 }
 
