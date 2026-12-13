@@ -899,6 +899,39 @@ fn check_project_replacement_recovery(root &string) ! {
 	}
 }
 
+// The replacement link's destination also matches at the same offset.
+// Opening the excerpt must select the original edit in either kind of buffer.
+fn check_project_replacement_link(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for route in ['search', 'tab'] {
+			project := os.join_path(*root, 'project replacement link ' + route)
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'note.txt')
+			other := os.join_path(project, 'other.txt')
+			os.write_file(path, 'cat original')!
+			os.write_file(other, 'dog other')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(other.clone())!
+			if route == 'tab' { editor.open_path(path.clone())! }
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, 0, '')
+			os.rm(path)!
+			os.symlink(other, path)!
+			open_project_match(mut editor)
+			assert editor.document().text() == 'dog original', route
+			assert editor.document().selected_text() == 'dog' && editor.document().is_dirty()
+			send(mut editor, `s`, cmd, '')
+			assert editor.document().is_dirty() && os.read_file(other)! == 'dog other'
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'cat original'
+		}
+	}
+}
+
 // A fresh folder scan can't discover a deleted file on disk.
 fn check_project_replacement_rescan(root &string) ! {
 	$if macos {
@@ -935,6 +968,7 @@ fn check_project_replacement_rescan(root &string) ! {
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
 	check_project_replacement_history(root)!
