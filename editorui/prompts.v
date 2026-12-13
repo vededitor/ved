@@ -386,8 +386,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	if control && shift && key in [`c`, `w`] && (editor.is_buffer_search_prompt() || editor.prompt == .project_search) {
 		if editor.prompt == .project_search {
-			editor.project_search_options = toggled_search_options(editor.project_search_options, key)
-			editor.reset_project_search()
+			editor.toggle_project_search_option(key)
 		} else {
 			active := editor.active_tab
 			editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options, key)

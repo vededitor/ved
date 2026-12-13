@@ -237,9 +237,7 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	}
 	// Zed's Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word.
 	if key in [`c`, `w`, `x`, `g`] && modifiers == editorplatform.mod_super | editorplatform.mod_alt {
-		editor.project_search_options = toggled_search_options(editor.project_search_options, key)
-		editor.reset_project_search()
-		editor.needs_redraw = true
+		editor.toggle_project_search_option(key)
 		return true
 	}
 	if key == `f` && modifiers == editorplatform.mod_super {
@@ -1117,10 +1115,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 	center := layout.center
 	for index in 0 .. 3 {
 		if in_search_button(x, y, layout.options_left + index * search_button_pitch, center) {
-			editor.project_search_options = toggled_search_options(editor.project_search_options,
-				[u64(`c`), `w`, `x`][index])
-			editor.reset_project_search()
-			editor.needs_redraw = true
+			editor.toggle_project_search_option([u64(`c`), `w`, `x`][index])
 			return
 		}
 	}
@@ -1548,6 +1543,12 @@ fn (mut editor Editor) draw_search_view_empty() ! {
 	}
 }
 
+// Window coordinates of the Match Case button for input tests.
+pub fn (editor &Editor) search_tab_match_case_point() (f64, f64) {
+	layout := editor.search_view_layout()
+	return layout.options_left + search_button_size / 2, title_bar_band + layout.center
+}
+
 // search_tab_include_ignored_point is the window point at the middle of
 // the filter row's Include Ignored button, for tests.
 pub fn (editor &Editor) search_tab_include_ignored_point() (f64, f64) {
@@ -1589,9 +1590,7 @@ fn (mut editor Editor) press_search_landing(x f64, y f64) !bool {
 				0 { editor.toggle_search_view_filters() }
 				1 { editor.toggle_search_view_replace() }
 				else {
-					editor.project_search_options = toggled_search_options(editor.project_search_options,
-						[u64(`x`), `c`, `w`][index - 2])
-					editor.reset_project_search()
+					editor.toggle_project_search_option([u64(`x`), `c`, `w`][index - 2])
 				}
 			}
 			editor.needs_redraw = true

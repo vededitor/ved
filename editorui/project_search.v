@@ -117,6 +117,12 @@ fn (mut editor Editor) reset_project_search() {
 	editor.restart_project_search(false)
 }
 
+fn (mut editor Editor) toggle_project_search_option(key u64) {
+	editor.project_search_options = toggled_search_options(editor.project_search_options, key)
+	editor.restart_project_search(false)
+	editor.needs_redraw = true
+}
+
 // Rerun the stored query without changing the field being edited. F5 also
 // rebuilds the file list so newly created and moved files participate.
 fn (mut editor Editor) restart_project_search(refresh_files bool) {

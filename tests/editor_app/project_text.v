@@ -1186,10 +1186,19 @@ fn check_refresh_replacements(root &string) ! {
 		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'dog')
 		send(mut editor, platform.key_enter, 0, '')
-		os.write_file(second, 'cat')!
+		os.write_file(second, 'CAT')!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == ['second.txt'] && editor.search_tab_unsaved()
+		// Changing Match Case while editing the replacement reruns the query.
+		send(mut editor, `c`, platform.mod_super | platform.mod_alt, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0 && editor.search_tab_unsaved()
+		x, y := editor.search_tab_match_case_point()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['second.txt']
 		send(mut editor, platform.key_enter, 0, '')
 		send(mut editor, `s`, platform.mod_super, '')
 		assert os.read_file(first)! == 'dog' && os.read_file(second)! == 'dog'
