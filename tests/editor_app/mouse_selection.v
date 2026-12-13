@@ -304,7 +304,55 @@ fn check_cancel_selection_history() ! {
 	assert editor.document().selections().map(it.cursor) == [3, 13, 17]
 }
 
+fn check_multi_movement_history() ! {
+	cmd := platform.mod_super
+	mut editor := editorui.new_editor(editorapp.new_document('one one alone one')!, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	send(mut editor, platform.key_right, 0, '')
+	carets := editor.document().selections()
+	assert carets.map(it.anchor) == [3, 7]
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	extended := editor.document().selections()
+	assert extended.map(it.cursor) == [2, 6]
+	send(mut editor, platform.key_left, cmd, '')
+	merged := editor.document().selections()
+	assert merged.len == 1 && merged[0].cursor == 0
+	for expected in [extended.clone(), carets.clone(), pair.clone()] {
+		open_command_palette(mut editor, 'Undo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	for expected in [carets.clone(), extended.clone(), merged.clone()] {
+		open_command_palette(mut editor, 'Redo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	for _ in 0 .. 3 {
+		open_command_palette(mut editor, 'Undo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+
+	// A movement that leaves every caret in place must preserve redo.
+	mut lines := editorui.new_editor(editorapp.new_document('one\ntwo')!, platform.headless(480, 359)!, 480, 359)!
+	send(mut lines, platform.key_down, cmd | platform.mod_alt, '')
+	send(mut lines, platform.key_end, 0, '')
+	ends := lines.document().selections()
+	assert ends.map(it.cursor) == [3, 7]
+	open_command_palette(mut lines, 'Undo Selection')
+	send(mut lines, platform.key_enter, 0, '')
+	assert lines.document().selections().map(it.cursor) == [0, 4]
+	send(mut lines, platform.key_home, 0, '')
+	open_command_palette(mut lines, 'Redo Selection')
+	send(mut lines, platform.key_enter, 0, '')
+	assert lines.document().selections() == ends
+}
+
 fn check_select_next_occurrence() ! {
+	check_multi_movement_history()!
 	check_cancel_selection_history()!
 	check_occurrence_history()!
 	check_exhausted_occurrences_viewport()!

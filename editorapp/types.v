@@ -64,6 +64,7 @@ mut:
 	line_starts         []int
 	transaction_history map[string]TransactionHistory
 	change_navigation_index ?int
+	previewing_movement bool
 	selection_undo      []SelectionSnapshot
 	selection_redo      []SelectionSnapshot
 	bracket_pairs       []AutoBracketPair

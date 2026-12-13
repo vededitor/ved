@@ -36,32 +36,27 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.changed()
 		return true
 	}
-	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
-	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == cmd | editorplatform.mod_alt {
+	vertical := key in [editorplatform.key_up, editorplatform.key_down]
+	if vertical && modifiers == cmd | editorplatform.mod_alt {
 		editor.add_selection_vertically(key == editorplatform.key_down)!
 		return true
 	}
 	editor.vertical_goal = none
-	if !editor.tabs[active].document.has_other_selections() { return false }
-	plain := modifiers & ~editorplatform.mod_shift == 0
+	multiple := editor.tabs[active].document.has_other_selections()
+	// Alt+Up and Down move lines, which act on the newest selection.
+	if multiple && !(vertical && modifiers & editorplatform.mod_alt != 0)
+		&& key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
+			editorplatform.key_home, editorplatform.key_end, editorplatform.key_page_up, editorplatform.key_page_down] {
+		moved := editor.each_selection_key(event)!
+		editor.tabs[active].document.select_ranges(&moved)
+		editor.tabs[active].preferred_x = -1
+		editor.follow_cursor = true
+		editor.changed()
+		return true
+	}
+	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
+	if !multiple { return false }
 	match key {
-		editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
-		editorplatform.key_home, editorplatform.key_end, editorplatform.key_page_up, editorplatform.key_page_down {
-			// Alt+Up and Down move lines, which act on the newest selection.
-			vertical := key in [editorplatform.key_up, editorplatform.key_down]
-			if plain || !(vertical && modifiers & editorplatform.mod_alt != 0) {
-				if plain && key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_up,
-					editorplatform.key_down, editorplatform.key_home, editorplatform.key_end] {
-					editor.move_each_selection(key, shift)!
-				} else {
-					moved := editor.each_selection_key(event)!
-					editor.tabs[active].document.set_selections(&moved)
-					editor.follow_cursor = true
-				}
-				editor.changed()
-				return true
-			}
-		}
 		editorplatform.key_backspace, editorplatform.key_delete {
 			if modifiers == 0 {
 				editor.delete_at_each_selection(if key == editorplatform.key_backspace { -1 } else { 1 })!
@@ -148,11 +143,29 @@ fn (editor &Editor) selection_ranges() []editorapp.SelectionRange {
 fn (mut editor Editor) each_selection_key(event &editorplatform.Event) ![]editorapp.SelectionState {
 	active := editor.active_tab
 	all := editor.tabs[active].document.selections()
+	state := editor.tabs[active].document.select_next_state()
+	editor.tabs[active].document.begin_movement_preview()
+	defer { editor.tabs[active].document.end_movement_preview(&all, state) }
+	// Modified keys and page movement use the regular shortcut dispatcher.
+	modifiers := event.modifiers & shortcut_modifier_mask
+	extend := modifiers & editorplatform.mod_shift != 0
+	key := if modifiers & ~editorplatform.mod_shift == 0 { event.key } else { u64(0) }
 	mut moved := []editorapp.SelectionState{cap: all.len}
 	for selection in all {
 		editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
 		editor.tabs[active].preferred_x = -1
-		editor.key_down(event)!
+		match key {
+			editorplatform.key_left { editor.move_cluster(-1, extend)! }
+			editorplatform.key_right { editor.move_cluster(1, extend)! }
+			editorplatform.key_up { editor.move_vertical(-1, extend)! }
+			editorplatform.key_down { editor.move_vertical(1, extend)! }
+			editorplatform.key_home, editorplatform.key_end {
+				line := editor.caret_display_line()!
+				column := if key == editorplatform.key_home { editor.display_home_column(line) } else { line.end }
+				editor.set_display_caret(line, column, extend)
+			}
+			else { editor.key_down(event)! }
+		}
 		document := &editor.tabs[active].document
 		moved << editorapp.SelectionState{ anchor: document.anchor, cursor: document.cursor, id: selection.id }
 	}
@@ -191,36 +204,8 @@ fn (mut editor Editor) delete_movement_at_each_selection(key u64, modifiers u32)
 		}
 	}
 	trim_overlapping_deletions(mut ranges)
-	editor.tabs[active].document.set_selections(&all)
 	editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
 	editor.tabs[active].preferred_x = -1
-}
-
-// move_each_selection moves every selection as the key moves one.
-fn (mut editor Editor) move_each_selection(key u64, extend bool) ! {
-	active := editor.active_tab
-	all := editor.tabs[active].document.selections()
-	mut moved := []editorapp.SelectionState{cap: all.len}
-	for selection in all {
-		editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
-		editor.tabs[active].preferred_x = -1
-		match key {
-			editorplatform.key_left { editor.move_cluster(-1, extend)! }
-			editorplatform.key_right { editor.move_cluster(1, extend)! }
-			editorplatform.key_up { editor.move_vertical(-1, extend)! }
-			editorplatform.key_down { editor.move_vertical(1, extend)! }
-			else {
-				line := editor.caret_display_line()!
-				column := if key == editorplatform.key_home { editor.display_home_column(line) } else { line.end }
-				editor.set_display_caret(line, column, extend)
-			}
-		}
-		document := &editor.tabs[active].document
-		moved << editorapp.SelectionState{ anchor: document.anchor, cursor: document.cursor, id: selection.id }
-	}
-	editor.tabs[active].document.set_selections(&moved)
-	editor.tabs[active].preferred_x = -1
-	editor.follow_cursor = true
 }
 
 // delete_at_each_selection deletes each selection, or the grapheme before

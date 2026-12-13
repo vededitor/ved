@@ -55,7 +55,20 @@ fn (d &Document) resolve_selection(selection AnchoredSelection) SelectionState {
 	}
 }
 
+// Movement runs the single-caret handlers on each selection in turn. Keep
+// temporary cursor changes out of history, including the redo stack.
+pub fn (mut d Document) begin_movement_preview() {
+	d.previewing_movement = true
+}
+
+pub fn (mut d Document) end_movement_preview(all &[]SelectionState, state SelectNextState) {
+	d.set_selections(all)
+	d.select_next = state
+	d.previewing_movement = false
+}
+
 fn (mut d Document) remember_selection() {
+	if d.previewing_movement { return }
 	d.record_selection(d.selection_snapshot())
 }
 
