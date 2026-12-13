@@ -619,6 +619,17 @@ fn check_save_as_over_project_replacement(root &string) ! {
 		submit_save_path(mut editor, &path)
 		assert editor.prompt == .save_as && editor.status.contains('Project Search'), editor.status
 		assert os.read_file(path)! == 'cat'
+		alias := os.join_path(project, 'alias.txt')
+		os.link(path, alias)!
+		submit_save_path(mut editor, &alias)
+		assert editor.prompt == .save_as && editor.status.contains('Project Search'), editor.status
+		assert os.read_file(alias)! == 'cat'
+		os.rm(path)!
+		// A replacement symlink doesn't make its target a search buffer.
+		os.symlink(alias, path)!
+		submit_save_path(mut editor, &alias)
+		assert editor.prompt == .confirm_overwrite
+		send(mut editor, `n`, 0, '')
 		os.rm(path)!
 		submit_save_path(mut editor, &path)
 		assert editor.prompt == .save_as && !os.exists(path)

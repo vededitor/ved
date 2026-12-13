@@ -132,15 +132,18 @@ fn (editor &Editor) tab_for_exact_path(path &string) ?int {
 	return none
 }
 
+// A replacement symlink doesn't turn the original buffer into an alias
+// of its new destination. Keep ordinary hard-link matching intact.
+fn buffer_has_file_alias(stored &string, path &string) bool {
+	return stored.len > 0 && (os.same_file(stored.clone(), path.clone()) or { false })
+		&& editorapp.is_canonical_path(stored)
+}
+
 fn (editor &Editor) tab_for_path(path &string) ?int {
 	if index := editor.tab_for_exact_path(path) { return index }
 	if !os.exists(*path) { return none }
 	for index in 0 .. editor.tabs.len {
-		tab_path := editor.tabs[index].document.path.clone()
-		// A replacement link does not turn the original buffer into an alias
-		// of its new destination. Keep ordinary hard-link matching intact.
-		if tab_path.len > 0 && (os.same_file(tab_path.clone(), path.clone()) or { false })
-			&& editorapp.is_canonical_path(&tab_path) {
+		if buffer_has_file_alias(&editor.tabs[index].document.path, path) {
 			return index
 		}
 	}

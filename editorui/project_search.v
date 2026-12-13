@@ -249,6 +249,19 @@ fn (editor &Editor) unsaved_search_buffer(absolute_path &string) ?int {
 	return index
 }
 
+// Save As checks aliases as well as the exact path. Opening a search
+// result still transfers the document only under its original name.
+fn (editor &Editor) search_save_conflict(path &string) bool {
+	for index in 0 .. editor.project_search.buffers.len {
+		buffer := &editor.project_search.buffers[index]
+		if !buffer.document.is_dirty() { continue }
+		if buffer.absolute_path == *path || buffer_has_file_alias(&buffer.absolute_path, path) {
+			return true
+		}
+	}
+	return false
+}
+
 // Transfer the edited document without reopening its disk copy. The original
 // baseline and undo history stay available even if the file disappeared.
 fn (mut editor Editor) take_search_document(buffer int) editorapp.Document {

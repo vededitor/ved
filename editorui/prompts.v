@@ -775,7 +775,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 			return false
 		}
 	}
-	if editor.unsaved_search_buffer(&resolved) != none {
+	if editor.search_save_conflict(&resolved) {
 		editor.report('This file has unsaved changes in Project Search. Choose another path.')
 		return false
 	}
