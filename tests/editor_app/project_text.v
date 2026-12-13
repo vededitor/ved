@@ -865,6 +865,53 @@ fn check_project_replace_scope(root &string) ! {
 	}
 }
 
+fn check_project_replacement_alias(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project replacement alias')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'a.txt')
+		alias := os.join_path(project, 'b.txt')
+		os.write_file(path, 'cat')!
+		os.link(path, alias)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths() == ['a.txt', 'b.txt']
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		// The alias still has a result for the old disk text. Reject it
+		// without taking the edited document out of the search tab.
+		select_project_match_in(mut editor, 'b.txt', 0)
+		open_project_match(mut editor)
+		assert editor.status.contains('match changed') && editor.search_tab_unsaved(), editor.status
+		editor.open_path(alias.clone())!
+		assert editor.document().path == os.real_path(path)
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'cat' && !editor.document().is_dirty()
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		assert os.read_file(alias)! == 'cat'
+
+		// A batch can edit both names before either is opened. Opening one
+		// must not hide the other's independent replacement transaction.
+		mut batch := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		batch.open_path(project.clone())!
+		find_project_text(mut batch, 'cat')
+		send(mut batch, `h`, cmd | platform.mod_shift, '')
+		send(mut batch, 0, 0, 'fox')
+		send(mut batch, platform.key_enter, cmd, '')
+		batch.open_path(alias.clone())!
+		assert batch.document().path == os.real_path(alias) && batch.document().text() == 'fox'
+		send(mut batch, `z`, cmd, '')
+		assert batch.document().text() == 'cat'
+		batch.open_path(path.clone())!
+		assert batch.document().path == os.real_path(path) && batch.document().text() == 'fox'
+	}
+}
+
 // Opening a search buffer must preserve its disk baseline and each
 // replacement transaction, even if another program changed the file.
 fn check_project_replacement_history(root &string) ! {
@@ -1066,6 +1113,7 @@ fn check_project_replacement_rescan(root &string) ! {
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replacement_alias(root)!
 	check_save_as_over_project_replacement(root)!
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!

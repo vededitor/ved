@@ -249,17 +249,17 @@ fn (editor &Editor) unsaved_search_buffer(absolute_path &string) ?int {
 	return index
 }
 
-// Save As checks aliases as well as the exact path. Opening a search
-// result still transfers the document only under its original name.
-fn (editor &Editor) search_save_conflict(path &string) bool {
+// Prefer the exact name when a replacement batch edited both hard links.
+fn (editor &Editor) unsaved_search_file(path &string) ?int {
+	if index := editor.unsaved_search_buffer(path) { return index }
+	if editor.project_search.buffers.len == 0 || !os.exists(*path) { return none }
 	for index in 0 .. editor.project_search.buffers.len {
 		buffer := &editor.project_search.buffers[index]
-		if !buffer.document.is_dirty() { continue }
-		if buffer.absolute_path == *path || buffer_has_file_alias(&buffer.absolute_path, path) {
-			return true
+		if buffer.document.is_dirty() && buffer_has_file_alias(&buffer.absolute_path, path) {
+			return index
 		}
 	}
-	return false
+	return none
 }
 
 // Transfer the edited document without reopening its disk copy. The original
@@ -437,10 +437,12 @@ fn (mut editor Editor) open_project_match() {
 	if editor.project_search.matches.len == 0 { return }
 	result := editor.project_search.matches[editor.project_search.selected].clone()
 	target := os.join_path(editor.project_search.files.root, result.path)
-	buffer := editor.unsaved_search_buffer(&target) or { -1 }
+	exact_tab := editor.tab_for_exact_path(&target) or { -1 }
+	buffer := if exact_tab >= 0 { -1 } else { editor.unsaved_search_file(&target) or { -1 } }
 	// Results already use canonical paths. A new link must not redirect a
 	// disk result, but the original in-memory document is still available.
-	if buffer < 0 && editor.tab_for_exact_path(&target) == none && !editorapp.is_canonical_path(&target) {
+	if exact_tab < 0 && (buffer < 0 || editor.project_search.buffers[buffer].absolute_path != target)
+		&& !editorapp.is_canonical_path(&target) {
 		editor.report('This match changed. Edit the query to search again.')
 		return
 	}
@@ -462,7 +464,7 @@ fn (mut editor Editor) open_project_match() {
 			editor.report('This match changed. Edit the query to search again.')
 			return
 		}
-		tab := editor.read_file_tab(target, false) or {
+		tab := editor.read_file_tab_with_buffer(target, false, buffer) or {
 			editor.report(err.msg())
 			return
 		}

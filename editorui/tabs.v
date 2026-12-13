@@ -110,7 +110,13 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 }
 
 fn (mut editor Editor) read_file_tab(path string, allow_new bool) !Tab {
-	document := if buffer := editor.unsaved_search_buffer(&path) {
+	buffer := editor.unsaved_search_file(&path) or { -1 }
+	return editor.read_file_tab_with_buffer(path, allow_new, buffer)
+}
+
+// Project Search passes the same buffer it validated before taking ownership.
+fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, buffer int) !Tab {
+	document := if buffer >= 0 {
 		editor.take_search_document(buffer)
 	} else if allow_new {
 		editorapp.open_or_new_document(path)!
@@ -141,6 +147,8 @@ fn buffer_has_file_alias(stored &string, path &string) bool {
 
 fn (editor &Editor) tab_for_path(path &string) ?int {
 	if index := editor.tab_for_exact_path(path) { return index }
+	// A separately edited search result takes priority over an alias tab.
+	if editor.unsaved_search_buffer(path) != none { return none }
 	if !os.exists(*path) { return none }
 	for index in 0 .. editor.tabs.len {
 		if buffer_has_file_alias(&editor.tabs[index].document.path, path) {
