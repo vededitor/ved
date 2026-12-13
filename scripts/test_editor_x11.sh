@@ -423,8 +423,20 @@ xdotool key --clearmodifiers Escape Escape ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/'
 xdotool key --clearmodifiers Return ctrl+shift+v ctrl+shift+l
 wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2'
-xdotool key --clearmodifiers Escape Escape
 printf 'X11 application: Find File round-trips marked locations through file links in a typed folder\n'
+paste_file_marks '../moved.txt:1:1'
+xdotool key --clearmodifiers ctrl+shift+l
+wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2\n'"$project_directory/moved.txt:1:1"
+# Relative copy must fail for the entire list. Paste into a new picker to
+# observe the clipboard after the shortcut, avoiding a stale read before it.
+xdotool key --clearmodifiers ctrl+shift+r Escape Escape ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers Return ctrl+shift+v Escape alt+Home shift+Tab ctrl+shift+l
+wait_for_clipboard_bytes $'src/zz-batch-skip.txt:1:4\nsrc/zz-batch-a.txt:1-2\nmoved.txt:1:1'
+xdotool key --clearmodifiers ctrl+shift+r
+wait_for_clipboard_bytes $'src/zz-batch-skip.txt\nsrc/zz-batch-a.txt\nmoved.txt'
+xdotool key --clearmodifiers Escape Escape
+printf 'X11 application: Find File preserves the clipboard on out-of-folder relative copy and retries at the project root\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'zz-batch-a'
 xdotool key --clearmodifiers Tab ctrl+a
