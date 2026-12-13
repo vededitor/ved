@@ -2166,23 +2166,34 @@ for drag_mode in move copy; do
 done
 printf 'X11 application: reopening replaced drag sources preserves the selection and previous closed tab\n'
 # Matching disk bytes alone must not cause the editor to reuse a dirty tab.
-for drag_mode in move copy; do
+check_independent_drag_reopen() {
+    local drag_mode="$1" path_kind="$2" open_file="$test_directory/text-drag.txt"
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     request_close_during_drag "$drag_mode"
     wait_for_tab text-drag.txt
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
-    cp "$test_directory/text-drag.txt" "$drag_file"
+    cp "$open_file" "$drag_file"
     xdotool key --clearmodifiers ctrl+End x ctrl+Home shift+End
     wait_for_tab 'text-drag.txt *'
+    if [[ "$path_kind" == replaced ]]; then
+        # A new symlink at the dirty tab's path must not redirect its buffer.
+        mv "$open_file" "$open_file.original"
+        ln -s drag-break.txt "$open_file"
+        [[ "$open_file" -ef "$drag_file" ]]
+    fi
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     xdotool key --clearmodifiers ctrl+c
     wait_for_clipboard_bytes 'second'
     xdotool key --clearmodifiers y ctrl+s
     wait_for_file_bytes "$drag_file" $'café move\ny\n'
-    wait_for_file_bytes "$test_directory/text-drag.txt" $'café move\nsecond\n'
+    if [[ "$path_kind" == replaced ]]; then
+        [[ "$(readlink "$open_file")" == drag-break.txt ]]
+        mv "$open_file.original" "$open_file"
+    fi
+    wait_for_file_bytes "$open_file" $'café move\nsecond\n'
     xdotool key --clearmodifiers ctrl+w
     wait_for_tab 'text-drag.txt *'
     xdotool key --clearmodifiers ctrl+c
@@ -2192,6 +2203,10 @@ for drag_mode in move copy; do
     xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
     wait_for_clipboard_bytes $'café move\nsecond\n'
     printf '%s' "$drag_original" > "$drag_file"
+}
+for drag_mode in move copy; do
+    check_independent_drag_reopen "$drag_mode" regular
+    check_independent_drag_reopen "$drag_mode" replaced
 done
 printf 'X11 application: reopening a drag source with identical disk contents keeps edits and saves independent\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
