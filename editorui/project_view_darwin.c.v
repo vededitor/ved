@@ -470,7 +470,7 @@ fn (mut editor Editor) search_view_rows() []SearchViewRow {
 				index++
 			}
 			if rows.last().kind != .header {
-				rows << SearchViewRow{ kind: .boundary, first: first, end: end }
+				rows << SearchViewRow{ kind: .boundary, first: first, end: end, expand: search_expand_up | search_expand_down }
 			}
 			for row in start .. stop + 1 {
 				mut expand := 0
@@ -849,11 +849,13 @@ fn (mut editor Editor) draw_search_view_results() ! {
 			match row.kind {
 				.header {}
 				.boundary {
-					editor.window.fill_rect(editorplatform.Rect{ x: left, y: y + math.floor(editor.line_height / 2), width: right - left, height: 1 },
+					divider := left + search_expand_icon_left + 1.2 * editor.font_size + 4
+					editor.window.fill_rect(editorplatform.Rect{ x: divider, y: y + math.floor(editor.line_height / 2), width: fmax(0, right - divider), height: 1 },
 						editor.theme.border_variant)!
 				}
 				.line { editor.draw_search_view_line(row, y, gutter)! }
 			}
+			if row.expand != 0 { editor.draw_search_expand_icon(row.expand, y)! }
 		}
 		y += height
 	}
@@ -1186,17 +1188,18 @@ fn (mut editor Editor) draw_search_view_line(row SearchViewRow, y f64, gutter Se
 		top := (editor.line_height - button) / 2 + runnable_icon_padding
 		editor.window.draw_ui_icon(.play_outlined, left + runnable_icon_left, y + top, size, theme.muted)!
 	}
-	if row.expand != 0 {
-		icon := match row.expand {
-			search_expand_up { editorplatform.UiIcon.expand_up }
-			search_expand_down { editorplatform.UiIcon.expand_down }
-			else { editorplatform.UiIcon.expand_vertical }
-		}
-		size := 1.2 * editor.font_size
-		// Zed places the button a point below the row's top.
-		editor.window.draw_ui_icon(icon, left + search_expand_icon_left, y + (editor.line_height - size) / 2 + 0.5,
-			size, theme.line_number)!
+}
+
+fn (mut editor Editor) draw_search_expand_icon(expand int, y f64) ! {
+	icon := match expand {
+		search_expand_up { editorplatform.UiIcon.expand_up }
+		search_expand_down { editorplatform.UiIcon.expand_down }
+		else { editorplatform.UiIcon.expand_vertical }
 	}
+	size := 1.2 * editor.font_size
+	// Zed places the button a point below the row's top.
+	editor.window.draw_ui_icon(icon, editor.editor_left() + search_expand_icon_left, y + (editor.line_height - size) / 2 + 0.5,
+		size, editor.theme.line_number)!
 }
 
 fn (mut editor Editor) search_tab_size(row SearchViewRow) int {
@@ -1384,6 +1387,18 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool
 	for index, row in rows {
 		height := editor.search_row_height(row)
 		if y >= top && y < top + height {
+			left := editor.editor_left() + search_expand_icon_left
+			if row.expand != 0 && x >= left && x < left + 1.2 * editor.font_size {
+				if row.kind == .boundary {
+					// A boundary always separates two line rows in the same file.
+					editor.project_search.expand_excerpt(rows[index - 1])
+					editor.project_search.expand_excerpt(rows[index + 1])
+				} else {
+					editor.project_search.expand_excerpt(row)
+				}
+				editor.needs_redraw = true
+				return
+			}
 			match row.kind {
 				.header {
 					box := editor.search_header_box(top)
@@ -1392,12 +1407,6 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool
 					}
 				}
 				.line {
-					left := editor.editor_left() + search_expand_icon_left
-					if row.expand != 0 && x >= left && x < left + 1.2 * editor.font_size {
-						editor.project_search.expand_excerpt(row)
-						editor.needs_redraw = true
-						return
-					}
 					editor.project_search.results_focused = true
 					editor.record_project_search_history(false)
 					selected := editor.select_search_line_match(row, x - editor.search_gutter(&rows).text_left)!

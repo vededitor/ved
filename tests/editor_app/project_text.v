@@ -233,31 +233,37 @@ fn check_project_search_context(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'expand search context')
 		os.mkdir_all(project)!
-		os.write_file(os.join_path(project, 'notes.txt'), '1\n2\n3\ncat\n5\n6\n7\n8\n9\n10\ncat\n12\n13')!
-		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 610)!, 760, 610)!
+		os.write_file(os.join_path(project, 'notes.txt'), '1\n2\n3\ncat\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\ncat\n16\n17')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 740)!, 760, 740)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'cat')
 		editor.frame()!
-		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 9, 10, 11, 12, 13]
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 13, 14, 15, 16, 17]
 		_, y := editor.search_tab_line_point(0)!
 		click := fn (mut editor editorui.Editor, top f64) ! {
 			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 18, y: top })!
 			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 18, y: top })!
 			editor.frame()!
 		}
-		click(mut editor, y + 4 * editor.row_height())!
-		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+		// The divider reveals both ends of a six-line gap, leaving two hidden.
+		click(mut editor, y + 5 * editor.row_height())!
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 7, 8, 0, 11, 12, 13, 14, 15, 16, 17]
+		click(mut editor, y + 6 * editor.row_height())!
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
 		click(mut editor, y)!
-		assert editor.search_tab_lines() == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+		assert editor.search_tab_lines() == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
 		assert editor.cursor_position_label() == '4:4 (3 characters)'
 		send(mut editor, platform.key_enter, 0, '')
 		send(mut editor, platform.key_left, 0, '')
 		assert editor.search_tab_lines().len == 0
 		send(mut editor, platform.key_right, 0, '')
-		assert editor.search_tab_lines().len == 13
+		assert editor.search_tab_lines().len == 17
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
-		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 9, 10, 11, 12, 13]
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 13, 14, 15, 16, 17]
+		click(mut editor, y + 5 * editor.row_height())!
+		click(mut editor, y + 7 * editor.row_height())!
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
 	}
 }
 

@@ -1124,7 +1124,8 @@ appear expanded.
 
 On macOS, click a match or press **Enter** from the query to focus the results.
 Click the up or down arrow beside an excerpt to reveal up to two more lines
-in that direction. Excerpts merge when they meet. Folding a file preserves
+in that direction. Click the two-way arrow on a divider to reveal up to two
+lines from each side of the gap. Excerpts merge when they meet. Folding a file preserves
 the extra lines until you refresh or run another search.
 
 On lines with several matches, a click selects the nearest one. Double-click
