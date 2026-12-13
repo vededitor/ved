@@ -77,6 +77,21 @@ wait_for_clipboard() {
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
     return 1
 }
+# Copy is asynchronous. Capture the first matching value for later comparison
+# with wheel scrolling, skipping stale clipboard contents and failed reads.
+wait_for_clipboard_match() {
+    local pattern="$1" contents attempt
+    for attempt in $(seq 1 25); do
+        if contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null)" &&
+            [[ "$contents" =~ $pattern ]]; then
+            printf '%s' "$contents"
+            return
+        fi
+        sleep 0.05
+    done
+    printf 'Expected clipboard matching %s, got %s (line %s)\n' "$pattern" "$contents" "${BASH_LINENO[0]}" >&2
+    return 1
+}
 wait_for_drag_selection() {
     local prefix="$1" contents attempt
     for attempt in $(seq 1 25); do
@@ -1551,8 +1566,7 @@ wait_for_clipboard 'row 01'
 # Copy must leave the final page visible even though the selection is on row 1.
 xdotool mousemove --window "$window_id" 275 118 click 1
 xdotool key --clearmodifiers ctrl+c
-scrollbar_line="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$scrollbar_line" =~ ^row\ [4-6][0-9]$ ]]
+scrollbar_line="$(wait_for_clipboard_match '^row [4-6][0-9]$')"
 xdotool key --clearmodifiers ctrl+Home
 printf 'vertical wheel clipboard sentinel' | xclip -selection clipboard -in
 xdotool mousemove --window "$window_id" 275 118 click --repeat 30 --delay 10 5 click 1
@@ -1574,8 +1588,7 @@ xdotool key --clearmodifiers ctrl+Home
 xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
 xdotool mousemove --window "$window_id" 304 130 click 1
 xdotool key --clearmodifiers shift+End ctrl+c
-scrollbar_suffix="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$scrollbar_suffix" =~ ^[0-9]+$ && ${#scrollbar_suffix} -gt 10 && ${#scrollbar_suffix} -lt 240 ]]
+scrollbar_suffix="$(wait_for_clipboard_match '^[0-9]{11,239}$')"
 xdotool key --clearmodifiers ctrl+Home
 printf 'wheel clipboard sentinel' | xclip -selection clipboard -in
 xdotool mousemove --window "$window_id" 304 130 click --repeat 80 --delay 10 7 click 1
