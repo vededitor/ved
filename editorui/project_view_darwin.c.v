@@ -512,11 +512,7 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 	}
 	if tab >= 0 {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
-		top := editor.tabs[tab].viewport_offset()
-		if adjusted := editor.tabs[tab].document.check_disk_tracking(top) {
-			editor.tabs[tab].restore_reloaded_view(adjusted)
-			editor.needs_redraw = true
-		}
+		editor.check_tab_disk(tab)
 	} else {
 		if !editor.project_search.buffers[buffer].document.has_saved_file() {
 			return error('This match changed. Edit the query to search again.')

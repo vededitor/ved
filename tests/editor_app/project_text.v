@@ -325,6 +325,21 @@ fn check_project_search_refresh(root &string) ! {
 	open_project_match(mut editor)
 	assert editor.document().path == os.real_path(after), editor.status
 	assert editor.document().selected_text() == 'needle'
+	// The search prompt pauses normal disk polling, even for an open tab.
+	find_project_text(mut editor, 'needle')
+	os.write_file(after, 'updated needle')!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().text() == 'updated needle' && editor.document().selected_text() == 'needle'
+	send(mut editor, 0, 0, 'draft')
+	find_project_text(mut editor, 'draft')
+	os.write_file(after, 'external edit')!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().text() == 'updated draft' && editor.document().selected_text() == 'draft'
+	assert editor.document().is_dirty() && editor.document().disk_status() == .changed
 }
 
 fn check_project_text_search(root &string) ! {

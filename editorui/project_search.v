@@ -141,6 +141,13 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 			return
 		}
 		editor.project_search.files = files
+		// Open tabs take precedence over disk results. Refresh them even if
+		// the query is empty or changes before the next search batch.
+		for index in 0 .. editor.tabs.len {
+			relative := editor.project_search_relative(&editor.tabs[index].document.path) or { continue }
+			drop_owned(relative)
+			editor.check_tab_disk(index)
+		}
 		editor.needs_redraw = true
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
