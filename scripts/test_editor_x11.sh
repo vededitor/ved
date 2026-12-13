@@ -1858,6 +1858,20 @@ for drag_mode in move copy; do
     check_drag_history "$dropped_bytes" shift+Right $'a\nseca' $'a\nseco'
 done
 printf 'X11 application: forward multiline drops after the source preserve CRLF and selection history\n'
+# Drop onto the empty final line. Select backwards so Shift+Left can
+# distinguish the preceding newline at EOF from the "s" at the source.
+drag_selection='econd'
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home Down End shift+Home shift+Right
+    drag_selected_text "$drag_mode" 340 146 300 192
+    if [[ "$drag_mode" == copy ]]; then
+        dropped_bytes=$'a\r\nsecond\r\nlast\r\necond'
+    else
+        dropped_bytes=$'a\r\ns\r\nlast\r\necond'
+    fi
+    check_drag_history "$dropped_bytes" shift+Left $'\necond' 'cond'
+done
+printf 'X11 application: drops on the empty final line restore the trailing CRLF on Undo\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
 drag_scroll_file="$test_directory/drag-scroll.txt"
