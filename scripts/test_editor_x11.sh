@@ -2076,36 +2076,52 @@ for drag_mode in move copy; do
 done
 printf 'X11 application: closing a drag source preserves the next tab and reopening restores selection and disk contents\n'
 # Keep a known selection in the previous closed tab. A failed reopen
-# should consume only the missing source, even if it reappears later.
-missing_source="$test_directory/drag-missing.txt"
-printf '%s' "$drag_original" > "$missing_source"
-for drag_mode in move copy; do
+# should consume only the failed entry, even after its file is restored.
+check_failed_drag_reopen() {
+    local drag_mode="$1" replacement="$2" source_file="$test_directory/drag-reopen.txt"
+    printf '%s' "$drag_original" > "$source_file"
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     xdotool key --clearmodifiers ctrl+Home Down Down shift+End ctrl+w
     wait_for_tab text-drag.txt
     xdotool key --clearmodifiers ctrl+Home shift+End ctrl+o
-    xdotool type --clearmodifiers --delay 15 "$missing_source"
+    xdotool type --clearmodifiers --delay 15 "$source_file"
     xdotool key --clearmodifiers Return
-    wait_for_tab drag-missing.txt
+    wait_for_tab drag-reopen.txt
     request_close_during_drag "$drag_mode"
     wait_for_tab text-drag.txt
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
-    mv "$missing_source" "$missing_source.away"
+    if [[ "$replacement" == missing ]]; then
+        rm "$source_file"
+    else
+        cp "$replacement" "$source_file"
+    fi
     xdotool key --clearmodifiers ctrl+shift+t ctrl+c
     wait_for_clipboard_bytes 'café move'
     wait_for_tab text-drag.txt
-    [[ ! -e "$missing_source" ]]
-    mv "$missing_source.away" "$missing_source"
+    if [[ "$replacement" == missing ]]; then
+        [[ ! -e "$source_file" ]]
+    else
+        cmp "$replacement" "$source_file"
+    fi
+    printf '%s' "$drag_original" > "$source_file"
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     xdotool key --clearmodifiers ctrl+c
     wait_for_clipboard_bytes 'last'
     xdotool key --clearmodifiers ctrl+w
     wait_for_tab text-drag.txt
+}
+# Keep binary fixtures in files because shell variables cannot hold NUL.
+printf 'before\xffafter' > "$test_directory/invalid-utf8"
+printf 'before\0after' > "$test_directory/embedded-nul"
+for drag_mode in move copy; do
+    check_failed_drag_reopen "$drag_mode" missing
+    check_failed_drag_reopen "$drag_mode" "$test_directory/invalid-utf8"
+    check_failed_drag_reopen "$drag_mode" "$test_directory/embedded-nul"
 done
-printf 'X11 application: a missing drag source leaves the active selection and previous closed tab intact\n'
+printf 'X11 application: missing or invalid drag sources preserve the active selection and previous closed tab\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
