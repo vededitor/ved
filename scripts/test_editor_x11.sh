@@ -81,8 +81,6 @@ wait_for_clipboard() {
 wait_for_clipboard_bytes() {
     local attempt
     for attempt in $(seq 1 25); do
-        # A paste can finish after the first copy shortcut reaches Find File.
-        if [[ -n "${2:-}" ]]; then xdotool key --clearmodifiers "$2"; fi
         if timeout 1s xclip -selection clipboard -out 2>/dev/null | cmp -s - <(printf '%s' "$1"); then
             return
         fi
@@ -90,6 +88,16 @@ wait_for_clipboard_bytes() {
     done
     printf 'Expected exact clipboard bytes %q (line %s)\n' "$1" "${BASH_LINENO[0]}" >&2
     return 1
+}
+paste_file_marks() {
+    # A copy shortcut cancels a pending paste. Wait for xclip to serve both
+    # the readiness check and the editor before sending another shortcut.
+    local owner
+    printf '%s' "$1" | timeout 5s xclip -selection clipboard -in -quiet -loops 2 &
+    owner=$!
+    wait_for_clipboard_bytes "$1"
+    xdotool key --clearmodifiers ctrl+shift+v
+    wait "$owner"
 }
 # Capture the first successful read that matches the expected pattern.
 wait_for_clipboard_match() {
@@ -388,9 +396,17 @@ printf 'skipped marked file\n' > "$batch_skipped"
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/'
 xdotool key --clearmodifiers Return
-printf 'zz-batch-skip.txt:1:4\r\n\r\n./zz-batch-a.txt:1-2\r\n./zz-batch-skip.txt:1:2' | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+shift+v
-wait_for_clipboard_bytes $'zz-batch-skip.txt\nzz-batch-a.txt' ctrl+shift+r
+paste_file_marks $'zz-batch-skip.txt:1:4\r\n\r\n./zz-batch-a.txt:1-2\r\n./zz-batch-skip.txt:1:2'
+xdotool key --clearmodifiers ctrl+shift+r
+wait_for_clipboard_bytes $'zz-batch-skip.txt\nzz-batch-a.txt'
+# A bad second line must neither append the valid first file nor move selection.
+xdotool key --clearmodifiers End
+paste_file_marks $'./nested.txt:1:3\n./missing.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard_bytes 'zz-batch-a.txt'
+xdotool key --clearmodifiers ctrl+shift+l
+wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2'
+printf 'X11 application: Find File preserves marked locations and selection after an invalid paste\n'
 xdotool key --clearmodifiers ctrl+shift+c
 wait_for_clipboard_bytes "$batch_skipped"$'\n'"$batch_first"
 xdotool key --clearmodifiers ctrl+shift+u
@@ -405,8 +421,8 @@ wait_for_clipboard_bytes "$batch_links"
 # Start a fresh picker so the locations must come from the copied links.
 xdotool key --clearmodifiers Escape Escape ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/'
-xdotool key --clearmodifiers Return ctrl+shift+v
-wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2' ctrl+shift+l
+xdotool key --clearmodifiers Return ctrl+shift+v ctrl+shift+l
+wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2'
 xdotool key --clearmodifiers Escape Escape
 printf 'X11 application: Find File round-trips marked locations through file links in a typed folder\n'
 xdotool key --clearmodifiers ctrl+p
