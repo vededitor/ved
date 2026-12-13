@@ -29,6 +29,13 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.select_all_occurrences()!
 		return true
 	}
+	// Cancel snapshots the current occurrence search before clearing it.
+	if key == editorplatform.key_escape && modifiers == 0 && editor.tabs[active].document.has_other_selections() {
+		editor.tabs[active].document.keep_oldest_selection()
+		editor.vertical_goal = none
+		editor.changed()
+		return true
+	}
 	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == cmd | editorplatform.mod_alt {
 		editor.add_selection_vertically(key == editorplatform.key_down)!
@@ -38,13 +45,6 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	if !editor.tabs[active].document.has_other_selections() { return false }
 	plain := modifiers & ~editorplatform.mod_shift == 0
 	match key {
-		editorplatform.key_escape {
-			if modifiers == 0 {
-				editor.tabs[active].document.keep_oldest_selection()
-				editor.changed()
-				return true
-			}
-		}
 		editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
 		editorplatform.key_home, editorplatform.key_end, editorplatform.key_page_up, editorplatform.key_page_down {
 			// Alt+Up and Down move lines, which act on the newest selection.

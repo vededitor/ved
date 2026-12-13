@@ -138,9 +138,11 @@ pub fn (mut d Document) make_newest(range SelectionRange) {
 // keep_oldest_selection drops every selection but the oldest, as Zed's
 // Cancel does with several selections.
 pub fn (mut d Document) keep_oldest_selection() {
-	all := d.selections()
-	mut oldest := all[0]
-	for selection in all {
+	if !d.has_other_selections() { return }
+	d.remember_selection()
+	// The primary selection is the newest, so the oldest is among the others.
+	mut oldest := d.others[0]
+	for selection in d.others {
 		if selection.id < oldest.id { oldest = selection }
 	}
 	d.others.clear()

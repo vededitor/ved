@@ -280,7 +280,32 @@ fn check_occurrence_history() ! {
 	assert explicit.document().selections().map(it.cursor) == [3, 9]
 }
 
+fn check_cancel_selection_history() ! {
+	cmd := platform.mod_super
+	mut editor := editorui.new_editor(editorapp.new_document('one alone one one')!, platform.headless(480, 359)!, 480, 359)!
+	// Start at the last word so the oldest selection follows the newest in the buffer.
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 15 })
+	send(mut editor, `d`, cmd, '')
+	oldest := editor.document().selections()
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	assert pair.map(it.cursor) == [3, 17] && editor.document().cursor == 3
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.document().selections() == oldest
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == pair
+	open_command_palette(mut editor, 'Redo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == oldest
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 13, 17]
+}
+
 fn check_select_next_occurrence() ! {
+	check_cancel_selection_history()!
 	check_occurrence_history()!
 	check_exhausted_occurrences_viewport()!
 	text := 'fn main() {}\nmain\nalone\n'
