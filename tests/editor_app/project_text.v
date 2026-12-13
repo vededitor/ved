@@ -1943,14 +1943,20 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		// Change the failure reason so a stale Save All message cannot pass
 		// the Cmd+S checks. Restoring permissions leaves the edit unresolved.
 		os.chmod(pending.clone(), 0o444)!
-		send(mut editor, `s`, platform.mod_super, '')
+		check_search_retry_failure(mut editor, 'read-only')
 		os.chmod(pending.clone(), 0o644)!
-		assert editor.status.contains('Saved 0 files.') && editor.status.contains('read-only'), editor.status
-		assert editor.prompt == .project_search && editor.search_tab_unsaved()
 		assert os.read_file(*pending)! == 'another edit' && os.read_file(*saved)! == 'hare'
-		send(mut editor, `s`, platform.mod_super, '')
-		assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
-		assert editor.search_tab_unsaved() && os.read_file(*pending)! == 'another edit'
+		check_search_retry_failure(mut editor, 'changed on disk')
+		assert os.read_file(*pending)! == 'another edit'
+
+		// A missing file must stay missing. Recreating it with different
+		// contents must still trigger the original disk comparison.
+		os.rm(pending.clone())!
+		check_search_retry_failure(mut editor, 'no longer readable')
+		assert !os.exists(*pending) && os.read_file(*saved)! == 'hare'
+		os.write_file(*pending, 'recreated')!
+		check_search_retry_failure(mut editor, 'changed on disk')
+		assert os.read_file(*pending)! == 'recreated' && os.read_file(*saved)! == 'hare'
 		os.write_file(*pending, 'fox')!
 		send(mut editor, `s`, platform.mod_super, '')
 		assert editor.status == 'Saved 1 file.', editor.status
@@ -1958,6 +1964,14 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
 		editor.open_path(pending.clone())!
 		assert editor.document().text() == 'external' && !editor.document().is_dirty()
+	}
+}
+
+fn check_search_retry_failure(mut editor editorui.Editor, reason string) {
+	$if macos {
+		send(mut editor, `s`, platform.mod_super, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains(reason), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
 	}
 }
 
