@@ -424,10 +424,22 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report('The document is read-only.')
 				return
 			}
-			if command == .undo {
+			top := editor.tabs[active].document.history_view_anchor(command == .redo,
+				editor.tabs[active].viewport_offset())
+			applied := if command == .undo {
 				editor.tabs[active].document.undo()
 			} else {
 				editor.tabs[active].document.redo()
+			}
+			if !applied {
+				editor.needs_redraw = true
+				return
+			}
+			if anchor := top {
+				offset := editor.tabs[active].document.offset_for_anchor(&anchor)
+				editor.tabs[active].restore_reloaded_view(offset)
+				editor.redraw_with_caret()
+				return
 			}
 		}
 		.undo_selection, .redo_selection {

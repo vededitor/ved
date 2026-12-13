@@ -109,6 +109,17 @@ pub fn (mut d Document) toggle_read_only() bool {
 	return d.read_only
 }
 
+// Reloads and line-ending changes have no edit location to reveal.
+pub fn (d &Document) history_view_anchor(redo bool, offset int) ?tb.Anchor {
+	stack := if redo { &d.buffer.history.redo_stack } else { &d.buffer.history.undo_stack }
+	if stack.len == 0 { return none }
+	key := (*stack)[stack.len - 1].transaction_id().key()
+	defer { drop_owned(key) }
+	entry := d.transaction_history[key] or { return none }
+	if entry.change_anchor != none { return none }
+	return d.navigation_anchor(offset)
+}
+
 pub fn (mut d Document) undo() bool {
 	if d.read_only { return false }
 	d.break_undo_group()

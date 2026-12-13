@@ -1186,7 +1186,8 @@ Manual and automatic reloads adjust all carets and selections to the new
 text. Selections that overlap after a deletion merge. If you have scrolled
 down, the top visible text follows insertions and deletions above it, even in
 background tabs. Undo restores the previous text and selections, and Redo
-restores the reloaded state.
+restores the reloaded state. Undoing or redoing a reload or line-ending
+change keeps your current reading position when the text is still present.
 
 Choose **LF (Unix)** or **CRLF (Windows)** from the line endings menu. Press L
 or C to select the respective format, or Esc to cancel. The change applies to

@@ -15,7 +15,9 @@ fn check_reload_viewport(root &string) ! {
 		os.write_file(path, text.clone())!
 		mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 		editor.frame()!
-		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 })!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 9 })!
+		original := navigation_view_checksum(mut editor, 480, 359)!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: -1 })!
 		editor.frame()!
 		os.write_file(path, '追加\nsecond\n' + text)!
 		if automatic {
@@ -25,8 +27,17 @@ fn check_reload_viewport(root &string) ! {
 		}
 		assert editor.document().line_count() == 62
 		editor.frame()!
+		// Follow the current page, even if the reader moved after the reload.
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 1 })!
+		reloaded := navigation_view_checksum(mut editor, 480, 359)!
+		send(mut editor, `z`, platform.mod_control, '')
+		assert editor.document().text() == text
+		assert navigation_view_checksum(mut editor, 480, 359)! == original
+		send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+		assert editor.document().line_count() == 62
+		assert navigation_view_checksum(mut editor, 480, 359)! == reloaded
 		editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: 119, button: 1 })!
-		assert editor.document().selected_text() == 'row 25\n'
+		assert editor.document().selected_text() == 'row 28\n'
 	}
 	// A hidden tab's top wrapped segment follows deletion of a UTF-8 line.
 	peer := os.join_path(*root, 'reload-peer.txt')

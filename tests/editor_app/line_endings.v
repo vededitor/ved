@@ -6,7 +6,34 @@ import editorplatform as platform
 import editorui
 import os
 
+fn check_line_ending_viewport() ! {
+	mut editor := navigation_view_editor(480, 359)!
+	control := platform.mod_control
+	send(mut editor, `l`, control | platform.mod_shift, '')
+	send(mut editor, `c`, 0, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8, wheel_x: 4 })!
+	scrolled := navigation_view_checksum(mut editor, 480, 359)!
+	send(mut editor, `z`, control, '')
+	assert editor.document().line_ending_label() == 'LF'
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	send(mut editor, `z`, control | platform.mod_shift, '')
+	assert editor.document().line_ending_label() == 'CRLF'
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	// Empty history leaves the view alone, but undoing an edit reveals it.
+	send(mut editor, `z`, control | platform.mod_shift, '')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	send(mut editor, 0, 0, 'inserted')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8, wheel_x: 4 })!
+	editor.frame()!
+	send(mut editor, `z`, control, '')
+	assert editor.document().cursor == 0
+	assert navigation_view_checksum(mut editor, 480, 359)! != scrolled
+}
+
 fn check_line_endings(root &string) ! {
+	check_line_ending_viewport()!
 	check_line_ending_selections(root)!
 	path := os.join_path(*root, 'line-endings.txt')
 	peer := os.join_path(*root, 'other-endings.txt')
