@@ -104,7 +104,54 @@ fn check_reload(root &string) ! {
 	println('editor integration: reload routing, dirty confirmation, cancel, read failures, and tab isolation passed')
 }
 
+fn check_reload_occurrences(root &string) ! {
+	path := os.join_path(*root, 'reload-occurrences.txt')
+	cmd := platform.mod_super
+	for automatic in [false, true] {
+		for count in [1, 2] {
+			original := 'one '.repeat(count) + 'alone\n'
+			os.write_file(path, original.clone())!
+			mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+			// Exhaust Cmd+D before a new whole word appears on disk.
+			for _ in 0 .. count + 1 { send(mut editor, `d`, cmd, '') }
+			before := editor.document().selections()
+			assert before.len == count
+			os.write_file(path, original + 'ONE')!
+			if automatic {
+				editor.check_disk_changes()
+			} else {
+				send(mut editor, `r`, cmd | platform.mod_shift, '')
+			}
+			assert editor.document().selections() == before
+			send(mut editor, `d`, cmd, '')
+			assert editor.document().cursor == original.len + 3
+			assert editor.document().selection_count() == count + 1
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == original && editor.document().selections() == before
+			send(mut editor, `d`, cmd, '')
+			assert editor.document().selections() == before
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			send(mut editor, `l`, cmd | platform.mod_shift, '')
+			assert editor.document().selection_count() == count + 1
+			assert editor.document().selections().last().cursor == original.len + 3
+		}
+	}
+
+	// A manually selected range still allows matches inside longer words.
+	os.write_file(path, 'one alone\n')!
+	mut doc := editorapp.open_document(path.clone())!
+	doc.select_range(0, 3)
+	mut explicit := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	os.write_file(path, 'one alone\nONE')!
+	explicit.check_disk_changes()
+	send(mut explicit, `d`, cmd, '')
+	assert explicit.document().selections().map(it.cursor) == [3, 9]
+}
+
 fn check_reload_selections(root &string) ! {
+	$if macos {
+		check_reload_occurrences(root)!
+	}
 	path := os.join_path(*root, 'reload-selections.txt')
 	original := 'one\n文🙂two\nthree'
 	os.write_file(path, original.clone())!

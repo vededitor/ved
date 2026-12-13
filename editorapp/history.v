@@ -19,7 +19,7 @@ fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, r
 	d.anchor = selection.anchor
 	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
 	change := if record_change { ?tb.Anchor(d.navigation_anchor(start)) } else { none }
-	d.record_transaction(completed.id, before, change, true)
+	d.record_transaction(completed.id, before, change)
 	d.refresh_index()
 	return completed.id
 }
@@ -53,11 +53,11 @@ fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
 // 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs
 // the actual history operations. A scalar selection snapshot belongs to its
 // transaction, so UI selection restoration cannot drift from text history.
-fn (mut d Document) record_transaction(id tb.Lamport, before SelectionState, change ?tb.Anchor, text_changed bool) {
-	// Only format changes preserve the occurrence search after an edit.
-	// On restoration recheck for matches instead of caching an exhausted search.
+fn (mut d Document) record_transaction(id tb.Lamport, before SelectionState, change ?tb.Anchor) {
+	// Reloads and format changes have no edit location. They carry the
+	// selections forward, but a reload can introduce additional matches.
 	before_wordwise := d.select_next.wordwise
-	if text_changed { d.select_next = SelectNextState{} }
+	d.select_next = SelectNextState{ wordwise: change == none && before_wordwise }
 	key := id.key()
 	after := SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
 	if mut previous := d.transaction_history[key] {
@@ -91,7 +91,7 @@ fn (mut d Document) record_line_ending_change(ending tb.LineEnding, transaction 
 		// new edit here invalidates redo just as ending a text transaction does.
 		d.buffer.history.redo_stack.clear()
 		metadata_id := d.buffer.push_empty_transaction(time.sys_mono_now())
-		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }, none, false)
+		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }, none)
 		// Format-only transactions leave every selection at the same offset.
 		// A reload that also edits text already recorded its own before/after sets.
 		if d.has_other_selections() {
