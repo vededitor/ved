@@ -1658,8 +1658,8 @@ fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict',
-			'partial external', 'partial edit'] {
-			partial := action in ['partial external', 'partial edit']
+			'partial external', 'partial edit', 'partial undo'] {
+			partial := action.starts_with('partial ')
 			if partial && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'reopened replacements ' + action)
 			folder := if partial { os.join_path(project, 'pending') } else { project.clone() }
@@ -1699,11 +1699,16 @@ fn check_reopened_project_replacements(root &string) ! {
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && !history.document().is_dirty()
 				}
-				if action == 'partial edit' {
+				if action in ['partial edit', 'partial undo'] {
 					// A new edit makes the previously saved tab part of the retry.
 					send(mut history, `a`, cmd, '')
 					send(mut history, 0, 0, 'hare')
 					assert history.document().is_dirty() && os.read_file(alias)! == 'owl'
+					if action == 'partial undo' {
+						send(mut history, `z`, cmd, '')
+						assert history.document().text() == 'owl' && !history.document().is_dirty()
+						assert history.search_tab_unsaved()
+					}
 				} else if action == 'partial external' {
 					// Both paths change after the partial save. Only the pending
 					// file should block retry, and the clean tab must not overwrite disk.
@@ -1745,7 +1750,10 @@ fn check_reopened_project_replacements(root &string) ! {
 					os.link(other, changed)!
 				}
 				send(mut history, `s`, cmd | platform.mod_alt, '')
-				expected := if action == 'partial external' { 'Saved 1 file.' } else { 'Saved 2 files.' }
+				expected := match action {
+					'partial external', 'partial undo' { 'Saved 1 file.' }
+					else { 'Saved 2 files.' }
+				}
 				assert history.status == expected, history.status
 				assert history.document().path == os.real_path(alias)
 				assert !history.document().is_dirty() && !history.search_tab_unsaved()
@@ -1760,6 +1768,13 @@ fn check_reopened_project_replacements(root &string) ! {
 					assert history.document().text() == 'owl' && history.document().is_dirty()
 					send(mut history, `z`, cmd | platform.mod_shift, '')
 					assert history.document().text() == 'hare' && !history.document().is_dirty()
+				} else if action == 'partial undo' {
+					// Saving the search buffer must leave the clean tab's redo intact.
+					send(mut history, `z`, cmd | platform.mod_shift, '')
+					assert history.document().text() == 'hare' && history.document().is_dirty()
+					assert os.read_file(alias)! == 'owl'
+					send(mut history, `z`, cmd, '')
+					assert history.document().text() == 'owl' && !history.document().is_dirty()
 				}
 				send(mut history, `t`, cmd | platform.mod_shift, '')
 				assert history.document().path == os.real_path(path)
