@@ -1950,6 +1950,29 @@ done
 printf 'X11 application: moving or copying the final line break preserves selection history and CRLF encoding\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
+# Both selections span bytes 2..8. Closing the drag source must cancel
+# the drop even when the newly active tab has the same selection range.
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home Right Right shift+End shift+Left shift+Left ctrl+shift+t
+    wait_for_tab drag-break.txt
+    xdotool key --clearmodifiers ctrl+Home Down shift+End
+    xdotool mousemove --window "$window_id" 322 146 mousedown 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keydown Control_L; fi
+    xdotool mousemove --window "$window_id" 300 170
+    if [[ "$drag_mode" == copy ]]; then
+        xdotool key w
+    else
+        xdotool key ctrl+w
+    fi
+    wait_for_tab text-drag.txt
+    xdotool mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_bytes 'fé mo'
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\n'
+done
+printf 'X11 application: closing a drag source preserves the next tab even with matching selection offsets\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
