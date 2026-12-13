@@ -145,7 +145,41 @@ fn check_relative_line_numbers(root &string) ! {
 	println('editor integration: relative gutter numbers render across wraps and are restored per tab')
 }
 
+fn check_layout_toggles_preserve_viewport() ! {
+	width := 480
+	height := 359
+	for scroll in [
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 8 },
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 },
+	] {
+		mut editor := navigation_view_editor(width, height)!
+		origin := navigation_view_checksum(mut editor, width, height)!
+		editor.handle_event(&scroll)!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		assert scrolled != origin
+		for status in ['Line numbers hidden', 'Line numbers shown'] {
+			open_command_palette(mut editor, 'Toggle Line Numbers')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.status == status
+			editor.frame()!
+		}
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		// Wrapping removes horizontal scrolling, but keeps the top document row.
+		if scroll.wheel_y != 0 {
+			for status in ['Soft wrap on', 'Soft wrap off'] {
+				send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+				assert editor.status == status
+				editor.frame()!
+			}
+			assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		}
+		assert editor.document().cursor == 0
+	}
+	println('editor integration: toggling line numbers and soft wrap preserves the reading position')
+}
+
 fn check_toggle_line_numbers(root &string) ! {
+	check_layout_toggles_preserve_viewport()!
 	width := 260
 	height := 319
 	path := os.join_path(*root, 'hidden-line-numbers.txt')

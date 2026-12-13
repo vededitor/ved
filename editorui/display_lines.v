@@ -343,6 +343,6 @@ fn (mut editor Editor) toggle_soft_wrap() {
 		editor.tabs[active].scroll_column = 0
 	}
 	editor.focus_document()
-	editor.changed()
+	editor.redraw_with_caret()
 	editor.report(if editor.tabs[active].soft_wrap { 'Soft wrap on' } else { 'Soft wrap off' })
 }

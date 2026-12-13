@@ -612,15 +612,17 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.toggle_wrap {
+			editor.prepare_reflow()!
 			editor.toggle_soft_wrap()
 			return
 		}
 		.toggle_line_numbers {
+			editor.prepare_reflow()!
 			hidden := !editor.tabs[active].hide_line_numbers
 			editor.tabs[active].hide_line_numbers = hidden
 			editor.tabs[active].caret_at_wrap_end = false
 			editor.tabs[active].preferred_x = -1
-			editor.changed()
+			editor.redraw_with_caret()
 			editor.report(if hidden { 'Line numbers hidden' } else { 'Line numbers shown' })
 			return
 		}
