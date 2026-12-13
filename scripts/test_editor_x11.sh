@@ -1683,7 +1683,9 @@ PY
 )"
 xdotool key --clearmodifiers ctrl+Home shift+End "ctrl+shift+$f10_keycode" Down Return
 wait_for_clipboard 'café text'
-drag_file="$test_directory/text-drag.txt"
+drag_directory="$test_directory/drag-open"
+mkdir "$drag_directory"
+drag_file="$drag_directory/text-drag.txt"
 drag_original=$'café move\nsecond\n'
 drag_selection='café move'
 printf '%s' "$drag_original" > "$drag_file"
@@ -2103,9 +2105,9 @@ check_drag_reopen_history() {
         fifo) mkfifo "$source_file" ;;
         symlink|hardlink)
             if [[ "$replacement" == symlink ]]; then
-                ln -s text-drag.txt "$source_file"
+                ln -s drag-open/text-drag.txt "$source_file"
             else
-                ln "$test_directory/text-drag.txt" "$source_file"
+                ln "$drag_directory/text-drag.txt" "$source_file"
             fi
             # Switch away from the dirty target so a failed reopen cannot pass.
             xdotool key --clearmodifiers ctrl+End x ctrl+Home shift+End ctrl+n
@@ -2125,9 +2127,9 @@ check_drag_reopen_history() {
             ;;
         fifo) [[ -p "$source_file" ]] ;;
         symlink|hardlink)
-            [[ "$source_file" -ef "$test_directory/text-drag.txt" ]]
+            [[ "$source_file" -ef "$drag_directory/text-drag.txt" ]]
             if [[ "$replacement" == symlink ]]; then
-                [[ "$(readlink "$source_file")" == text-drag.txt ]]
+                [[ "$(readlink "$source_file")" == drag-open/text-drag.txt ]]
             else
                 [[ ! -L "$source_file" ]]
             fi
@@ -2167,7 +2169,7 @@ done
 printf 'X11 application: reopening replaced drag sources preserves the selection and previous closed tab\n'
 # Matching disk bytes alone must not cause the editor to reuse a dirty tab.
 check_independent_drag_reopen() {
-    local drag_mode="$1" path_kind="$2" open_file="$test_directory/text-drag.txt"
+    local drag_mode="$1" path_kind="$2" open_file="$drag_directory/text-drag.txt"
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     request_close_during_drag "$drag_mode"
@@ -2180,7 +2182,15 @@ check_independent_drag_reopen() {
     if [[ "$path_kind" == replaced ]]; then
         # A new symlink at the dirty tab's path must not redirect its buffer.
         mv "$open_file" "$open_file.original"
-        ln -s drag-break.txt "$open_file"
+        ln -s ../drag-break.txt "$open_file"
+        [[ "$open_file" -ef "$drag_file" ]]
+    elif [[ "$path_kind" == parent ]]; then
+        # Only the ancestor is a symlink. The leaf is a hard link to the source.
+        mkdir "$test_directory/drag-alias"
+        ln "$drag_file" "$test_directory/drag-alias/text-drag.txt"
+        mv "$drag_directory" "$drag_directory.original"
+        ln -s drag-alias "$drag_directory"
+        [[ ! -L "$open_file" ]]
         [[ "$open_file" -ef "$drag_file" ]]
     fi
     xdotool key --clearmodifiers ctrl+shift+t
@@ -2190,8 +2200,14 @@ check_independent_drag_reopen() {
     xdotool key --clearmodifiers y ctrl+s
     wait_for_file_bytes "$drag_file" $'café move\ny\n'
     if [[ "$path_kind" == replaced ]]; then
-        [[ "$(readlink "$open_file")" == drag-break.txt ]]
+        [[ "$(readlink "$open_file")" == ../drag-break.txt ]]
         mv "$open_file.original" "$open_file"
+    elif [[ "$path_kind" == parent ]]; then
+        [[ "$(readlink "$drag_directory")" == drag-alias ]]
+        unlink "$drag_directory"
+        mv "$drag_directory.original" "$drag_directory"
+        rm "$test_directory/drag-alias/text-drag.txt"
+        rmdir "$test_directory/drag-alias"
     fi
     wait_for_file_bytes "$open_file" $'café move\nsecond\n'
     xdotool key --clearmodifiers ctrl+w
@@ -2207,6 +2223,7 @@ check_independent_drag_reopen() {
 for drag_mode in move copy; do
     check_independent_drag_reopen "$drag_mode" regular
     check_independent_drag_reopen "$drag_mode" replaced
+    check_independent_drag_reopen "$drag_mode" parent
 done
 printf 'X11 application: reopening a drag source with identical disk contents keeps edits and saves independent\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
