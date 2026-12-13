@@ -940,6 +940,18 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 
 fn (mut editor Editor) convert_text_case(style textcase.Style) ! {
 	active := editor.active_tab
+	if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
+		mut ranges := []editorapp.SelectionRange{}
+		for selection in editor.tabs[active].document.selections() {
+			ranges << if selection.anchor == selection.cursor {
+				editor.word_at_offset(selection.cursor)!
+			} else {
+				selection.range()
+			}
+		}
+		editor.tabs[active].document.convert_case_at_selections(&ranges, style) or { editor.report(err.msg()) }
+		return
+	}
 	range := if editor.tabs[active].document.has_selection() {
 		editor.tabs[active].document.selection_range()
 	} else {

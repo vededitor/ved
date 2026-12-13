@@ -36,8 +36,11 @@ fn word_kind(text &string, at int) WordKind {
 }
 
 fn (mut editor Editor) word_at_caret() !editorapp.SelectionRange {
+	return editor.word_at_offset(editor.tabs[editor.active_tab].document.cursor)!
+}
+
+fn (mut editor Editor) word_at_offset(cursor int) !editorapp.SelectionRange {
 	document := &editor.tabs[editor.active_tab].document
-	cursor := document.cursor
 	row := document.position(cursor).row
 	start := document.line_start(row)
 	line := document.line(row)

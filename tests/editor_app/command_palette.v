@@ -30,7 +30,51 @@ fn previous_tab(mut editor editorui.Editor) {
 	}
 }
 
+fn check_multi_case_conversion() ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	text := 'MixEd HTTPServer Kelvin'
+	mut document := editorapp.new_document(text.clone())!
+	selections := [
+		editorapp.SelectionState{ anchor: 1, cursor: 1, id: 1 },
+		editorapp.SelectionState{ anchor: 3, cursor: 3, id: 4 },
+		editorapp.SelectionState{ anchor: 16, cursor: 6, id: 2 },
+		editorapp.SelectionState{ anchor: 20, cursor: 20, id: 3 },
+	]
+	document.set_selections(&selections)
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
+	open_command_palette(mut editor, 'Toggle Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'mixed httpserver kelvin'
+	after := editor.document().selections()
+	assert after.len == 3 && editor.document().selected_text() == 'mixed'
+	assert after[1].cursor == 6 && after[1].anchor == 16
+	assert after[2].anchor == 17 && after[2].cursor == 23
+	send(mut editor, `z`, shortcut, '')
+	assert editor.document().text() == text && editor.document().selections() == selections
+	send(mut editor, `z`, shortcut | platform.mod_shift, '')
+	assert editor.document().text() == 'mixed httpserver kelvin' && editor.document().selections() == after
+
+	// The first replacement grows by one byte. An unchanged word keeps its
+	// caret, and the later backward selection moves with the text.
+	mut growing := editorapp.new_document('İ ok END')!
+	start := [editorapp.SelectionState{ anchor: 0, cursor: 0, id: 1 },
+		editorapp.SelectionState{ anchor: 4, cursor: 4, id: 2 },
+		editorapp.SelectionState{ anchor: 9, cursor: 6, id: 3 }]
+	growing.set_selections(&start)
+	mut lower := editorui.new_editor(growing, platform.headless(480, 359)!, 480, 359)!
+	open_command_palette(mut lower, 'Convert to Lowercase')
+	send(mut lower, platform.key_enter, 0, '')
+	assert lower.document().text() == 'i\u0307 ok end'
+	result := lower.document().selections()
+	assert result.len == 3 && result[0].anchor == 0 && result[0].cursor == 3
+	assert result[1].anchor == 5 && result[1].cursor == 5
+	assert result[2].anchor == 10 && result[2].cursor == 7
+	send(mut lower, `z`, shortcut, '')
+	assert lower.document().text() == 'İ ok END' && lower.document().selections() == start
+}
+
 fn check_convert_case() ! {
+	check_multi_case_conversion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := '  cafe\u0301 Straße!\nİ ΟΣ ΟΣΑ\n'
 	control := platform.mod_control
