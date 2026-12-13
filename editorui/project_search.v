@@ -7,6 +7,8 @@ import os
 import time
 
 const project_search_limit = 100
+// Probe one extra match to distinguish a complete page from truncated results.
+const project_search_probe_limit = project_search_limit + 1
 const project_search_row_height = 42
 
 struct ProjectTextSearch implements Owned {
@@ -16,6 +18,7 @@ mut:
 	// The query searched for; the prompt edits it.
 	query        string
 	matches      []editorapp.ProjectTextMatch
+	truncated    bool
 	seen         map[string]bool
 	edited_links map[string]bool
 	next_tab     int
@@ -149,6 +152,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	// replacements not yet saved.
 	editor.keep_unsaved_search_buffers()
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
+	editor.project_search.truncated = false
 	editor.project_search.seen = map[string]bool{}
 	editor.project_search.edited_links = map[string]bool{}
 	editor.project_search.next_tab = 0
@@ -354,7 +358,7 @@ fn (editor &Editor) project_search_error() string {
 
 fn (editor &Editor) project_search_pending() bool {
 	return editor.project_search.searched.len > 0
-		&& editor.project_search.matches.len < project_search_limit
+		&& !editor.project_search.truncated
 		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.pending_paths.len > 0
 		|| editor.project_search.files.scanning()
 		|| editor.project_search.next_file < editor.project_search.files.len())
@@ -368,6 +372,11 @@ fn (mut editor Editor) advance_project_search() {
 	deadline := time.sys_mono_now() + 8_000_000
 	for _ in 0 .. 32 {
 		if !editor.project_search_pending() || !editor.search_next_project_candidate(&query) { break }
+		if editor.project_search.matches.len > project_search_limit {
+			editor.project_search.matches.delete_last()
+			editor.project_search.truncated = true
+			break
+		}
 		if time.sys_mono_now() >= deadline { break }
 	}
 	if editor.project_search.matches.len != before || !editor.project_search_pending() {
@@ -409,7 +418,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
-		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
+		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
 	}
@@ -429,7 +438,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
 	if buffer >= 0 {
-		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
+		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
 	}
@@ -441,7 +450,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 			if key in editor.project_search.edited_links { return true }
 		}
 	}
-	editorapp.search_project_file(&target, &relative, query, project_search_limit,
+	editorapp.search_project_file(&target, &relative, query, project_search_probe_limit,
 		mut editor.project_search.matches, editor.project_search_options)
 	return true
 }
@@ -569,7 +578,7 @@ fn (mut editor Editor) draw_project_search() ! {
 		'Searching…'
 	} else if count == 0 {
 		'No matches     F5  Refresh'
-	} else if count >= project_search_limit {
+	} else if editor.project_search.truncated {
 		'First ${project_search_limit} matches     ↑ ↓  Select     Enter  Open     F5  Refresh'
 	} else {
 		'${count} found     ↑ ↓  Select     Enter  Open     F5  Refresh     Esc  Close'

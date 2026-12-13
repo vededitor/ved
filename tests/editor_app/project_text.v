@@ -1212,11 +1212,46 @@ fn check_refresh_replacements(root &string) ! {
 	}
 }
 
+fn check_project_replace_limit(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'replace limit')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		extra := os.join_path(project, 'extra.txt')
+		os.write_file(source, 'cat\n'.repeat(100))!
+		os.write_file(extra, 'cat')!
+		// Keep the disk scan pending after the first batch of 32 candidates.
+		for i in 0 .. 40 {
+			os.write_file(os.join_path(project, 'empty${i}.txt'), '')!
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 100
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert !editor.search_tab_unsaved() && editor.status.contains('100')
+		os.rm(extra)!
+		send(mut editor, platform.key_f5, 0, '')
+		editor.handle_event(&platform.Event{ kind: .none })!
+		assert editor.project_match_paths().len == 100
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert !editor.search_tab_unsaved()
+		settle_project_search(mut editor)
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(source)! == 'dog\n'.repeat(100)
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replace_limit(root)!
 	check_refresh_replacements(root)!
 	check_project_replacement_alias(root)!
 	check_save_as_over_project_replacement(root)!

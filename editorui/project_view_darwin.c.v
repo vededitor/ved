@@ -492,10 +492,10 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout, valid_qu
 	focused := editor.prompt == .project_search && !editor.project_search.results_focused && editor.project_search.field == 3
 	editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_view_query_left,
 		center, input.width - search_view_query_left - 5, false)!
-	// Replace Next waits for the search to finish.
-	enabled := valid_query && editor.project_search.matches.len > 0
-	editor.draw_search_button(.replace_next, layout.modes_left, center, false, enabled && !editor.project_search_pending())!
-	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, enabled)!
+	// Replace All needs the complete set of results.
+	enabled := valid_query && editor.project_search.matches.len > 0 && !editor.project_search_pending()
+	editor.draw_search_button(.replace_next, layout.modes_left, center, false, enabled)!
+	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, enabled && !editor.project_search.truncated)!
 }
 
 // Normal disk polling pauses while the search prompt is open. Refresh
@@ -538,11 +538,15 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 fn (mut editor Editor) replace_project_matches(all bool) {
 	count := editor.project_search.matches.len
 	if count == 0 || editor.project_search.searched.len == 0 { return }
-	if !all && editor.project_search_pending() { return }
+	if editor.project_search_pending() { return }
 	// An invalid regex leaves the last successful search visible.
 	query_error := editor.project_search_error()
 	defer { drop_owned(query_error) }
 	if query_error.len > 0 { return }
+	if all && editor.project_search.truncated {
+		editor.report('More than ${project_search_limit} matches. Narrow the search to replace all.')
+		return
+	}
 	query := editor.project_search.searched.clone()
 	replacement := editor.project_search.replacement.clone()
 	defer {
@@ -710,7 +714,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	editor.draw_search_button(.chevron_left, divider + 7, center, false, navigation)!
 	editor.draw_search_button(.chevron_right, divider + 7 + search_button_size, center, false, navigation)!
 	label := if navigation {
-		limit := if count >= project_search_limit { '+' } else { '' }
+		limit := if editor.project_search.truncated { '+' } else { '' }
 		'${editor.project_search.selected + 1}/${count}${limit}'
 	} else {
 		'0/0'.to_owned()
