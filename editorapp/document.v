@@ -219,16 +219,27 @@ pub fn (mut d Document) delete_forward() ! {
 	d.replace_range(range.start, end, ''.to_owned())!
 }
 
-// copy_and_trim_text is the text Zed's Copy and Trim copies: the selection,
-// or the cursor's line, without the first line's indentation on each of
-// its lines, unless the selection starts inside that indentation's end or a
-// nonblank line is indented less.
+// Copy and Trim handles each selection independently. As with Copy, a
+// single caret includes its line ending, while multiple parts use one
+// separator between them.
 pub fn (d &Document) copy_and_trim_text() string {
-	range := if d.has_selection() {
-		d.selection_range()
-	} else {
-		row := d.position(d.cursor).row
-		SelectionRange{ start: d.line_start(row), end: d.line_start(row + 1) }
+	if !d.has_other_selections() {
+		return d.trimmed_copy_range(d.selection_range(), true)
+	}
+	mut parts := []string{cap: d.selection_count()}
+	for selection in d.selections() {
+		parts << d.trimmed_copy_range(selection.range(), false)
+	}
+	return parts.join('\n')
+}
+
+// Remove the first line's indentation unless the selection starts past
+// it or a nonblank line has less indentation.
+fn (d &Document) trimmed_copy_range(range SelectionRange, include_line_ending bool) string {
+	if range.start == range.end {
+		row := d.position(range.start).row
+		end := if include_line_ending { d.line_start(row + 1) } else { d.line_end(row) }
+		return d.text_range(d.indentation_end(row), end)
 	}
 	plain := d.text_range(range.start, range.end)
 	first_row := d.position(range.start).row

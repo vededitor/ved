@@ -433,7 +433,33 @@ fn check_copy_and_trim() ! {
 	// Without a selection, the cursor's line loses its indentation.
 	document.select_range(document.line_start(2) + 3, document.line_start(2) + 3)
 	assert document.copy_and_trim_text() == 'b()\n'
+	check_multi_copy_and_trim()!
 	println('editor integration: Copy and Trim removes the first line\'s indentation as Zed does')
+}
+
+fn check_multi_copy_and_trim() ! {
+	mut document := editorapp.new_document('  first\n    nested\n  middle\n    keep\n  less\n\tlast')!
+	selections := [
+		editorapp.SelectionState{ anchor: document.line_end(1), cursor: 0, id: 4 },
+		editorapp.SelectionState{ anchor: document.line_start(2), cursor: document.line_start(2), id: 1 },
+		editorapp.SelectionState{ anchor: document.line_start(3), cursor: document.line_end(4), id: 2 },
+		editorapp.SelectionState{ anchor: document.len(), cursor: document.len(), id: 3 },
+	]
+	document.set_selections(&selections)
+	assert document.copy_and_trim_text() == 'first\n  nested\nmiddle\n    keep\n  less\nlast'
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (text string) bool { return text == 'first\n  nested\nmiddle\n    keep\n  less\nlast' }
+		clipboard_text: fn () ?string { return none }
+	}
+	mut editor := editorui.new_editor(document, platform.hosted(480, 359, services)!, 480, 359)!
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Copy and Trim')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.status == ''
+	assert editor.document().selections() == selections && editor.document().revision() == revision
+	send(mut editor, platform.key_end, platform.mod_control, '')
+	assert editor.document().copy_and_trim_text() == 'last'
 }
 
 fn check_keyboard_context_menu_at_wrap_boundary() ! {
