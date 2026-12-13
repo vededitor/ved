@@ -2029,23 +2029,37 @@ check_drag_source_close() {
             expected=$'é🙂界abcDEF\r\n'
             selection=''
             ;;
+        empty_file) expected='' ;;
     esac
     if [[ "$disk_change" != unchanged ]]; then printf '%s' "$expected" > "$drag_file"; fi
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
-    if [[ -z "$selection" ]]; then
-        # Copy with no selection copies a line. Extend back from EOF to
-        # verify the restored caret sits just after the line break.
-        xdotool key --clearmodifiers shift+Left ctrl+c
-        wait_for_clipboard_bytes $'\n'
+    if [[ -z "$expected" ]]; then
+        # An empty buffer has nothing to copy. Save the first edit and
+        # each history step so stale text or a stray newline is visible.
+        xdotool key --clearmodifiers x ctrl+s
+        wait_for_file_bytes "$drag_file" 'x'
+        xdotool key --clearmodifiers ctrl+z ctrl+s
+        wait_for_file_bytes "$drag_file" ''
+        xdotool key --clearmodifiers ctrl+shift+z ctrl+s
+        wait_for_file_bytes "$drag_file" 'x'
+        xdotool key --clearmodifiers ctrl+z ctrl+s
+        wait_for_file_bytes "$drag_file" ''
     else
-        xdotool key --clearmodifiers ctrl+c
-        wait_for_clipboard_bytes "$selection"
-        xdotool key --clearmodifiers shift+Right ctrl+c
-        wait_for_clipboard_bytes "$selection$next_char"
+        if [[ -z "$selection" ]]; then
+            # Copy with no selection copies a line. Extend back from EOF to
+            # verify the restored caret sits just after the line break.
+            xdotool key --clearmodifiers shift+Left ctrl+c
+            wait_for_clipboard_bytes $'\n'
+        else
+            xdotool key --clearmodifiers ctrl+c
+            wait_for_clipboard_bytes "$selection"
+            xdotool key --clearmodifiers shift+Right ctrl+c
+            wait_for_clipboard_bytes "$selection$next_char"
+        fi
+        xdotool key --clearmodifiers ctrl+a ctrl+c
+        wait_for_clipboard_bytes "${expected//$'\r\n'/$'\n'}"
     fi
-    xdotool key --clearmodifiers ctrl+a ctrl+c
-    wait_for_clipboard_bytes "${expected//$'\r\n'/$'\n'}"
     xdotool key --clearmodifiers ctrl+w
     wait_for_tab text-drag.txt
     if [[ "$expected" != "$drag_original" ]]; then printf '%s' "$drag_original" > "$drag_file"; fi
@@ -2058,6 +2072,7 @@ for drag_mode in move copy; do
     check_drag_source_close "$drag_mode" clean longer
     check_drag_source_close "$drag_mode" clean single_line
     check_drag_source_close "$drag_mode" clean empty_final_line
+    check_drag_source_close "$drag_mode" clean empty_file
 done
 printf 'X11 application: closing a drag source preserves the next tab and reopening restores selection and disk contents\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
