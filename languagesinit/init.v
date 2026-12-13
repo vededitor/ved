@@ -2,6 +2,7 @@
 module languagesinit
 
 import sync.arc
+import vlang
 
 pub struct Service {
 pub:
@@ -114,7 +115,9 @@ pub:
 	context       ?arc.Arc[Provider]
 	toolchain     ?arc.Arc[Provider]
 	manifest_name ?string
-	host          arc.Arc[Host]
+	// A native language carries its queries; otherwise the host loads them.
+	queries ?map[string]string
+	host    arc.Arc[Host]
 }
 
 fn (loader &LanguageLoader) context_copy() ?arc.Arc[Provider] {
@@ -126,7 +129,8 @@ fn (loader &LanguageLoader) toolchain_copy() ?arc.Arc[Provider] {
 }
 
 pub fn (loader &LanguageLoader) load() !LoadedLanguage {
-	return LoadedLanguage{ config: loader.config.clone(), queries: loader.host.get().queries(&loader.directory)!, context_provider: loader.context_copy(), toolchain_provider: loader.toolchain_copy(), manifest_name: loader.manifest_copy() }
+	queries := if embedded := loader.queries { embedded.clone() } else { loader.host.get().queries(&loader.directory)! }
+	return LoadedLanguage{ config: loader.config.clone(), queries: queries, context_provider: loader.context_copy(), toolchain_provider: loader.toolchain_copy(), manifest_name: loader.manifest_copy() }
 }
 
 pub struct Registration implements IClone {
@@ -251,6 +255,10 @@ pub:
 	toolchain            ?arc.Arc[Provider]
 	manifest_name        ?string
 	semantic_token_rules ?string
+	// Native languages embed their configuration and queries instead of asking
+	// an extension host for them, so they work out of the box.
+	native_config  ?LanguageConfig
+	native_queries ?map[string]string
 }
 
 pub fn load_config(host &Host, name &string, load_grammars bool) !LanguageConfig {
@@ -292,7 +300,12 @@ pub fn register_language(languages &LanguageRegistry, info LanguageInfo, host ar
 }
 
 fn register_language_inputs(languages &LanguageRegistry, info &LanguageInfo, host arc.Arc[Host], load_grammars bool, mut app App) ! {
-	config := load_config(host.get(), &info.name, load_grammars)!
+	mut config := LanguageConfig{}
+	if native := info.native_config {
+		config = native.clone()
+	} else {
+		config = load_config(host.get(), &info.name, load_grammars)!
+	}
 	if rules := info.rules_copy() { app.semantic_token_rules[config.name.clone()] = rules }
 	for adapter in info.adapters {
 		languages.register_adapter(config.name.clone(), adapter.clone())
@@ -302,7 +315,8 @@ fn register_language_inputs(languages &LanguageRegistry, info &LanguageInfo, hos
 	matcher := config.matcher.clone()
 	hidden := config.hidden
 	manifest := info.manifest_copy()
-	loader := arc.new(LanguageLoader{ config: config, directory: info.name.clone(), context: info.context_copy(), toolchain: info.toolchain_copy(), manifest_name: info.manifest_copy(), host: host })
+	queries := if embedded := info.native_queries { ?map[string]string(embedded.clone()) } else { ?map[string]string(none) }
+	loader := arc.new(LanguageLoader{ config: config, directory: info.name.clone(), context: info.context_copy(), toolchain: info.toolchain_copy(), manifest_name: info.manifest_copy(), queries: queries, host: host })
 	languages.add_registration(Registration{ name: name, grammar: grammar, matcher: matcher, hidden: hidden, manifest_name: manifest, loader: loader })
 }
 
@@ -338,11 +352,23 @@ fn optional_semantic_rules(host &Host, name &string) ?string {
 fn info_for_catalog(row &CatalogEntry, providers &map[string]arc.Arc[Provider], host &Host) !LanguageInfo {
 	mut adapters := []arc.Arc[Provider]{}
 	for name in row.adapters { adapters << lookup_provider(providers, &name)! }
+	// V is the editor's own language: its configuration and queries are
+	// embedded in the `vlang` module rather than supplied by a host.
+	mut native_config := ?LanguageConfig(none)
+	mut native_queries := ?map[string]string(none)
+	if row.name == 'v' {
+		native_config = LanguageConfig{
+			name:    vlang.language_name
+			grammar: vlang.grammar_name
+			matcher: vlang.matcher_description()
+		}
+		native_queries = vlang.queries()
+	}
 	return LanguageInfo{ name: row.name.clone(), adapters: adapters, context: optional_provider(providers, &row.context), toolchain: optional_provider(providers, &row.toolchain), manifest_name: if row.manifest == '' {
 		none
 	} else {
 		row.manifest.clone()
-	}, semantic_token_rules: optional_semantic_rules(host, &row.semantic) }
+	}, semantic_token_rules: optional_semantic_rules(host, &row.semantic), native_config: native_config, native_queries: native_queries }
 }
 
 pub fn init(languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Service], host arc.Arc[Host], load_grammars bool, mut app App) ! {
@@ -351,7 +377,7 @@ pub fn init(languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Servic
 	for kind in ['bash_task_context', 'bash', 'c', 'css', 'eslint', 'go_context', 'go', 'json_context',
 		'json', 'node_version', 'pylsp', 'ty', 'python_context', 'pyright', 'basedpyright', 'ruff',
 		'pyrefly', 'python_toolchain', 'rust_context', 'rust', 'tailwind', 'tailwindcss',
-		'typescript_context', 'typescript', 'vtsls', 'yaml'] {
+		'typescript_context', 'typescript', 'v_context', 'vls', 'vtsls', 'yaml'] {
 		providers[kind.clone()] = provider(kind.clone(), &node, &fs, &languages)
 	}
 	entries := catalog()
@@ -435,6 +461,7 @@ fn catalog() []CatalogEntry {
 		CatalogEntry{ name: 'tsx', adapters: ['typescript', 'vtsls'], context: 'typescript_context' },
 		CatalogEntry{ name: 'typescript', adapters: ['typescript', 'vtsls'], context: 'typescript_context' },
 		CatalogEntry{ name: 'javascript', adapters: ['typescript', 'vtsls'], context: 'typescript_context' },
+		CatalogEntry{ name: 'v', adapters: ['vls'], context: 'v_context' },
 		CatalogEntry{ name: 'jsdoc', adapters: ['typescript', 'vtsls'] },
 		CatalogEntry{ name: 'regex' },
 		CatalogEntry{ name: 'yaml', adapters: ['yaml'] },

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 import os
@@ -106,6 +107,7 @@ fn syntax_char(line &string, position int) u8 {
 
 const markdown_extensions = ['.md', '.markdown', '.mdx']
 const shell_extensions = ['.sh', '.bash', '.zsh']
+const v_extensions = ['.v', '.vsh', '.vh', '.vv']
 
 // runnable_row reports whether a row shows Zed's run marker. Zed also runs
 // Rust injected into Markdown code fences.
@@ -123,12 +125,42 @@ pub fn (editor &Editor) runnable_row(row int) bool {
 		}
 		return false
 	}
+	if extension in v_extensions {
+		return editor.v_runnable(row)
+	}
 	if extension in markdown_extensions {
 		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
 	} else if extension != '.rs' {
 		return false
 	}
 	return editor.rust_runnable(row)
+}
+
+fn (editor &Editor) v_runnable(row int) bool {
+	document := editor.document()
+	line := document.line(row)
+	defer { drop_owned(line) }
+	if editorapp.v_runnable_line(&line) !in [.main_function, .test_function] {
+		return false
+	}
+	// A declaration-shaped line inside a block comment or a multiline string
+	// is not code, so it gets no Run marker. Highlights are prepared for the
+	// rows that were drawn; an unprepared row keeps the old answer.
+	return editor.tabs[editor.active_tab].highlights.is_code(row, v_fn_keyword_at(&line))
+}
+
+// v_fn_keyword_at returns the byte index of the standalone `fn` keyword that
+// v_runnable_line accepted, or 0.
+fn v_fn_keyword_at(line &string) int {
+	if line.len < 2 { return 0 }
+	for at in 0 .. line.len - 1 {
+		if (*line)[at] == `f` && (*line)[at + 1] == `n`
+			&& (at == 0 || (*line)[at - 1] in [` `, `\t`])
+			&& (at + 2 >= line.len || (*line)[at + 2] in [` `, `\t`, `(`]) {
+			return at
+		}
+	}
+	return 0
 }
 
 fn (editor &Editor) rust_runnable(row int) bool {
@@ -153,7 +185,10 @@ fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatf
 	// The icon is macOS-only.
 	$if macos {
 		extension := os.file_ext(editor.document().path).to_lower()
-		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions { return }
+		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions
+			&& extension !in v_extensions {
+			return
+		}
 		left := f64(editor.editor_left())
 		for index, line in *lines {
 			if line.start > 0 || !editor.runnable_row(line.row) { continue }

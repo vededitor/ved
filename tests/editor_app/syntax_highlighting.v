@@ -902,6 +902,20 @@ fn check_indent_guides_and_runnables(root &string) ! {
 	println('editor integration: indent guides follow indentation and Rust run markers follow Zed runnables')
 }
 
+// V run markers only appear on real `fn main`/`fn test_*` lines: not inside
+// line comments, block comments or multiline strings.
+fn check_v_runnables(root &string) ! {
+	path := os.join_path(*root, 'runnables.v')
+	os.write_file(path, "fn main() {\n\tprintln('real')\n}\n\n// fn main() {\n// }\n\n/*\nfn test_commented() {\n}\n*/\n\ntext := '\nfn main() {\n}\n'\n\nfn test_real() {\n}\n")!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.frame()!
+	runnable := [0, 17]
+	for row in 0 .. editor.document().line_count() {
+		assert editor.runnable_row(row) == (row in runnable), 'row ${row}'
+	}
+	println('editor integration: V run markers skip comments and multiline strings')
+}
+
 // JSON follows Zed's captures: keys, booleans, null, punctuation and escapes.
 fn check_json_highlights(root &string) ! {
 	path := os.join_path(*root, 'highlights.json')
