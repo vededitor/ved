@@ -15,6 +15,7 @@ fn check_search_bar() ! {
 	check_search_field_multi_click()!
 	check_search_field_keys()!
 	check_search_field_column()!
+	check_search_field_boundaries()!
 	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
@@ -112,6 +113,32 @@ fn check_search_field_deletion() ! {
 	assert editor.document().text() == 'cat cat'
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'red\ndog red\ndog'
+}
+
+fn check_search_field_boundaries() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('πcat')!, platform.headless(760, 520)!, 760, 520)!
+	cmd := platform.mod_super
+	send(mut editor, `f`, cmd, '')
+	send(mut editor, 0, 0, 'πx\ntwo\nthree\nfour\nfive')
+	editor.frame()!
+	send(mut editor, platform.key_up, cmd, '')
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, platform.key_down, cmd | platform.mod_shift, '')
+	editor.frame()!
+	send(mut editor, 0, 0, 'cat')
+	assert editor.search_text() == 'πcat' && editor.search_match_count() == 1
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'one\ntwo\nπ')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_up, cmd | platform.mod_shift, '')
+	// Reverse the selection around the original anchor.
+	send(mut editor, platform.key_down, cmd | platform.mod_shift, '')
+	send(mut editor, 0, 0, 'three')
+	send(mut editor, platform.key_up, cmd, '')
+	send(mut editor, platform.key_down, cmd, '')
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_enter, cmd, '')
+	assert editor.document().text() == 'one\ntwo\nthree!'
 }
 
 fn check_search_field_column() ! {

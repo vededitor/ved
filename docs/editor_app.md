@@ -355,7 +355,8 @@ keys to extend the selection from the keyboard. Repeated **Up** or **Down**
 moves return to the original horizontal position after crossing shorter rows.
 **Option+Left/Right** moves
 by word and **Command+Left/Right** moves to the start or end of the line.
-Add **Shift** to either shortcut to select the text you move across.
+**Command+Up/Down** moves to the start or end of the entire field.
+Add **Shift** to any of these shortcuts to select the text you move across.
 With **Backspace** or **Delete**, hold **Option** to delete by word or
 **Command** to delete to the start or end of the current line. If text is
 selected, these shortcuts delete only the selection.

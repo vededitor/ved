@@ -344,8 +344,13 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.move_prompt_cursor(key, shift, false)!
 				return
 			}
-			if motion == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
+			if motion in [0, editorplatform.mod_super] && key in [editorplatform.key_up, editorplatform.key_down] {
 				up := key == editorplatform.key_up
+				if motion == editorplatform.mod_super {
+					target := if up { 0 } else { editor.prompt_text.len }
+					editor.select_prompt_range(if shift { editor.prompt_anchor() } else { target }, target)
+					return
+				}
 				query := if project_input { editor.project_search.field == 0 } else { !editor.search_in_replace }
 				if !shift && query && editor.search_history_navigates(up) {
 					if project_input { editor.step_project_search_history(up) } else { editor.step_search_history(up) }

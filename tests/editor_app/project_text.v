@@ -923,8 +923,9 @@ fn check_project_multiline_query(root &string) ! {
 		settle_project_search(mut editor)
 		trimmed, _ := editor.search_tab_query()
 		assert trimmed == 'a.b\nπ' && editor.project_match_paths().len == 2
-		// Extend across rows without navigating search history or results.
-		send(mut editor, `a`, platform.mod_super, '')
+		// Field boundaries keep focus in the query even with results available.
+		send(mut editor, platform.key_down, platform.mod_super, '')
+		send(mut editor, platform.key_up, platform.mod_super | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'a.b\nxyz')
 		send(mut editor, platform.key_up, platform.mod_shift, '')
 		editor.frame()!
