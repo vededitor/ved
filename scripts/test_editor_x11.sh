@@ -1711,6 +1711,23 @@ printf 'X11 application: read-only drag and Ctrl-drag select across lines withou
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
 xdotool key --clearmodifiers Return
+# Below the six-pixel threshold a click collapses the selection, so Copy
+# includes the line break. A drag within the source keeps the selection.
+for distance in 5 6; do
+    xdotool key --clearmodifiers ctrl+Home shift+End
+    # Move away first so X11 cannot group the presses as a double-click.
+    xdotool mousemove --window "$window_id" 500 146 mousemove --window "$window_id" 322 118
+    xdotool mousedown 1 mousemove_relative -- "$distance" 0 mouseup 1
+    xdotool key --clearmodifiers ctrl+c
+    if [[ "$distance" == 5 ]]; then
+        wait_for_clipboard_bytes $'café move\n'
+    else
+        wait_for_clipboard_bytes 'café move'
+    fi
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\n'
+done
+printf 'X11 application: five pixels collapse the selection and six start a text drag\n'
 # Start each drag over a valid destination. A canceled drop must preserve
 # the selection without its newline, even after the button is released.
 for cancel_drag in escape tab_bar source; do
