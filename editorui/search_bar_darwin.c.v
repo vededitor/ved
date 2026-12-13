@@ -366,24 +366,10 @@ fn (mut editor Editor) search_query_row_list(text &string, width f64) ![]QueryRo
 		indent := if indent_end < line.len { editor.window.caret_x(&line, search_query_size, indent_end)! } else { 0.0 }
 		// A blank line takes the guides of the lines around it later.
 		guides := if indent_end == line.len { -1 } else { query_indent_columns(&line, indent_end) / 4 }
-		mut start := 0
-		for {
-			available := if start == 0 { width } else { fmax(1, width - indent) }
-			rest := line[start..]
-			if editor.window.caret_x(&rest, search_query_size, rest.len)! <= available {
-				rows << QueryRow{ start: line_start + start, end: line_end, indent: if start == 0 { 0.0 } else { indent }, guides: guides }
-				break
-			}
-			// Break after the last whitespace that fits, or within a word
-			// longer than the row.
-			mut fit := 1
-			for fit < rest.len && editor.window.caret_x(&rest, search_query_size, fit + 1)! <= available { fit++ }
-			mut cut := fit
-			for cut > 0 && rest[cut - 1] !in [` `, `\t`] { cut-- }
-			if cut == 0 || start + cut <= indent_end { cut = fit }
-			for cut < rest.len && rest[cut] & 0xc0 == 0x80 { cut++ }
-			rows << QueryRow{ start: line_start + start, end: line_start + start + cut, indent: if start == 0 { 0.0 } else { indent }, guides: guides }
-			start += cut
+		if line.len == 0 || editor.window.caret_x(&line, search_query_size, line.len)! <= width {
+			rows << QueryRow{ start: line_start, end: line_end, guides: guides }
+		} else {
+			editor.wrap_search_line(mut rows, &line, line_start, width, indent, indent_end, guides)!
 		}
 		if line_end >= text.len { break }
 		line_start = line_end + 1
@@ -408,6 +394,33 @@ fn (mut editor Editor) search_query_row_list(text &string, width f64) ![]QueryRo
 		rows[index] = QueryRow{ ...rows[index], guides: -1 - imin(before, after) }
 	}
 	return rows
+}
+
+// Measure only native cursor stops. Even a row narrower than one
+// grapheme must consume that whole grapheme to make progress.
+fn (mut editor Editor) wrap_search_line(mut rows []QueryRow, line &string, line_start int, width f64, indent f64, indent_end int, guides int) ! {
+	stops := editor.window.grapheme_boundaries(line)!
+	defer { drop_owned(stops) }
+	last := stops.len - 1
+	mut first := 0
+	for first < last {
+		start := int(stops[first])
+		padding := if first == 0 { 0.0 } else { indent }
+		available := fmax(1, width - padding)
+		rest := (*line)[start..]
+		mut fit := first + 1
+		for fit < last && editor.window.caret_x(&rest, search_query_size, int(stops[fit + 1]) - start)! <= available {
+			fit++
+		}
+		// Prefer a break after whitespace unless it would leave only indentation.
+		mut cut := fit
+		if fit < last {
+			for cut > first && (*line)[int(stops[cut - 1])] !in [` `, `\t`] { cut-- }
+			if cut == first || int(stops[cut]) <= indent_end { cut = fit }
+		}
+		rows << QueryRow{ start: line_start + start, end: line_start + int(stops[cut]), indent: padding, guides: guides }
+		first = cut
+	}
 }
 
 // query_indent_columns counts a line's indentation, a tab as 4 columns.

@@ -610,7 +610,26 @@ fn check_multiline_search_query() ! {
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	check_search_history()!
 	check_wrapped_search_history()!
+	check_wrapped_search_graphemes()!
 	println('editor integration: the search bar query takes several lines and grows as in Zed')
+}
+
+fn check_wrapped_search_graphemes() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	send(mut editor, `f`, platform.mod_super, '')
+	for cluster in ['e\u0301', '👩‍💻'] {
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, cluster.repeat(80))
+		editor.frame()!
+		assert editor.search_query_row_count() > 1
+		// Remove the first display row and verify the next starts at a full cluster.
+		send(mut editor, platform.key_up, platform.mod_super, '')
+		send(mut editor, platform.key_down, platform.mod_shift, '')
+		send(mut editor, platform.key_delete, 0, '')
+		remaining := editor.search_text()
+		assert remaining.len > 0 && remaining.len < 80 * cluster.len
+		assert remaining == cluster.repeat(remaining.len / cluster.len)
+	}
 }
 
 fn check_wrapped_search_history() ! {
