@@ -1124,7 +1124,9 @@ appear expanded.
 
 On macOS, press **Enter** from the query to focus the results. Use **Left**
 to collapse the selected file and **Right** to expand it. **Up** and **Down**
-visit each folded file once and each visible match individually. **Command+G**
+visit each folded file once and each visible match individually. **Home** or
+**Command+Up** jumps to the first match. **End** or **Command+Down** jumps
+to the last match. These shortcuts preserve folds. **Command+G**
 still visits every match, including hidden ones. **Command+Shift+Enter**
 collapses all files, including incoming results during a scan. Press it again
 to expand all results.

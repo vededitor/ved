@@ -197,6 +197,14 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		}
 		return true
 	}
+	if editor.project_search.results_focused
+		&& ((modifiers == 0 && key in [editorplatform.key_home, editorplatform.key_end])
+		|| (modifiers == editorplatform.mod_super && key in [editorplatform.key_up, editorplatform.key_down])) {
+		last := key in [editorplatform.key_end, editorplatform.key_down]
+		target := if last { editor.project_search.matches.len - 1 } else { 0 }
+		editor.select_search_view_match(target - editor.project_search.selected)
+		return true
+	}
 	if editor.project_search.results_focused && modifiers == 0
 		&& key in [editorplatform.key_left, editorplatform.key_right] {
 		selected := editor.project_search.selected

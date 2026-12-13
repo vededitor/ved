@@ -203,6 +203,22 @@ fn check_project_search_fold_navigation(root &string) ! {
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'cat')
 		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_end, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, platform.key_home, 0, '')
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
+		send(mut editor, platform.key_left, 0, '')
+		// Jump between folded headers, then expand to check the occurrence.
+		send(mut editor, platform.key_down, platform.mod_super, '')
+		assert editor.cursor_position_label() == '1:8 (7 characters)'
+		assert editor.folded_search_files() == ['b.txt', 'a.txt']
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+		send(mut editor, platform.key_up, platform.mod_super, '')
+		assert editor.cursor_position_label() == '1:12 (11 characters)'
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
 		send(mut editor, platform.key_left, 0, '')
 		send(mut editor, platform.key_down, 0, '')
 		assert editor.cursor_position_label() == '1:4 (3 characters)'
