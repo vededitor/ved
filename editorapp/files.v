@@ -188,19 +188,29 @@ fn reloaded_offset(offset int, start int, old_end int, new_end int, text &string
 	return floor_boundary(text, imin(offset, new_end))
 }
 
-pub fn (mut d Document) save() ! {
+fn (d &Document) check_save_path() ! {
 	if d.path.len == 0 { return error('Untitled documents require Save As.') }
 	if !d.has_disk_snapshot && os.exists(d.path) {
 		return error('The file appeared on disk after this document was created; use Save As to confirm replacement.')
 	}
-	d.save_as(d.path.clone())!
 }
 
-pub fn (mut d Document) save_as(path string) ! {
-	check_path(&path)!
-	target := os.abs_path(path)
+// Check a batch member without writing it or changing the saved baseline.
+// Save repeats the checks in case the file changes while the batch runs.
+pub fn (d &Document) check_save() ! {
+	d.check_save_path()!
+	target := d.checked_save_target(&d.path)!
+	drop_owned(target)
+}
+
+fn (d &Document) checked_save_target(path &string) !string {
+	check_path(path)!
+	target := os.abs_path(*path)
 	if os.is_link(target.clone()) {
 		return error('Save As does not replace symbolic links; choose the resolved target.')
+	}
+	if metadata := os.stat(target) {
+		check_save_metadata(&metadata)!
 	}
 	if d.has_disk_snapshot && target == d.path {
 		current := os.read_file(target) or {
@@ -210,6 +220,25 @@ pub fn (mut d Document) save_as(path string) ! {
 			return error('The file changed on disk. Reload File or save to another path.')
 		}
 	}
+	return target
+}
+
+fn check_save_metadata(metadata &os.Stat) ! {
+	if metadata.get_filetype() != .regular {
+		return error('The save destination is not a regular file.')
+	}
+	if metadata.mode & 0o222 == 0 {
+		return error('The file is read-only; use Save As.')
+	}
+}
+
+pub fn (mut d Document) save() ! {
+	d.check_save_path()!
+	d.save_as(d.path.clone())!
+}
+
+pub fn (mut d Document) save_as(path string) ! {
+	target := d.checked_save_target(&path)!
 	text := d.buffer.snapshot_value.text_with_line_endings()
 	bytes := if d.has_bom { utf8_bom + text } else { text.clone() }
 	stamp := atomic_replace(&target, &bytes)!
@@ -296,12 +325,7 @@ fn atomic_replace(path &string, bytes &string) !DiskStamp {
 		mut old := os.Stat{}
 		mut existed := false
 		if metadata := os.stat(*path) {
-			if metadata.get_filetype() != .regular {
-				return error('The save destination is not a regular file.')
-			}
-			if metadata.mode & 0o222 == 0 {
-				return error('The file is read-only; use Save As.')
-			}
+			check_save_metadata(&metadata)!
 			old = metadata
 			existed = true
 		}

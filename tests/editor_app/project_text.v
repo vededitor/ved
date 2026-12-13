@@ -595,11 +595,48 @@ fn check_project_replace_disk_changes(root &string) ! {
 	}
 }
 
+// A conflict in a search-only buffer must not save the open tab first.
+fn check_project_save_conflict(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project save conflict')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'open.txt')
+		last := os.join_path(project, 'preview.txt')
+		os.write_file(first, 'cat')!
+		os.write_file(last, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(first.clone())!
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		assert editor.search_tab_unsaved()
+		os.write_file(last, 'external')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('changed on disk') && editor.search_tab_unsaved()
+		assert editor.status.contains('preview.txt')
+		assert os.read_file(first)! == 'cat'
+		assert os.read_file(last)! == 'external'
+		os.write_file(last, 'cat')!
+		os.chmod(last, 0o444)!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('read-only') && editor.search_tab_unsaved()
+		assert os.read_file(first)! == 'cat'
+		os.chmod(last, 0o644)!
+		send(mut editor, `s`, cmd, '')
+		assert !editor.search_tab_unsaved() && editor.status == 'Saved 2 files.'
+		assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'dog'
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
 	check_adjacent_project_replacements(root)!
