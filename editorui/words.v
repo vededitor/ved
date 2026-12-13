@@ -49,6 +49,35 @@ fn (mut editor Editor) word_at_offset(cursor int) !editorapp.SelectionRange {
 	return editorapp.SelectionRange{ start: start + word.start, end: start + word.end }
 }
 
+fn (mut editor Editor) select_words() ! {
+	active := editor.active_tab
+	if !editor.tabs[active].document.has_other_selections() {
+		editor.select_word_at_caret()!
+		return
+	}
+	mut words := []editorapp.SelectionState{}
+	mut found := false
+	for selection in editor.tabs[active].document.selections() {
+		word := editor.word_at_offset(selection.cursor)!
+		if word.start == word.end {
+			words << selection
+			continue
+		}
+		found = true
+		backward := selection.cursor < selection.anchor
+		words << editorapp.SelectionState{
+			anchor: if backward { word.end } else { word.start }
+			cursor: if backward { word.start } else { word.end }
+			id: selection.id
+		}
+	}
+	if found {
+		editor.tabs[active].document.set_selections(&words)
+	} else {
+		editor.report('No word at the caret.')
+	}
+}
+
 fn (mut editor Editor) select_word_at_caret() ! {
 	word := editor.word_at_caret()!
 	if word.start < word.end {

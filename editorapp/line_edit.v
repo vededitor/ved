@@ -44,11 +44,24 @@ fn (d &Document) rows_for_range(range SelectionRange) LineRows {
 }
 
 pub fn (mut d Document) select_lines() {
-	rows := d.selected_rows()
-	range := d.selection_range()
+	if d.has_other_selections() {
+		mut expanded := []SelectionState{cap: d.selection_count()}
+		for selection in d.selections() {
+			expanded << d.expand_to_lines(selection)
+		}
+		d.set_selections(&expanded)
+		return
+	}
+	line := d.expand_to_lines(SelectionState{ anchor: d.anchor, cursor: d.cursor })
+	d.select_range(line.anchor, line.cursor)
+}
+
+fn (d &Document) expand_to_lines(selection SelectionState) SelectionState {
+	range := selection.range()
+	rows := d.rows_for_range(range)
 	mut start := d.line_start(rows.first)
 	mut end := d.line_start(rows.last + 1)
-	backwards := d.cursor < d.anchor
+	backwards := selection.cursor < selection.anchor
 	if start < end && range.start == start && range.end == end {
 		if backwards {
 			start = d.line_start(rows.first - 1)
@@ -56,11 +69,8 @@ pub fn (mut d Document) select_lines() {
 			end = d.line_start(rows.last + 2)
 		}
 	}
-	if backwards {
-		d.select_range(end, start)
-	} else {
-		d.select_range(start, end)
-	}
+	if backwards { start, end = end, start }
+	return SelectionState{ anchor: start, cursor: end, id: selection.id }
 }
 
 pub fn (mut d Document) paste_above_line(text &string) ! {

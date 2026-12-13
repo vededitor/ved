@@ -233,7 +233,49 @@ fn check_transpose_characters() ! {
 	println('editor integration: transposition preserves graphemes, line boundaries, selection, and undo')
 }
 
+fn check_multi_select_word_and_line() ! {
+	text := 'café one\n\nmiddle\nlast!'
+	mut document := editorapp.new_document(text.clone())!
+	selections := [
+		editorapp.SelectionState{ anchor: 1, cursor: 1, id: 1 },
+		editorapp.SelectionState{ anchor: 3, cursor: 3, id: 2 },
+		editorapp.SelectionState{ anchor: 7, cursor: 7, id: 3 },
+		editorapp.SelectionState{ anchor: 22, cursor: 20, id: 4 },
+	]
+	document.set_selections(&selections)
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Select Word')
+	send(mut editor, platform.key_enter, 0, '')
+	words := editor.document().selections()
+	assert words.map(it.anchor) == [0, 6, 22] && words.map(it.cursor) == [5, 9, 18]
+	assert words.map(it.id) == [2, 3, 4]
+
+	send(mut editor, `i`, platform.mod_control, '')
+	lines := editor.document().selections()
+	assert lines.map(it.anchor) == [0, 23] && lines.map(it.cursor) == [10, 18]
+	assert lines.map(it.id) == [3, 4]
+	open_command_palette(mut editor, 'Select Line')
+	send(mut editor, platform.key_enter, 0, '')
+	expanded := editor.document().selections()
+	assert expanded.map(it.anchor) == [0, 23] && expanded.map(it.cursor) == [11, 11]
+	assert editor.document().selected_text() == 'middle\nlast!'
+	assert editor.document().revision() == revision && editor.document().text() == text
+
+	// A caret on a blank line survives when another caret finds a word.
+	mut mixed := editorapp.new_document(text.clone())!
+	mixed.add_selection(10, 10)
+	mut blank := editorui.new_editor(mixed, platform.headless(480, 359)!, 480, 359)!
+	open_command_palette(mut blank, 'Select Word')
+	send(mut blank, platform.key_enter, 0, '')
+	partial := blank.document().selections()
+	assert partial.map(it.anchor) == [0, 10] && partial.map(it.cursor) == [5, 10]
+	assert blank.document().cursor == 10
+	println('editor integration: Select Word and Select Line expand multiple selections and merge overlaps')
+}
+
 fn check_select_line() ! {
+	check_multi_select_word_and_line()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 319)!, 260, 319)!
 	control := platform.mod_control
 	line := 'café '.repeat(18)

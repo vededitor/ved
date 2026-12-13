@@ -781,7 +781,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.duplicate_selection { editor.tabs[active].document.duplicate_selection() or { editor.report(err.msg()) } }
 		.select_line { editor.tabs[active].document.select_lines() }
-		.select_word { editor.select_word_at_caret()! }
+		.select_word { editor.select_words()! }
 		.convert_to_upper_case { editor.convert_text_case(.uppercase)! }
 		.convert_to_lower_case { editor.convert_text_case(.lowercase)! }
 		.convert_to_title_case { editor.convert_text_case(.title)! }
