@@ -301,6 +301,9 @@ fn check_file_picker_path_prefixes(root &string) ! {
 		open_picker(mut editor, './literal\\name.txt')
 		send(mut editor, enter, 0, '')
 		assert editor.prompt == .none && editor.document().path == os.real_path(backslash)
+		// Recursive cleanup joins path components and treats the literal
+		// backslash as a separator. Remove this fixture by its exact path.
+		os.rm(backslash)!
 	}
 	last_path := editor.document().path.clone()
 	open_picker(mut editor, '../missing-prefix-file.txt')

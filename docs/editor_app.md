@@ -1419,7 +1419,9 @@ recoverable input errors, reload and undo, project navigation, fuzzy file search
 project text search, block indentation, line editing and comments, mouse
 selection, and actual raster output. The platform probe checks text geometry,
 hit testing, clipping, resize, and native-resource release.
-`build/editor-integration.png` records the rendered application.
+Each run creates a fresh directory under `build/` and leaves files from
+interrupted runs untouched. After checking its screenshot, the suite publishes
+it as `build/editor-integration.png`.
 
 The suite first verifies a positive ownership control and two strict compile-only
 rejections through the real `new_editor` constructor. Using either the document

@@ -11,13 +11,29 @@ fn send(mut editor editorui.Editor, key u64, modifiers u32, text string) {
 	editor.handle_event(&event) or { panic(err) }
 }
 
+// A crashed run can leave files behind until its PID is reused. Only clean
+// up a directory that this process created exclusively.
+fn new_integration_root() !string {
+	build := os.join_path(os.getwd(), 'build')
+	os.mkdir_all(build)!
+	base := os.join_path(build, 'editor-integration-' + os.getpid().str())
+	for attempt in 0 .. 100 {
+		path := if attempt == 0 { base.clone() } else { base + '-' + attempt.str() }
+		os.mkdir(path) or {
+			if os.exists(path) { continue }
+			return err
+		}
+		return path
+	}
+	return error('No free editor integration directory under ' + build)
+}
+
 fn main() {
 	$if !ownership ? {
 		$compile_error('Editor integration regressions require -ownership')
 	}
-	root := os.join_path(os.getwd(), 'build', 'editor-integration-' + os.getpid().str())
-	os.mkdir_all(root) or { panic(err) }
-	defer { os.rmdir_all(root) or {} }
+	root := new_integration_root() or { panic(err) }
+	defer { os.rmdir_all(root) or { panic(err) } }
 	// --macos-only runs just the checks that drive a real AppKit window.
 	$if macos {
 		if '--macos-only' in os.args {
@@ -26,7 +42,7 @@ fn main() {
 		}
 	}
 	path := os.join_path(root, 'roundtrip.txt')
-	png := os.join_path(os.getwd(), 'build', 'editor-integration.png')
+	png := os.join_path(root, 'editor-integration.png')
 	document := editorapp.new_untitled()
 	window := platform.headless(1000, 739) or { panic(err) }
 	mut editor := editorui.new_editor(document, window, 1000, 739) or { panic(err) }
@@ -159,6 +175,7 @@ fn main() {
 	assert editor.window.pixel_checksum() or { panic(err) } != 0
 	editor.window.save_png(&png) or { panic(err) }
 	assert os.file_size(png) > 1000
+	os.rename(png, os.join_path(os.getwd(), 'build', 'editor-integration.png')) or { panic(err) }
 
 	// A dirty close is cancelable, and explicitly discarding closes the app.
 	send(mut editor, 113, platform.mod_control, ''.to_owned())
