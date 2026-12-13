@@ -908,6 +908,14 @@ fn check_project_multiline_query(root &string) ! {
 		send(mut editor, 0, 0, 'π')
 		dragged, _ := editor.search_tab_query()
 		assert dragged == 'π'
+		send(mut editor, 0, 0, '\nsecond')
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: x, y: center - 5 })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 5 })!
+		send(mut editor, platform.key_delete, 0, '')
+		remaining, _ := editor.search_tab_query()
+		assert remaining == 'second'
+		send(mut editor, platform.key_end, 0, '')
 		send(mut editor, platform.key_backspace, platform.mod_super, '')
 		send(mut editor, 0, 0, 'a.b\nπ extra')
 		send(mut editor, platform.key_backspace, platform.mod_alt, '')

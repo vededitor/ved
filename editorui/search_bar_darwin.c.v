@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 
@@ -69,50 +70,74 @@ fn (editor &Editor) search_replacement_width() f64 {
 	return layout.input.width - search_query_text_left - 5
 }
 
-fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool, input editorplatform.Rect, x f64, y f64) !(int, int, f64) {
+// Resolve the hit in a displayed fragment, then expand it in the logical
+// line so a soft wrap never splits a selected word or line.
+fn (mut editor Editor) search_input_range(text &string, start int, end int, x f64, mode MouseSelectionMode) !editorapp.SelectionRange {
+	fragment := (*text)[start..end]
+	index := editor.window.hit_test(&fragment, search_query_size, x)!
+	if mode == .character {
+		return editorapp.SelectionRange{ start: start + index, end: start + index }
+	}
+	first := ((*text)[..start].last_index('\n') or { -1 }) + 1
+	last := text.index_after('\n', end) or { text.len }
+	if mode == .line {
+		return editorapp.SelectionRange{ start: first, end: imin(text.len, last + 1) }
+	}
+	glyph := editor.hit_glyph(&fragment, search_query_size, x, index)!
+	if glyph == fragment.len { return editorapp.SelectionRange{ start: end, end: end } }
+	line := (*text)[first..last]
+	word := editor.word_range(&line, start + glyph - first, false)!
+	return editorapp.SelectionRange{ start: first + word.start, end: first + word.end }
+}
+
+fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool, input editorplatform.Rect, x f64, y f64, mode MouseSelectionMode) !(editorapp.SelectionRange, int, f64) {
 	width := if replace { editor.search_replacement_width() } else { editor.search_query_width() }
 	if input.height <= 32 {
 		caret := if focused { editor.window.caret_x(text, search_query_size, editor.prompt_cursor)! } else { 0.0 }
 		scroll := if focused { prompt_input_scroll(width, caret) } else { 0.0 }
-		cursor := editor.window.hit_test(text, search_query_size, x - input.x - search_query_text_left + scroll)!
-		return cursor, 0, scroll
+		hit := editor.search_input_range(text, 0, text.len, x - input.x - search_query_text_left + scroll, mode)!
+		return hit, 0, scroll
 	}
 	rows := editor.search_query_row_list(text, width)!
 	defer { drop_owned(rows) }
 	first := if focused { imax(0, query_row_of(&rows, editor.prompt_cursor) - search_query_max_rows + 1) } else { 0 }
-	cursor := editor.search_row_hit(text, &rows, first, input, x, y)!
-	return cursor, first, 0.0
+	hit := editor.search_row_hit(text, &rows, first, input, x, y, mode)!
+	return hit, first, 0.0
 }
 
-fn (mut editor Editor) search_row_hit(text &string, rows &[]QueryRow, first int, input editorplatform.Rect, x f64, y f64) !int {
+fn (mut editor Editor) search_row_hit(text &string, rows &[]QueryRow, first int, input editorplatform.Rect, x f64, y f64, mode MouseSelectionMode) !editorapp.SelectionRange {
 	offset := imax(0, imin(search_query_max_rows - 1, int((y - input.y - 5) / search_query_row_height)))
 	row := rows[imin(rows.len - 1, first + offset)]
-	line := (*text)[row.start..row.end]
-	column := editor.window.hit_test(&line, search_query_size, x - input.x - search_query_text_left - row.indent)!
-	return row.start + column
+	return editor.search_input_range(text, row.start, row.end, x - input.x - search_query_text_left - row.indent, mode)!
 }
 
 fn (mut editor Editor) drag_search_input(drag SearchInputDrag, x f64, y f64) ! {
 	input := drag.input
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
-	cursor := if input.height <= 32 {
-		editor.window.hit_test(&text, search_query_size, x - input.x - search_query_text_left + drag.scroll)!
+	hit := if input.height <= 32 {
+		editor.search_input_range(&text, 0, text.len, x - input.x - search_query_text_left + drag.scroll, drag.mode)!
 	} else if y < input.y {
-		0
+		editorapp.SelectionRange{}
 	} else if y >= input.y + input.height {
-		text.len
+		editorapp.SelectionRange{ start: text.len, end: text.len }
 	} else {
 		width := if drag.replace { editor.search_replacement_width() } else { editor.search_query_width() }
 		rows := editor.search_query_row_list(&text, width)!
 		defer { drop_owned(rows) }
-		editor.search_row_hit(&text, &rows, drag.first, input, x, y)!
+		editor.search_row_hit(&text, &rows, drag.first, input, x, y, drag.mode)!
 	}
-	editor.select_prompt_range(drag.anchor, cursor)
+	if drag.mode == .character {
+		editor.select_prompt_range(drag.origin.start, hit.start)
+	} else if hit.start < drag.origin.start {
+		editor.select_prompt_range(drag.origin.end, hit.start)
+	} else {
+		editor.select_prompt_range(drag.origin.start, imax(drag.origin.end, hit.end))
+	}
 }
 
 // Measure the visible text before changing focus resets the caret and scroll.
-fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rect, x f64, y f64, extend bool) ! {
+fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rect, event &editorplatform.Event) ! {
 	project := editor.search_view_active()
 	field := if replace { 3 } else { 0 }
 	focused := if project {
@@ -122,20 +147,33 @@ fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rec
 		editor.search_bar_replacement()
 	} else { editor.search_bar_query() }
 	defer { drop_owned(text) }
-	cursor, first, scroll := editor.search_field_hit(&text, replace, focused, input, x, y)!
-	anchor := if focused && extend { editor.prompt_anchor() } else { cursor }
+	extend := event.modifiers & editorplatform.mod_shift != 0
+	mode := if !extend && event.click_count >= 3 { MouseSelectionMode.line }
+		else if !extend && event.click_count == 2 { MouseSelectionMode.word }
+		else { MouseSelectionMode.character }
+	hit, first, scroll := editor.search_field_hit(&text, replace, focused, input, event.x, event.y, mode)!
+	anchor := if focused && extend { editor.prompt_anchor() } else { hit.start }
 	if project {
 		editor.focus_search_view_field(field)
 	} else {
 		editor.focus_search_field(replace)
 	}
-	editor.select_prompt_range(anchor, cursor)
-	editor.search_input_drag = SearchInputDrag{ input: input, replace: replace, anchor: anchor, first: first, scroll: scroll }
+	editor.select_prompt_range(anchor, hit.end)
+	editor.search_input_drag = SearchInputDrag{
+		input: input
+		replace: replace
+		mode: mode
+		origin: editorapp.SelectionRange{ start: anchor, end: hit.end }
+		first: first
+		scroll: scroll
+	}
 }
 
 // press_search_bar handles a click on the bar: the fields take the
 // keyboard, and the buttons run their actions.
-fn (mut editor Editor) press_search_bar(x f64, y f64, extend bool) !bool {
+fn (mut editor Editor) press_search_bar(event &editorplatform.Event) !bool {
+	x := event.x
+	y := event.y
 	layout := editor.search_bar_layout()
 	top := layout.input.y
 	if y < top - 6 || y >= top + editor.search_bar_extent() - 6 { return false }
@@ -151,7 +189,7 @@ fn (mut editor Editor) press_search_bar(x f64, y f64, extend bool) !bool {
 		}
 	}
 	if contains_point(layout.input, x, y) {
-		editor.press_search_input(false, layout.input, x, y, extend)!
+		editor.press_search_input(false, layout.input, event)!
 		return true
 	}
 	if in_search_button(x, y, layout.modes_left, center) {
@@ -178,7 +216,7 @@ fn (mut editor Editor) press_search_bar(x f64, y f64, extend bool) !bool {
 		input := editor.search_replacement_input(layout.input)
 		replace_center := input.y + input.height / 2
 		if contains_point(input, x, y) {
-			editor.press_search_input(true, input, x, y, extend)!
+			editor.press_search_input(true, input, event)!
 			return true
 		}
 		for index in 0 .. 2 {

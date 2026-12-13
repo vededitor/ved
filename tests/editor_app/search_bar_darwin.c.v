@@ -12,6 +12,7 @@ fn check_search_bar() ! {
 	check_search_bar_selections()!
 	check_search_field_clicks()!
 	check_search_field_drag()!
+	check_search_field_multi_click()!
 	check_search_field_keys()!
 	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
@@ -140,6 +141,38 @@ fn check_search_field_keys() ! {
 	send(mut editor, 0, 0, 'blue')
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'blue dog blue dog'
+}
+
+fn check_search_field_multi_click() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('cat fox')!, platform.headless(760, 520)!, 760, 520)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'red café fox')
+	editor.frame()!
+	_, y := editor.search_field_center(false)
+	left := 8 + 12.75
+	// The trailing half of é is still part of the word, before the space.
+	prefix := 'red café'
+	x := left + editor.window.caret_x(&prefix, 14, prefix.len)! - 1
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: x, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+	send(mut editor, 0, 0, 'cat')
+	assert editor.search_text() == 'red cat fox'
+	// Drag backwards, keeping both endpoint words whole.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: left + 42, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 10, y: y })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: left + 10, y: y })!
+	send(mut editor, 0, 0, 'cat')
+	assert editor.search_text() == 'cat fox'
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'one\ntwo\nthree\nfour')
+	editor.frame()!
+	right, center := editor.search_field_center(true)
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: right, y: center - 9 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: center + 9 })!
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'one\nfour'
 }
 
 fn check_search_field_drag() ! {

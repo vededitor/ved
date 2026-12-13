@@ -120,15 +120,7 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode, locate_g
 	index := editor.window.hit_test(&text, editor.font_size, local_x)!
 	mut glyph := -1
 	if mode == .word || locate_glyph {
-		// A click on the trailing half of a grapheme can resolve to the next
-		// insertion point. Find the glyph hit in the displayed fragment.
-		glyph = index
-		if index > 0 {
-			previous := editor.window.cluster_boundary(&text, index, -1)!
-			left := editor.window.caret_x(&text, editor.font_size, previous)!
-			right := editor.window.caret_x(&text, editor.font_size, index)!
-			if local_x >= fmin(left, right) && local_x < fmax(left, right) { glyph = previous }
-		}
+		glyph = editor.hit_glyph(&text, editor.font_size, local_x, index)!
 		if mode == .word && glyph < text.len {
 			logical := editor.tabs[active].document.line(line.row)
 			defer { drop_owned(logical) }
@@ -150,4 +142,16 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode, locate_g
 		line: line
 		glyph: if glyph >= 0 { start + line.start + glyph } else { -1 }
 	}
+}
+
+// The trailing half of a grapheme can resolve to the next insertion point.
+// Word selection needs the glyph under the pointer instead.
+fn (mut editor Editor) hit_glyph(text &string, size f64, x f64, index int) !int {
+	if index > 0 {
+		previous := editor.window.cluster_boundary(text, index, -1)!
+		left := editor.window.caret_x(text, size, previous)!
+		right := editor.window.caret_x(text, size, index)!
+		if x >= fmin(left, right) && x < fmax(left, right) { return previous }
+	}
+	return index
 }

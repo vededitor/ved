@@ -1241,7 +1241,7 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 	editor.project.focused = false
 	if editor.prompt == .none { editor.sync_search_view_focus() }
 	if y < editor.text_view_top() {
-		editor.press_search_view_bar(x, y, event.modifiers & editorplatform.mod_shift != 0)!
+		editor.press_search_view_bar(event)!
 		return true
 	}
 	if editor.press_search_landing(x, y)! { return true }
@@ -1249,7 +1249,9 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 	return true
 }
 
-fn (mut editor Editor) press_search_view_bar(x f64, y f64, extend bool) ! {
+fn (mut editor Editor) press_search_view_bar(event &editorplatform.Event) ! {
+	x := event.x
+	y := event.y
 	layout := editor.search_view_layout()
 	center := layout.center
 	for index in 0 .. 3 {
@@ -1282,7 +1284,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64, extend bool) ! {
 		replace_center := center + editor.search_view_row_offset(1)
 		input := editor.search_view_replace_input()
 		if contains_point(input, x, y) {
-			editor.press_search_input(true, input, x, y, extend)!
+			editor.press_search_input(true, input, event)!
 			return
 		}
 		for index in 0 .. 2 {
@@ -1320,7 +1322,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64, extend bool) ! {
 		}
 	}
 	if contains_point(layout.input, x, y) {
-		editor.press_search_input(false, layout.input, x, y, extend)!
+		editor.press_search_input(false, layout.input, event)!
 	}
 }
 

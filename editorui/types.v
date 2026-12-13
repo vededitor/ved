@@ -13,7 +13,8 @@ pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 struct SearchInputDrag implements Copy {
 	input editorplatform.Rect
 	replace bool
-	anchor int
+	mode MouseSelectionMode
+	origin editorapp.SelectionRange
 	first int
 	scroll f64
 }
@@ -600,7 +601,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
 			$if macos {
 				if editor.search_bar_shown() && event.button == 1 && !secondary
-					&& editor.press_search_bar(event.x, event.y, event.modifiers & editorplatform.mod_shift != 0)! {
+					&& editor.press_search_bar(event)! {
 					return
 				}
 			}
