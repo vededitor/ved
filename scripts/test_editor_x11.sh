@@ -1730,25 +1730,32 @@ for distance in 5 6; do
     wait_for_clipboard_bytes $'café move\nsecond\n'
 done
 printf 'X11 application: five pixels collapse the selection and six start a text drag\n'
-# Start each drag over a valid destination. A canceled drop must preserve
-# the selection without its newline, even after the button is released.
-for cancel_drag in escape tab_bar source_start source source_end; do
+# Leave one edit available to Redo. Each canceled drag must preserve it
+# along with the selected text, even after the mouse button is released.
+xdotool key --clearmodifiers ctrl+End x ctrl+z
+for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source source_end; do
     xdotool key --clearmodifiers ctrl+Home shift+End
-    xdotool mousemove --window "$window_id" 322 118 mousedown 1 mousemove --window "$window_id" 300 146
+    xdotool mousemove --window "$window_id" 322 118 mousedown 1
+    if [[ "$cancel_drag" == *_copy ]]; then xdotool keydown Control_L; fi
+    xdotool mousemove --window "$window_id" 300 146
     case "$cancel_drag" in
-        escape) xdotool key Escape ;;
-        tab_bar) xdotool mousemove --window "$window_id" 300 48 ;;
+        escape|escape_copy) xdotool key Escape ;;
+        tab_bar|tab_bar_copy) xdotool mousemove --window "$window_id" 300 48 ;;
         source_start) xdotool mousemove --window "$window_id" 300 118 ;;
         source) xdotool mousemove --window "$window_id" 314 118 ;;
         source_end) xdotool mousemove --window "$window_id" 500 118 ;;
     esac
     xdotool mouseup 1
+    if [[ "$cancel_drag" == *_copy ]]; then xdotool keyup Control_L; fi
     xdotool key --clearmodifiers ctrl+c
-    wait_for_clipboard_bytes 'café move'
+    wait_for_clipboard_bytes "$drag_selection"
     xdotool key --clearmodifiers ctrl+a ctrl+c
-    wait_for_clipboard_bytes $'café move\nsecond\n'
+    wait_for_clipboard_bytes "$drag_original"
+    xdotool key --clearmodifiers ctrl+shift+z ctrl+a ctrl+c
+    wait_for_clipboard_bytes "${drag_original}x"
+    xdotool key --clearmodifiers ctrl+z
 done
-printf 'X11 application: Escape and drops over the tab bar or source preserve the selection and text\n'
+printf 'X11 application: canceled moves and copies preserve the selection, text, and pending Redo\n'
 check_drag_history() {
     local dropped_text="$1" extend="$2" extended_drop="$3" extended_source="$4" step
     wait_for_tab "${drag_file##*/} *"
