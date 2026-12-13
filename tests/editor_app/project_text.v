@@ -193,6 +193,42 @@ fn check_project_search_keeps_preview(root &string) ! {
 	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
+fn check_project_search_sticky_header(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'sticky search header')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'a.txt'), 'cat\n'.repeat(24))!
+		os.write_file(os.join_path(project, 'b.txt'), 'cat\n'.repeat(12))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		editor.frame()!
+		x, line_y := editor.search_tab_line_point(1)!
+		y := line_y - 1.5 * editor.row_height()
+		wheel := platform.Event{ kind: .scroll, x: x, y: line_y, wheel_y: 2 }
+		editor.handle_event(&wheel)!
+		editor.frame()!
+		// Collapse the pinned file, then expand it at the same point.
+		for pass in 0 .. 2 {
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+			editor.frame()!
+			if pass == 0 { assert editor.folded_search_files() == ['a.txt'] }
+		}
+		assert editor.folded_search_files().len == 0
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
+		editor.handle_event(&wheel)!
+		editor.frame()!
+		// Open File on the pinned header targets the selection, not the
+		// match scrolled underneath the button.
+		open_x := project_left(editor.window.width) - 60
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: open_x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: open_x, y: y })!
+		assert editor.prompt == .none && os.file_name(editor.document().path) == 'a.txt'
+		assert editor.document().anchor == 0 && editor.document().selected_text() == 'cat'
+	}
+}
+
 fn check_project_search_click(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search result clicks')
@@ -450,6 +486,7 @@ fn check_project_search_tab(root &string) ! {
 		check_project_search_fold_navigation(root)!
 		check_project_search_pages(root)!
 		check_project_search_click(root)!
+		check_project_search_sticky_header(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
 	}

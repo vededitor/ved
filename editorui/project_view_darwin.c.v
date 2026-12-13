@@ -822,11 +822,8 @@ fn (mut editor Editor) draw_search_view_results() ! {
 	editor.project_search.scroll = fmax(0, fmin(editor.project_search.scroll, total - editor.line_height))
 	editor.window.push_clip(body)!
 	mut y := body_top - editor.project_search.scroll
-	// The header of the file at the top sticks there, with a shadow, until
-	// the next file's header pushes it up.
-	mut sticky := -1
-	mut sticky_y := body_top
-	for index, row in rows {
+	sticky, sticky_y, _ := editor.sticky_search_header(&rows)
+	for row in rows {
 		height := editor.search_row_height(row)
 		if y + height > body_top && y < body.y + body.height {
 			match row.kind {
@@ -837,13 +834,6 @@ fn (mut editor Editor) draw_search_view_results() ! {
 				}
 				.line { editor.draw_search_view_line(row, y, gutter)! }
 			}
-		}
-		// A folded file's header doesn't stick.
-		if row.kind == .header && y <= body_top {
-			sticky = if editor.project_search.matches[row.first].path in editor.project_search.folded { -1 } else { index }
-		}
-		if row.kind == .header && sticky >= 0 && index > sticky && y < body_top + height {
-			sticky_y = fmin(body_top, y - height)
 		}
 		y += height
 	}
@@ -857,6 +847,27 @@ fn (mut editor Editor) draw_search_view_results() ! {
 	}
 	if sticky >= 0 { editor.draw_search_view_header(rows[sticky], sticky_y, true)! }
 	editor.window.pop_clip()!
+}
+
+// Drawing and hit testing share the pinned header, its visible top as the
+// next header pushes it away, and its original scroll offset.
+fn (editor &Editor) sticky_search_header(rows &[]SearchViewRow) (int, f64, f64) {
+	top := editor.text_view_top()
+	mut sticky := -1
+	mut offset := 0.0
+	mut y := 0.0
+	for index, row in rows {
+		height := editor.search_row_height(row)
+		if row.kind == .header {
+			if y > editor.project_search.scroll {
+				return sticky, top + fmin(0, y - editor.project_search.scroll - height), offset
+			}
+			sticky = if editor.project_search.matches[row.first].path in editor.project_search.folded { -1 } else { index }
+			offset = y
+		}
+		y += height
+	}
+	return sticky, top, offset
 }
 
 fn (editor &Editor) search_header_box(y f64) editorplatform.Rect {
@@ -1312,29 +1323,41 @@ fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) !bool 
 	return true
 }
 
+fn (mut editor Editor) press_search_header(row SearchViewRow, box editorplatform.Rect, x f64, y f64, offset f64) ! {
+	selected := editor.project_search.selected
+	if selected >= row.first && selected < row.end {
+		button := editor.search_open_button(box)!
+		if contains_point(button, x, y) {
+			editor.open_project_match()
+			return
+		}
+	}
+	// Once folded, the header no longer sticks. Keep it in view.
+	editor.project_search.scroll = fmin(editor.project_search.scroll, offset)
+	editor.toggle_search_file_fold(editor.project_search.matches[row.first].path.clone())
+}
+
 fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool) ! {
 	rows := editor.search_view_rows()
 	defer { drop_owned(rows) }
 	body_top := editor.text_view_top()
+	sticky, sticky_y, offset := editor.sticky_search_header(&rows)
+	if sticky >= 0 {
+		box := editor.search_header_box(sticky_y)
+		if contains_point(box, x, y) {
+			editor.press_search_header(rows[sticky], box, x, y, offset)!
+			return
+		}
+	}
 	mut top := body_top - editor.project_search.scroll
-	for row in rows {
+	for index, row in rows {
 		height := editor.search_row_height(row)
 		if y >= top && y < top + height {
 			match row.kind {
 				.header {
-					// Open File opens the selected match; elsewhere the header
-					// folds or unfolds its file, as Zed's does.
 					box := editor.search_header_box(top)
-					selected := editor.project_search.selected
-					if selected >= row.first && selected < row.end {
-						button := editor.search_open_button(box)!
-						if contains_point(button, x, y) {
-							editor.open_project_match()
-							return
-						}
-					}
-					if contains_point(box, x, y) {
-						editor.toggle_search_file_fold(editor.project_search.matches[row.first].path.clone())
+					if index != sticky && contains_point(box, x, y) {
+						editor.press_search_header(row, box, x, y, editor.project_search.scroll)!
 					}
 				}
 				.line {
