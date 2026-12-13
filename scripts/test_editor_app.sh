@@ -13,6 +13,7 @@ if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
 fi
 "$v_compiler" -version
 V_COMPILER="$v_compiler" bash scripts/test_editor_app_ownership.sh
+bash scripts/test_editor_log.sh
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editor-ui/document_tests editorapp/document_test.v
 bash scripts/run_editor_test.sh ./build/editor-ui/document_tests
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editor-ui/integration tests/editor_app

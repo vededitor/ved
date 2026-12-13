@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# V reports duplicate frees on stdout even when the process exits successfully.
+# V and recoverable sanitizer diagnostics can accompany a successful exit.
 set -euo pipefail
-if grep -nHE 'double .*free\(\) detected' "$@" >&2; then
-    printf 'V reported a duplicate free in the editor tests.\n' >&2
+if LC_ALL=C grep -anHE \
+    -e 'double .*free\(\) detected' \
+    -e '(ERROR|SUMMARY): (Address|UndefinedBehavior|Leak)Sanitizer:' \
+    -e '(Address|UndefinedBehavior)Sanitizer:DEADLYSIGNAL' \
+    -e ':[0-9]+: runtime error:' -- "$@" >&2; then
+    printf 'Duplicate free or sanitizer diagnostic in editor tests.\n' >&2
     exit 1
 else
     # Only grep's "no matches" status means the logs are clean.
