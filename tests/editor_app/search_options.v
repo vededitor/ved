@@ -21,7 +21,44 @@ fn confirm_find(mut editor editorui.Editor) {
 	send(mut editor, key, 0, ''.to_owned())
 }
 
+fn check_replace_all_selections() ! {
+	// Only the Kelvin signs need editing. Keep a reversed primary selection
+	// and a caret between the changed matches.
+	text := 'k K k K'
+	mut doc := editorapp.new_document(text.clone())!
+	before := [
+		editorapp.SelectionState{ anchor: 5, cursor: 2, id: 4 },
+		editorapp.SelectionState{ anchor: 6, cursor: 6, id: 1 },
+		editorapp.SelectionState{ anchor: 8, cursor: 11, id: 2 },
+	]
+	doc.set_selections(&before)
+	query := 'k'
+	options := editorapp.SearchOptions{ ignore_case: true }
+	assert doc.replace_all(&query, &query, options)! == 4
+	assert doc.text() == 'k k k k'
+	after := doc.selections()
+	assert after.map(it.anchor) == [3, 4, 6]
+	assert after.map(it.cursor) == [2, 4, 7]
+	assert doc.cursor == 2 && doc.anchor == 3
+	assert doc.replace_all(&query, &query, options)! == 4
+	assert doc.undo() && doc.text() == text && doc.selections() == before
+	assert doc.redo() && doc.text() == 'k k k k' && doc.selections() == after
+
+	// Deleting adjacent matches merges the resulting carets, but undo
+	// must recover both original ranges.
+	mut adjacent := editorapp.new_document('kk')!
+	adjacent.select_range(0, 1)
+	adjacent.add_selection(1, 2)
+	ranges := adjacent.selections()
+	empty := ''
+	assert adjacent.replace_all(&query, &empty)! == 2
+	assert adjacent.len() == 0 && adjacent.selection_count() == 1
+	assert adjacent.undo() && adjacent.selections() == ranges
+	assert adjacent.redo() && adjacent.len() == 0 && adjacent.selection_count() == 1
+}
+
 fn check_search_options() ! {
+	check_replace_all_selections()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := 'cat scatter cat_cat cat'
 	toggle := platform.mod_control | platform.mod_shift

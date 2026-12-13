@@ -103,6 +103,22 @@ fn check_search_bar_selections() ! {
 	send(mut editor, `d`, cmd, '')
 	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
 
+	// Whole-file replacement also edits the unselected substring in "alone".
+	before_all := editor.document().selections()
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'four')
+	send(mut editor, platform.key_enter, platform.mod_control, '')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.document().text() == 'four four alfour four'
+	after_all := editor.document().selections()
+	assert after_all.map(it.anchor) == [0, 5, 17]
+	assert after_all.map(it.cursor) == [4, 9, 21]
+	send(mut editor, `z`, cmd, '')
+	assert editor.document().selections() == before_all
+	send(mut editor, `z`, cmd | platform.mod_shift, '')
+	assert editor.document().selections() == after_all
+	send(mut editor, `z`, cmd, '')
+
 	// Restrict replacement to the three selected words.
 	send(mut editor, `f`, cmd, '')
 	send(mut editor, `l`, cmd | platform.mod_alt, '')
@@ -110,6 +126,7 @@ fn check_search_bar_selections() ! {
 	assert editor.search_match_count() == 3
 	send(mut editor, `h`, platform.mod_control, '')
 	before := editor.document().selections()
+	send(mut editor, `a`, platform.mod_control, '')
 	send(mut editor, 0, 0, 'four')
 	send(mut editor, platform.key_enter, platform.mod_control, '')
 	assert editor.document().text() == 'four four alone four'

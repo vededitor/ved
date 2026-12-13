@@ -153,8 +153,12 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
 	}
 	if edits.len == 0 { return found.len }
-	cursor := edits[0].range.start + edits[0].text.len
-	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
+	if d.has_other_selections() {
+		d.apply_replacements(edits)
+	} else {
+		cursor := edits[0].range.start + edits[0].text.len
+		d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
+	}
 	return found.len
 }
 
@@ -165,23 +169,49 @@ pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, texts &[]string
 	if d.read_only { return error('The document is read-only.') }
 	if ranges.len == 0 || texts.len != ranges.len { return }
 	mut edits := []tb.TextEdit{}
-	mut lengths := []int{}
-	defer { drop_owned(lengths) }
 	for index in 0 .. ranges.len {
 		text := texts[index].clone()
 		validate_document_text(&text)!
 		range := ranges[index]
 		d.validate_edit_range(range.start, range.end)!
 		normalized := tb.normalize_text(&text)
-		lengths << normalized.len
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
 	}
+	d.apply_replacements(edits)
+}
+
+// Selection endpoints and edits are both ordered, so walk the edits once.
+// An endpoint inside a replacement follows its end, while one at its start
+// stays before the new text.
+struct ReplacementOffsets {
+mut:
+	index int
+	shift int
+}
+
+fn (mut offsets ReplacementOffsets) map_offset(offset int, edits &[]tb.TextEdit) int {
+	for offsets.index < edits.len {
+		edit := &(*edits)[offsets.index]
+		if edit.range.start >= offset { break }
+		if edit.range.end > offset { return edit.range.start + offsets.shift + edit.text.len }
+		offsets.shift += edit.text.len - (edit.range.end - edit.range.start)
+		offsets.index++
+	}
+	return offset + offsets.shift
+}
+
+fn (mut d Document) apply_replacements(edits []tb.TextEdit) {
 	mut selections := d.selections()
+	mut offsets := ReplacementOffsets{}
 	for mut selection in selections {
+		range := selection.range()
+		start := offsets.map_offset(range.start, &edits)
+		end := offsets.map_offset(range.end, &edits)
+		backward := selection.cursor < selection.anchor
 		selection = SelectionState{
 			id: selection.id
-			cursor: shift_past_ranges(selection.cursor, ranges, &lengths)
-			anchor: shift_past_ranges(selection.anchor, ranges, &lengths)
+			cursor: if backward { start } else { end }
+			anchor: if backward { end } else { start }
 		}
 	}
 	if selections.len == 1 {
