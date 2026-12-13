@@ -1710,8 +1710,26 @@ done
 printf 'X11 application: read-only drag and Ctrl-drag select across lines without editing text\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
-xdotool key --clearmodifiers Return ctrl+Home shift+End
-xdotool mousemove --window "$window_id" 322 118 mousedown 1 sleep 0.1 mousemove --window "$window_id" 300 146 sleep 0.1 mouseup 1
+xdotool key --clearmodifiers Return
+# Start each drag over a valid destination. A canceled drop must preserve
+# the selection without its newline, even after the button is released.
+for cancel_drag in escape tab_bar source; do
+    xdotool key --clearmodifiers ctrl+Home shift+End
+    xdotool mousemove --window "$window_id" 322 118 mousedown 1 mousemove --window "$window_id" 300 146
+    case "$cancel_drag" in
+        escape) xdotool key Escape ;;
+        tab_bar) xdotool mousemove --window "$window_id" 300 48 ;;
+        source) xdotool mousemove --window "$window_id" 340 118 ;;
+    esac
+    xdotool mouseup 1
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_bytes 'café move'
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\n'
+done
+printf 'X11 application: Escape and drops over the tab bar or source preserve the selection and text\n'
+xdotool key --clearmodifiers ctrl+Home shift+End
+xdotool mousemove --window "$window_id" 322 118 mousedown 1 mousemove --window "$window_id" 300 146 mouseup 1
 wait_for_tab 'text-drag.txt *'
 xdotool key --clearmodifiers ctrl+c ctrl+s
 wait_for_clipboard 'café move'
