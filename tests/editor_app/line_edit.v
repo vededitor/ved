@@ -301,6 +301,52 @@ fn check_copy_preserves_viewport() ! {
 	println('editor integration: copying preserves manual scrolling and selections while cutting reveals the edit')
 }
 
+fn check_multi_special_paste() ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (_ string) bool { return true }
+		clipboard_text: fn () ?string { return '  α\r\n    β' }
+	}
+	text := '  one!\n    two'
+	for command in ['Paste Above Line', 'Paste with Matching Indentation', 'shortcut'] {
+		mut document := editorapp.new_document(text.clone())!
+		mut selections := [editorapp.SelectionState{ anchor: 5, cursor: 2, id: 1 },
+			editorapp.SelectionState{ anchor: 11, cursor: 14, id: 2 }]
+		indent := command == 'Paste with Matching Indentation'
+		// The shortcut case selects the newline up to the next insertion.
+		newline := command == 'shortcut'
+		if !indent {
+			selections.insert(1, editorapp.SelectionState{ anchor: 6, cursor: if newline { 7 } else { 6 }, id: 3 })
+		}
+		document.set_selections(&selections)
+		mut editor := editorui.new_editor(document, platform.hosted(640, 359, services)!, 640, 359)!
+		if command == 'shortcut' {
+			send(mut editor, `v`, shortcut | platform.mod_alt, '')
+		} else {
+			open_command_palette(mut editor, command.clone())
+			send(mut editor, platform.key_enter, 0, '')
+		}
+		assert editor.document().selections() == selections
+		editor.run_step()!
+		expected := if indent { '  α\n    β!\n    α\n      β' } else { '  α\n    β\n  one!\n  α\n    β\n    two' }
+		assert editor.document().text() == expected
+		after := editor.document().selections()
+		assert after.len == selections.len
+		if indent {
+			assert after[0].cursor == '  α\n    β'.len && after[1].cursor == expected.len
+		} else {
+			assert after[0].cursor < after[0].anchor && editor.document().anchor == '  α\n    β\n  one!'.len
+			assert editor.document().selected_text() == if newline { '\n' } else { '' }
+		}
+		send(mut editor, `z`, shortcut, '')
+		assert editor.document().text() == text && editor.document().selections() == selections
+		send(mut editor, `z`, shortcut | platform.mod_shift, '')
+		assert editor.document().text() == expected && editor.document().selections() == after
+	}
+	println('editor integration: special paste commands handle multiple selections in one undo step')
+}
+
 fn check_multi_cursor_paste() ! {
 	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
 	services := platform.HostServices{

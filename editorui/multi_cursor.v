@@ -110,6 +110,9 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		}
 		else {}
 	}
+	// Paste Above Line must keep the selections until the clipboard reply.
+	if key == `v` && !shift && modifiers & (cmd | editorplatform.mod_control) != 0
+		&& modifiers & editorplatform.mod_alt != 0 { return false }
 	// Undo and redo restore every selection; copying, cutting and pasting
 	// use them all.
 	if modifiers & cmd != 0 && modifiers & (editorplatform.mod_alt | editorplatform.mod_control) == 0

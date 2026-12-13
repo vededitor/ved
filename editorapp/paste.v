@@ -17,6 +17,23 @@ pub fn (mut d Document) paste_with_matching_indentation(text &string) ! {
 	d.validate_edit_range(range.start, range.end)!
 
 	mut normalized := tb.normalize_text(text)
+	if d.has_other_selections() {
+		defer { drop_owned(normalized) }
+		ranges := d.selections().map(it.range())
+		d.break_undo_group()
+		if normalized.contains('\n') {
+			mut texts := []string{cap: ranges.len}
+			defer { drop_owned(texts) }
+			for target in ranges {
+				texts << d.reindent_clipboard(&normalized, target.start)
+			}
+			d.replace_selections_each(&ranges, &texts)!
+		} else {
+			d.replace_selections(&ranges, normalized.clone())!
+		}
+		d.break_undo_group()
+		return
+	}
 	if normalized.contains('\n') {
 		normalized = d.reindent_clipboard(&normalized, range.start)
 	}

@@ -71,12 +71,48 @@ pub fn (mut d Document) paste_above_line(text &string) ! {
 	if !lines.ends_with('\n') {
 		lines += '\n'
 	}
+	if d.has_other_selections() {
+		defer { drop_owned(lines) }
+		d.paste_above_selections(&lines)
+		return
+	}
 	row := d.position(d.selection_range().start).row
 	start := d.line_start(row)
 	d.apply_edits_preserving_selection([tb.TextEdit{
 		range: tb.Range[int]{ start: start, end: start }
 		text: lines
 	}])
+}
+
+fn (mut d Document) paste_above_selections(lines &string) {
+	all := d.selections()
+	mut edits := []tb.TextEdit{}
+	for selection in all {
+		start := d.line_start(d.position(selection.range().start).row)
+		if edits.len > 0 && edits.last().range.start == start { continue }
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: start }, text: lines.clone() }
+	}
+
+	// Selections and insertions are in document order. An insertion exactly
+	// at the far end of a nonempty selection belongs to the following line.
+	mut shifted := []SelectionState{cap: all.len}
+	mut index := 0
+	for selection in all {
+		range := selection.range()
+		for index < edits.len && edits[index].range.start <= range.start { index++ }
+		start := range.start + index * lines.len
+		for index < edits.len && edits[index].range.start < range.end { index++ }
+		end := range.end + index * lines.len
+		backward := selection.cursor < selection.anchor
+		shifted << SelectionState{
+			anchor: if backward { end } else { start }
+			cursor: if backward { start } else { end }
+			id: selection.id
+		}
+	}
+	d.break_undo_group()
+	d.apply_multi_edits(edits, &shifted, true)
+	d.break_undo_group()
 }
 
 pub fn (mut d Document) delete_lines() ! {
