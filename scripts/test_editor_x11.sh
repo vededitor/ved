@@ -1872,6 +1872,20 @@ for drag_mode in move copy; do
     check_drag_history "$dropped_bytes" shift+Left $'\necond' 'cond'
 done
 printf 'X11 application: drops on the empty final line restore the trailing CRLF on Undo\n'
+# Select back from EOF through the last two letters and drop after the
+# "s" in "second". Only a move should remove the final line break.
+drag_selection=$'st\n'
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+End shift+Left shift+Left shift+Left
+    drag_selected_text "$drag_mode" 332 170 314 146
+    if [[ "$drag_mode" == copy ]]; then
+        dropped_bytes=$'a\r\nsst\r\necond\r\nlast\r\n'
+    else
+        dropped_bytes=$'a\r\nsst\r\necond\r\nla'
+    fi
+    check_drag_history "$dropped_bytes" shift+Left $'sst\n' $'t\n'
+done
+printf 'X11 application: moving or copying the final line break preserves selection history and CRLF encoding\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
 drag_scroll_file="$test_directory/drag-scroll.txt"
