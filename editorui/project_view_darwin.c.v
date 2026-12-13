@@ -166,6 +166,12 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		editor.needs_redraw = true
 		return true
 	}
+	// Handle Save All here because the prompt does not forward Option shortcuts.
+	if key == `s` && modifiers in [editorplatform.mod_super | editorplatform.mod_alt,
+		editorplatform.mod_control | editorplatform.mod_alt] {
+		editor.start_save_all()
+		return true
+	}
 	// In the replacement, Enter replaces the selected match and Cmd+Enter
 	// every match.
 	if key == editorplatform.key_enter && editor.project_search.field == 3 && !editor.project_search.results_focused

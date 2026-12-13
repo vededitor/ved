@@ -21,8 +21,21 @@ fn (mut editor Editor) start_save_all() {
 }
 
 fn (mut editor Editor) advance_save_all() {
+	search_tab := $if macos { editor.search_view_tab() or { -1 } } $else { -1 }
 	for index in editor.save_all.next_tab .. editor.tabs.len {
 		if !editor.tab_dirty(index) { continue }
+		// Save the group at its first dirty member. Later members will
+		// already be clean when the loop reaches them.
+		if search_tab >= 0 && (index == search_tab || editor.search_shows_tab(index)) {
+			saved := editor.save_search_buffers() or {
+				editor.pending = .none
+				editor.activate_tab(search_tab)
+				editor.report('${editor.save_all.summary()} ${err.msg()}')
+				return
+			}
+			editor.save_all.saved += saved
+			continue
+		}
 		if editor.tabs[index].document.path.len == 0 && !editor.tabs[index].project_search {
 			editor.save_all.next_tab = index + 1
 			editor.activate_tab(index)

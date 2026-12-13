@@ -631,11 +631,52 @@ fn check_project_save_conflict(root &string) ! {
 	}
 }
 
+// Save All reaches the open file before the search tab. Check the entire
+// replacement batch before writing that file and count each file once.
+fn check_project_save_all(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project save all')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'open.txt')
+		last := os.join_path(project, 'preview.txt')
+		extra := os.join_path(project, 'extra.txt')
+		os.write_file(first, 'cat')!
+		os.write_file(last, 'cat')!
+		os.write_file(extra, 'cat')!
+		mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 3
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		send(mut editor, `1`, cmd, '')
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		os.write_file(last, 'external')!
+		shortcut := cmd | platform.mod_alt
+		send(mut editor, `s`, shortcut, '')
+		assert editor.status.contains('changed on disk'), editor.status
+		assert os.read_file(first)! == 'cat'
+		assert os.read_file(extra)! == 'cat' && os.read_file(last)! == 'external'
+		assert editor.search_tab_unsaved() && editor.status.contains('Saved 0 files.')
+		assert editor.prompt == .project_search && editor.status.contains('preview.txt')
+		os.write_file(last, 'cat')!
+		send(mut editor, `s`, shortcut, '')
+		assert editor.status == 'Saved 3 files.', editor.status
+		assert !editor.search_tab_unsaved() && editor.prompt == .project_search
+		send(mut editor, `1`, cmd, '')
+		assert !editor.document().is_dirty()
+		assert os.read_file(first)! == 'dog' && os.read_file(extra)! == 'dog' && os.read_file(last)! == 'dog'
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_save_all(root)!
 	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
