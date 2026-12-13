@@ -193,6 +193,44 @@ fn check_project_search_keeps_preview(root &string) ! {
 	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
+fn check_project_search_fold_navigation(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'fold navigation')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'a.txt'), 'cat cat cat')!
+		os.write_file(os.join_path(project, 'b.txt'), 'cat cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, platform.key_down, 0, '')
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
+		send(mut editor, platform.key_down, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+		// Move back to the folded header and wrap past its hidden matches.
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		assert editor.cursor_position_label() == '1:12 (11 characters)'
+		send(mut editor, platform.key_up, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+		assert editor.folded_search_files() == ['a.txt']
+		open_project_match(mut editor)
+		assert os.file_name(editor.document().path) == 'b.txt' && editor.document().anchor == 4
+		// A lone folded header stays put, but Cmd+G can still step inside it.
+		os.rm(os.join_path(project, 'a.txt'))!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, platform.key_down, 0, '')
+		send(mut editor, `g`, platform.mod_super, '')
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+	}
+}
+
 fn check_project_search_pending_folds(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'collapse pending search')
@@ -315,6 +353,7 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.prompt == .none
 		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
 		check_project_search_pending_folds(root)!
+		check_project_search_fold_navigation(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
 	}

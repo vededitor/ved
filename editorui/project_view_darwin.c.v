@@ -213,9 +213,10 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == 0 {
 		up := key == editorplatform.key_up
 		// In the query and the filters, Up and Down recall their history; in
-		// the results they move between matches.
+		// the results each folded file is a single stop.
 		if editor.project_search.results_focused {
-			editor.select_search_view_match(if up { -1 } else { 1 })
+			step := editor.project_search.visible_match_step(if up { -1 } else { 1 })
+			if step != 0 { editor.select_search_view_match(step) }
 		} else {
 			editor.step_project_search_history(up)
 		}
@@ -267,6 +268,21 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		return true
 	}
 	return false
+}
+
+// Arrow keys leave a folded header in one step. Match commands still
+// visit each occurrence, including those inside folded files.
+fn (search &ProjectTextSearch) visible_match_step(direction int) int {
+	count := search.matches.len
+	if count == 0 { return 0 }
+	path := &search.matches[search.selected].path
+	if *path !in search.folded { return direction }
+	for distance in 1 .. count {
+		step := distance * direction
+		next := (search.selected + step + count) % count
+		if search.matches[next].path != *path { return step }
+	}
+	return 0
 }
 
 // select_search_view_match moves to the next or previous match, wrapping

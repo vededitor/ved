@@ -1123,7 +1123,9 @@ replacement text, and folds for files that still match. Newly matching files
 appear expanded.
 
 On macOS, press **Enter** from the query to focus the results. Use **Left**
-to collapse the selected file and **Right** to expand it. **Command+Shift+Enter**
+to collapse the selected file and **Right** to expand it. **Up** and **Down**
+visit each folded file once and each visible match individually. **Command+G**
+still visits every match, including hidden ones. **Command+Shift+Enter**
 collapses all files, including incoming results during a scan. Press it again
 to expand all results.
 
