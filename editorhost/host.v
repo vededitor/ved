@@ -297,8 +297,7 @@ fn window_event(event &gg.Event) bool {
 		.mouse_leave { host.queue(editorplatform.Event{ kind: .mouse_leave }) }
 		.mouse_scroll { host.scroll(x, y, f64(event.scroll_x), f64(event.scroll_y)) }
 		.focused, .unfocused {
-			host.buttons = 0
-			host.ticks.dragging.store(false)
+			host.reset_input()
 			host.queue(editorplatform.Event{ kind: .focus, focused: event.typ == .focused })
 			consumed = false
 		}
@@ -313,6 +312,14 @@ fn window_event(event &gg.Event) bool {
 	}
 	pump()
 	return consumed
+}
+
+fn (mut host Host) reset_input() {
+	host.buttons = 0
+	host.ticks.dragging.store(false)
+	host.clicks = ClickCounter{}
+	host.wheel = WheelAccumulator{}
+	host.text = TextInput{}
 }
 
 fn (mut host Host) queue(event editorplatform.Event) {

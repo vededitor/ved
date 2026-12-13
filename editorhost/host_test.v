@@ -68,6 +68,30 @@ fn test_text_codes_exclude_controls_and_surrogates() {
 	assert editor_button(0) == 1 && editor_button(1) == 3 && editor_button(2) == 2 && editor_button(256) == 0
 }
 
+fn test_focus_change_breaks_pointer_and_text_sequences() {
+	mut host := Host{}
+	host.buttons = 2
+	host.ticks.dragging.store(true)
+	assert host.clicks.press(1, 10, 10, 1000) == 1
+	assert host.wheel.rows(-8, true) == 0
+	assert host.text.key_down(32, 1) == none
+	assert host.text.character(0xd83d) == none
+
+	host.reset_input()
+	assert host.buttons == 0 && !host.ticks.dragging.load()
+	assert host.clicks.press(1, 10, 10, 1100) == 1
+	assert host.wheel.rows(-8, true) == 0
+	assert host.text.character(0xde00) == none
+	space := host.text.character(u32(` `)) or { panic('missing committed space') }
+	assert !space.direct_text && space.modifiers == 0
+
+	// A shortcut in the old window must not suppress committed text.
+	assert host.text.key_down(80, 8) != none
+	host.reset_input()
+	committed := host.text.character(0xe9) or { panic('missing composed text') }
+	assert committed.text == 'é'
+}
+
 fn test_trackpad_movement_accumulates_whole_rows() {
 	mut wheel := WheelAccumulator{}
 	// 32 points of precise movement is one wheel step of three rows.
