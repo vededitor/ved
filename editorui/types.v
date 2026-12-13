@@ -422,13 +422,14 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			return
 		}
 	}
-	if event.kind in [.key_down, .mouse_down, .scroll, .close] || (event.kind == .focus && !event.focused) {
+	lost_focus := event.kind == .focus && !event.focused
+	if event.kind in [.key_down, .mouse_down, .scroll, .close] || lost_focus {
 		editor.follow_project_duplicate = none
 	}
 	if event.kind in [.close, .resize, .focus, .key_down, .mouse_down, .scroll, .mouse_leave] {
 		editor.clear_project_hover()
 	}
-	if event.kind in [.close, .resize, .mouse_leave] { editor.project.pointer = none }
+	if event.kind in [.close, .resize, .mouse_leave] || lost_focus { editor.project.pointer = none }
 	$if macos {
 		// Zed hides a tooltip when a button is pressed or a key typed.
 		if event.kind in [.mouse_down, .key_down, .scroll] { editor.hide_button_tooltip() }
@@ -437,13 +438,13 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			&& (event.y < tab_bar_height || editor.tab_drag.source >= 0)) {
 			editor.measure_tabs()
 		}
-		if event.kind == .mouse_move {
+		if event.kind == .mouse_move && editor.focused {
 			editor.track_tab_hover(event.x, event.y)
 			editor.track_pointer(event.x, event.y)
 			$if macos {
 				if editor.is_context_menu() && editor.zed_menu_styled() { editor.hover_zed_context_menu() }
 			}
-		} else if event.kind == .mouse_leave {
+		} else if event.kind == .mouse_leave || lost_focus {
 			if editor.hovered_tab >= 0 || editor.gutter_hovered { editor.needs_redraw = true }
 			editor.hovered_tab = -1
 			editor.gutter_hovered = false
@@ -725,7 +726,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
 				editor.schedule_document_drag_scroll(event.x, event.y, event.modifiers)
 				editor.update_mouse_selection(event.x, event.y)!
-			} else {
+			} else if editor.focused {
 				previous_row := editor.project_pointer_row()
 				editor.project.pointer = if editor.project_contains(event.x, event.y) {
 					ProjectPointer{ x: event.x, y: event.y }

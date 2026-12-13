@@ -1529,6 +1529,14 @@ fn check_tab_bar_buttons(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == idle
 
+	// A window can lose focus without receiving a pointer-leave event.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.tab_x(0, 0.5), y: y })!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.tab_x(0, 0.5), y: y })!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == idle
+
 	// Zoom hides the project panel until it is toggled again.
 	click_tab(mut editor, zoom_x)
 	editor.frame()!
@@ -1548,6 +1556,19 @@ fn check_tab_bar_buttons(root &string) ! {
 	assert editor.button_tooltip_text() == 'New…'
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	assert editor.button_tooltip_text() == ''
+
+	// Focus loss dismisses an open tooltip. Background motion cannot rearm it.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	time.sleep(550 * time.millisecond)
+	editor.run_step()!
+	assert editor.button_tooltip_text() == 'New…'
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	assert editor.button_tooltip_text() == ''
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+	time.sleep(550 * time.millisecond)
+	editor.run_step()!
 	assert editor.button_tooltip_text() == ''
 
 	click_tab(mut editor, split_x)

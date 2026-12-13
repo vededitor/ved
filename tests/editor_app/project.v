@@ -948,6 +948,14 @@ fn check_project_path_tooltip(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == idle
 
+	// Refocusing must not restore the old row or one crossed in the background.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79 })!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == idle
+
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
 	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 103, wheel_x: 100 })!
 	editor.frame()!
