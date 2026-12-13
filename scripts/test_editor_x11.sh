@@ -1981,10 +1981,24 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
 # Both selections span bytes 2..8. Closing the drag source must cancel
 # the drop even when the newly active tab has the same selection range.
-for drag_mode in move copy; do
+check_drag_source_close() {
+    local drag_mode="$1" choice="$2" expected="$drag_original"
     xdotool key --clearmodifiers ctrl+Home Right Right shift+End shift+Left shift+Left ctrl+shift+t
     wait_for_tab drag-break.txt
+    if [[ "$choice" != clean ]]; then
+        xdotool key --clearmodifiers ctrl+End x
+        wait_for_tab 'drag-break.txt *'
+    fi
     request_close_during_drag "$drag_mode"
+    # Resolve the prompt while the mouse is still down. Only the edit
+    # made before the drag should reach disk when saving.
+    case "$choice" in
+        save)
+            xdotool key --clearmodifiers s
+            expected+=x
+            ;;
+        discard) xdotool key --clearmodifiers d ;;
+    esac
     wait_for_tab text-drag.txt
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
@@ -1992,8 +2006,16 @@ for drag_mode in move copy; do
     wait_for_clipboard_bytes 'fé mo'
     xdotool key --clearmodifiers ctrl+a ctrl+c
     wait_for_clipboard_bytes $'café move\nsecond\n'
+    wait_for_file_bytes "$drag_file" "$expected"
+    # Reopen the same original bytes for the next case.
+    if [[ "$choice" == save ]]; then printf '%s' "$drag_original" > "$drag_file"; fi
+}
+for drag_mode in move copy; do
+    check_drag_source_close "$drag_mode" clean
+    check_drag_source_close "$drag_mode" discard
+    check_drag_source_close "$drag_mode" save
 done
-printf 'X11 application: closing a drag source preserves the next tab even with matching selection offsets\n'
+printf 'X11 application: closing a drag source respects Save and Discard and preserves the next tab\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
