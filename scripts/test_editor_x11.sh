@@ -42,6 +42,7 @@ assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
 # Bind the non-ASCII characters this test types before the editor reads the keymap.
 cc -o "$test_directory/bind-keysyms" scripts/x11_bind_keysyms.c -lX11
+cc -o "$test_directory/wait-resize" scripts/x11_wait_resize.c -lX11
 cc -o "$test_directory/wait-tab-scroll" scripts/x11_wait_tab_scroll.c -lX11
 mapfile -t code_points < <(python3 -c 'import sys
 text = open(sys.argv[1], encoding="utf-8").read()
@@ -168,17 +169,8 @@ wait_for_file_bytes() {
     return 1
 }
 resize_window() {
-    local width="$1" height="$2" geometry attempt
-    xdotool windowsize "$window_id" "$width" "$height"
-    for attempt in $(seq 1 100); do
-        geometry="$(xdotool getwindowgeometry --shell "$window_id")"
-        if grep -qx "WIDTH=$width" <<< "$geometry" && grep -qx "HEIGHT=$height" <<< "$geometry"; then
-            return
-        fi
-        sleep 0.05
-    done
-    printf 'Expected window size %sx%s, got %s\n' "$width" "$height" "$geometry" >&2
-    return 1
+    xdotool windowsize "$window_id" "$1" "$2"
+    "$test_directory/wait-resize" "$window_id" "$1" "$2"
 }
 xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
@@ -1756,9 +1748,6 @@ for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source s
         resize) resize_window 800 520 ;;
         resize_copy) resize_window 760 500 ;;
     esac
-    # Sokol samples X11 geometry at frame start. Keep the button down
-    # until the editor has had time to process the new size.
-    if [[ "$cancel_drag" == resize* ]]; then sleep 0.15; fi
     xdotool mouseup 1
     if [[ "$cancel_drag" == *_copy ]]; then xdotool keyup Control_L; fi
     xdotool key --clearmodifiers ctrl+c
