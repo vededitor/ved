@@ -219,7 +219,47 @@ fn check_select_line() ! {
 	println('editor integration: Select Line expands across wrapped and blank lines in both directions and preserves undo')
 }
 
+fn check_cut_at_carets() ! {
+	check_caret_cut([0, 0, 9, 9], 'two')!
+	check_caret_cut([3, 1, 9, 9], 'o\ntwo')!
+	check_caret_cut([0, 0, 2, 2], 'two\nthree')!
+	check_caret_cut([5, 5, 9, 9], 'one')!
+	check_caret_cut([0, 0, 1, 3], 'two\nthree')!
+	check_caret_cut([0, 2, 3, 3], 'two\nthree')!
+	// The clipboard below rejects this pair of lines.
+	check_caret_cut([0, 0, 5, 5], 'one\ntwo\nthree')!
+}
+
+fn check_caret_cut(offsets []int, expected string) ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (text string) bool {
+			return text in ['one\nthree', 'ne\nthree', 'one\none', 'two\nthree', 'one\nne', 'on\none']
+		}
+		clipboard_text: fn () ?string { return none }
+	}
+	text := 'one\ntwo\nthree'
+	mut document := editorapp.new_document(text.clone())!
+	selections := [editorapp.SelectionState{ anchor: offsets[0], cursor: offsets[1], id: 1 },
+		editorapp.SelectionState{ anchor: offsets[2], cursor: offsets[3], id: 2 }]
+	document.set_selections(&selections)
+	mut editor := editorui.new_editor(document, platform.hosted(480, 359, services)!, 480, 359)!
+	send(mut editor, `x`, shortcut, '')
+	assert editor.document().text() == expected
+	if expected == text {
+		assert editor.status.len > 0 && editor.document().selections() == selections
+		return
+	}
+	assert editor.status == ''
+	send(mut editor, `z`, shortcut, '')
+	assert editor.document().text() == text && editor.document().selections() == selections
+	send(mut editor, `z`, shortcut | platform.mod_shift, '')
+	assert editor.document().text() == expected
+}
+
 fn check_copy_preserves_viewport() ! {
+	check_cut_at_carets()!
 	width := 480
 	height := 359
 	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }

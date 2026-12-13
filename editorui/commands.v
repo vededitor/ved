@@ -862,7 +862,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 			// Copy clears the status but leaves the viewport and caret geometry alone.
 			if command == .copy { editor.needs_redraw = true }
-			// Several selections copy one per line and cut their text.
+			// Empty selections copy and cut their entire lines.
 			if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
 				text := editor.copy_selections()
 				defer { drop_owned(text) }
@@ -871,8 +871,13 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 					return
 				}
 				if command == .cut {
-					ranges := editor.selection_ranges()
-					editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
+					ranges := editor.cut_selection_ranges()
+					editor.tabs[active].document.break_undo_group()
+					editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or {
+						editor.report(err.msg())
+						return
+					}
+					editor.tabs[active].document.break_undo_group()
 					editor.changed()
 				}
 				return

@@ -194,11 +194,7 @@ fn (mut editor Editor) delete_movement_at_each_selection(key u64, modifiers u32)
 			ranges << if range.start == range.end { extended[index].range() } else { range }
 		}
 	}
-	for index in 1 .. ranges.len {
-		if ranges[index].start < ranges[index - 1].end {
-			ranges[index] = editorapp.SelectionRange{ start: ranges[index - 1].end, end: imax(ranges[index - 1].end, ranges[index].end) }
-		}
-	}
+	trim_overlapping_deletions(mut ranges)
 	editor.tabs[active].document.set_selections(&all)
 	editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
 	editor.tabs[active].preferred_x = -1
@@ -474,6 +470,38 @@ fn (mut editor Editor) add_selection_vertically(below bool) ! {
 		}
 		row += if below { 1 } else { -1 }
 	}
+}
+
+// Keep one range per original selection for replace_selections. Carets
+// that land together after deletion merge in the document.
+fn trim_overlapping_deletions(mut ranges []editorapp.SelectionRange) {
+	for index in 1 .. ranges.len {
+		if ranges[index].start < ranges[index - 1].end {
+			ranges[index] = editorapp.SelectionRange{ start: ranges[index - 1].end, end: imax(ranges[index - 1].end, ranges[index].end) }
+		}
+	}
+}
+
+// Cut copies the whole line at each empty selection. A contiguous block
+// through EOF takes the preceding newline, as Delete Line does.
+fn (editor &Editor) cut_selection_ranges() []editorapp.SelectionRange {
+	document := &editor.tabs[editor.active_tab].document
+	mut ranges := editor.selection_ranges()
+	mut trailing := document.line_count()
+	for i := ranges.len - 1; i >= 0; i-- {
+		if ranges[i].start != ranges[i].end { continue }
+		row := document.position(ranges[i].start).row
+		if row >= trailing - 1 {
+			trailing = row
+			ranges[i] = editorapp.SelectionRange{ start: imax(0, document.line_start(row) - 1), end: document.line_end(row) }
+		} else {
+			ranges[i] = editorapp.SelectionRange{ start: document.line_start(row), end: document.line_start(row + 1) }
+		}
+	}
+	// Expanding a caret can move its start before another selection.
+	ranges.sort(a.start < b.start)
+	trim_overlapping_deletions(mut ranges)
+	return ranges
 }
 
 // copy_selections is the text Copy puts on the clipboard with several
