@@ -77,6 +77,18 @@ wait_for_clipboard() {
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
     return 1
 }
+# Compare the stream directly so command substitution cannot strip line breaks.
+wait_for_clipboard_bytes() {
+    local attempt
+    for attempt in $(seq 1 25); do
+        if timeout 1s xclip -selection clipboard -out 2>/dev/null | cmp -s - <(printf '%s' "$1"); then
+            return
+        fi
+        sleep 0.05
+    done
+    printf 'Expected exact clipboard bytes %q (line %s)\n' "$1" "${BASH_LINENO[0]}" >&2
+    return 1
+}
 # Copy is asynchronous. Capture the first matching value for later comparison
 # with wheel scrolling, skipping stale clipboard contents and failed reads.
 wait_for_clipboard_match() {
@@ -451,12 +463,7 @@ wait_for_clipboard 'nested'
 sleep 0.45
 xdotool click --repeat 3 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
-for attempt in $(seq 1 25); do
-    clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf '.' || true)"
-    if [[ "$clipboard" == $'nested file\n.' ]]; then break; fi
-    sleep 0.05
-done
-[[ "$clipboard" == $'nested file\n.' ]]
+wait_for_clipboard_bytes $'nested file\n'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'local change'
 wait_for_tab 'nested.txt *'
@@ -738,16 +745,15 @@ wait_for_clipboard 'alpha beta'
 xdotool key --clearmodifiers ctrl+i ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+Home ctrl+c
-wait_for_clipboard 'alpha beta'
-timeout 1s xclip -selection clipboard -out | cmp - <(printf 'alpha beta\n')
+wait_for_clipboard_bytes $'alpha beta\n'
 xdotool key --clearmodifiers ctrl+x ctrl+a ctrl+c
 wait_for_clipboard second
+# The next cut must publish its own copy of the same text.
+printf 'last line cut sentinel' | xclip -selection clipboard -in
 xdotool key --clearmodifiers ctrl+z ctrl+End ctrl+x
-wait_for_clipboard second
-timeout 1s xclip -selection clipboard -out | cmp - <(printf '%s' 'second')
+wait_for_clipboard_bytes second
 xdotool key --clearmodifiers ctrl+a ctrl+c
-wait_for_clipboard 'alpha beta'
-timeout 1s xclip -selection clipboard -out | cmp - <(printf '%s' 'alpha beta')
+wait_for_clipboard_bytes 'alpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+End ctrl+c
@@ -829,13 +835,7 @@ wait_for_clipboard 'l'
 xdotool key --clearmodifiers ctrl+Home End ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Cut to End of Line'
 xdotool key --clearmodifiers Return
-for attempt in $(seq 1 25); do
-    # The sentinel keeps command substitution from stripping the line break.
-    cut_break="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf . || true)"
-    if [[ "$cut_break" == $'\n.' ]]; then break; fi
-    sleep 0.05
-done
-if [[ "$cut_break" != $'\n.' ]]; then printf 'Expected a single line break in the clipboard.\n' >&2; exit 1; fi
+wait_for_clipboard_bytes $'\n'
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'zulu    above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
@@ -1222,12 +1222,7 @@ xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'row 30'
 xdotool mousemove --window "$window_id" 272 119 click 1
 xdotool key --clearmodifiers ctrl+c
-for attempt in $(seq 1 25); do
-    viewport_clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf '.' || true)"
-    if [[ "$viewport_clipboard" == $'row 30\n.' ]]; then break; fi
-    sleep 0.05
-done
-[[ "$viewport_clipboard" == $'row 30\n.' ]]
+wait_for_clipboard_bytes $'row 30\n'
 gutter_file="$test_directory/gutter.txt"
 printf 'abc\ndef\n' > "$gutter_file"
 xdotool key --clearmodifiers ctrl+o
