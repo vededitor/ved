@@ -1732,13 +1732,15 @@ done
 printf 'X11 application: five pixels collapse the selection and six start a text drag\n'
 # Start each drag over a valid destination. A canceled drop must preserve
 # the selection without its newline, even after the button is released.
-for cancel_drag in escape tab_bar source; do
+for cancel_drag in escape tab_bar source_start source source_end; do
     xdotool key --clearmodifiers ctrl+Home shift+End
     xdotool mousemove --window "$window_id" 322 118 mousedown 1 mousemove --window "$window_id" 300 146
     case "$cancel_drag" in
         escape) xdotool key Escape ;;
         tab_bar) xdotool mousemove --window "$window_id" 300 48 ;;
-        source) xdotool mousemove --window "$window_id" 340 118 ;;
+        source_start) xdotool mousemove --window "$window_id" 300 118 ;;
+        source) xdotool mousemove --window "$window_id" 314 118 ;;
+        source_end) xdotool mousemove --window "$window_id" 500 118 ;;
     esac
     xdotool mouseup 1
     xdotool key --clearmodifiers ctrl+c
@@ -1775,6 +1777,19 @@ xdotool mousemove --window "$window_id" 322 118 mousedown 1 keydown Control_L
 xdotool mousemove --window "$window_id" 300 146 mouseup 1 keyup Control_L
 check_drag_history $'café move\ncafé movesecond\n' shift+Left $'\ncafé move' 'afé move'
 printf 'X11 application: Undo and Redo restore the position and direction of moved and copied selections\n'
+# Ctrl permits the same three drops that are ignored for moves. At the
+# edges only the extended selection distinguishes the two copies.
+for target_x in 300 314 500; do
+    xdotool key --clearmodifiers ctrl+Home shift+End
+    xdotool mousemove --window "$window_id" 340 118 mousedown 1 keydown Control_L
+    xdotool mousemove --window "$window_id" "$target_x" 118 mouseup 1 keyup Control_L
+    case "$target_x" in
+        300) check_drag_history $'café movecafé move\nsecond\n' shift+Right 'café movec' $'café move\n' ;;
+        314) check_drag_history $'ccafé moveafé move\nsecond\n' shift+Right 'café movea' $'café move\n' ;;
+        500) check_drag_history $'café movecafé move\nsecond\n' shift+Right $'café move\n' $'café move\n' ;;
+    esac
+done
+printf 'X11 application: Ctrl-drag copies inside the selection and at both edges\n'
 # Drop before the source and change Ctrl after the last mouse motion.
 # The button release must decide whether to move or copy the selection.
 drag_selection='second'
