@@ -114,14 +114,15 @@ wait_for_clipboard_bytes() {
     printf 'Expected exact clipboard bytes %q (line %s)\n' "$1" "${BASH_LINENO[0]}" >&2
     return 1
 }
-paste_file_marks() {
+paste_clipboard() {
     # A copy shortcut cancels a pending paste. Wait for xclip to serve both
     # the readiness check and the editor before sending another shortcut.
     local owner
     printf '%s' "$1" | timeout 5s xclip -selection clipboard -in -quiet -loops 2 &
     owner=$!
     wait_for_clipboard_bytes "$1"
-    xdotool key --clearmodifiers ctrl+shift+v
+    shift
+    xdotool key --clearmodifiers "$@"
     wait "$owner"
 }
 # Capture the first successful read that matches the expected pattern.
@@ -152,13 +153,7 @@ wait_for_drag_selection() {
     return 1
 }
 check_line_paste() {
-    printf '%s' "$1" | xclip -selection clipboard -in
-    xdotool key --clearmodifiers ctrl+l ctrl+v
-    sleep 0.2
-    # An unchanged reference must still be copied back by the editor.
-    if [[ "$1" == "$2" ]]; then
-        printf 'line paste sentinel' | xclip -selection clipboard -in
-    fi
+    paste_clipboard "$1" ctrl+l ctrl+v
     xdotool key --clearmodifiers ctrl+a ctrl+c Escape
     wait_for_clipboard "$2"
 }
@@ -408,9 +403,7 @@ xdotool key --clearmodifiers Return
 wait_for_tab zz-created.txt
 [[ -f "$project_directory/src/zz-created.txt" && ! -s "$project_directory/src/zz-created.txt" ]]
 xdotool key --clearmodifiers ctrl+shift+e F2
-printf 'zz-renamed.txt' | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+v
-sleep 0.15
+paste_clipboard 'zz-renamed.txt' ctrl+v
 xdotool key --clearmodifiers Return
 wait_for_tab zz-renamed.txt
 [[ -f "$project_directory/src/zz-renamed.txt" && ! -e "$project_directory/src/zz-created.txt" ]]
@@ -432,12 +425,12 @@ printf 'skipped marked file\n' > "$batch_skipped"
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/'
 xdotool key --clearmodifiers Return
-paste_file_marks $'zz-batch-skip.txt:1:4\r\n\r\n./zz-batch-a.txt:1-2\r\n./zz-batch-skip.txt:1:2'
+paste_clipboard $'zz-batch-skip.txt:1:4\r\n\r\n./zz-batch-a.txt:1-2\r\n./zz-batch-skip.txt:1:2' ctrl+shift+v
 xdotool key --clearmodifiers ctrl+shift+r
 wait_for_clipboard_bytes $'zz-batch-skip.txt\nzz-batch-a.txt'
 # A bad second line must neither append the valid first file nor move selection.
 xdotool key --clearmodifiers End
-paste_file_marks $'./nested.txt:1:3\n./missing.txt'
+paste_clipboard $'./nested.txt:1:3\n./missing.txt' ctrl+shift+v
 xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard_bytes 'zz-batch-a.txt'
 xdotool key --clearmodifiers ctrl+shift+l
@@ -460,7 +453,7 @@ xdotool type --clearmodifiers --delay 15 'src/'
 xdotool key --clearmodifiers Return ctrl+shift+v ctrl+shift+l
 wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2'
 printf 'X11 application: Find File round-trips marked locations through file links in a typed folder\n'
-paste_file_marks '../moved.txt:1:1'
+paste_clipboard '../moved.txt:1:1' ctrl+shift+v
 xdotool key --clearmodifiers ctrl+shift+l
 wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2\n'"$project_directory/moved.txt:1:1"
 # Relative copy must fail for the entire list. Paste into a new picker to
@@ -552,7 +545,7 @@ printf 'X11 application: Shift+Enter opens the saved mark and refreshes a retarg
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 '"./batch link.txt":1-2'
 xdotool key --clearmodifiers Tab
-paste_file_marks './src/zz-batch-skip.txt'
+paste_clipboard './src/zz-batch-skip.txt' ctrl+shift+v
 xdotool key --clearmodifiers ctrl+shift+c
 wait_for_clipboard_bytes "$direct_notes"$'\n'"$batch_skipped"
 ln -sfn -- "$batch_first" "$batch_alias"
@@ -663,16 +656,12 @@ xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers --delay 15 '1:4'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
 wait_for_clipboard 'g'
-printf '\r\n  1:5\t\r\n' | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+l ctrl+v
-sleep 0.2
+paste_clipboard $'\r\n  1:5\t\r\n' ctrl+l ctrl+v
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard '1:5'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
 wait_for_clipboard 'i'
-printf '%s:1:6' "$test_file" | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+l ctrl+v
-sleep 0.2
+paste_clipboard "$test_file:1:6" ctrl+l ctrl+v
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard '1:6'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
@@ -727,11 +716,9 @@ xdotool key --clearmodifiers ctrl+alt+z
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return
-printf 'Привет 👩‍💻' | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+v
-sleep 0.15
+paste_clipboard 'Привет 👩‍💻' ctrl+v
+xdotool key --clearmodifiers ctrl+s
 for attempt in $(seq 1 100); do
-    xdotool key --clearmodifiers ctrl+s
     if python3 - "$test_file" <<'PY'
 import pathlib, sys
 sys.exit(0 if pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻' else 1)
@@ -1441,9 +1428,7 @@ wait_for_clipboard 'violet'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Edit Bookmark Label'
 xdotool key --clearmodifiers Return
-printf 'release-checkpoint' | xclip -selection clipboard
-xdotool key --clearmodifiers ctrl+v
-sleep 0.1
+paste_clipboard 'release-checkpoint' ctrl+v
 xdotool key --clearmodifiers Return ctrl+Tab ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'View Bookmarks'
 xdotool key --clearmodifiers Return
