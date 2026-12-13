@@ -435,8 +435,30 @@ xdotool key --clearmodifiers Return ctrl+shift+v Escape alt+Home shift+Tab ctrl+
 wait_for_clipboard_bytes $'src/zz-batch-skip.txt:1:4\nsrc/zz-batch-a.txt:1-2\nmoved.txt:1:1'
 xdotool key --clearmodifiers ctrl+shift+r
 wait_for_clipboard_bytes $'src/zz-batch-skip.txt\nsrc/zz-batch-a.txt\nmoved.txt'
-xdotool key --clearmodifiers Escape Escape
 printf 'X11 application: Find File preserves the clipboard on out-of-folder relative copy and retries at the project root\n'
+# The first two marks become unavailable after review. The third still opens.
+rm -- "$batch_skipped" "$batch_first"
+ln -s -- "$direct_notes" "$batch_first"
+xdotool key --clearmodifiers Return
+wait_for_tab moved.txt
+xdotool key --clearmodifiers ctrl+shift+l
+wait_for_clipboard_bytes $'src/zz-batch-skip.txt:1:4\nsrc/zz-batch-a.txt:1-2'
+rm -- "$batch_first"
+printf 'abc restored column\n' > "$batch_skipped"
+printf 'restored first\nrestored second\nunselected\n' > "$batch_first"
+xdotool key --clearmodifiers Return
+wait_for_tab zz-batch-a.txt
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard_bytes $'restored first\nrestored second\n'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab zz-batch-skip.txt
+xdotool key --clearmodifiers shift+End ctrl+c
+wait_for_clipboard_bytes ' restored column'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab moved.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
+printf 'X11 application: Find File retries missing and redirected marks at their saved locations\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'zz-batch-a'
 xdotool key --clearmodifiers Tab ctrl+a
