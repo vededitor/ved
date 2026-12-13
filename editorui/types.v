@@ -360,8 +360,12 @@ fn (mut editor Editor) changed() {
 	if editor.tabs[editor.active_tab].preview && editor.document().is_dirty() {
 		editor.tabs[editor.active_tab].preview = false
 	}
-	editor.needs_redraw = true
 	editor.follow_cursor = true
+	editor.redraw_with_caret()
+}
+
+fn (mut editor Editor) redraw_with_caret() {
+	editor.needs_redraw = true
 	editor.caret_visible = true
 	editor.last_blink = time.sys_mono_now() / 1_000_000
 }
@@ -496,7 +500,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 					if editor.prompt == .tab_switcher { editor.dismiss_tab_switcher() }
 				}
 			}
-			editor.changed()
+			// Keep manual scrolling and any pending caret reveal intact.
+			editor.redraw_with_caret()
 		}
 		.key_down { editor.key_down(event)! }
 		.key_up {

@@ -1667,6 +1667,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
+	check_focus_preserves_viewport()!
 	check_navigation_restores_viewport()!
 	check_navigation_records_view_only_jumps()!
 	check_navigation_viewport_follows_edits()!
@@ -1727,6 +1728,38 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_focus_preserves_viewport() ! {
+	width := 480
+	height := 359
+	for scroll in [
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 8 },
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 },
+	] {
+		mut editor := navigation_view_editor(width, height)!
+		origin := navigation_view_checksum(mut editor, width, height)!
+		editor.handle_event(&scroll)!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		assert scrolled != origin
+		editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		assert editor.document().cursor == 0
+		$if macos {
+			send(mut editor, platform.key_tab, platform.mod_control, '')
+			assert editor.prompt == .tab_switcher
+			editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+			editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+			assert editor.prompt == .none
+			assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		}
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.document().cursor == 1
+		assert navigation_view_checksum(mut editor, width, height)! != scrolled
+	}
+	println('editor integration: focus changes preserve manual scrolling until the caret moves')
 }
 
 fn check_navigation_restores_viewport() ! {

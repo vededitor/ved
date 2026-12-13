@@ -59,7 +59,7 @@ fn (mut editor Editor) cancel_prompt() {
 	}
 	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [
 		.go_to_line, .project_search, .bookmark_picker, .bookmark_label, .file_symbol_picker, .confirm_reload, .confirm_clear_navigation_history,
-		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
+		.line_ending, .command_palette, .tab_switcher, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
