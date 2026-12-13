@@ -1697,6 +1697,18 @@ fn check_reopened_project_replacements(root &string) ! {
 					assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'cat'
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && !history.document().is_dirty()
+
+					// Both paths change after the partial save. Only the pending
+					// file should block retry, and the clean tab must not overwrite disk.
+					os.write_file(alias, 'external tab')!
+					os.write_file(path, 'external search')!
+					send(mut history, `s`, cmd | platform.mod_alt, '')
+					assert history.status.contains('Saved 0 files.'), history.status
+					assert history.status.contains('a.txt') && history.status.contains('changed on disk'), history.status
+					assert history.prompt == .project_search && history.search_tab_unsaved()
+					assert os.read_file(alias)! == 'external tab' && os.read_file(path)! == 'external search'
+					os.write_file(path, 'cat')!
+					history.open_path(alias.clone())!
 				} else if action == 'permissions' {
 					// Permissions are shared. Changing a.txt also blocks saving b.txt.
 					os.chmod(path, 0o444)!
@@ -1730,7 +1742,8 @@ fn check_reopened_project_replacements(root &string) ! {
 				assert history.status == expected, history.status
 				assert history.document().path == os.real_path(alias)
 				assert !history.document().is_dirty() && !history.search_tab_unsaved()
-				assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'fox'
+				expected_alias := if action == 'partial' { 'external tab' } else { 'owl' }
+				assert os.read_file(alias)! == expected_alias && os.read_file(path)! == 'fox'
 				send(mut history, `t`, cmd | platform.mod_shift, '')
 				assert history.document().path == os.real_path(path)
 				assert history.document().text() == 'fox' && !history.document().is_dirty()
