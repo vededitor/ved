@@ -371,7 +371,46 @@ fn check_open_project_match_disk_changes(root &string) ! {
 	assert editor.document().is_dirty() && editor.document().disk_status() == .changed
 }
 
+fn check_project_refresh_selection(root &string) ! {
+	project := os.join_path(*root, 'refresh selected match')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'notes.txt')
+	os.write_file(path, 'needle then needle')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+	editor.open_path(project.clone())!
+	find_project_text(mut editor, 'needle')
+	$if macos {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	send(mut editor, platform.key_down, 0, '')
+	// A new file sorts ahead of both matches. Neither the old list index
+	// nor the file alone identifies the second occurrence.
+	os.write_file(os.join_path(project, 'added.txt'), 'needle')!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().path == os.real_path(path)
+	assert editor.document().anchor == 'needle then '.len && editor.document().selected_text() == 'needle'
+	// A choice made while scanning wins. Open tabs are searched before
+	// the disk candidates, which span more than one batch here.
+	os.rm(os.join_path(project, 'added.txt'))!
+	for i in 0 .. 40 {
+		os.write_file(os.join_path(project, 'empty${i}.txt'), '')!
+	}
+	find_project_text(mut editor, 'needle')
+	send(mut editor, platform.key_f5, 0, '')
+	editor.handle_event(&platform.Event{ kind: .none })!
+	$if macos {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	send(mut editor, platform.key_down, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.prompt == .none && editor.document().anchor == 'needle then '.len
+}
+
 fn check_project_text_search(root &string) ! {
+	check_project_refresh_selection(root)!
 	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!

@@ -26,6 +26,9 @@ mut:
 	pending_paths []string
 	next_file    int
 	selected     int
+	// F5 can change the order of files and the number of matches.
+	refresh_path string
+	refresh_start int
 	// macOS's search tab: its scroll offset in points, whether the results
 	// have the keyboard, and the files it shows that no tab has open.
 	scroll          f64
@@ -150,6 +153,14 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 			editor.check_tab_disk(index)
 		}
 		editor.needs_redraw = true
+	}
+	selected := editor.project_search.selected
+	if !refresh_files {
+		editor.project_search.refresh_path = ''
+	} else if selected >= 0 && selected < editor.project_search.matches.len
+		&& (editor.project_search.refresh_path.len == 0 || editor.project_search.chosen) {
+		editor.project_search.refresh_path = editor.project_search.matches[selected].path.clone()
+		editor.project_search.refresh_start = editor.project_search.matches[selected].range.start
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false
@@ -394,6 +405,22 @@ fn (mut editor Editor) advance_project_search() {
 	$if macos {
 		if editor.project_search.matches.len != before { editor.sort_project_matches() }
 	}
+	if editor.project_search.refresh_path.len > 0 && !editor.project_search_pending() {
+		editor.restore_project_match()
+	}
+}
+
+fn (mut editor Editor) restore_project_match() {
+	defer { editor.project_search.refresh_path = '' }
+	// Navigation during the scan takes precedence over the old selection.
+	if editor.project_search.chosen { return }
+	for index, result in editor.project_search.matches {
+		if result.path != editor.project_search.refresh_path
+			|| result.range.start != editor.project_search.refresh_start { continue }
+		editor.project_search.selected = index
+		$if macos { editor.reveal_search_view_match() }
+		return
+	}
 }
 
 fn project_hard_link_key(path &string) ?string {
@@ -490,6 +517,7 @@ fn (editor &Editor) project_search_relative(path &string) ?string {
 
 fn (mut editor Editor) move_project_match(rows int) {
 	if editor.project_search.matches.len == 0 { return }
+	editor.project_search.chosen = true
 	editor.project_search.selected = imax(0, imin(editor.project_search.matches.len - 1,
 		editor.project_search.selected + rows))
 	editor.needs_redraw = true
@@ -500,6 +528,7 @@ fn (mut editor Editor) click_project_match(x f64, y f64) {
 	index := layout.row_at(x, y) or { return }
 	if index < editor.project_search.matches.len {
 		editor.project_search.selected = index
+		editor.project_search.chosen = true
 		editor.open_project_match()
 	}
 }

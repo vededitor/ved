@@ -1110,7 +1110,9 @@ Disk search reads regular UTF-8 files up to 4 MiB and stays within the root
 when following file links.
 
 Press **F5** in Find in Project or Find in Folder to rescan the current folder
-and rerun the query. This picks up new, moved, and deleted files. F5 also
+and rerun the query. This picks up new, moved, and deleted files. Refresh
+keeps the selected match if it still starts at the same position in the same
+file. Selecting another match during the scan overrides that choice. F5 also
 checks open tabs in that folder for disk changes, preserving unsaved edits
 and flagging conflicts. On macOS, the search tab keeps its filters and
 replacement text.
