@@ -1658,10 +1658,11 @@ fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict',
-			'partial'] {
-			if action == 'partial' && os.getuid() == 0 { continue }
+			'partial external', 'partial edit'] {
+			partial := action in ['partial external', 'partial edit']
+			if partial && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'reopened replacements ' + action)
-			folder := if action == 'partial' { os.join_path(project, 'pending') } else { project.clone() }
+			folder := if partial { os.join_path(project, 'pending') } else { project.clone() }
 			os.mkdir_all(folder.clone())!
 			path := os.join_path(folder, 'a.txt')
 			alias := os.join_path(project, 'b.txt')
@@ -1685,7 +1686,7 @@ fn check_reopened_project_replacements(root &string) ! {
 				// Distinguish the live tab's edit from the pending search edit.
 				send(mut history, `a`, cmd, '')
 				send(mut history, 0, 0, 'owl')
-				if action == 'partial' {
+				if partial {
 					// Both files pass the initial checks. Only the pending file's
 					// directory blocks creation of the temporary save file.
 					os.chmod(folder.clone(), 0o555)!
@@ -1697,7 +1698,13 @@ fn check_reopened_project_replacements(root &string) ! {
 					assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'cat'
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && !history.document().is_dirty()
-
+				}
+				if action == 'partial edit' {
+					// A new edit makes the previously saved tab part of the retry.
+					send(mut history, `a`, cmd, '')
+					send(mut history, 0, 0, 'hare')
+					assert history.document().is_dirty() && os.read_file(alias)! == 'owl'
+				} else if action == 'partial external' {
 					// Both paths change after the partial save. Only the pending
 					// file should block retry, and the clean tab must not overwrite disk.
 					os.write_file(alias, 'external tab')!
@@ -1738,12 +1745,22 @@ fn check_reopened_project_replacements(root &string) ! {
 					os.link(other, changed)!
 				}
 				send(mut history, `s`, cmd | platform.mod_alt, '')
-				expected := if action == 'partial' { 'Saved 1 file.' } else { 'Saved 2 files.' }
+				expected := if action == 'partial external' { 'Saved 1 file.' } else { 'Saved 2 files.' }
 				assert history.status == expected, history.status
 				assert history.document().path == os.real_path(alias)
 				assert !history.document().is_dirty() && !history.search_tab_unsaved()
-				expected_alias := if action == 'partial' { 'external tab' } else { 'owl' }
+				expected_alias := match action {
+					'partial external' { 'external tab' }
+					'partial edit' { 'hare' }
+					else { 'owl' }
+				}
 				assert os.read_file(alias)! == expected_alias && os.read_file(path)! == 'fox'
+				if action == 'partial edit' {
+					send(mut history, `z`, cmd, '')
+					assert history.document().text() == 'owl' && history.document().is_dirty()
+					send(mut history, `z`, cmd | platform.mod_shift, '')
+					assert history.document().text() == 'hare' && !history.document().is_dirty()
+				}
 				send(mut history, `t`, cmd | platform.mod_shift, '')
 				assert history.document().path == os.real_path(path)
 				assert history.document().text() == 'fox' && !history.document().is_dirty()
