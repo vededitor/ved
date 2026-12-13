@@ -2165,6 +2165,35 @@ for drag_mode in move copy; do
     check_drag_reopen_history "$drag_mode" "$test_directory/embedded-nul"
 done
 printf 'X11 application: reopening replaced drag sources preserves the selection and previous closed tab\n'
+# Matching disk bytes alone must not cause the editor to reuse a dirty tab.
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab drag-break.txt
+    request_close_during_drag "$drag_mode"
+    wait_for_tab text-drag.txt
+    xdotool mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    cp "$test_directory/text-drag.txt" "$drag_file"
+    xdotool key --clearmodifiers ctrl+End x ctrl+Home shift+End
+    wait_for_tab 'text-drag.txt *'
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab drag-break.txt
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_bytes 'second'
+    xdotool key --clearmodifiers y ctrl+s
+    wait_for_file_bytes "$drag_file" $'café move\ny\n'
+    wait_for_file_bytes "$test_directory/text-drag.txt" $'café move\nsecond\n'
+    xdotool key --clearmodifiers ctrl+w
+    wait_for_tab 'text-drag.txt *'
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_bytes 'café move'
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\nx'
+    xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\n'
+    printf '%s' "$drag_original" > "$drag_file"
+done
+printf 'X11 application: reopening a drag source with identical disk contents keeps edits and saves independent\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
