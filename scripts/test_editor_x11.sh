@@ -1309,6 +1309,20 @@ for blocked_key in ctrl+v a Delete BackSpace ctrl+z ctrl+shift+z; do
     xdotool key --clearmodifiers ctrl+a ctrl+c
     wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
 done
+# In read-only mode Copy is the first enabled row. Clicking disabled Cut
+# must keep the menu open and preserve the selection under the pointer.
+xdotool key --clearmodifiers ctrl+Home shift+End
+xdotool mousemove --window "$window_id" 300 118 click 3
+xdotool mousemove --window "$window_id" 312 136 click 1
+xdotool key --clearmodifiers Return
+wait_for_clipboard_bytes 'first'
+# Clicking disabled Paste must also leave Copy active. Down skips Paste
+# and reaches Select All, so the next copy includes the unsaved edit.
+xdotool mousemove --window "$window_id" 300 118 click 3
+xdotool mousemove --window "$window_id" 312 192 click 1
+xdotool key --clearmodifiers Down Return ctrl+c
+wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
+printf 'X11 application: the read-only context menu skips Cut and Paste and keeps Copy and Select All available\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
 xdotool key --clearmodifiers Return ctrl+shift+z ctrl+a ctrl+c
