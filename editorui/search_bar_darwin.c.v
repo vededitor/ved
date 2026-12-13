@@ -154,7 +154,7 @@ fn (mut editor Editor) draw_search_bar() ! {
 	mut x := layout.modes_left
 	modes := [editorplatform.UiIcon.replace, .quote, .select_all]
 	for mode in modes {
-		within := mode == .quote && editor.tabs[editor.active_tab].search_within_on
+		within := mode == .quote && editor.tabs[editor.active_tab].search_highlights.selection_scope_on()
 		if within {
 			// Zed fills Toggle Search Selection's button while it is on.
 			starts := [x]

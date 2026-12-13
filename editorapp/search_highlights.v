@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import textbuffer as tb
+
 // The tab owns its search results. Cursor movement and redraws reuse them.
 pub struct SearchHighlights {
 mut:
@@ -10,33 +12,51 @@ mut:
 	ranges   []SelectionRange
 	// Zed's search within ranges keeps the matches inside them.
 	within   []SelectionRange
+	scope    []tb.Range[tb.Anchor]
+	scoped   bool
 	stale    bool
 }
 
-// set_within limits the matches to the ranges, or lifts the limit.
-pub fn (mut highlights SearchHighlights) set_within(ranges []SelectionRange) {
-	highlights.within = ranges
+// Capture the text on either side of each selection so replacements at
+// both edges stay in scope. A later search with only carets reuses it.
+pub fn (mut highlights SearchHighlights) search_selection(document &Document) {
+	mut scope := []tb.Range[tb.Anchor]{}
+	for selection in document.selections() {
+		range := selection.range()
+		if range.start == range.end { continue }
+		scope << document.buffer.snapshot_value.anchor_range_outside(tb.Range[int]{ start: range.start, end: range.end })
+	}
+	if scope.len > 0 { highlights.scope = scope }
+	highlights.scoped = true
 	highlights.stale = true
+}
+
+pub fn (mut highlights SearchHighlights) clear_selection_scope() {
+	highlights.scoped = false
+	highlights.within.clear()
+	highlights.stale = true
+}
+
+pub fn (highlights &SearchHighlights) selection_scope_on() bool { return highlights.scoped }
+
+pub fn (highlights &SearchHighlights) has_scope() bool {
+	return highlights.scoped && highlights.scope.len > 0
 }
 
 pub fn (highlights &SearchHighlights) within() []SelectionRange { return highlights.within.clone() }
 
-// shift_within moves the ranges over edits that replaced `replaced` with
-// texts of the given lengths, sorted and apart.
-pub fn (mut highlights SearchHighlights) shift_within(replaced &[]SelectionRange, lengths &[]int) {
-	for index in 0 .. highlights.within.len {
-		range := highlights.within[index]
-		highlights.within[index] = SelectionRange{
-			start: shift_past_ranges(range.start, replaced, lengths)
-			end: shift_past_ranges(range.end, replaced, lengths)
-		}
-	}
-	highlights.stale = true
-}
-
 pub fn (mut highlights SearchHighlights) prepare(document &Document, query &string, options SearchOptions) {
 	revision := document.buffer.lamport_clock.value
 	if !highlights.stale && highlights.revision == revision && highlights.query == *query && highlights.options == options { return }
+	if highlights.has_scope() && (highlights.stale || highlights.revision != revision) {
+		highlights.within.clear()
+		for range in highlights.scope {
+			highlights.within << SelectionRange{
+				start: document.offset_for_anchor(&range.start)
+				end: document.offset_for_anchor(&range.end)
+			}
+		}
+	}
 	highlights.stale = false
 	highlights.ranges = document.matches(query, options)
 	if highlights.within.len > 0 {

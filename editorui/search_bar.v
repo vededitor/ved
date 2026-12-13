@@ -231,7 +231,7 @@ fn (mut editor Editor) replace_search_match(all bool) {
 			mut editor.tabs[active].search_highlights) or { editor.report(err.msg()) }
 		editor.tabs[active].preferred_x = -1
 		editor.tabs[active].caret_at_wrap_end = false
-	} else if editor.tabs[active].search_within_on && editor.tabs[active].search_highlights.within().len > 0 {
+	} else if editor.tabs[active].search_highlights.has_scope() {
 		editor.replace_search_matches_within(&query, &replacement)
 	} else {
 		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
@@ -247,21 +247,15 @@ fn (mut editor Editor) replace_search_matches_within(query &string, replacement 
 	defer { drop_owned(ranges) }
 	options := editor.tabs[active].search_options
 	mut texts := []string{}
-	mut lengths := []int{}
-	defer {
-		drop_owned(texts)
-		drop_owned(lengths)
-	}
+	defer { drop_owned(texts) }
 	for range in ranges {
 		text := editor.tabs[active].document.replacement_for(range, query, replacement, options)
-		lengths << text.len
 		texts << text
 	}
 	editor.tabs[active].document.replace_ranges(&ranges, &texts) or {
 		editor.report(err.msg())
 		return
 	}
-	editor.tabs[active].search_highlights.shift_within(&ranges, &lengths)
 }
 
 // prepare_search_bar_matches finds the matches of the bar's query.
@@ -310,29 +304,19 @@ fn (mut editor Editor) select_search_match(index int) {
 // selections then, or the ranges it searched last without one.
 fn (mut editor Editor) toggle_search_selection() {
 	active := editor.active_tab
-	if editor.tabs[active].search_within_on {
+	if editor.tabs[active].search_highlights.selection_scope_on() {
 		editor.clear_search_selection()
 	} else {
-		mut ranges := []editorapp.SelectionRange{}
-		for selection in editor.tabs[active].document.selections() {
-			range := selection.range()
-			if range.end > range.start { ranges << range }
-		}
-		if ranges.len == 0 { ranges = editor.tabs[active].search_within_previous.clone() }
-		editor.tabs[active].search_within_on = true
-		editor.tabs[active].search_highlights.set_within(ranges)
+		editor.tabs[active].search_highlights.search_selection(&editor.tabs[active].document)
 	}
 	editor.needs_redraw = true
 }
 
-// clear_search_selection turns Toggle Search Selection off, keeping its
-// ranges for the next time, as Zed does when the bar closes.
 fn (mut editor Editor) clear_search_selection() {
 	active := editor.active_tab
-	if !editor.tabs[active].search_within_on { return }
-	editor.tabs[active].search_within_previous = editor.tabs[active].search_highlights.within()
-	editor.tabs[active].search_within_on = false
-	editor.tabs[active].search_highlights.set_within([]editorapp.SelectionRange{})
+	if editor.tabs[active].search_highlights.selection_scope_on() {
+		editor.tabs[active].search_highlights.clear_selection_scope()
+	}
 }
 
 // select_all_search_matches selects every match, the last one newest, and

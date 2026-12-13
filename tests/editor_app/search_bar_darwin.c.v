@@ -266,9 +266,9 @@ fn check_search_within_selection() ! {
 	editor.frame()!
 	assert editor.search_match_count() == 2, '${editor.document().anchor} ${editor.search_match_count()} ${editor.search_text()}'
 	send(mut editor, `h`, platform.mod_control, ''.to_owned())
-	send(mut editor, 0, 0, 'cow'.to_owned())
+	send(mut editor, 0, 0, 'x'.to_owned())
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
-	assert editor.document().text() == 'cat\ncow dog cow\ncat'
+	assert editor.document().text() == 'cat\nx dog x\ncat'
 	send(mut editor, platform.key_tab, platform.mod_shift, ''.to_owned())
 	// The ranges now cover the replacements, without a `cat`; turning the
 	// option off searches the whole buffer again.
@@ -277,6 +277,16 @@ fn check_search_within_selection() ! {
 	assert editor.search_match_count() == 2
 	editor.frame()!
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	// With two carets, reopening the scope after undo must include
+	// both restored matches and exclude the two surrounding lines.
+	send(mut editor, `z`, platform.mod_super, '')
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, platform.key_down, platform.mod_super | platform.mod_alt, '')
+	send(mut editor, `f`, platform.mod_control, '')
+	assert editor.document().selection_count() == 2 && !editor.document().has_selection()
+	send(mut editor, `l`, platform.mod_super | platform.mod_alt, '')
+	assert editor.search_match_count() == 2
+	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: the search bar searches and replaces within the selection, as Zed toggles it')
 	check_multiline_search_query()!
 }

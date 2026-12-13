@@ -133,8 +133,7 @@ pub fn (mut d Document) replace_match(target SelectionRange, query &string, repl
 	validate_document_text(replacement)!
 	expanded := d.replacement_for(target, query, replacement, options)
 	text := tb.normalize_text(&expanded)
-	length := text.len
-	cursor := target.start + length
+	cursor := target.start + text.len
 	mut transaction := ?tb.Lamport(none)
 	if d.buffer.snapshot_value.visible_text[target.start..target.end] == text {
 		drop_owned(text)
@@ -150,8 +149,7 @@ pub fn (mut d Document) replace_match(target SelectionRange, query &string, repl
 		}
 		d.break_undo_group()
 	}
-	if highlights.within.len > 0 {
-		highlights.shift_within(&[target], &[length])
+	if highlights.has_scope() {
 		highlights.prepare(&d, query, options)
 		index := highlights.active_index(cursor)
 		if index >= 0 {
@@ -260,18 +258,4 @@ fn (mut d Document) apply_replacements(edits []tb.TextEdit) {
 		d.apply_multi_edits(edits, &selections, true)
 		d.break_undo_group()
 	}
-}
-
-// shift_past_ranges moves an offset by the replacements before it; one
-// inside a replaced range moves to its replacement's end.
-fn shift_past_ranges(offset int, ranges &[]SelectionRange, lengths &[]int) int {
-	mut shift := 0
-	for index in 0 .. ranges.len {
-		range := ranges[index]
-		length := lengths[index]
-		if range.start >= offset { break }
-		if range.end > offset { return range.start + shift + length }
-		shift += length - (range.end - range.start)
-	}
-	return offset + shift
 }

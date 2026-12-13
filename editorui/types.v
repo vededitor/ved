@@ -80,8 +80,6 @@ mut:
 	language_name     string
 	// Toggle Search Selection: whether it is on, and the ranges it searched
 	// last, which it searches again when turned on without a selection.
-	search_within_on       bool
-	search_within_previous []editorapp.SelectionRange
 	replacement       string
 	scroll_row        int
 	scroll_column     int

@@ -80,7 +80,37 @@ fn check_replace_next_selections() ! {
 	assert doc.redo() && doc.cursor == 3 && !doc.has_selection()
 }
 
+fn check_search_scope_history() ! {
+	mut doc := editorapp.new_document('cat cat cat cat')!
+	doc.set_selections(&[
+		editorapp.SelectionState{ anchor: 7, cursor: 4, id: 1 },
+		editorapp.SelectionState{ anchor: 12, cursor: 15, id: 2 },
+	])
+	mut highlights := editorapp.SearchHighlights{}
+	highlights.search_selection(&doc)
+	query := 'cat'
+	replacement := 'kittens'
+	highlights.prepare(&doc, &query, editorapp.SearchOptions{})
+	assert highlights.count() == 2
+	doc.replace_match(highlights.range(0), &query, &replacement, editorapp.SearchOptions{}, mut highlights)!
+	assert highlights.count() == 1 && highlights.range(0).start == 16
+	highlights.clear_selection_scope()
+	assert doc.undo()
+	doc.select_range(0, 0)
+	highlights.search_selection(&doc)
+	highlights.prepare(&doc, &query, editorapp.SearchOptions{})
+	assert highlights.count() == 2 && highlights.range(0).start == 4 && highlights.range(1).start == 12
+	assert doc.redo()
+	highlights.prepare(&doc, &replacement, editorapp.SearchOptions{})
+	assert highlights.count() == 1 && highlights.range(0).start == 4
+	doc.select_range(0, 0)
+	doc.insert('茶 ')!
+	highlights.prepare(&doc, &query, editorapp.SearchOptions{})
+	assert highlights.count() == 1 && highlights.range(0).start == 20
+}
+
 fn check_search_options() ! {
+	check_search_scope_history()!
 	check_replace_next_selections()!
 	check_replace_all_selections()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
