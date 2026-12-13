@@ -44,15 +44,27 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	editor.vertical_goal = none
 	multiple := editor.tabs[active].document.has_other_selections()
 	// Alt+Up and Down move lines, which act on the newest selection.
-	if multiple && !(vertical && modifiers & editorplatform.mod_alt != 0)
+	if !(vertical && modifiers & editorplatform.mod_alt != 0)
 		&& key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
 			editorplatform.key_home, editorplatform.key_end, editorplatform.key_page_up, editorplatform.key_page_down] {
+		// Single-caret movement records the occurrence mode in update_selection.
+		if !multiple { return false }
 		moved := editor.each_selection_key(event)!
 		editor.tabs[active].document.select_ranges(&moved)
 		editor.tabs[active].preferred_x = -1
 		editor.follow_cursor = true
 		editor.changed()
 		return true
+	}
+	// Selection commands must snapshot every range and the occurrence mode
+	// before replacing or expanding the selection set.
+	shortcut := if modifiers & (cmd | editorplatform.mod_control) != 0 {
+		shortcut_command(key, shift)
+	} else {
+		?EditorCommand(none)
+	}
+	if command := shortcut {
+		if command in [.select_all, .select_line] { return false }
 	}
 	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	if !multiple { return false }
@@ -118,12 +130,9 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	}
 	// Commands that run at every selection keep them; any other command acts
 	// on the newest selection.
-	if modifiers & (cmd | editorplatform.mod_control) != 0 {
-		if command := shortcut_command(key, shift) {
-			// These commands preserve, expand or restore the whole selection set.
-			if command in commands_at_each_selection
-				|| command in [.select_line, .new_tab, .close_tab, .reopen_tab, .reload, .line_ending, .save, .save_as, .go_to_line] { return false }
-		}
+	if command := shortcut {
+		if command in commands_at_each_selection
+			|| command in [.new_tab, .close_tab, .reopen_tab, .reload, .line_ending, .save, .save_as, .go_to_line] { return false }
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0
 		&& modifiers & (cmd | editorplatform.mod_control) == 0 {

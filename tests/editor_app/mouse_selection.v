@@ -380,7 +380,38 @@ fn check_mouse_occurrence_history() ! {
 	}
 }
 
+fn check_keyboard_occurrence_history() ! {
+	cmd := platform.mod_super
+	for key in [platform.key_right, u64(`a`), u64(`i`)] {
+		mut editor := editorui.new_editor(editorapp.new_document('one alone one alone one\nnext')!, platform.headless(480, 359)!, 480, 359)!
+		send(mut editor, `d`, cmd, '')
+		if key != platform.key_right { send(mut editor, `d`, cmd, '') }
+		before := editor.document().selections()
+		send(mut editor, key, if key == platform.key_right { u32(0) } else { cmd }, '')
+		after := editor.document().selections()
+		assert after.len == 1
+		match key {
+			platform.key_right { assert after[0].anchor == 3 && after[0].cursor == 3 }
+			`a` { assert editor.document().selected_text() == editor.document().text() }
+			else { assert editor.document().selected_text() == 'one alone one alone one\n' }
+		}
+		for step, action in ['Undo Selection', 'Redo Selection', 'Undo Selection'] {
+			open_command_palette(mut editor, action)
+			send(mut editor, platform.key_enter, 0, '')
+			if step == 1 {
+				assert editor.document().selections() == after
+			} else {
+				assert editor.document().selections() == before
+			}
+		}
+		send(mut editor, `d`, cmd, '')
+		assert editor.document().selection_count() == before.len + 1
+		assert editor.document().cursor == if before.len == 1 { 13 } else { 23 }
+	}
+}
+
 fn check_select_next_occurrence() ! {
+	check_keyboard_occurrence_history()!
 	check_mouse_occurrence_history()!
 	check_multi_movement_history()!
 	check_cancel_selection_history()!
