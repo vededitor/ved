@@ -135,7 +135,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	// Commands that run at every selection keep them; any other command acts
 	// on the newest selection.
 	if command := shortcut {
-		if command in commands_at_each_selection || command in [.reload, .line_ending, .go_to_line] { return false }
+		if command in commands_at_each_selection || command in [.reload, .line_ending] { return false }
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0
 		&& modifiers & (cmd | editorplatform.mod_control) == 0 {

@@ -19,7 +19,54 @@ fn finish_file_scan(mut editor editorui.Editor) {
 	}
 }
 
+fn check_navigation_prompt_selections(root &string) ! {
+	project := os.join_path(*root, 'navigation-prompts')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'sample.v')
+	os.write_file(path, '// one one alone one\nfn target() {}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(640, 359)!, 640, 359)!
+	cmd := platform.mod_super
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	assert pair.map(it.cursor) == [6, 10]
+	for key in [u64(`p`), `o`, `l`] {
+		send(mut editor, key, if key == `o` { cmd | platform.mod_shift } else { cmd }, '')
+		match key {
+			`p` { assert editor.prompt == .file_picker }
+			`o` { assert editor.prompt == .file_symbol_picker }
+			else { assert editor.prompt == .go_to_line }
+		}
+		send(mut editor, 0, 0, match key {
+			`p` { 'sample' }
+			`o` { 'target' }
+			else { '2' }
+		})
+		editor.frame()!
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.prompt == .none && editor.document().selections() == pair
+	}
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [6, 10, 20]
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == pair
+
+	// Committing a location records the entire set as one selection change.
+	open_picker(mut editor, 'sample.v:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selection_count() == 1
+	assert editor.document().cursor == editor.document().line_start(1)
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == pair
+}
+
 fn check_file_picker(root &string) {
+	$if macos {
+		check_navigation_prompt_selections(root) or { panic(err) }
+	}
 	project := os.join_path(*root, 'file-picker')
 	first := os.join_path(project, 'z-src', 'a')
 	second := os.join_path(project, 'z-src', 'b')

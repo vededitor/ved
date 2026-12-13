@@ -126,6 +126,14 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.activate_tab_number(int(key - `0`))
 		return
 	}
+	shortcut := if control && !alt { shortcut_command(key, shift) } else { ?EditorCommand(none) }
+	if command := shortcut {
+		// Keep all selections and the visual caret position until navigation commits.
+		if command in [.go_to_line, .open_path, .find_file, .go_to_file_symbol, .find_project, .jump_to_bracket] {
+			editor.run_command(command)!
+			return
+		}
+	}
 	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 	if editor.project.focused && modifiers == project_tree_modifier && key in [`c`, `v`, `x`] {
 		command := match key {
@@ -246,14 +254,6 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	if control && alt && key in [editorplatform.key_left, editorplatform.key_right] {
 		editor.run_command(subword_move_command(key == editorplatform.key_right, shift))!
 		return
-	}
-	shortcut := if control && !alt { shortcut_command(key, shift) } else { ?EditorCommand(none) }
-	if command := shortcut {
-		// Keep the visual caret position until these commands capture it for history.
-		if command in [.go_to_line, .open_path, .find_file, .go_to_file_symbol, .find_project, .jump_to_bracket] {
-			editor.run_command(command)!
-			return
-		}
 	}
 	active := editor.active_tab
 	editor.status = ''
