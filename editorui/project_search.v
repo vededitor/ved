@@ -57,9 +57,10 @@ mut:
 
 struct SearchViewBuffer implements Owned {
 mut:
-	path       string
-	document   editorapp.Document
-	highlights editorapp.SyntaxHighlights
+	// A buffer can outlive the search root that first displayed it.
+	absolute_path string
+	document      editorapp.Document
+	highlights    editorapp.SyntaxHighlights
 }
 
 fn (mut editor Editor) begin_project_search(root string, folder_label string) {
@@ -227,13 +228,17 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 	}
 }
 
-// unsaved_search_buffer is the search tab's unsaved copy of a file.
-fn (editor &Editor) unsaved_search_buffer(relative &string) ?int {
+fn (editor &Editor) search_buffer_index(absolute_path &string) ?int {
 	for index in 0 .. editor.project_search.buffers.len {
-		if editor.project_search.buffers[index].path == *relative
-			&& editor.project_search.buffers[index].document.is_dirty() { return index }
+		if editor.project_search.buffers[index].absolute_path == *absolute_path { return index }
 	}
 	return none
+}
+
+fn (editor &Editor) unsaved_search_buffer(absolute_path &string) ?int {
+	index := editor.search_buffer_index(absolute_path) or { return none }
+	if !editor.project_search.buffers[index].document.is_dirty() { return none }
+	return index
 }
 
 // adopt_search_buffer gives a newly opened tab the replacements the search
@@ -241,9 +246,7 @@ fn (editor &Editor) unsaved_search_buffer(relative &string) ?int {
 // They stay unsaved in the tab, and undo restores the file's text.
 fn (mut editor Editor) adopt_search_buffer(index int) {
 	if editor.project_search.buffers.len == 0 { return }
-	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return }
-	defer { drop_owned(relative) }
-	buffer := editor.unsaved_search_buffer(&relative) or { return }
+	buffer := editor.unsaved_search_buffer(&editor.tabs[index].document.path) or { return }
 	text := editor.project_search.buffers[buffer].document.text()
 	defer { drop_owned(text) }
 	length := editor.tabs[index].document.len()
@@ -366,7 +369,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if !editor.project_search.included(&relative) { return true }
 	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
-	if buffer := editor.unsaved_search_buffer(&relative) {
+	if buffer := editor.unsaved_search_buffer(&target) {
 		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
@@ -425,7 +428,7 @@ fn (mut editor Editor) open_project_match() {
 		}
 		// The search tab owns any unsaved replacements until the new
 		// file tab adopts them. Validate against the same text we open.
-		current := if buffer := editor.unsaved_search_buffer(&result.path) {
+		current := if buffer := editor.unsaved_search_buffer(&tab.document.path) {
 			editor.project_search.buffers[buffer].document.project_match_is_current(&result, &query, options)
 		} else {
 			tab.document.project_match_is_current(&result, &query, options)

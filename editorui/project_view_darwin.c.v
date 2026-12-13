@@ -311,11 +311,9 @@ fn (mut editor Editor) search_buffer(relative &string) (int, int) {
 	for index in 0 .. editor.tabs.len {
 		if editor.tabs[index].document.path == path { return index, -1 }
 	}
-	for index in 0 .. editor.project_search.buffers.len {
-		if editor.project_search.buffers[index].path == *relative { return -1, index }
-	}
+	if index := editor.search_buffer_index(&path) { return -1, index }
 	document := editorapp.open_document(path.clone()) or { editorapp.new_untitled() }
-	editor.project_search.buffers << SearchViewBuffer{ path: relative.clone(), document: document }
+	editor.project_search.buffers << SearchViewBuffer{ absolute_path: path.clone(), document: document }
 	return -1, editor.project_search.buffers.len - 1
 }
 
@@ -1286,10 +1284,8 @@ fn (editor &Editor) search_match_text(index int) string {
 			return editor.tabs[tab].document.text_range(found.range.start, found.range.end)
 		}
 	}
-	for buffer in 0 .. editor.project_search.buffers.len {
-		if editor.project_search.buffers[buffer].path == found.path {
-			return editor.project_search.buffers[buffer].document.text_range(found.range.start, found.range.end)
-		}
+	if buffer := editor.search_buffer_index(&path) {
+		return editor.project_search.buffers[buffer].document.text_range(found.range.start, found.range.end)
 	}
 	return ''.to_owned()
 }
@@ -1690,10 +1686,8 @@ fn (editor &Editor) search_folded_file_label(relative string) string {
 		if editor.tabs[tab].document.path == path { text = editor.tabs[tab].document.text() }
 	}
 	if text.len == 0 {
-		for buffer in 0 .. editor.project_search.buffers.len {
-			if editor.project_search.buffers[buffer].path == relative {
-				text = editor.project_search.buffers[buffer].document.text()
-			}
+		if buffer := editor.search_buffer_index(&path) {
+			text = editor.project_search.buffers[buffer].document.text()
 		}
 	}
 	defer { drop_owned(text) }
