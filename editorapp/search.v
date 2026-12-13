@@ -64,7 +64,6 @@ fn search_ranges(text &string, query &string, options SearchOptions, limit int) 
 		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word, limit)
 	}
 	folded_text := fold_search_text(text, true)
-	defer { drop_owned(folded_text) }
 	folded_query := fold_case(query)
 	defer { drop_owned(folded_query) }
 	return matching_ranges(text, &folded_text.text, &folded_query, &folded_text.spans, options.whole_word, limit)

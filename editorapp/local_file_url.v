@@ -87,7 +87,6 @@ fn resolve_local_file_url(reference &string) !OpenTarget {
 pub fn local_file_url_document(reference &string) !OpenTarget {
 	if !is_file_url_reference(reference) { return error('Invalid file URL.') }
 	url := urllib.parse(*reference) or { return error('Invalid file URL.') }
-	defer { drop_owned(url) }
 	return OpenTarget{
 		path: local_file_url_path(&url)!
 		location: file_url_location(&url.fragment)

@@ -20,6 +20,6 @@ flags=(-ownership -enable-globals -nocache -no-parallel -gc none -cc gcc
        -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer -g'
        -ldflags '-fsanitize=address,undefined')
 "$v_compiler" "${flags[@]}" -o build/editor-ui/document_asan editorapp/document_test.v
-python3 -c 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:], timeout=60))' ./build/editor-ui/document_asan
+bash scripts/run_editor_test.sh ./build/editor-ui/document_asan
 "$v_compiler" "${flags[@]}" -o build/editor-ui/integration_asan tests/editor_app
-python3 -c 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:], timeout=60))' ./build/editor-ui/integration_asan
+bash scripts/run_editor_test.sh ./build/editor-ui/integration_asan

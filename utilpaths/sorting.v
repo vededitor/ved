@@ -172,10 +172,12 @@ pub fn compare_rel_component(a &string, afile bool, b &string, bfile bool, mode 
 	if file_order != 0 { return file_order }
 	asplit := if afile { stem_and_extension(a) } else { StemAndExtension{} }
 	bsplit := if bfile { stem_and_extension(b) } else { StemAndExtension{} }
-	defer {
-		drop_owned(asplit)
-		drop_owned(bsplit)
-	}
+	return compare_split_components(a, afile, &asplit, b, bfile, &bsplit, mode, order, unicode)
+}
+
+// Borrow both splits so the caller retains ownership of the stems and extensions.
+fn compare_split_components(a &string, afile bool, asplit &StemAndExtension, b &string, bfile bool,
+	bsplit &StemAndExtension, mode SortMode, order SortOrder, unicode UnicodeHooks) int {
 	if order == .extension {
 		ext_order := compare_lowercase(&asplit.extension, &bsplit.extension, unicode)
 		if ext_order != 0 { return ext_order }

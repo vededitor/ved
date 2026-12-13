@@ -400,7 +400,6 @@ fn test_project_move_stays_inside_project_and_never_replaces_entries() {
 	tree.toggle(1) or { panic(err) }
 	for relative in ['target/item', 'link/new', 'missing/new'] {
 		move := tree.entry_move(2, &relative) or { panic(err) }
-		defer { drop_owned(move) }
 		mut rejected := false
 		move.apply() or { rejected = true }
 		assert rejected
