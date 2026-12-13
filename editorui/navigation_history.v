@@ -23,6 +23,7 @@ struct NavigationLocation implements Owned {
 	scroll_x_em       ?f64
 	caret_at_wrap_end bool
 	preview           bool
+	wordwise          bool
 mut:
 	// Only multi-selection locations need a list. Include the primary selection
 	// so its id and direction survive sorting and merging after edits.
@@ -77,6 +78,7 @@ fn (mut editor Editor) navigation_location() NavigationLocation {
 		scroll_x_em: if tab.soft_wrap { none } else { ?f64(tab.scroll_x / editor.font_size) }
 		caret_at_wrap_end: wrap_end
 		preview: tab.preview
+		wordwise: tab.document.select_next_state().wordwise
 	}
 }
 
@@ -133,7 +135,11 @@ fn push_navigation(mut history []NavigationLocation, location NavigationLocation
 		&& history[last].selections == location.selections
 		&& history[last].viewport_top == location.viewport_top && history[last].scroll_x_em == location.scroll_x_em
 		&& history[last].caret_at_wrap_end == location.caret_at_wrap_end
-		&& history[last].preview == location.preview { return }
+		&& history[last].preview == location.preview {
+		// Keep the most recent search mode without adding a duplicate stop.
+		if history[last].wordwise != location.wordwise { history[last] = location }
+		return
+	}
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
 }
@@ -188,6 +194,7 @@ fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, pat
 			scroll_x_em: locations[index].scroll_x_em
 			caret_at_wrap_end: locations[index].caret_at_wrap_end
 			preview: locations[index].preview
+			wordwise: locations[index].wordwise
 		}
 	}
 }
@@ -306,11 +313,14 @@ fn (mut editor Editor) navigate_history(backward bool) {
 			push_navigation(mut editor.navigation_back, origin)
 		}
 		editor.activate_tab(target.tab)
-		editor.reveal_selection(target.anchor, target.cursor, none, location.caret_at_wrap_end)
 		if location.selections.len > 0 {
 			selections := location.resolved_selections(&editor.tabs[target.tab].document)
-			editor.tabs[target.tab].document.set_selections(&selections)
+			editor.tabs[target.tab].document.select_ranges(&selections)
+		} else {
+			editor.tabs[target.tab].document.select_range(target.anchor, target.cursor)
 		}
+		editor.tabs[target.tab].document.set_select_next_state(editorapp.SelectNextState{ wordwise: location.wordwise })
+		editor.reveal_current_selection(none, location.caret_at_wrap_end)
 		editor.restore_navigation_viewport(target.viewport_top, location.scroll_x_em)
 		return
 	}

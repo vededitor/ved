@@ -18,6 +18,7 @@ mut:
 	path              string
 	index             int
 	selections        []ClosedSelection
+	wordwise          bool
 	bookmarks         map[int]string
 	search_query      string
 	search_options    editorapp.SearchOptions
@@ -49,6 +50,7 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		path:              tab.document.path.clone()
 		index:             index
 		selections:        selections
+		wordwise:          tab.document.select_next_state().wordwise
 		bookmarks:         tab.document.bookmark_labels()
 		search_query:      tab.search_query.clone()
 		search_options:    tab.search_options
@@ -139,6 +141,8 @@ fn (closed &ClosedFileTab) restore_tab(opened editorapp.Document) Tab {
 	} else {
 		document.set_selections(&selections)
 	}
+	// The file may have changed on disk. Recheck whether more matches exist.
+	document.set_select_next_state(editorapp.SelectNextState{ wordwise: closed.wordwise })
 	document.restore_bookmarks(&closed.bookmarks)
 	document.read_only = closed.read_only
 	return Tab{

@@ -1596,7 +1596,49 @@ fn check_status_line_navigation() ! {
 	println('editor integration: clicking the caret position opens Go to Line and selects whole line ranges')
 }
 
+fn check_occurrence_navigation(root &string) ! {
+	path := os.join_path(*root, 'history-occurrences.txt')
+	os.write_file(path, 'one one alone one\ntwo twos two')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	cmd := platform.mod_super
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	editor.open_path(path + ':2')!
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `-`, platform.mod_control, '')
+	assert editor.document().selections() == pair
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	send(mut editor, `-`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().selected_text() == 'two'
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [21, 30]
+
+	// Exhaust the search, then add a whole word on disk while the tab is closed.
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `n`, cmd, '')
+	send(mut editor, `1`, cmd, '')
+	send(mut editor, `w`, cmd, '')
+	os.write_file(path, 'one one alone one\ntwo twos two two')!
+	send(mut editor, `t`, cmd | platform.mod_shift, '')
+	assert editor.document().selections().map(it.cursor) == [21, 30]
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [21, 30, 34]
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	assert editor.document().selections().map(it.cursor) == [21, 30, 34]
+	send(mut editor, `-`, platform.mod_control, '')
+	assert editor.document().len() == 0
+	send(mut editor, `-`, platform.mod_control, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+}
+
 fn check_navigation_history(root &string) ! {
+	$if macos {
+		check_occurrence_navigation(root)!
+	}
 	north := os.join_path(*root, 'history-north.txt')
 	south := os.join_path(*root, 'history-south.txt')
 	east := os.join_path(*root, 'history-east.txt')
