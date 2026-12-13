@@ -1983,6 +1983,7 @@ wait_for_tab text-drag.txt
 # the drop even when the newly active tab has the same selection range.
 check_drag_source_close() {
     local drag_mode="$1" choice="$2" expected="$drag_original"
+    local disk_change="${3:-unchanged}" selection='second' next_char=$'\n'
     xdotool key --clearmodifiers ctrl+Home Right Right shift+End shift+Left shift+Left ctrl+shift+t
     wait_for_tab drag-break.txt
     if [[ "$choice" != clean ]]; then
@@ -2007,24 +2008,38 @@ check_drag_source_close() {
     xdotool key --clearmodifiers ctrl+a ctrl+c
     wait_for_clipboard_bytes $'café move\nsecond\n'
     wait_for_file_bytes "$drag_file" "$expected"
-    # Reopen before resetting the fixture. The selection comes from the
-    # closed tab, while the document must match the current file on disk.
+    # Change the first line to shift all byte offsets. The saved selection
+    # spans six scalar columns, clamped to the new end of the second line.
+    case "$disk_change" in
+        shorter)
+            expected=$'prefix\r\né🙂界\r\nlast\r\n'
+            selection='é🙂界'
+            ;;
+        longer)
+            expected=$'prefix\r\né🙂界abcDEF\r\nlast\r\n'
+            selection='é🙂界abc'
+            next_char='D'
+            ;;
+    esac
+    if [[ "$disk_change" != unchanged ]]; then printf '%s' "$expected" > "$drag_file"; fi
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     xdotool key --clearmodifiers ctrl+c
-    wait_for_clipboard_bytes 'second'
+    wait_for_clipboard_bytes "$selection"
     xdotool key --clearmodifiers shift+Right ctrl+c
-    wait_for_clipboard_bytes $'second\n'
+    wait_for_clipboard_bytes "$selection$next_char"
     xdotool key --clearmodifiers ctrl+a ctrl+c
     wait_for_clipboard_bytes "${expected//$'\r\n'/$'\n'}"
     xdotool key --clearmodifiers ctrl+w
     wait_for_tab text-drag.txt
-    if [[ "$choice" == save ]]; then printf '%s' "$drag_original" > "$drag_file"; fi
+    if [[ "$expected" != "$drag_original" ]]; then printf '%s' "$drag_original" > "$drag_file"; fi
 }
 for drag_mode in move copy; do
     check_drag_source_close "$drag_mode" clean
     check_drag_source_close "$drag_mode" discard
     check_drag_source_close "$drag_mode" save
+    check_drag_source_close "$drag_mode" clean shorter
+    check_drag_source_close "$drag_mode" clean longer
 done
 printf 'X11 application: closing a drag source preserves the next tab and reopening restores selection and disk contents\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
