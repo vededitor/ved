@@ -3,9 +3,10 @@
 #import <objc/runtime.h>
 #include "live_appkit.h"
 
-// Compare decoded pixels from the top left. An invalid comparison must
+// Compare a top-left rectangle in window points using the actual PNG scale. An invalid comparison must
 // fail both equality and inequality assertions.
-int zp_test_png_region_matches(const char *first, const char *second, int x, int y, int width, int height) {
+int zp_test_png_region_matches(const char *first, const char *second, int windowWidth, int windowHeight,
+                               int x, int y, int width, int height) {
     @autoreleasepool {
         NSData *firstData = [NSData dataWithContentsOfFile:@(first)];
         NSData *secondData = [NSData dataWithContentsOfFile:@(second)];
@@ -15,11 +16,17 @@ int zp_test_png_region_matches(const char *first, const char *second, int x, int
         if (!a.bitmapData || !b.bitmapData || a.isPlanar || b.isPlanar ||
             a.bitsPerPixel != 32 || b.bitsPerPixel != 32 || a.bitmapFormat != b.bitmapFormat ||
             a.pixelsWide != b.pixelsWide || a.pixelsHigh != b.pixelsHigh ||
+            windowWidth <= 0 || windowHeight <= 0 ||
             x < 0 || y < 0 || width <= 0 || height <= 0 ||
-            x > a.pixelsWide - width || y > a.pixelsHigh - height) return -1;
-        for (NSInteger row = y; row < y + height; row++) {
-            if (memcmp(a.bitmapData + row * a.bytesPerRow + x * 4,
-                       b.bitmapData + row * b.bytesPerRow + x * 4, width * 4)) return 0;
+            x > windowWidth - width || y > windowHeight - height) return -1;
+        NSInteger left = x * a.pixelsWide / windowWidth;
+        NSInteger right = (x + width) * a.pixelsWide / windowWidth;
+        NSInteger top = y * a.pixelsHigh / windowHeight;
+        NSInteger bottom = (y + height) * a.pixelsHigh / windowHeight;
+        if (left >= right || top >= bottom) return -1;
+        for (NSInteger row = top; row < bottom; row++) {
+            if (memcmp(a.bitmapData + row * a.bytesPerRow + left * 4,
+                       b.bitmapData + row * b.bytesPerRow + left * 4, (right - left) * 4)) return 0;
         }
         return 1;
     }

@@ -11,7 +11,7 @@ import time
 #flag darwin @VMODROOT/tests/editor_app/live_appkit.m
 #include "@VMODROOT/tests/editor_app/live_appkit.h"
 
-fn C.zp_test_png_region_matches(&char, &char, int, int, int, int) int
+fn C.zp_test_png_region_matches(&char, &char, int, int, int, int, int, int) int
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
@@ -1273,6 +1273,13 @@ fn check_live_compact_project(directory &string) ! {
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }
 
+fn appkit_region_matches(window &platform.Window, first &string, second &string, area platform.Rect) !bool {
+	result := C.zp_test_png_region_matches(first.str, second.str, window.width, window.height,
+		int(area.x), int(area.y), int(area.width), int(area.height))
+	if result < 0 { return error('Cannot compare screenshot regions in ${*first} and ${*second}') }
+	return result == 1
+}
+
 fn check_live_project_horizontal_scroll(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit wide sidebar')
 	os.mkdir_all(project)!
@@ -1299,13 +1306,26 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.25 })
 	swiped := os.join_path(*directory, 'sidebar-swipe.png')
 	editor.window.save_png(&swiped)!
-	assert os.read_bytes(swiped)! != os.read_bytes(initial)!
+	// Compare the filename itself, away from title bar, caret and scrollbar changes.
+	row := platform.Rect{ x: left + 40, y: 62, width: editor.window.width - left - 56, height: 26 }
+	assert !appkit_region_matches(&editor.window, &initial, &swiped, row)!
 	// A fresh swipe over the short document must leave the sidebar alone.
 	assert C.zp_test_send_trackpad_scroll(-32, 0, 1, 120, 150) != 0
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_x: -1 })
+	document_swipe := os.join_path(*directory, 'sidebar-after-document-swipe.png')
+	editor.window.save_png(&document_swipe)!
+	assert appkit_region_matches(&editor.window, &swiped, &document_swipe, row)!
+
+	// Return to the left edge and independently reproduce the swipe with one wheel step.
 	appkit_scroll(mut editor, -1, 0, x: x, y: 129)
-	editor.window.save_png(&swiped)!
-	assert os.read_bytes(swiped)! == os.read_bytes(initial)!
+	restored := os.join_path(*directory, 'sidebar-restored.png')
+	editor.window.save_png(&restored)!
+	assert appkit_region_matches(&editor.window, &initial, &restored, row)!
+	appkit_scroll(mut editor, 1, 0, x: x, y: 129)
+	wheeled := os.join_path(*directory, 'sidebar-wheel.png')
+	editor.window.save_png(&wheeled)!
+	assert appkit_region_matches(&editor.window, &swiped, &wheeled, row)!
+	appkit_scroll(mut editor, -1, 0, x: x, y: 129)
 	y := f64(editor.window.height - 35)
 	end := f64(editor.window.width - 12)
 	appkit_pointer(mut editor, .mouse_down, left + 14, y)
@@ -1313,7 +1333,7 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	appkit_pointer(mut editor, .mouse_up, end, y)
 	panned := os.join_path(*directory, 'sidebar-after-drag.png')
 	editor.window.save_png(&panned)!
-	assert os.read_bytes(panned)! != os.read_bytes(initial)!
+	assert !appkit_region_matches(&editor.window, &initial, &panned, row)!
 	assert editor.document().selected_text() == 'editor text'
 	send(mut editor, 0, 0, 'still focused')
 	assert editor.document().text() == 'still focused'
@@ -1340,17 +1360,13 @@ fn check_live_project_tooltip(directory &string) ! {
 	editor.window.save_png(&visible)!
 	// This long tooltip flips left over the document. Sample below the
 	// hovered row, away from the title bar and the blinking caret.
-	scale := editor.window.scale()
-	x := int((left - 200) * scale)
-	y := int(110 * scale)
-	width := int(200 * scale)
-	height := int(100 * scale)
-	assert C.zp_test_png_region_matches(before.str, visible.str, x, y, width, height) == 0
+	tooltip := platform.Rect{ x: left - 200, y: 110, width: 200, height: 100 }
+	assert !appkit_region_matches(&editor.window, &before, &visible, tooltip)!
 	// Into the text, below the toolbar, whose buttons highlight on hover.
 	appkit_pointer(mut editor, .mouse_move, left - 200, 160, button: 0)
 	after := os.join_path(*directory, 'project-after-hover.png')
 	editor.window.save_png(&after)!
-	assert C.zp_test_png_region_matches(before.str, after.str, x, y, width, height) == 1
+	assert appkit_region_matches(&editor.window, &before, &after, tooltip)!
 	assert editor.document().path.len == 0 && editor.prompt == .none
 	println('editor integration: AppKit pointer motion shows and dismisses the project path tooltip')
 }
