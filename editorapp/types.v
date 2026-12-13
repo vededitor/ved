@@ -41,6 +41,13 @@ mut:
 	change_anchor ?tb.Anchor
 }
 
+// Select Next starts a whole-word search when invoked from a caret.
+pub struct SelectNextState implements Copy {
+pub mut:
+	wordwise bool
+	done     bool
+}
+
 // The document uniquely owns the real translated text::Buffer. No renderer or
 // input adapter keeps a second mutable text string. Returned strings are owned
 // snapshots; callbacks must not retain borrowed pointers into this document.
@@ -52,6 +59,7 @@ pub mut:
 	path             string
 	read_only        bool
 mut:
+	select_next         SelectNextState
 	buffer              tb.Buffer
 	line_starts         []int
 	transaction_history map[string]TransactionHistory

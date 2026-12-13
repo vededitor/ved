@@ -13,14 +13,6 @@ import textbuffer as tb
 // cutting and pasting act on every selection; Escape keeps the oldest, as
 // Zed's Cancel does. Other commands act on the newest selection alone.
 
-// SelectNextState follows Zed's: whether matches must be whole words, as
-// after Cmd+D from a caret, and whether the search found nothing more.
-struct SelectNextState implements Copy {
-	wordwise bool
-mut:
-	done bool
-}
-
 // multi_cursor_key handles the keys that create or act on several
 // selections. It returns false for keys that act on the newest one alone,
 // after dropping the others.
@@ -37,7 +29,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.select_all_occurrences()!
 		return true
 	}
-	editor.select_next = none
+	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == cmd | editorplatform.mod_alt {
 		editor.add_selection_vertically(key == editorplatform.key_down)!
 		return true
@@ -312,16 +304,16 @@ fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 	if all.all(it.anchor == it.cursor) {
 		words := editor.occurrence_words(&all)
 		empty := words.all(it.anchor == it.cursor)
-		editor.select_next = SelectNextState{ wordwise: true, done: empty }
 		if empty { return }
 		editor.tabs[active].document.select_ranges(&words)
+		editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{ wordwise: true })
 		editor.changed()
 		return
 	}
-	mut state := editor.select_next or { SelectNextState{} }
+	mut state := editor.tabs[active].document.select_next_state()
 	if state.done { return }
 	query := editor.common_selected_text(&all) or {
-		editor.select_next = none
+		editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 		return
 	}
 	defer { drop_owned(query) }
@@ -331,8 +323,7 @@ fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 		if selection.id > newest.id { newest = selection }
 		if selection.id < oldest.id { oldest = selection }
 	}
-	document := &editor.tabs[active].document
-	text := document.text()
+	text := editor.tabs[active].document.text()
 	defer { drop_owned(text) }
 	mut found := ?editorapp.SelectionRange(none)
 	for pass in 0 .. 2 {
@@ -363,7 +354,7 @@ fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 	} else {
 		state.done = true
 	}
-	editor.select_next = state
+	editor.tabs[active].document.set_select_next_state(state)
 }
 
 // select_all_occurrences is Zed's Select All Matches (Cmd+Shift+L).
@@ -374,9 +365,8 @@ fn (mut editor Editor) select_all_occurrences() ! {
 	from_carets := all.all(it.anchor == it.cursor)
 	if from_carets {
 		all = editor.occurrence_words(&all)
-		editor.select_next = SelectNextState{ wordwise: true }
 	}
-	state := editor.select_next or { SelectNextState{} }
+	wordwise := from_carets || editor.tabs[active].document.select_next_state().wordwise
 	query := editor.common_selected_text(&all) or {
 		if from_carets && all.any(it.anchor != it.cursor) {
 			editor.tabs[active].document.select_ranges(&all)
@@ -399,22 +389,24 @@ fn (mut editor Editor) select_all_occurrences() ! {
 		start := index_ignoring_ascii_case(&text, &query, from) or { break }
 		end := start + query.len
 		from = end
-		if state.wordwise && (inside_word(&text, start) || inside_word(&text, end)) { continue }
+		if wordwise && (inside_word(&text, start) || inside_word(&text, end)) { continue }
 		// Both the original ranges and the matches are in document order.
 		for existing < initial && all[existing].range().end <= start { existing++ }
 		if existing < initial && all[existing].range().start < end { continue }
 		id++
 		all << editorapp.SelectionState{ anchor: start, cursor: end, id: id }
 	}
-	editor.select_next = SelectNextState{ wordwise: state.wordwise, done: true }
+	state := editorapp.SelectNextState{ wordwise: wordwise, done: true }
 	if all.len > initial {
 		// Keep the original primary selection newest, including its direction.
 		primary := all[newest]
 		all[newest] = editorapp.SelectionState{ anchor: primary.anchor, cursor: primary.cursor, id: id + 1 }
 	} else if !from_carets {
+		editor.tabs[active].document.set_select_next_state(state)
 		return
 	}
 	editor.tabs[active].document.select_ranges(&all)
+	editor.tabs[active].document.set_select_next_state(state)
 	editor.changed()
 }
 
@@ -427,7 +419,7 @@ fn (editor &Editor) common_selected_text(all &[]editorapp.SelectionState) ?strin
 	for index in 1 .. all.len {
 		range := (*all)[index].range()
 		other := document.text_range(range.start, range.end)
-		same := other == text
+		same := other.len == text.len && (index_ignoring_ascii_case(&other, &text, 0) or { -1 }) == 0
 		drop_owned(other)
 		if !same {
 			drop_owned(text)

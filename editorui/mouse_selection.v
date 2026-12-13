@@ -58,7 +58,7 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 			return
 		}
 	}
-	editor.select_next = none
+	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	editor.vertical_goal = none
 	$if macos {
 		// Zed's multi-cursor modifier is Alt: Alt+click adds a caret.

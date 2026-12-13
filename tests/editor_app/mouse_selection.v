@@ -250,6 +250,34 @@ fn check_occurrence_history() ! {
 	open_command_palette(mut direct, 'Undo Selection')
 	send(mut direct, platform.key_enter, 0, '')
 	assert direct.document().selections() == caret
+
+	// A restored whole-word search must still skip the suffix in "alone".
+	mut words := editorui.new_editor(editorapp.new_document('one alone ONE one')!, platform.headless(480, 359)!, 480, 359)!
+	send(mut words, `d`, cmd, '')
+	send(mut words, `d`, cmd, '')
+	assert words.document().selections().map(it.cursor) == [3, 13]
+	for action in ['Undo Selection', 'Undo Selection', 'Redo Selection'] {
+		open_command_palette(mut words, action)
+		send(mut words, platform.key_enter, 0, '')
+	}
+	send(mut words, `d`, cmd, '')
+	assert words.document().selections().map(it.cursor) == [3, 13]
+	send(mut words, `d`, cmd, '')
+	assert words.document().selections().map(it.cursor) == [3, 13, 17]
+	open_command_palette(mut words, 'Undo Selection')
+	send(mut words, platform.key_enter, 0, '')
+	send(mut words, `l`, cmd | platform.mod_shift, '')
+	assert words.document().selections().map(it.cursor) == [3, 13, 17]
+
+	// An explicit range with the same text still permits substring matches.
+	mut doc := editorapp.new_document('one alone one')!
+	doc.select_range(0, 3)
+	mut explicit := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	send(mut explicit, `d`, cmd, '')
+	open_command_palette(mut explicit, 'Undo Selection')
+	send(mut explicit, platform.key_enter, 0, '')
+	send(mut explicit, `d`, cmd, '')
+	assert explicit.document().selections().map(it.cursor) == [3, 9]
 }
 
 fn check_select_next_occurrence() ! {

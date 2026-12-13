@@ -14,6 +14,7 @@ struct AnchoredSelection implements Copy {
 struct SelectionSnapshot implements Owned {
 	newest AnchoredSelection
 	others []AnchoredSelection
+	wordwise bool
 }
 
 fn (d &Document) anchor_selection(selection SelectionState) AnchoredSelection {
@@ -29,9 +30,19 @@ fn (d &Document) anchor_selection(selection SelectionState) AnchoredSelection {
 	}
 }
 
+pub fn (d &Document) select_next_state() SelectNextState { return d.select_next }
+
+pub fn (mut d Document) set_select_next_state(state SelectNextState) {
+	d.select_next = state
+}
+
 fn (d &Document) selection_snapshot() SelectionSnapshot {
 	newest := SelectionState{ anchor: d.anchor, cursor: d.cursor, id: d.newest_id }
-	return SelectionSnapshot{ newest: d.anchor_selection(newest), others: d.others.map(d.anchor_selection(it)) }
+	return SelectionSnapshot{
+		newest: d.anchor_selection(newest)
+		others: d.others.map(d.anchor_selection(it))
+		wordwise: d.select_next.wordwise
+	}
 }
 
 fn (d &Document) resolve_selection(selection AnchoredSelection) SelectionState {
@@ -52,6 +63,7 @@ fn (mut d Document) record_selection(selection SelectionSnapshot) {
 	if d.selection_undo.len == selection_history_limit { d.selection_undo.delete(0) }
 	d.selection_undo << selection
 	d.selection_redo.clear()
+	d.select_next = SelectNextState{}
 }
 
 // Record the user command once, after merging overlaps. Internal selection
@@ -80,6 +92,8 @@ fn (mut d Document) restore_selection(redo bool) bool {
 		d.set_selections(&restored)
 		// Deleted text can make historical ranges collapse or merge.
 		if before == d.selections() { continue }
+		// Anchors can move across edits, so recheck whether matches remain.
+		d.select_next = SelectNextState{ wordwise: snapshot.wordwise }
 		if redo {
 			d.selection_undo << previous
 		} else {

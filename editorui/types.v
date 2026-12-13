@@ -172,8 +172,6 @@ mut:
 	language_picker    FuzzyPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
-	// Zed's Select Next state while Cmd+D adds selections.
-	select_next       ?SelectNextState
 	// The Python toolchain the status bar shows, by project root.
 	python_toolchains map[string]string
 	// The columns Alt+Cmd+Up and Down keep adding selections at.
