@@ -56,17 +56,18 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.changed()
 		return true
 	}
-	// Copy and view changes leave the selections and occurrence search intact.
+	// Copy, save, and tab or view changes preserve selections and the occurrence search.
 	// Selection commands capture both in history before changing the ranges.
 	control := modifiers & (cmd | editorplatform.mod_control) != 0
 	alt := modifiers & editorplatform.mod_alt != 0
-	if control && alt && !shift && key == `z` { return false } // Toggle Soft Wrap
+	if control && alt && !shift && key in [`s`, `z`] { return false } // Save All and Toggle Soft Wrap
 	shortcut := if control {
 		shortcut_command(key, shift)
 	} else {
 		?EditorCommand(none)
 	}
 	if command := shortcut {
+		if command in [.save, .save_as, .new_tab, .close_tab, .reopen_tab] { return false }
 		if !alt && command in [.copy, .increase_font, .decrease_font, .reset_font, .select_all, .select_line] {
 			return false
 		}
@@ -134,8 +135,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	// Commands that run at every selection keep them; any other command acts
 	// on the newest selection.
 	if command := shortcut {
-		if command in commands_at_each_selection
-			|| command in [.new_tab, .close_tab, .reopen_tab, .reload, .line_ending, .save, .save_as, .go_to_line] { return false }
+		if command in commands_at_each_selection || command in [.reload, .line_ending, .go_to_line] { return false }
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0
 		&& modifiers & (cmd | editorplatform.mod_control) == 0 {

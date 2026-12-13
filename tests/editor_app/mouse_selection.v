@@ -448,7 +448,47 @@ fn check_occurrences_after_copy_and_zoom() ! {
 	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
 }
 
+fn check_occurrences_across_save_and_tabs() ! {
+	cmd := platform.mod_super
+	path := os.join_path(os.temp_dir(), 'zed-v-occurrences-${os.getpid()}.txt')
+	os.write_file(path, 'one alone one alone one')!
+	defer { os.rm(path) or {} }
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, 0, 0, 'one ')
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	assert pair.map(it.cursor) == [7, 17]
+	send(mut editor, `s`, cmd, '')
+	assert os.read_file(path)! == 'one one alone one alone one'
+	assert editor.document().selections() == pair
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [7, 17, 27]
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `s`, cmd | platform.mod_shift, '')
+	assert editor.prompt == .save_as
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `s`, cmd | platform.mod_alt, '')
+	assert editor.status == 'No unsaved files.'
+	send(mut editor, `n`, cmd, '')
+	assert editor.document().len() == 0
+	send(mut editor, `1`, cmd, '')
+	assert editor.document().selections() == pair
+	send(mut editor, `2`, cmd, '')
+	assert editor.document().len() == 0
+	send(mut editor, `1`, cmd, '')
+	assert editor.document().selections() == pair
+	send(mut editor, platform.key_tab, cmd, '')
+	assert editor.document().len() == 0
+	send(mut editor, `w`, cmd, '')
+	assert editor.document().selections() == pair
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [7, 17, 27]
+}
+
 fn check_select_next_occurrence() ! {
+	check_occurrences_across_save_and_tabs()!
 	check_occurrences_after_copy_and_zoom()!
 	check_keyboard_occurrence_history()!
 	check_mouse_occurrence_history()!

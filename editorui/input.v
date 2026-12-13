@@ -117,6 +117,15 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
+	// Switching tabs must not collapse selections in the tab we leave.
+	if control && !alt && key == editorplatform.key_tab {
+		editor.run_command(if shift { .previous_tab } else { .next_tab })!
+		return
+	}
+	if control && !alt && !shift && key >= `1` && key <= `9` {
+		editor.activate_tab_number(int(key - `0`))
+		return
+	}
 	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 	if editor.project.focused && modifiers == project_tree_modifier && key in [`c`, `v`, `x`] {
 		command := match key {
@@ -236,14 +245,6 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	}
 	if control && alt && key in [editorplatform.key_left, editorplatform.key_right] {
 		editor.run_command(subword_move_command(key == editorplatform.key_right, shift))!
-		return
-	}
-	if control && !alt && key == editorplatform.key_tab {
-		editor.run_command(if shift { .previous_tab } else { .next_tab })!
-		return
-	}
-	if control && !alt && !shift && key >= `1` && key <= `9` {
-		editor.activate_tab_number(int(key - `0`))
 		return
 	}
 	shortcut := if control && !alt { shortcut_command(key, shift) } else { ?EditorCommand(none) }
