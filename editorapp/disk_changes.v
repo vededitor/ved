@@ -14,7 +14,7 @@ pub enum DiskStatus {
 	unavailable
 }
 
-struct DiskStamp implements Copy {
+pub struct DiskStamp implements Copy {
 	device        u64
 	inode         u64
 	size          u64
@@ -94,7 +94,8 @@ $if linux || macos {
 	}
 }
 
-fn disk_stamp(path &string) DiskStamp {
+// Compare snapshots to detect edits and replacements without reading the file.
+pub fn disk_stamp(path &string) DiskStamp {
 	$if linux || macos {
 		return read_native_stamp(path, -1)
 	} $else {

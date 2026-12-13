@@ -753,7 +753,7 @@ fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
 }
 
 fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
-	// Only the editor's overwrite prompt stores a previously resolved path.
+	// Only the editor's overwrite prompt has a previous destination snapshot.
 	// The native Save panel can return a newly chosen folder alias.
 	confirming_overwrite := editor.prompt == .confirm_overwrite
 	// Re-enter the path prompt on an error while retaining a pending close
@@ -764,7 +764,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 		editor.report(err.msg())
 		return false
 	}
-	if confirming_overwrite && resolved != path {
+	if confirming_overwrite && (resolved != path || editorapp.disk_stamp(&path) != editor.pending_save_stamp) {
 		editor.begin_prompt(.save_as, path)
 		editor.report('The destination changed. Choose where to save again.')
 		return false
@@ -780,6 +780,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 	active := editor.active_tab
 	if !confirmed && !link && os.exists(target)
 		&& (target != editor.tabs[active].document.path || !editor.tabs[active].document.has_saved_file()) {
+		editor.pending_save_stamp = editorapp.disk_stamp(&target)
 		editor.pending_save_path = target
 		editor.begin_prompt(.confirm_overwrite, ''.to_owned())
 		return false

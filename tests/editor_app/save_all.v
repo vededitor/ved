@@ -94,7 +94,46 @@ fn check_redirected_overwrite(root &string) ! {
 	assert os.read_file(destination)! == 'draft'
 }
 
+fn check_changed_overwrite(root &string) ! {
+	for change in ['edit', 'replace', 'delete'] {
+		path := os.join_path(*root, 'overwrite ' + change + '.txt')
+		os.write_file(path, 'before')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
+		send(mut editor, 0, 0, 'draft')
+		send(mut editor, `s`, platform.mod_control, '')
+		submit_save_path(mut editor, &path)
+		assert editor.prompt == .confirm_overwrite
+		match change {
+			'edit' { os.write_file(path, 'external edit')! }
+			'replace' {
+				// A replacement can have exactly the same contents.
+				os.write_file(path + '.tmp', 'before')!
+				os.rename(path + '.tmp', path)!
+			}
+			else { os.rm(path)! }
+		}
+		send(mut editor, `y`, 0, '')
+		assert editor.prompt == .save_as && editor.status.contains('destination changed'), change
+		assert editor.document().text() == 'draft' && editor.document().is_dirty()
+		if change == 'delete' {
+			assert !os.exists(path)
+		} else {
+			expected := if change == 'edit' { 'external edit' } else { 'before' }
+			assert os.read_file(path)! == expected
+		}
+		// The rejected path stays selected. Enter submits it again.
+		send(mut editor, platform.key_enter, 0, '')
+		if change != 'delete' {
+			assert editor.prompt == .confirm_overwrite
+			send(mut editor, `y`, 0, '')
+		}
+		assert editor.prompt == .none && !editor.document().is_dirty(), editor.status
+		assert os.read_file(path)! == 'draft'
+	}
+}
+
 fn check_save_all(root &string) ! {
+	check_changed_overwrite(root)!
 	check_redirected_overwrite(root)!
 	check_save_viewport(root)!
 	first := os.join_path(*root, 'save-all-first.txt')

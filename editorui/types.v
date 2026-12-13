@@ -222,6 +222,7 @@ mut:
 	line_digit_edit      LineDigitEdit
 	native_file_confirmation bool
 	pending_save_path string
+	pending_save_stamp editorapp.DiskStamp
 	paste_waiting     bool
 	paste_valid       bool
 	paste_target      PromptKind
