@@ -23,7 +23,7 @@ V_COMPILER="$v_compiler" bash scripts/build_editor.sh
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -d ui_custom_rendering \
     -path "$PWD/build/ui-modules|@vlib" -o build/editor-ui/host_tests editorhost/host_test.v
 bash scripts/run_editor_test.sh ./build/editor-ui/host_tests
-./build/zed-editor --help
+bash scripts/run_editor_test.sh ./build/zed-editor --help
 if [[ "${1:-}" == "--x11" ]]; then
     bash scripts/test_editor_x11.sh
 fi

@@ -13,4 +13,5 @@ if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
 fi
 "$v_compiler" -version
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editor-platform/probe examples/editor_platform_probe
-./build/editor-platform/probe build/editor-platform/raster.png "$@"
+./build/editor-platform/probe build/editor-platform/raster.png "$@" 2>&1 | tee build/editor-platform/probe.log
+bash scripts/check_editor_log.sh build/editor-platform/probe.log

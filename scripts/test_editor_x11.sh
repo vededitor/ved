@@ -33,7 +33,9 @@ if ! grep -Fq -- '--render output.png' "$test_directory/no-display.log"; then
     cat "$test_directory/no-display.log" >&2
     exit 1
 fi
-env -u DISPLAY ./build/zed-editor --render "$test_directory/no-display.png" "$project_directory" "$test_file"
+bash scripts/check_editor_log.sh "$test_directory/no-display.log"
+env -u DISPLAY ./build/zed-editor --render "$test_directory/no-display.png" "$project_directory" "$test_file" 2>&1 | tee "$test_directory/render.log"
+bash scripts/check_editor_log.sh "$test_directory/render.log"
 python3 - "$test_directory/no-display.png" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
@@ -1585,4 +1587,5 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
+bash scripts/check_editor_log.sh "$test_directory/app.log"
 printf 'X11 application: project browsing, refresh, active file reveal, context menus, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'

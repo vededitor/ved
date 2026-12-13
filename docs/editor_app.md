@@ -1336,6 +1336,11 @@ rejections through the real `new_editor` constructor. Using either the document
 or window after moving it into the editor must fail at the marked source line
 with the intended moved-value diagnostic. No rejection fixture is executed.
 
+The editor tests fail if V reports a duplicate free, even when the process
+exits successfully. The X11 suite checks startup without a display, headless
+rendering, and the live editor through shutdown. If the live editor fails,
+its output is saved in `build/editor-ui/x11-failure.log`.
+
 From a logged-in macOS desktop session, pass `--macos` to
 `scripts/test_editor_app.sh` to exercise window creation, native keyboard and
 pointer delivery, opening and closing tabs, saving, undo, and the dirty-close
