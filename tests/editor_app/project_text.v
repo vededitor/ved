@@ -545,11 +545,62 @@ fn check_stale_project_replacements(root &string) ! {
 	}
 }
 
+fn check_project_replace_disk_changes(root &string) ! {
+	$if macos {
+		for mode in ['preview', 'tab', 'read-only'] {
+			project := os.join_path(*root, 'project replace ' + mode)
+			os.mkdir_all(project)!
+			first := os.join_path(project, 'a.txt')
+			last := os.join_path(project, 'b.txt')
+			os.write_file(first, 'cat')!
+			os.write_file(last, 'cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if mode != 'preview' { editor.open_path(last.clone())! }
+			if mode == 'read-only' {
+				open_command_palette(mut editor, 'Toggle Read-Only Mode')
+				send(mut editor, platform.key_enter, 0, '')
+				assert editor.document().read_only
+			}
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths() == ['a.txt', 'b.txt']
+			editor.frame()!
+			cmd := platform.mod_super
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			if mode != 'read-only' { os.write_file(last, 'new cat')! }
+			send(mut editor, platform.key_enter, cmd, '')
+			assert !editor.search_tab_unsaved(), mode
+			if mode == 'read-only' {
+				assert editor.status.contains('read-only')
+				continue
+			}
+			assert editor.status.contains('match changed')
+			// A newer snapshot with a still-valid match keeps its other edits.
+			os.write_file(last, 'cat with tail')!
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.search_tab_unsaved()
+			// A disk conflict must preserve both unsaved replacements.
+			os.write_file(last, 'external edit')!
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'fox')
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.status.contains('changed on disk')
+			assert os.read_file(last)! == 'external edit'
+			os.write_file(last, 'cat with tail')!
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(first)! == 'dog'
+			assert os.read_file(last)! == 'dog with tail'
+		}
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
 	check_adjacent_project_replacements(root)!
 	$if macos {

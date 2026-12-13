@@ -490,6 +490,30 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout) ! {
 	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, true)!
 }
 
+// Normal disk polling pauses while the search prompt is open. Refresh
+// each target once before validating its matches, preserving dirty text.
+fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
+	if tab >= 0 {
+		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
+		top := editor.tabs[tab].viewport_offset()
+		if adjusted := editor.tabs[tab].document.check_disk_tracking(top) {
+			editor.tabs[tab].restore_reloaded_view(adjusted)
+			editor.needs_redraw = true
+		}
+	} else {
+		if !editor.project_search.buffers[buffer].document.has_saved_file() {
+			return error('This match changed. Edit the query to search again.')
+		}
+		if editor.project_search.buffers[buffer].document.check_disk() { editor.needs_redraw = true }
+	}
+	status := if tab >= 0 {
+		editor.tabs[tab].document.disk_status()
+	} else {
+		editor.project_search.buffers[buffer].document.disk_status()
+	}
+	if status != .current { return error(disk_status_message(status)) }
+}
+
 // replace_project_matches replaces the selected match and selects the
 // next, or every match, as Zed's Replace Next and Replace All do. Files
 // with a tab change there; the others change in the search tab, which
@@ -508,10 +532,18 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	end := if all { count } else { first + 1 }
 	// Validate the entire batch before the first edit. Another tab may
 	// have changed a later file since these results were collected.
+	mut tab := -1
+	mut buffer := -1
 	for item in first .. end {
-		path := editor.project_search.matches[item].path.clone()
-		tab, buffer := editor.search_buffer(&path)
-		drop_owned(path)
+		if item == first || editor.project_search.matches[item].path != editor.project_search.matches[item - 1].path {
+			path := editor.project_search.matches[item].path.clone()
+			tab, buffer = editor.search_buffer(&path)
+			drop_owned(path)
+			editor.check_project_replace_file(tab, buffer) or {
+				editor.report(err.msg())
+				return
+			}
+		}
 		result := &editor.project_search.matches[item]
 		current := if tab >= 0 {
 			editor.tabs[tab].document.project_match_is_current(result, &query, editor.project_search_options)
@@ -531,7 +563,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 		for last < end && editor.project_search.matches[last].path == path { last++ }
 		mut ranges := []editorapp.SelectionRange{}
 		for item in index .. last { ranges << editor.project_search.matches[item].range }
-		tab, buffer := editor.search_buffer(&path)
+		tab, buffer = editor.search_buffer(&path)
 		// A regex replacement expands each match's groups.
 		mut texts := []string{}
 		options := editor.project_search_options
