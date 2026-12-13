@@ -70,8 +70,8 @@ wait_for_tab() {
 wait_for_clipboard() {
     local contents attempt
     for attempt in $(seq 1 25); do
-        contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
-        if [[ "$contents" == "$1" ]]; then return; fi
+        if contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null)" &&
+            [[ "$contents" == "$1" ]]; then return; fi
         sleep 0.05
     done
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
@@ -89,8 +89,7 @@ wait_for_clipboard_bytes() {
     printf 'Expected exact clipboard bytes %q (line %s)\n' "$1" "${BASH_LINENO[0]}" >&2
     return 1
 }
-# Copy is asynchronous. Capture the first matching value for later comparison
-# with wheel scrolling, skipping stale clipboard contents and failed reads.
+# Capture the first successful read that matches the expected pattern.
 wait_for_clipboard_match() {
     local pattern="$1" contents attempt
     for attempt in $(seq 1 25); do
@@ -107,8 +106,8 @@ wait_for_clipboard_match() {
 wait_for_drag_selection() {
     local prefix="$1" contents attempt
     for attempt in $(seq 1 25); do
-        contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
-        if [[ "$contents" == "$prefix"* && ${#contents} -gt ${#prefix} ]]; then
+        if contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null)" &&
+            [[ "$contents" == "$prefix"* && ${#contents} -gt ${#prefix} ]]; then
             printf '%s' "$contents"
             return
         fi
@@ -121,6 +120,10 @@ check_line_paste() {
     printf '%s' "$1" | xclip -selection clipboard -in
     xdotool key --clearmodifiers ctrl+l ctrl+v
     sleep 0.2
+    # An unchanged reference must still be copied back by the editor.
+    if [[ "$1" == "$2" ]]; then
+        printf 'line paste sentinel' | xclip -selection clipboard -in
+    fi
     xdotool key --clearmodifiers ctrl+a ctrl+c Escape
     wait_for_clipboard "$2"
 }
@@ -619,7 +622,7 @@ PY
 printf 'external refresh\n' > "$test_file"
 for attempt in $(seq 1 40); do
     xdotool key --clearmodifiers ctrl+a ctrl+c
-    clipboard="$(timeout 5s xclip -selection clipboard -out)"
+    clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null)" || clipboard=''
     if [[ "$clipboard" == 'external refresh' ]]; then break; fi
     sleep 0.05
 done
@@ -1150,12 +1153,7 @@ for version in 4 7; do
     xdotool type --clearmodifiers --delay 15 "Insert UUID v$version"
     xdotool key --clearmodifiers Return ctrl+a ctrl+c
     uuid_pattern="^[0-9a-f]{8}-[0-9a-f]{4}-${version}[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-    for attempt in $(seq 1 25); do
-        uuid_text="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
-        if [[ "$uuid_text" =~ $uuid_pattern ]]; then break; fi
-        sleep 0.05
-    done
-    [[ "$uuid_text" =~ $uuid_pattern ]]
+    wait_for_clipboard_match "$uuid_pattern" >/dev/null
     xdotool key --clearmodifiers ctrl+z ctrl+c
     wait_for_clipboard 'replace me'
 done
