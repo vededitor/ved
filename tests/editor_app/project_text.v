@@ -1657,7 +1657,7 @@ fn check_project_replacement_alias(root &string) ! {
 fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for action in ['undo', 'save', 'save all', 'conflict'] {
+		for action in ['undo', 'save', 'save all', 'search conflict', 'tab conflict'] {
 			project := os.join_path(*root, 'reopened replacements ' + action)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'a.txt')
@@ -1678,24 +1678,27 @@ fn check_reopened_project_replacements(root &string) ! {
 			send(mut history, `t`, cmd | platform.mod_shift, '')
 			assert history.document().path == os.real_path(alias)
 			assert history.document().text() == 'fox' && history.document().is_dirty()
-			if action in ['save all', 'conflict'] {
+			if action in ['save all', 'search conflict', 'tab conflict'] {
 				// Distinguish the live tab's edit from the pending search edit.
 				send(mut history, `a`, cmd, '')
 				send(mut history, 0, 0, 'owl')
-				if action == 'conflict' {
-					// Replace only the pending path. Writing through the link
-					// would also change the reopened tab's disk contents.
-					os.rm(path)!
-					os.write_file(path, 'external')!
+				if action != 'save all' {
+					// Replace one directory entry so only that file conflicts.
+					tab_conflict := action == 'tab conflict'
+					changed := if tab_conflict { alias.clone() } else { path.clone() }
+					other := if tab_conflict { path.clone() } else { alias.clone() }
+					os.rm(changed.clone())!
+					os.write_file(changed.clone(), 'external')!
 					send(mut history, `s`, cmd | platform.mod_alt, '')
 					assert history.status.contains('Saved 0 files.'), history.status
-					assert history.status.contains('a.txt') && history.status.contains('changed on disk')
+					assert history.status.contains(os.file_name(changed.clone())), history.status
+					assert history.status.contains('changed on disk')
 					assert history.prompt == .project_search && history.search_tab_unsaved()
-					assert os.read_file(alias)! == 'cat' && os.read_file(path)! == 'external'
+					assert os.read_file(other.clone())! == 'cat' && os.read_file(changed.clone())! == 'external'
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && history.document().is_dirty()
-					os.rm(path)!
-					os.link(alias, path)!
+					os.rm(changed.clone())!
+					os.link(other, changed)!
 				}
 				send(mut history, `s`, cmd | platform.mod_alt, '')
 				assert history.status == 'Saved 2 files.', history.status
