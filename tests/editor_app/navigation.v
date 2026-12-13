@@ -1669,6 +1669,7 @@ fn check_navigation_history(root &string) ! {
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
 	check_search_viewport()!
 	check_selection_search_viewport()!
+	check_selection_history_viewport()!
 	check_cancel_picker_viewport(root)!
 	check_focus_and_resize_preserve_viewport()!
 	check_navigation_restores_viewport()!
@@ -1731,6 +1732,36 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_selection_history_viewport() ! {
+	width := 640
+	height := 359
+	mut editor := navigation_view_editor(width, height)!
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'r'
+	scroll := platform.Event{ kind: .scroll, x: 480, y: 224, wheel_x: 4, wheel_y: 8 }
+	for redo in [false, true] {
+		command := if redo { 'Redo Selection' } else { 'Undo Selection' }
+		expected_cursor := if redo { 1 } else { 0 }
+		editor.frame()!
+		editor.handle_event(&scroll)!
+		before := navigation_view_checksum(mut editor, width, height)!
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().cursor == expected_cursor && editor.document().anchor == 0
+		assert navigation_view_checksum(mut editor, width, height)! != before
+
+		// Repeating the command at the end of the history only reports status.
+		editor.handle_event(&scroll)!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.status == if redo { 'No later selection.' } else { 'No earlier selection.' }
+		assert editor.document().cursor == expected_cursor && editor.document().anchor == 0
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+	}
+	println('editor integration: exhausted selection history preserves manual scrolling')
 }
 
 fn check_selection_search_viewport() ! {

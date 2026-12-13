@@ -449,10 +449,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 		}
 		.undo_selection, .redo_selection {
-			if command == .undo_selection {
-				if !editor.tabs[active].document.undo_selection() { editor.report('No earlier selection.') }
+			redo := command == .redo_selection
+			applied := if redo {
+				editor.tabs[active].document.redo_selection()
 			} else {
-				if !editor.tabs[active].document.redo_selection() { editor.report('No later selection.') }
+				editor.tabs[active].document.undo_selection()
+			}
+			if !applied {
+				editor.report(if redo { 'No later selection.' } else { 'No earlier selection.' })
+				return
 			}
 		}
 		.find_text {
