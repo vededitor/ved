@@ -1268,6 +1268,9 @@ wait_for_tab read-only.txt
 xdotool key --clearmodifiers ctrl+End
 paste_clipboard 'local edit' ctrl+v
 wait_for_tab 'read-only.txt *'
+# Leave the local edit on the undo stack and a newline on the redo stack.
+xdotool key --clearmodifiers Return ctrl+z ctrl+a ctrl+c
+wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
 xdotool key --clearmodifiers Return
@@ -1277,12 +1280,23 @@ wait_for_clipboard_bytes 'first'
 # the prompt copy distinguishable from the original selection.
 xdotool key --clearmodifiers ctrl+a ctrl+x ctrl+o ctrl+v period ctrl+a ctrl+c Escape
 wait_for_clipboard_bytes 'first.'
-xdotool key --clearmodifiers ctrl+v a Delete ctrl+z ctrl+c
-wait_for_clipboard $'first\nsecond\nlocal edit'
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
+# Copying a collapsed selection returns the whole line. Check a partial
+# selection and the full buffer independently after each blocked operation.
+for blocked_key in ctrl+v a Delete BackSpace ctrl+z ctrl+shift+z; do
+    xdotool key --clearmodifiers ctrl+Home Down Home shift+Right shift+Right "$blocked_key" ctrl+c
+    wait_for_clipboard_bytes 'se'
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
+done
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
-xdotool key --clearmodifiers Return ctrl+z ctrl+a ctrl+c
-wait_for_clipboard $'first\nsecond'
+xdotool key --clearmodifiers Return ctrl+shift+z ctrl+a ctrl+c
+wait_for_clipboard_bytes $'first\nsecond\nlocal edit\n'
+xdotool key --clearmodifiers ctrl+z ctrl+z ctrl+a ctrl+c
+wait_for_clipboard_bytes $'first\nsecond\n'
+printf 'X11 application: read-only edits preserve selections, text, and undo and redo history\n'
 uuid_file="$test_directory/uuid-insert.txt"
 printf 'replace me\n' > "$uuid_file"
 xdotool key --clearmodifiers ctrl+o
