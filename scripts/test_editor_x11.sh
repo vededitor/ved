@@ -1282,6 +1282,25 @@ xdotool key --clearmodifiers ctrl+a ctrl+x ctrl+o ctrl+v period ctrl+a ctrl+c Es
 wait_for_clipboard_bytes 'first.'
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard_bytes $'first\nsecond\nlocal edit'
+# Switch between two live selections before undoing the scratch edit.
+xdotool key --clearmodifiers ctrl+Home Down Home shift+Right shift+Right ctrl+n
+wait_for_tab Untitled
+paste_clipboard 'editable scratch' ctrl+v
+xdotool key --clearmodifiers ctrl+Home shift+Right shift+Right ctrl+c
+wait_for_clipboard_bytes 'ed'
+xdotool key --clearmodifiers ctrl+shift+Tab
+wait_for_tab 'read-only.txt *'
+xdotool key --clearmodifiers Delete ctrl+c
+wait_for_clipboard_bytes 'se'
+xdotool key --clearmodifiers ctrl+Tab
+wait_for_tab Untitled
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard_bytes 'ed'
+xdotool key --clearmodifiers ctrl+z ctrl+w
+wait_for_tab 'read-only.txt *'
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard_bytes 'se'
+printf 'X11 application: read-only mode and selections stay with their tabs\n'
 # Copying a collapsed selection returns the whole line. Check a partial
 # selection and the full buffer independently after each blocked operation.
 for blocked_key in ctrl+v a Delete BackSpace ctrl+z ctrl+shift+z; do
