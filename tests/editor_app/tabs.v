@@ -1590,27 +1590,26 @@ fn check_tab_bar_buttons(root &string) ! {
 	assert editor.window.pixel_checksum()! == idle
 
 	// A resting pointer shows Zed's tooltip after half a second. Moving away
-	// hides it. Waiting lets the caret blink, so this follows the frame checks.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	// hides it.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y, timestamp_ms: 1000 })!
 	assert editor.button_tooltip_text() == ''
-	time.sleep(550 * time.millisecond)
-	editor.run_step()!
+	editor.advance_tooltips(1499)
+	assert editor.button_tooltip_text() == ''
+	editor.advance_tooltips(1500)
 	assert editor.button_tooltip_text() == 'New…'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200, timestamp_ms: 1600 })!
 	assert editor.button_tooltip_text() == ''
 
 	// Focus loss dismisses an open tooltip. Background motion cannot rearm it.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
-	time.sleep(550 * time.millisecond)
-	editor.run_step()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y, timestamp_ms: 2000 })!
+	editor.advance_tooltips(2500)
 	assert editor.button_tooltip_text() == 'New…'
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
 	assert editor.button_tooltip_text() == ''
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y, timestamp_ms: 3000 })!
 	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
-	time.sleep(550 * time.millisecond)
-	editor.run_step()!
+	editor.advance_tooltips(3500)
 	assert editor.button_tooltip_text() == ''
 
 	click_tab(mut editor, split_x)

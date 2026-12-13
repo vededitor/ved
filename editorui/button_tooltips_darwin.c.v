@@ -3,7 +3,6 @@ module editorui
 
 import editorplatform
 import math
-import time
 
 // Zed's tooltips (ui::Tooltip in tooltip_container) appear 500 ms after the
 // pointer settles on a button: an elevated surface beside the pointer, with 8-point corners, padding of 8 by 4 points
@@ -86,7 +85,7 @@ fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
 
 // track_button_tooltip restarts the delay when the pointer reaches another
 // button.
-fn (mut editor Editor) track_button_tooltip() {
+fn (mut editor Editor) track_button_tooltip(now_ms i64) {
 	title := editor.button_tooltip_title(editor.pointer_x, editor.pointer_y)
 	if title == editor.button_tooltip {
 		drop_owned(title)
@@ -94,7 +93,7 @@ fn (mut editor Editor) track_button_tooltip() {
 	}
 	if editor.button_tooltip_shown { editor.needs_redraw = true }
 	editor.button_tooltip = title
-	editor.button_tooltip_since = time.sys_mono_now() / 1_000_000
+	editor.button_tooltip_since = now_ms
 	editor.button_tooltip_shown = false
 }
 

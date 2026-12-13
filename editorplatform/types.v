@@ -96,6 +96,8 @@ pub:
 	clipboard_reply bool
 	// The text matches a direct keystroke from the active keyboard layout.
 	direct_text bool
+	// Monotonic pointer time in milliseconds. Zero uses the time of dispatch.
+	timestamp_ms i64
 }
 
 pub const mod_shift = u32(1)

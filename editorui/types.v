@@ -322,9 +322,8 @@ pub fn (mut editor Editor) run_step() ! {
 		editor.caret_visible = !editor.caret_visible
 		editor.needs_redraw = true
 	}
-	editor.advance_project_hover(now)
+	editor.advance_tooltips(now)
 	editor.advance_scrollbar_hide(now)
-	$if macos { editor.advance_button_tooltip(now) }
 	if editor.running && editor.needs_redraw && !editor.native_file_confirmation {
 		editor.frame()!
 	}
@@ -407,11 +406,17 @@ fn (editor &Editor) in_button_band(y f64) bool {
 
 // track_pointer redraws when the pointer moves within or out of the bands
 // whose buttons show hover backgrounds.
-fn (mut editor Editor) track_pointer(x f64, y f64) {
+fn (mut editor Editor) track_pointer(x f64, y f64, now_ms i64) {
 	if editor.in_button_band(editor.pointer_y) || editor.in_button_band(y) { editor.needs_redraw = true }
 	editor.pointer_x = x
 	editor.pointer_y = y
-	$if macos { editor.track_button_tooltip() }
+	$if macos { editor.track_button_tooltip(now_ms) }
+}
+
+// Advance hover delays using the same monotonic clock as pointer events.
+pub fn (mut editor Editor) advance_tooltips(now_ms i64) {
+	editor.advance_project_hover(now_ms)
+	$if macos { editor.advance_button_tooltip(now_ms) }
 }
 
 // button_tooltip_text is the tooltip on screen, for tests.
@@ -438,6 +443,11 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		workspace := editorplatform.Event{
 			...*event
 			y: event.y - title_bar_band
+			timestamp_ms: if event.kind == .mouse_move && event.timestamp_ms == 0 {
+				time.sys_mono_now() / 1_000_000
+			} else {
+				event.timestamp_ms
+			}
 		}
 		editor.handle_workspace_event(&workspace)!
 		return
@@ -491,7 +501,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		}
 		if event.kind == .mouse_move && editor.focused {
 			editor.track_tab_hover(event.x, event.y)
-			editor.track_pointer(event.x, event.y)
+			editor.track_pointer(event.x, event.y, event.timestamp_ms)
 			$if macos {
 				if editor.is_context_menu() && editor.zed_menu_styled() { editor.hover_zed_context_menu() }
 			}
@@ -499,7 +509,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			if editor.hovered_tab >= 0 || editor.gutter_hovered { editor.needs_redraw = true }
 			editor.hovered_tab = -1
 			editor.gutter_hovered = false
-			editor.track_pointer(-1, -1)
+			editor.track_pointer(-1, -1, 0)
 		}
 	}
 	match event.kind {

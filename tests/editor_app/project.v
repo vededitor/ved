@@ -927,41 +927,46 @@ fn check_project_path_tooltip(root &string) ! {
 	editor.frame()!
 	idle := editor.window.pixel_checksum()!
 	left := project_left(editor.window.width)
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79 })!
+	start := i64(1000)
+	delay := $if macos { 500 } $else { 1500 }
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79, timestamp_ms: start })!
 	editor.frame()!
 	// On macOS the row under the pointer takes Zed's hover background at once;
 	// the tooltip waits for its delay.
 	baseline := editor.window.pixel_checksum()!
 	$if !macos { assert baseline == idle }
-	// Zed's tooltips wait 500 ms; zed.v's own waited 1.5 s.
-	first_wait := $if macos { 250 } $else { 750 }
-	second_wait := $if macos { 350 } $else { 850 }
-	time.sleep(first_wait * time.millisecond)
-	editor.run_step()!
+	// Motion within the row retains its original hover deadline.
+	editor.handle_event(&platform.Event{
+		kind: .mouse_move
+		x: left + 65
+		y: 81
+		timestamp_ms: start + delay / 2
+	})!
+	editor.advance_tooltips(start + delay - 1)
+	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
-	// Motion within the row retains its original hover delay.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 65, y: 81 })!
-	time.sleep(second_wait * time.millisecond)
-	editor.run_step()!
+	editor.advance_tooltips(start + delay)
+	editor.frame()!
 	assert editor.window.pixel_checksum()! != baseline
 	editor.handle_event(&platform.Event{ kind: .mouse_leave })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == idle
 
 	// Refocusing must not restore the old row or one crossed in the background.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79, timestamp_ms: start + delay })!
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103, timestamp_ms: start + delay })!
 	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+	editor.advance_tooltips(start + 2 * delay)
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == idle
 
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103, timestamp_ms: start + 2 * delay })!
 	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 103, wheel_x: 100 })!
 	editor.frame()!
 	panned := editor.window.pixel_checksum()!
-	time.sleep(1600 * time.millisecond)
-	editor.run_step()!
+	editor.advance_tooltips(start + 3 * delay)
+	editor.frame()!
 	assert editor.window.pixel_checksum()! == panned
 	assert editor.document().path.len == 0 && editor.prompt == .none
 	println('editor integration: project path tooltips respect the hover delay, pointer leave, and scrolling')

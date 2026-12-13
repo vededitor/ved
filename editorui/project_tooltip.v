@@ -3,7 +3,6 @@ module editorui
 
 import editorplatform
 import os
-import time
 
 const project_tooltip_delay_ms = 1500
 const project_tooltip_font_size = 14.0
@@ -64,7 +63,7 @@ fn (mut editor Editor) track_project_hover(event &editorplatform.Event) {
 		row: row
 		x: event.x
 		y: event.y
-		started_at: time.sys_mono_now() / 1_000_000
+		started_at: event.timestamp_ms
 		guide: guide
 	}
 	editor.needs_redraw = true
