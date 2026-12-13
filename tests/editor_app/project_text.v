@@ -1657,7 +1657,7 @@ fn check_project_replacement_alias(root &string) ! {
 fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for action in ['undo', 'save', 'save all', 'search conflict', 'tab conflict'] {
+		for action in ['undo', 'save', 'save all', 'search conflict', 'tab conflict', 'shared conflict'] {
 			project := os.join_path(*root, 'reopened replacements ' + action)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'a.txt')
@@ -1678,25 +1678,28 @@ fn check_reopened_project_replacements(root &string) ! {
 			send(mut history, `t`, cmd | platform.mod_shift, '')
 			assert history.document().path == os.real_path(alias)
 			assert history.document().text() == 'fox' && history.document().is_dirty()
-			if action in ['save all', 'search conflict', 'tab conflict'] {
+			if action in ['save all', 'search conflict', 'tab conflict', 'shared conflict'] {
 				// Distinguish the live tab's edit from the pending search edit.
 				send(mut history, `a`, cmd, '')
 				send(mut history, 0, 0, 'owl')
 				if action != 'save all' {
-					// Replace one directory entry so only that file conflicts.
 					tab_conflict := action == 'tab conflict'
 					changed := if tab_conflict { alias.clone() } else { path.clone() }
 					other := if tab_conflict { path.clone() } else { alias.clone() }
-					os.rm(changed.clone())!
-					os.write_file(changed.clone(), 'external')!
-					send(mut history, `s`, cmd | platform.mod_alt, '')
-					assert history.status.contains('Saved 0 files.'), history.status
-					assert history.status.contains(os.file_name(changed.clone())), history.status
-					assert history.status.contains('changed on disk')
-					assert history.prompt == .project_search && history.search_tab_unsaved()
+					if action == 'shared conflict' {
+						// An in-place write changes both names. Fix just the tab
+						// and retry while the search buffer still conflicts.
+						os.write_file(path, 'external')!
+						check_reopened_save_conflict(mut history, &alias, 'b.txt')!
+						assert os.read_file(path)! == 'external' && os.read_file(alias)! == 'external'
+						os.rm(alias)!
+						os.write_file(alias, 'cat')!
+					} else {
+						os.rm(changed.clone())!
+						os.write_file(changed.clone(), 'external')!
+					}
+					check_reopened_save_conflict(mut history, &alias, os.file_name(changed.clone()))!
 					assert os.read_file(other.clone())! == 'cat' && os.read_file(changed.clone())! == 'external'
-					history.open_path(alias.clone())!
-					assert history.document().text() == 'owl' && history.document().is_dirty()
 					os.rm(changed.clone())!
 					os.link(other, changed)!
 				}
@@ -1736,6 +1739,17 @@ fn check_reopened_project_replacements(root &string) ! {
 				assert os.read_file(path)! == 'owl' && os.read_file(alias)! == 'fox'
 			}
 		}
+	}
+}
+
+fn check_reopened_save_conflict(mut editor editorui.Editor, alias &string, filename string) ! {
+	$if macos {
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.'), editor.status
+		assert editor.status.contains(filename) && editor.status.contains('changed on disk'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		editor.open_path(alias.clone())!
+		assert editor.document().text() == 'owl' && editor.document().is_dirty()
 	}
 }
 
