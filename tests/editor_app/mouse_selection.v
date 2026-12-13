@@ -258,6 +258,41 @@ fn check_select_next_occurrence() ! {
 	println('editor integration: Cmd+D adds the next whole word, edits every selection, and Escape keeps the oldest')
 }
 
+fn check_vertical_cursor_viewport() ! {
+	width := 760
+	height := 359
+	for below in [false, true] {
+		mut editor := navigation_view_editor(width, height)!
+		if below { send(mut editor, platform.key_end, platform.mod_control, '') }
+		selections := editor.document().selections()
+		origin := navigation_view_checksum(mut editor, width, height)!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 240, y: 224, wheel_y: if below { -8 } else { 8 } })!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		assert scrolled != origin
+		key := if below { platform.key_down } else { platform.key_up }
+		send(mut editor, key, platform.mod_super | platform.mod_alt, '')
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+
+		// Try the same direction from Selection Controls, then add a cursor
+		// in the opposite direction and verify that it comes into view.
+		for direction in [below, !below] {
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: f64(width) - 42, y: 89 })!
+			assert editor.prompt == .selections_menu
+			steps := if direction { 6 } else { 5 }
+			for _ in 0 .. steps { send(mut editor, platform.key_down, 0, '') }
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .none
+			if direction == below {
+				assert editor.document().selections() == selections
+				assert navigation_view_checksum(mut editor, width, height)! == scrolled
+			} else {
+				assert editor.document().selection_count() == 2
+				assert navigation_view_checksum(mut editor, width, height)! != scrolled
+			}
+		}
+	}
+}
+
 // check_multiple_cursors adds carets above and below, moves and deletes
 // at each, selects every occurrence, and drops the others for commands
 // that act on one selection.
@@ -266,6 +301,7 @@ fn check_multiple_cursors() ! {
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 6 })
 	$if macos {
+		check_vertical_cursor_viewport()!
 		add_below := platform.mod_super | platform.mod_alt
 		send(mut editor, platform.key_down, add_below, '')
 		// "beta" is shorter than the caret's column; the caret clamps to its end.

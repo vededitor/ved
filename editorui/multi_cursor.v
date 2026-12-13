@@ -467,7 +467,8 @@ fn (mut editor Editor) add_selection_vertically(below bool) ! {
 			anchor := document.offset_at(row, imin(anchor_column, line_length))
 			cursor := document.offset_at(row, imin(cursor_column, line_length))
 			editor.tabs[active].document.add_selection(anchor, cursor)
-			editor.follow_cursor = true
+			editor.tabs[active].preferred_x = -1
+			editor.tabs[active].caret_at_wrap_end = false
 			editor.changed()
 			return
 		}
