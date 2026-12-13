@@ -210,7 +210,50 @@ fn check_exhausted_occurrences_viewport() ! {
 	assert editor.document().selections() == selections
 }
 
+fn check_occurrence_history() ! {
+	cmd := platform.mod_super
+	mut editor := editorui.new_editor(editorapp.new_document('one one one one')!, platform.headless(480, 359)!, 480, 359)!
+	caret := editor.document().selections()
+	revision := editor.document().revision()
+	send(mut editor, `d`, cmd, '')
+	word := editor.document().selections()
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	send(mut editor, `k`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	skipped := editor.document().selections()
+	assert skipped.map(it.cursor) == [3, 11]
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	matches := editor.document().selections()
+	assert matches.len == 4 && editor.document().cursor == 11
+	for expected in [skipped.clone(), pair.clone(), word.clone(), caret.clone()] {
+		open_command_palette(mut editor, 'Undo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	for expected in [word.clone(), pair.clone(), skipped.clone(), matches.clone()] {
+		open_command_palette(mut editor, 'Redo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 11, 15]
+	open_command_palette(mut editor, 'Redo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No later selection.' && editor.document().revision() == revision
+
+	mut direct := editorui.new_editor(editorapp.new_document('one alone one')!, platform.headless(480, 359)!, 480, 359)!
+	send(mut direct, `l`, cmd | platform.mod_shift, '')
+	assert direct.document().selections().map(it.cursor) == [3, 13]
+	open_command_palette(mut direct, 'Undo Selection')
+	send(mut direct, platform.key_enter, 0, '')
+	assert direct.document().selections() == caret
+}
+
 fn check_select_next_occurrence() ! {
+	check_occurrence_history()!
 	check_exhausted_occurrences_viewport()!
 	text := 'fn main() {}\nmain\nalone\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!

@@ -459,6 +459,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report(if redo { 'No later selection.' } else { 'No earlier selection.' })
 				return
 			}
+			editor.select_next = none
+			editor.vertical_goal = none
 		}
 		.find_text {
 			initial := editor.search_seed()
