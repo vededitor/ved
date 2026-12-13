@@ -29,16 +29,25 @@ expect_status 1 bash scripts/run_editor_test.sh bash -c 'echo "example.c:4:2: ru
 expect_status 2 bash scripts/run_editor_test.sh --timeout 0 true
 expect_status 2 bash scripts/run_editor_test.sh --timeout invalid true
 expect_status 7 bash scripts/run_editor_test.sh --timeout 5 bash -c 'exit 7'
-# Both processes inherit the output pipe. A surviving child would keep tee
-# open and print its marker after the timeout.
-expect_status 124 bash scripts/run_editor_test.sh --timeout 1 bash -c '
-    echo started
-    (sleep 3; echo survived) &
-    wait
+# The helper holds the log pipe whether the parent waits or exits first.
+for mode in wait exit; do
+    expect_status 124 bash scripts/run_editor_test.sh --timeout 1 bash -c '
+        echo started
+        (sleep 3; echo survived) &
+        if [[ "$1" == wait ]]; then wait; fi
+    ' bash "$mode"
+    grep -Fxq started build/editor-ui/bash.log
+    grep -Fq 'bash timed out after 1s' build/editor-ui/bash.log
+    if grep -Fq survived build/editor-ui/bash.log; then exit 1; fi
+done
+# Early EOF must not hide a running process or its exit status.
+expect_status 7 bash scripts/run_editor_test.sh bash -c 'exec >&- 2>&-; exit 7'
+expect_status 124 bash scripts/run_editor_test.sh --timeout 1 bash -c 'exec >&- 2>&-; sleep 3'
+# A short-lived helper can still report a diagnostic after its parent exits.
+expect_status 1 bash scripts/run_editor_test.sh bash -c '
+    (sleep 0.1; echo "double string.free() detected" >&2) &
+    exit 0
 '
-grep -Fxq started build/editor-ui/bash.log
-grep -Fq 'bash timed out after 1s' build/editor-ui/bash.log
-if grep -Fq survived build/editor-ui/bash.log; then exit 1; fi
 # Start a second command with the same name after the first warning reaches
 # tee. The clean inner run must not erase the outer run's diagnostic.
 expect_status 1 bash scripts/run_editor_test.sh bash -c '

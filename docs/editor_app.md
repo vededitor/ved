@@ -1338,7 +1338,8 @@ with the intended moved-value diagnostic. No rejection fixture is executed.
 
 The editor test runner allows 60 seconds per command by default. The
 sanitized integration suite uses `--timeout 180` to allow for instrumentation
-overhead. A timeout stops the test process group, returns status 124, and
+overhead. The same deadline covers command exit and output from helpers
+that inherit the log pipe. A timeout stops the test process group, returns status 124, and
 saves the output and timeout message in `build/editor-ui/<executable>.log`.
 
 The editor tests fail on duplicate frees and sanitizer errors even when the

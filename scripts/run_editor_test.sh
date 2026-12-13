@@ -11,14 +11,26 @@ if [[ "${1:-}" == --timeout ]]; then
 fi
 log="build/editor-ui/${1##*/}.log"
 bash scripts/check_editor_log.sh --capture "$log" python3 -c '
-import os, signal, subprocess, sys
+import os, select, signal, subprocess, sys, time
 
 seconds = int(sys.argv[1])
 command = sys.argv[2:]
-# Stop the whole test group so helpers cannot hold the log pipe open.
-with subprocess.Popen(command, start_new_session=True) as process:
+# Wait for both output EOF and process exit under one deadline. A helper
+# can inherit the pipe and keep writing after the main command exits.
+with subprocess.Popen(command, start_new_session=True, stdout=subprocess.PIPE,
+                      stderr=subprocess.STDOUT) as process:
+    deadline = time.monotonic() + seconds
     try:
-        result = process.wait(timeout=seconds)
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([process.stdout], [], [], remaining)[0]:
+                raise subprocess.TimeoutExpired(command, seconds)
+            chunk = process.stdout.read1(65536)
+            if not chunk:
+                break
+            sys.stdout.buffer.write(chunk)
+            sys.stdout.buffer.flush()
+        result = process.wait(timeout=max(0, deadline - time.monotonic()))
     except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
         try:
             os.killpg(process.pid, signal.SIGKILL)
