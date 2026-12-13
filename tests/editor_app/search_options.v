@@ -131,7 +131,29 @@ fn check_scoped_replace_advance() ! {
 	assert doc.redo() && doc.anchor == 7 && doc.cursor == 10
 }
 
+fn check_unchanged_replacements() ! {
+	mut doc := editorapp.new_document('a cat\ncat')!
+	doc.select_range(4, 3)
+	before := doc.selections()
+	ranges := [
+		editorapp.SelectionRange{ start: 0, end: 1 },
+		editorapp.SelectionRange{ start: 2, end: 5 },
+	]
+	// A selection inside an unchanged match only moves by the edit before it.
+	doc.replace_ranges(&ranges, &['tea', 'cat'])!
+	assert doc.text() == 'tea cat\ncat' && doc.anchor == 6 && doc.cursor == 5
+	assert doc.undo() && doc.selections() == before
+	revision := doc.revision()
+	doc.replace_ranges(&ranges, &['a', 'cat'])!
+	lf := '\n'
+	crlf := '\r\n'
+	assert doc.replace_all(&lf, &crlf)! == 1
+	assert doc.revision() == revision && doc.selections() == before
+	assert doc.redo() && doc.text() == 'tea cat\ncat'
+}
+
 fn check_search_options() ! {
+	check_unchanged_replacements()!
 	check_scoped_replace_advance()!
 	check_search_scope_history()!
 	check_replace_next_selections()!

@@ -171,6 +171,12 @@ fn check_search_bar_selections() ! {
 	assert editor.search_match_count() == 3
 	send(mut editor, `h`, platform.mod_control, '')
 	before := editor.document().selections()
+	revision := editor.document().revision()
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'one')
+	send(mut editor, platform.key_enter, platform.mod_control, '')
+	assert editor.document().revision() == revision
+	assert editor.document().selections() == before && editor.search_match_count() == 3
 	send(mut editor, `a`, platform.mod_control, '')
 	send(mut editor, 0, 0, 'four')
 	send(mut editor, platform.key_enter, platform.mod_control, '')

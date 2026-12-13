@@ -146,14 +146,10 @@ pub fn (mut d Document) replace_match(target SelectionRange, query &string, repl
 	d.validate_edit_range(target.start, target.end)!
 	validate_document_text(replacement)!
 	expanded := d.replacement_for(target, query, replacement, options)
-	text := tb.normalize_text(&expanded)
-	cursor := target.start + text.len
 	mut transaction := ?tb.Lamport(none)
-	if d.buffer.snapshot_value.visible_text[target.start..target.end] == text {
-		drop_owned(text)
-		d.select_range(cursor, cursor)
-	} else {
-		edits := [tb.TextEdit{ range: tb.Range[int]{ start: target.start, end: target.end }, text: text }]
+	if edit := d.replacement_edit(target, &expanded) {
+		cursor := target.start + edit.text.len
+		edits := [edit]
 		caret := SelectionState{ cursor: cursor, anchor: cursor, id: d.newest_id }
 		d.break_undo_group()
 		if d.has_other_selections() {
@@ -162,9 +158,11 @@ pub fn (mut d Document) replace_match(target SelectionRange, query &string, repl
 			transaction = d.apply_edits(edits, caret, true)
 		}
 		d.break_undo_group()
+	} else {
+		d.select_range(target.end, target.end)
 	}
 	highlights.prepare(&d, query, options)
-	if next := forward_match(&highlights.ranges, cursor) {
+	if next := forward_match(&highlights.ranges, d.cursor) {
 		d.select_range(next.start, next.end)
 	}
 	if id := transaction {
@@ -179,6 +177,18 @@ pub fn (d &Document) replacement_for(range SelectionRange, query &string, replac
 	return regex_replacement(&d.buffer.snapshot_value.visible_text, range, query, options, replacement)
 }
 
+// Compare the text as it will appear in the buffer. Unchanged matches
+// must not create undo entries or move selections inside them.
+fn (d &Document) replacement_edit(range SelectionRange, text &string) ?tb.TextEdit {
+	normalized := tb.normalize_text(text)
+	if range.end - range.start == normalized.len
+		&& d.buffer.snapshot_value.visible_text[range.start..range.end] == normalized {
+		drop_owned(normalized)
+		return none
+	}
+	return tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
+}
+
 pub fn (mut d Document) replace_all(query &string, replacement &string, options SearchOptions) !int {
 	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(query)!
@@ -190,12 +200,7 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	mut edits := []tb.TextEdit{}
 	for range in found {
 		expanded := d.replacement_for(range, query, replacement, options)
-		normalized := tb.normalize_text(&expanded)
-		if (options.ignore_case || options.regex) && range.end - range.start == normalized.len {
-			original := d.buffer.snapshot_value.visible_text[range.start..range.end]
-			if original == normalized { continue }
-		}
-		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
+		if edit := d.replacement_edit(range, &expanded) { edits << edit }
 	}
 	if edits.len == 0 { return found.len }
 	if d.has_other_selections() {
@@ -219,10 +224,9 @@ pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, texts &[]string
 		validate_document_text(&text)!
 		range := ranges[index]
 		d.validate_edit_range(range.start, range.end)!
-		normalized := tb.normalize_text(&text)
-		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
+		if edit := d.replacement_edit(range, &text) { edits << edit }
 	}
-	d.apply_replacements(edits)
+	if edits.len > 0 { d.apply_replacements(edits) }
 }
 
 // Selection endpoints and edits are both ordered, so walk the edits once.
