@@ -96,7 +96,8 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		editor.focus_document()
 		existing
 	} else {
-		tab := editor.closed_tabs[history_index].read_tab()!
+		path := editor.closed_tabs[history_index].path.clone()
+		tab := editor.read_file_tab(path, false)!
 		target := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
 		editor.closed_tabs.delete(history_index)
 		editor.insert_tab(tab, target)
@@ -119,11 +120,6 @@ fn (mut editor Editor) clamp_reopened_viewport() ! {
 		limit := editor.horizontal_scrollbar_limit(&lines, 0)!
 		editor.set_horizontal_scroll_offset(offset, limit)
 	}
-}
-
-fn (closed &ClosedFileTab) read_tab() !Tab {
-	document := editorapp.open_document(closed.path.clone())!
-	return closed.restore_tab(document)
 }
 
 fn (closed &ClosedFileTab) restore_tab(opened editorapp.Document) Tab {

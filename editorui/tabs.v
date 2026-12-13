@@ -109,8 +109,14 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 	editor.remember_recent_file(editor.active_tab)
 }
 
-fn (editor &Editor) read_file_tab(path string, allow_new bool) !Tab {
-	document := if allow_new { editorapp.open_or_new_document(path)! } else { editorapp.open_document(path)! }
+fn (mut editor Editor) read_file_tab(path string, allow_new bool) !Tab {
+	document := if buffer := editor.unsaved_search_buffer(&path) {
+		editor.take_search_document(buffer)
+	} else if allow_new {
+		editorapp.open_or_new_document(path)!
+	} else {
+		editorapp.open_document(path)!
+	}
 	if document.has_saved_file() {
 		if closed := editor.closed_tab_for_path(&document.path) {
 			return editor.closed_tabs[closed].restore_tab(document)
@@ -149,7 +155,6 @@ fn (mut editor Editor) insert_tab(tab Tab, index int) {
 	id := editor.next_tab_id()
 	editor.tabs.insert(index, tab)
 	editor.tabs[index].navigation_id = id
-	editor.adopt_search_buffer(index)
 	editor.attach_navigation_for_tab(index)
 	if index <= editor.active_tab { editor.active_tab++ }
 	editor.activate_tab(index)

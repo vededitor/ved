@@ -850,11 +850,61 @@ fn check_project_replacement_history(root &string) ! {
 	}
 }
 
+// Search owns the edited document even when the disk copy disappears
+// or can no longer be opened as text. Save As must recover the edits.
+fn check_project_replacement_recovery(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for route in ['result', 'path', 'reopen'] {
+			project := os.join_path(*root, 'project recovery ' + route)
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'note.txt')
+			recovered := os.join_path(project, 'recovered.txt')
+			os.write_file(path, 'cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if route == 'reopen' {
+				editor.open_path(path.clone())!
+				send(mut editor, `w`, cmd, '')
+			}
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.search_tab_unsaved()
+			if route == 'path' {
+				os.write_file(path, 'binary\x00data')!
+				editor.open_path(path.clone())!
+			} else {
+				os.rm(path)!
+				if route == 'result' {
+					open_project_match(mut editor)
+					assert editor.document().selected_text() == 'dog', editor.status
+				} else {
+					send(mut editor, `t`, cmd | platform.mod_shift, '')
+				}
+			}
+			assert editor.document().text() == 'dog' && editor.document().is_dirty(), route
+			send(mut editor, `s`, cmd, '')
+			assert editor.document().is_dirty()
+			send(mut editor, `s`, cmd | platform.mod_shift, '')
+			submit_save_path(mut editor, &recovered)
+			assert os.read_file(recovered)! == 'dog' && !editor.document().is_dirty()
+			if route == 'path' {
+				assert os.read_file(path)! == 'binary\x00data'
+			} else {
+				assert !os.exists(path)
+			}
+		}
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replacement_recovery(root)!
 	check_project_replacement_history(root)!
 	check_project_replace_scope(root)!
 	check_project_close_decisions(root)!

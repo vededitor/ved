@@ -241,24 +241,19 @@ fn (editor &Editor) unsaved_search_buffer(absolute_path &string) ?int {
 	return index
 }
 
-// Transfer the original buffer before attaching navigation anchors. Copying
-// just its text would lose undo history and accept newer disk edits as saved.
-fn (mut editor Editor) adopt_search_buffer(index int) {
-	buffer := editor.unsaved_search_buffer(&editor.tabs[index].document.path) or { return }
-	labels := editor.tabs[index].document.bookmark_labels()
-	read_only := editor.tabs[index].document.read_only
+// Transfer the edited document without reopening its disk copy. The original
+// baseline and undo history stay available even if the file disappeared.
+fn (mut editor Editor) take_search_document(buffer int) editorapp.Document {
 	// Pop owns the removed value. Preserve the save order of the other buffers.
 	mut tail := []SearchViewBuffer{}
 	for editor.project_search.buffers.len > buffer + 1 {
 		tail << editor.project_search.buffers.pop()
 	}
-	owned := editor.project_search.buffers.pop()
+	mut owned := editor.project_search.buffers.pop()
 	for tail.len > 0 { editor.project_search.buffers << tail.pop() }
-	editor.tabs[index].document = owned.document
-	editor.tabs[index].document.restore_bookmarks(&labels)
-	editor.tabs[index].document.read_only = read_only
-	editor.tabs[index].document.select_range(0, 0)
-	editor.tabs[index].preview = false
+	owned.document.select_range(0, 0)
+	owned.document.check_disk()
+	return owned.document
 }
 
 // project_search_skips_ignored reports whether the search leaves a file
@@ -428,18 +423,18 @@ fn (mut editor Editor) open_project_match() {
 		editor.promote_preview_tab(index)
 		editor.activate_tab(index)
 	} else {
+		// Validate before transferring ownership. A stale result must
+		// leave its unsaved document in the search tab.
+		buffer := editor.unsaved_search_buffer(&target) or { -1 }
+		if buffer >= 0 && !editor.project_search.buffers[buffer].document.project_match_is_current(&result, &query, options) {
+			editor.report('This match changed. Edit the query to search again.')
+			return
+		}
 		tab := editor.read_file_tab(target, false) or {
 			editor.report(err.msg())
 			return
 		}
-		// The search tab owns any unsaved replacements until the new
-		// file tab adopts them. Validate against the same text we open.
-		current := if buffer := editor.unsaved_search_buffer(&tab.document.path) {
-			editor.project_search.buffers[buffer].document.project_match_is_current(&result, &query, options)
-		} else {
-			tab.document.project_match_is_current(&result, &query, options)
-		}
-		if !current {
+		if buffer < 0 && !tab.document.project_match_is_current(&result, &query, options) {
 			drop_owned(tab)
 			editor.report('This match changed. Edit the query to search again.')
 			return
