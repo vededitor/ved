@@ -379,20 +379,25 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if editor.project_search.next_tab < editor.tabs.len {
 		index := editor.project_search.next_tab
 		editor.project_search.next_tab++
+		// Even an excluded edit can have another name inside the search.
+		if editor.tabs[index].document.path.len > 0 && editor.tabs[index].document.is_dirty() {
+			editor.project_search.remember_edited_link(&editor.tabs[index].document.path)
+		}
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
-		if editor.tabs[index].document.is_dirty() {
-			editor.project_search.remember_edited_link(&editor.tabs[index].document.path)
-		}
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
 	}
+	// Only queued edits need a buffer lookup. They precede the disk scan.
+	queued := editor.project_search.pending_paths.len > 0
 	target := editor.next_project_search_path() or { return false }
 	defer { drop_owned(target) }
+	buffer := if queued { editor.unsaved_search_buffer(&target) or { -1 } } else { -1 }
+	if buffer >= 0 { editor.project_search.remember_edited_link(&target) }
 	relative := editor.project_search_relative(&target) or { return true }
 	defer { drop_owned(relative) }
 	if relative in editor.project_search.seen { return true }
@@ -402,8 +407,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if !editor.project_search.included(&relative) { return true }
 	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
-	if buffer := editor.unsaved_search_buffer(&target) {
-		editor.project_search.remember_edited_link(&target)
+	if buffer >= 0 {
 		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true

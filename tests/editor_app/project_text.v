@@ -842,9 +842,16 @@ fn check_project_replace_scope(root &string) ! {
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'dog')
 		send(mut editor, platform.key_enter, cmd, '')
+		// The outer edit stays outside the folder, but its old disk text
+		// must not reappear through a new name inside it.
+		os.link(outer, os.join_path(folder, 'alias.txt'))!
 		editor.open_path(marker.clone())!
 		reveal_active_project_file(mut editor)
 		send(mut editor, `f`, cmd | platform.mod_alt | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'cat outside')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0, editor.project_match_paths().join(', ')
+		send(mut editor, `a`, cmd, '')
 		send(mut editor, 0, 0, 'dog inside')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == ['note.txt']
@@ -902,6 +909,13 @@ fn check_project_replacement_alias(root &string) ! {
 		assert editor.document().text() == 'dog' && editor.document().is_dirty()
 		assert os.read_file(alias)! == 'cat'
 		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 0, editor.project_match_paths().join(', ')
+		// Filtering out the open tab must not restore the stale disk match.
+		send(mut editor, `j`, cmd | platform.mod_shift, '')
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, 0, 0, 'b.txt')
+		settle_project_search(mut editor)
 		assert editor.project_match_paths().len == 0, editor.project_match_paths().join(', ')
 		// A new file at the old alias must be searched independently.
 		os.rm(alias)!
