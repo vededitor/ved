@@ -1690,7 +1690,27 @@ xdotool key --clearmodifiers ctrl+shift+e ctrl+o
 xdotool type --clearmodifiers --delay 15 "$drag_file"
 xdotool key --clearmodifiers Return
 wait_for_tab text-drag.txt
-xdotool key --clearmodifiers ctrl+0 ctrl+Home shift+End
+xdotool key --clearmodifiers ctrl+0 ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
+xdotool key --clearmodifiers Return
+# Start inside the selection, just like the writable drags below. Read-only
+# drags select through the end of line two instead of moving or copying text.
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home shift+End ctrl+c
+    wait_for_clipboard_bytes 'café move'
+    xdotool mousemove --window "$window_id" 322 118 mousedown 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keydown Control_L; fi
+    xdotool mousemove --window "$window_id" 500 146 mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_match $'^[^\n]+\nsecond$' >/dev/null
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'café move\nsecond\n'
+done
+printf 'X11 application: read-only drag and Ctrl-drag select across lines without editing text\n'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
+xdotool key --clearmodifiers Return ctrl+Home shift+End
 xdotool mousemove --window "$window_id" 322 118 mousedown 1 sleep 0.1 mousemove --window "$window_id" 300 146 sleep 0.1 mouseup 1
 wait_for_tab 'text-drag.txt *'
 xdotool key --clearmodifiers ctrl+c ctrl+s
