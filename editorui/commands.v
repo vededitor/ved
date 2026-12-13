@@ -803,8 +803,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
 		}
 		.select_all { editor.tabs[active].document.select_all() }
-		.select_next_occurrence { editor.select_next_occurrence(false)! }
-		.select_next_replacing_newest { editor.select_next_occurrence(true)! }
+		.select_next_occurrence, .select_next_replacing_newest {
+			editor.focus_document()
+			editor.select_next_occurrence(command == .select_next_replacing_newest)!
+			return
+		}
 		.add_cursor_above, .add_cursor_below { editor.add_selection_vertically(command == .add_cursor_below)! }
 		.toggle_selection_menu { editor.selection_menu_hidden = !editor.selection_menu_hidden }
 		.select_language {

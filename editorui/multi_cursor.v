@@ -306,8 +306,10 @@ fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 			word := editor.surrounding_word(selection.cursor)
 			words << editorapp.SelectionState{ anchor: word.start, cursor: word.end, id: selection.id }
 		}
+		empty := words.all(it.anchor == it.cursor)
+		editor.select_next = SelectNextState{ wordwise: true, done: empty }
+		if empty { return }
 		editor.tabs[active].document.set_selections(&words)
-		editor.select_next = SelectNextState{ wordwise: true, done: words.all(it.anchor == it.cursor) }
 		editor.changed()
 		return
 	}
@@ -352,12 +354,11 @@ fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 		} else {
 			editor.tabs[active].document.add_selection(anchor, cursor)
 		}
-		editor.follow_cursor = true
+		editor.changed()
 	} else {
 		state.done = true
 	}
 	editor.select_next = state
-	editor.changed()
 }
 
 // select_all_occurrences is Zed's Select All Matches (Cmd+Shift+L).
@@ -374,6 +375,7 @@ fn (mut editor Editor) select_all_occurrences() ! {
 	text := editor.tabs[active].document.text()
 	defer { drop_owned(text) }
 	mut from := 0
+	mut added := false
 	for {
 		start := index_ignoring_ascii_case(&text, &query, from) or { break }
 		end := start + query.len
@@ -381,9 +383,11 @@ fn (mut editor Editor) select_all_occurrences() ! {
 		if state.wordwise && (inside_word(&text, start) || inside_word(&text, end)) { continue }
 		if editor.tabs[active].document.selections().any(it.range().start < end && it.range().end > start) { continue }
 		editor.tabs[active].document.add_selection(start, end)
+		added = true
 	}
-	editor.tabs[active].document.make_newest(newest)
 	editor.select_next = SelectNextState{ wordwise: state.wordwise, done: true }
+	if !added { return }
+	editor.tabs[active].document.make_newest(newest)
 	editor.changed()
 }
 

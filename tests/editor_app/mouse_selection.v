@@ -178,10 +178,40 @@ fn check_document_context_menu() ! {
 	}
 }
 
-// check_select_next_occurrence follows Zed's Cmd+D as far as one cursor
-// goes: it selects the word at the caret, and adding another occurrence
-// reports that multiple cursors aren't available.
+fn check_exhausted_occurrences_viewport() ! {
+	cmd := platform.mod_super
+	text := '\nword\nword\n' + 'other text\n'.repeat(60)
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+	scroll := platform.Event{ kind: .scroll, x: 240, y: 224, wheel_y: 8 }
+	editor.frame()!
+	editor.handle_event(&scroll)!
+	empty := navigation_view_checksum(mut editor, 480, 359)!
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().cursor == 0 && !editor.document().has_selection()
+	assert navigation_view_checksum(mut editor, 480, 359)! == empty
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 1 })
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selection_count() == 2
+	selections := editor.document().selections()
+	origin := navigation_view_checksum(mut editor, 480, 359)!
+	editor.handle_event(&scroll)!
+	scrolled := navigation_view_checksum(mut editor, 480, 359)!
+	assert scrolled != origin
+
+	send(mut editor, `d`, cmd, '')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	send(mut editor, `k`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	assert editor.document().selections() == selections
+}
+
 fn check_select_next_occurrence() ! {
+	check_exhausted_occurrences_viewport()!
 	text := 'fn main() {}\nmain\nalone\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 2 })
