@@ -18,8 +18,8 @@ fn C.zp_test_post_mouse_move(f64, f64) int
 fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
 fn C.zp_test_send_scroll(int, int, f64, f64) int
-fn C.zp_test_send_trackpad_scroll(int, int, int) int
-fn C.zp_test_begin_momentum(int) int
+fn C.zp_test_send_trackpad_scroll(int, int, int, f64, f64) int
+fn C.zp_test_begin_momentum(int, int, f64, f64) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_clipboard_text() &char
 fn C.zp_test_post_middle_click(f64, f64, int) int
@@ -209,10 +209,10 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 21, y)
 	expected_column := editor.document().cursor
 	assert expected_column > 0
-	assert C.zp_test_send_trackpad_scroll(24, 4, 1) != 0
-	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_x: 0.75 })
-	assert C.zp_test_send_trackpad_scroll(-8, 4, 0) != 0
-	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_x: -0.25 })
+	assert C.zp_test_send_trackpad_scroll(24, 4, 1, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_x: 0.75 })
+	assert C.zp_test_send_trackpad_scroll(-8, 4, 0, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_x: -0.25 })
 	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 1, y)
 	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, y)
 	assert editor.document().cursor == expected_column
@@ -262,24 +262,24 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().selected_text() == long_line + '\n'
 	// A partial row up must leave the next wheel step at three rows down.
-	assert C.zp_test_send_trackpad_scroll(0, -8, 1) != 0
+	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
 	appkit_scroll(mut editor, 0, 1)
 	// The next two eight-pixel movements should accumulate one fresh row.
-	assert C.zp_test_send_trackpad_scroll(0, 8, 0) != 0
-	assert C.zp_test_send_trackpad_scroll(0, 8, 0) != 0
-	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_y: 1.0 / 3.0 })
+	assert C.zp_test_send_trackpad_scroll(0, 8, 0, 120, 150) != 0
+	assert C.zp_test_send_trackpad_scroll(0, 8, 0, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: 1.0 / 3.0 })
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 4
 	// A new gesture must not inherit the remaining half row down.
-	assert C.zp_test_send_trackpad_scroll(0, -12, 1) != 0
-	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_y: -1.0 / 3.0 })
+	assert C.zp_test_send_trackpad_scroll(0, -12, 1, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: -1.0 / 3.0 })
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 3
 	// Momentum needs the eighth of a row left by the 12-pixel gesture.
-	assert C.zp_test_begin_momentum(-10) != 0
-	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_y: -1.0 / 3.0 })
+	assert C.zp_test_begin_momentum(0, -10, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: -1.0 / 3.0 })
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 2
@@ -1245,6 +1245,24 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	initial := os.join_path(*directory, 'sidebar-before-drag.png')
 	editor.window.save_png(&initial)!
 	left := project_left(editor.window.width)
+	// Move the pointer into the document during a sidebar swipe. The drag
+	// and momentum together should pan the sidebar by one wheel step.
+	x := left + 52
+	assert C.zp_test_send_trackpad_scroll(16, 0, 1, x, 129) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.5 })
+	assert C.zp_test_send_trackpad_scroll(8, 0, 0, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.25 })
+	assert C.zp_test_begin_momentum(8, 0, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.25 })
+	swiped := os.join_path(*directory, 'sidebar-swipe.png')
+	editor.window.save_png(&swiped)!
+	assert os.read_bytes(swiped)! != os.read_bytes(initial)!
+	// A fresh swipe over the short document must leave the sidebar alone.
+	assert C.zp_test_send_trackpad_scroll(-32, 0, 1, 120, 150) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_x: -1 })
+	appkit_scroll(mut editor, -1, 0, x: x, y: 129)
+	editor.window.save_png(&swiped)!
+	assert os.read_bytes(swiped)! == os.read_bytes(initial)!
 	y := f64(editor.window.height - 35)
 	end := f64(editor.window.width - 12)
 	appkit_pointer(mut editor, .mouse_down, left + 14, y)

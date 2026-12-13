@@ -51,6 +51,8 @@ const char *zp_error(void *handle) {
 
 @interface ZPView : NSView <NSTextInputClient> {
     double _pendingRows;
+    NSPoint _scrollOrigin;
+    BOOL _hasScrollOrigin;
 }
 @property(nonatomic, weak) ZPHost *host;
 @property(nonatomic) CGImageRef image;
@@ -296,9 +298,22 @@ static uint64_t key_code(NSEvent *event) {
     BOOL precise = event.hasPreciseScrollingDeltas;
     double dx = -event.scrollingDeltaX / (precise ? pixels_per_step : 1);
     double dy = -event.scrollingDeltaY;
+    NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
+    // The sidebar and document share this view. Keep hit testing at the
+    // gesture origin through finger lift and the ensuing momentum.
+    if (!precise || (event.phase == NSEventPhaseNone && event.momentumPhase == NSEventPhaseNone)) {
+        _hasScrollOrigin = NO;
+    } else if (event.phase & NSEventPhaseBegan) {
+        _scrollOrigin = point;
+        _hasScrollOrigin = YES;
+        _pendingRows = 0;
+    }
+    if (_hasScrollOrigin) point = _scrollOrigin;
+    if ((event.phase & NSEventPhaseCancelled) ||
+        (event.momentumPhase & (NSEventPhaseEnded | NSEventPhaseCancelled))) {
+        _hasScrollOrigin = NO;
+    }
     if (precise) {
-        // Momentum continues the current gesture. Only a new touch starts fresh.
-        if (event.phase & NSEventPhaseBegan) _pendingRows = 0;
         // Accumulate trackpad pixels until they cover a whole editor row.
         _pendingRows += dy * 3 / pixels_per_step;
         double rows = trunc(_pendingRows);
@@ -309,7 +324,6 @@ static uint64_t key_code(NSEvent *event) {
         _pendingRows = 0;
     }
     if (dx || dy) {
-        NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
         [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = dy,
                                     .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
     }

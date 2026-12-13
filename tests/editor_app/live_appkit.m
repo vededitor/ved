@@ -450,13 +450,13 @@ int zp_test_send_scroll(int horizontal, int vertical, double x, double y) {
     return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitLine, 0, kCGMomentumScrollPhaseNone);
 }
 
-int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began) {
-    return send_scroll(horizontal, vertical, NSZeroPoint, kCGScrollEventUnitPixel,
+int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began, double x, double y) {
+    return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel,
                        began ? kCGScrollPhaseBegan : kCGScrollPhaseChanged, kCGMomentumScrollPhaseNone);
 }
 
-int zp_test_begin_momentum(int vertical) {
-    return send_scroll(0, vertical, NSZeroPoint, kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseBegin);
+int zp_test_begin_momentum(int horizontal, int vertical, double x, double y) {
+    return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseBegin);
 }
 
 int zp_test_post_right_click(double x, double y) {
