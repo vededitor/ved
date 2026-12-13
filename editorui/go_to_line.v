@@ -312,16 +312,36 @@ fn (editor &Editor) php_diagnostic_address(text &string) ?string {
 	return none
 }
 
+fn (editor &Editor) numbered_frame_address(text &string, prefix_len int) ?string {
+	mut start := prefix_len
+	for start < text.len && (*text)[start].is_digit() { start++ }
+	if start == prefix_len { return none }
+	lldb := (*text)[0] != `#`
+	if lldb {
+		if start == text.len || (*text)[start] != `:` { return none }
+		start++
+	}
+	if start == text.len || (*text)[start] !in [` `, `\t`] { return none }
+	frame := (*text)[start..].trim_space()
+	// PHP and GDB both start with #N. Prefer an explicit PHP path.
+	if !lldb {
+		if length := editor.active_path_length(&frame) {
+			if length < frame.len && frame[length] == `(` {
+				return editorapp.parenthesized_line_address(&frame, length)
+			}
+		}
+	}
+	// GDB prints the argument list before the source location. LLDB can
+	// omit it. Arguments may themselves contain the word "at".
+	separator := frame.last_index(' at ') or { return none }
+	if separator == 0 || (!lldb && frame[separator - 1] != `)`) { return none }
+	location := frame[separator + 4..]
+	return editor.stack_location_address(&location)
+}
+
 fn (editor &Editor) stack_frame_address(text &string) ?string {
-	if text.starts_with('#') {
-		// PHP numbers its frames starting at #0. Leave #L fragments alone.
-		mut start := 1
-		for start < text.len && (*text)[start].is_digit() { start++ }
-		if start == 1 || start == text.len || (*text)[start] !in [` `, `\t`] { return none }
-		frame := (*text)[start..].trim_space()
-		length := editor.active_path_length(&frame) or { return none }
-		if length >= frame.len || frame[length] != `(` { return none }
-		return editorapp.parenthesized_line_address(&frame, length)
+	for prefix in ['#', 'frame #', '* frame #'] {
+		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix.len) }
 	}
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()

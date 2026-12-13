@@ -473,6 +473,9 @@ recognizes `run@src/main.js:12:3` and anonymous frames like
 The column is optional in these frames. For example, `run@src/main.js:12`
 becomes `12`. You can also paste `at Main.run(Main.java:12)` when
 `Main.java` is the active file’s project-relative path.
+For a GDB or LLDB backtrace, paste a numbered frame such as
+`#0  main () at src/main.c:42` or `* frame #0: app main at src/main.c:12:3`.
+Go to Line uses the source location after `at` when it matches the active file.
 For PHP, paste a numbered frame such as `#0 src/main.php(42): run()`
 or the final line `thrown in src/main.php on line 42`. You can also paste
 a diagnostic such as `PHP Warning: Undefined variable in src/main.php on line 42`.
