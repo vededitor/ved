@@ -5,7 +5,40 @@ import editorapp
 import editorplatform as platform
 import editorui
 
+fn check_font_size_preserves_viewport() ! {
+	width := 480
+	height := 359
+	zoom := $if macos { platform.mod_super } $else { platform.mod_control }
+	for scroll in [
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 8 },
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 },
+	] {
+		mut editor := navigation_view_editor(width, height)!
+		editor.frame()!
+		editor.handle_event(&scroll)!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		for key in [`=`, `-`] {
+			send(mut editor, u64(key), zoom, '')
+			assert navigation_view_checksum(mut editor, width, height)! != scrolled
+			send(mut editor, `0`, zoom, '')
+			assert navigation_view_checksum(mut editor, width, height)! == scrolled
+			assert editor.document().cursor == 0
+		}
+	}
+	// Increasing the font must still reveal a caret at the bottom right.
+	mut editor := navigation_view_editor(width, height)!
+	send(mut editor, platform.key_end, platform.mod_control, '')
+	editor.frame()!
+	for _ in 0 .. 4 { send(mut editor, `=`, zoom, '') }
+	enlarged := navigation_view_checksum(mut editor, width, height)!
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_right, 0, '')
+	assert navigation_view_checksum(mut editor, width, height)! == enlarged
+	println('editor integration: font changes preserve manual horizontal and vertical scrolling')
+}
+
 fn check_font_size_reset() ! {
+	check_font_size_preserves_viewport()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	text := 'alpha beta '.repeat(16) + '\ntail'

@@ -316,6 +316,7 @@ fn (mut editor Editor) set_font_size(size f64) ! {
 	metrics := editor.window.measure_text(&probe, size)!
 	if metrics.height <= 0 { return error('Invalid font line height.') }
 	if size != editor.font_size {
+		editor.prepare_reflow()!
 		// Pixel offsets belong to the old font size. Wrap caches use the font
 		// size as a key and rebuild when each tab is next displayed.
 		scale := size / editor.font_size
@@ -478,8 +479,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				editor.cancel_tab_drag()
 				editor.cancel_text_drag()
 				editor.document_drag_scroll = DocumentDragScroll{}
-				// Check the old viewport before reflow changes the visible rows.
-				if !editor.follow_cursor { editor.follow_cursor = editor.caret_in_viewport()! }
+				editor.prepare_reflow()!
 				editor.width = event.width
 				editor.height = event.height - title_bar_band
 				editor.window.resize(event.width, event.height)!
@@ -830,6 +830,12 @@ fn (mut editor Editor) paste_document(text &string) ! {
 			editor.tabs[active].document.break_undo_group()
 		}
 	}
+}
+
+// Before the layout changes, preserve pending navigation or a visible caret.
+// If the user scrolled away, keep the document anchored at the current view.
+fn (mut editor Editor) prepare_reflow() ! {
+	if !editor.follow_cursor { editor.follow_cursor = editor.caret_in_viewport()! }
 }
 
 fn (mut editor Editor) caret_in_viewport() !bool {
