@@ -803,6 +803,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			text := editor.tabs[active].document.copy_and_trim_text()
 			defer { drop_owned(text) }
 			if text.len > 0 { editor.window.set_clipboard(&text) or { editor.report(err.msg()) } }
+			editor.needs_redraw = true
+			return
 		}
 		.unavailable_action {
 			editor.report('This action is not available yet.')
@@ -813,6 +815,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report('The document is read-only.')
 				return
 			}
+			// Copy clears the status but leaves the viewport and caret geometry alone.
+			if command == .copy { editor.needs_redraw = true }
 			// Several selections copy one per line and cut their text.
 			if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
 				text := editor.copy_selections()
@@ -824,8 +828,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				if command == .cut {
 					ranges := editor.selection_ranges()
 					editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
+					editor.changed()
 				}
-				editor.changed()
 				return
 			}
 			has_selection := editor.tabs[active].document.has_selection()
@@ -852,6 +856,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 					}
 				}
 			}
+			if command == .copy { return }
 		}
 		.paste { editor.request_paste(.text) }
 		.paste_above_line { editor.request_paste(.above_line) }

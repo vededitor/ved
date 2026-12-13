@@ -77,6 +77,19 @@ wait_for_clipboard() {
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
     return 1
 }
+wait_for_drag_selection() {
+    local prefix="$1" contents attempt
+    for attempt in $(seq 1 25); do
+        contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
+        if [[ "$contents" == "$prefix"* && ${#contents} -gt ${#prefix} ]]; then
+            printf '%s' "$contents"
+            return
+        fi
+        sleep 0.05
+    done
+    printf 'Expected a selection extending %s, got %s\n' "$prefix" "$contents" >&2
+    return 1
+}
 check_line_paste() {
     printf '%s' "$1" | xclip -selection clipboard -in
     xdotool key --clearmodifiers ctrl+l ctrl+v
@@ -423,7 +436,11 @@ wait_for_clipboard 'nested'
 sleep 0.45
 xdotool click --repeat 3 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out && printf '.')"
+for attempt in $(seq 1 25); do
+    clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf '.' || true)"
+    if [[ "$clipboard" == $'nested file\n.' ]]; then break; fi
+    sleep 0.05
+done
 [[ "$clipboard" == $'nested file\n.' ]]
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'local change'
@@ -1508,13 +1525,11 @@ wait_for_tab drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home
 xdotool mousemove --window "$window_id" 275 118 mousedown 1 mousemove --window "$window_id" 275 460 mouseup 1
 xdotool key --clearmodifiers ctrl+c
-baseline_selection="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$baseline_selection" == 'row 01'* ]]
+baseline_selection="$(wait_for_drag_selection 'row 01')"
 xdotool key --clearmodifiers ctrl+Home
 xdotool mousemove --window "$window_id" 275 118 mousedown 1 mousemove --window "$window_id" 275 460 sleep 0.55 mouseup 1
 xdotool key --clearmodifiers ctrl+c
-scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
+wait_for_drag_selection "$baseline_selection" >/dev/null
 horizontal_scroll_file="$test_directory/horizontal-drag-scroll.txt"
 printf '0123456789%.0s' {1..24} > "$horizontal_scroll_file"
 printf '\n' >> "$horizontal_scroll_file"
@@ -1525,13 +1540,11 @@ wait_for_tab horizontal-drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home
 xdotool mousemove --window "$window_id" 300 130 mousedown 1 mousemove --window "$window_id" 748 130 mouseup 1
 xdotool key --clearmodifiers ctrl+c
-baseline_selection="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$baseline_selection" == '0123456789'* ]]
+baseline_selection="$(wait_for_drag_selection '0123456789')"
 xdotool key --clearmodifiers ctrl+Home
 xdotool mousemove --window "$window_id" 300 130 mousedown 1 mousemove --window "$window_id" 748 130 sleep 0.55 mouseup 1
 xdotool key --clearmodifiers ctrl+c
-scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
+wait_for_drag_selection "$baseline_selection" >/dev/null
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
 xdotool key --clearmodifiers Return
@@ -1540,8 +1553,7 @@ xdotool key --clearmodifiers ctrl+Home shift+End
 xdotool mousemove --window "$window_id" 756 116 mousedown 1 mousemove --window "$window_id" 756 458 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard 'row 01'
-# Copy reveals the caret, so drag again before inspecting the final visible page.
-xdotool mousemove --window "$window_id" 756 116 mousedown 1 mousemove --window "$window_id" 756 458 mouseup 1
+# Copy must leave the final page visible even though the selection is on row 1.
 xdotool mousemove --window "$window_id" 275 118 click 1
 xdotool key --clearmodifiers ctrl+c
 scrollbar_line="$(timeout 5s xclip -selection clipboard -out)"
@@ -1559,7 +1571,7 @@ xdotool key --clearmodifiers ctrl+Home shift+Right
 xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard '0'
-xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
+# The right edge must still show the end of the line after Copy.
 xdotool mousemove --window "$window_id" 748 130 click 1
 xdotool key --clearmodifiers shift+Left ctrl+c
 wait_for_clipboard '9'

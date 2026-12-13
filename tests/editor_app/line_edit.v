@@ -219,6 +219,48 @@ fn check_select_line() ! {
 	println('editor integration: Select Line expands across wrapped and blank lines in both directions and preserves undo')
 }
 
+fn check_copy_preserves_viewport() ! {
+	width := 480
+	height := 359
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (text string) bool {
+			return text in ['  alpha beta\n', 'alpha beta\n', 'alpha', 'alpha\nbeta']
+		}
+		clipboard_text: fn () ?string { return none }
+	}
+	for count in 0 .. 3 {
+		mut document := editorapp.new_document('  alpha beta\n' + 'other line\n'.repeat(60))!
+		if count == 1 { document.select_range(7, 2) }
+		if count == 2 {
+			selections := [editorapp.SelectionState{ anchor: 2, cursor: 7, id: 1 },
+				editorapp.SelectionState{ anchor: 8, cursor: 12, id: 2 }]
+			document.set_selections(&selections)
+		}
+		mut editor := editorui.new_editor(document, platform.hosted(width, height, services)!, width, height)!
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 })!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		before := editor.document().selections()
+		revision := editor.document().revision()
+		send(mut editor, `c`, shortcut, '')
+		assert editor.status == ''
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		if count == 0 {
+			open_command_palette(mut editor, 'Copy and Trim')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .none && editor.status == ''
+			assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		}
+		assert editor.document().selections() == before && editor.document().revision() == revision
+		send(mut editor, `x`, shortcut, '')
+		assert editor.document().revision() != revision
+		assert navigation_view_checksum(mut editor, width, height)! != scrolled
+	}
+	println('editor integration: copying preserves manual scrolling and selections while cutting reveals the edit')
+}
+
 fn check_cut_line_without_clipboard() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
