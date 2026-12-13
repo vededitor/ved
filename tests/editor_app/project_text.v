@@ -706,11 +706,65 @@ fn check_partial_project_save(root &string) ! {
 	}
 }
 
+// During Close All and Quit, each open file has its own save decision.
+fn check_project_close_decisions(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for action in ['close all', 'quit', 'open only', 'cancel'] {
+			project := os.join_path(*root, 'project close ' + action)
+			os.mkdir_all(project)!
+			open := os.join_path(project, 'open.txt')
+			preview := os.join_path(project, 'preview.txt')
+			os.write_file(open, 'cat')!
+			if action != 'open only' { os.write_file(preview, 'cat')! }
+			mut editor := editorui.new_editor(editorapp.open_document(open.clone())!, platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			send(mut editor, `1`, cmd, '')
+			if action == 'quit' {
+				editor.handle_event(&platform.Event{ kind: .close })!
+			} else {
+				open_command_palette(mut editor, 'Close All Tabs')
+				send(mut editor, platform.key_enter, 0, '')
+			}
+			assert editor.prompt == .confirm_discard && editor.document().text() == 'dog'
+			send(mut editor, `d`, 0, '')
+			if action == 'open only' {
+				assert editor.prompt == .none && os.read_file(open)! == 'cat'
+				continue
+			}
+			assert editor.prompt == .confirm_discard && editor.search_tab_unsaved()
+			if action == 'cancel' {
+				send(mut editor, platform.key_escape, 0, '')
+				assert editor.search_tab_unsaved() && os.read_file(preview)! == 'cat'
+				send(mut editor, `1`, cmd, '')
+				assert editor.document().text() == 'dog' && editor.document().is_dirty()
+				continue
+			}
+			if action == 'quit' {
+				os.write_file(preview, 'external')!
+				send(mut editor, `s`, 0, '')
+				assert editor.running && editor.prompt == .confirm_discard
+				assert editor.status.contains('changed on disk') && os.read_file(open)! == 'cat'
+				os.write_file(preview, 'cat')!
+			}
+			send(mut editor, `s`, 0, '')
+			assert os.read_file(open)! == 'cat'
+			assert os.read_file(preview)! == 'dog'
+			assert editor.running == (action != 'quit') && editor.prompt == .none
+		}
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_close_decisions(root)!
 	check_partial_project_save(root)!
 	check_project_save_all(root)!
 	check_project_save_conflict(root)!

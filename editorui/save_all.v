@@ -26,7 +26,7 @@ fn (mut editor Editor) advance_save_all() {
 		if !editor.tab_dirty(index) { continue }
 		// Save the group at its first dirty member. Later members will
 		// already be clean when the loop reaches them.
-		if search_tab >= 0 && (index == search_tab || editor.search_shows_tab(index)) {
+		if search_tab >= 0 && (index == search_tab || editor.search_saves_tab(index)) {
 			mut progress := editor.save_all
 			editor.save_search_batch(mut progress) or {
 				editor.save_all.saved = progress.saved

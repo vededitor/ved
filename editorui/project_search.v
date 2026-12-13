@@ -145,14 +145,16 @@ fn (editor &Editor) project_search_dirty() bool {
 		if editor.project_search.buffers[index].document.is_dirty() { return true }
 	}
 	for index in 0 .. editor.tabs.len {
-		if editor.search_shows_tab(index) && editor.tabs[index].document.is_dirty() { return true }
+		if editor.search_saves_tab(index) && editor.tabs[index].document.is_dirty() { return true }
 	}
 	return false
 }
 
-// search_shows_tab reports whether the search results show a file the tab
-// has open, which Zed's search and the tab share as one buffer.
-fn (editor &Editor) search_shows_tab(index int) bool {
+// Multi-tab close and quit defer tab removal until all decisions are
+// complete. Open files have their own prompts or stay open, so the search
+// prompt must only save files held exclusively by the search tab.
+fn (editor &Editor) search_saves_tab(index int) bool {
+	if editor.pending !in [.none, .save_all, .close_tab] { return false }
 	if editor.tabs[index].project_search || editor.project_search.matches.len == 0 { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
@@ -199,7 +201,7 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 	mut tabs := []int{}
 	mut buffers := []int{}
 	for index in 0 .. editor.tabs.len {
-		if editor.search_shows_tab(index) && editor.tabs[index].document.is_dirty() {
+		if editor.search_saves_tab(index) && editor.tabs[index].document.is_dirty() {
 			document := &editor.tabs[index].document
 			document.check_save() or { return error('Cannot save ${document.path}. ${err.msg()}') }
 			tabs << index
