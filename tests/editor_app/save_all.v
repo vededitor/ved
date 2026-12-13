@@ -151,7 +151,38 @@ fn check_save_all_cancel(root &string) ! {
 	println('editor integration: canceling Save All or quitting during Save As leaves unsaved tabs available')
 }
 
+fn check_redirected_save_folder(root &string) ! {
+	for name in ['existing', 'new'] {
+		folder := os.join_path(*root, 'save folder ' + name)
+		other := os.join_path(*root, 'save destination ' + name)
+		moved := folder + ' moved'
+		os.mkdir_all(folder)!
+		os.mkdir_all(other)!
+		path := os.join_path(folder, 'note.txt')
+		if name == 'existing' {
+			os.write_file(path, 'original')!
+			os.write_file(os.join_path(other, 'note.txt'), 'original')!
+		}
+		mut editor := editorui.new_editor(editorapp.open_or_new_document(path.clone())!, platform.headless(680, 359)!, 680, 359)!
+		send(mut editor, 0, 0, 'edit ')
+		os.rename(folder, moved)!
+		os.symlink(other, folder)!
+		send(mut editor, `s`, platform.mod_control, '')
+		assert editor.document().is_dirty() && editor.status.contains('original folder'), editor.status
+		if name == 'existing' {
+			assert os.read_file(path)! == 'original'
+		} else {
+			assert !os.exists(path)
+		}
+		os.rm(folder)!
+		os.rename(moved, folder)!
+		send(mut editor, `s`, platform.mod_control, '')
+		assert !editor.document().is_dirty() && os.read_file(path)! == editor.document().text()
+	}
+}
+
 fn check_save_all_conflict(root &string) ! {
+	check_redirected_save_folder(root)!
 	first := os.join_path(*root, 'save-all-conflict-first.txt')
 	changed := os.join_path(*root, 'save-all-conflict-changed.txt')
 	last := os.join_path(*root, 'save-all-conflict-last.txt')

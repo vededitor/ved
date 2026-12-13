@@ -193,6 +193,13 @@ fn (d &Document) check_save_path() ! {
 	if !d.has_disk_snapshot && os.exists(d.path) {
 		return error('The file appeared on disk after this document was created; use Save As to confirm replacement.')
 	}
+	// Save reuses a resolved path, even before the first write. Save As
+	// chooses a destination explicitly and may use a folder alias.
+	parent := os.dir(d.path.clone())
+	defer { drop_owned(parent) }
+	if !is_canonical_path(&parent) {
+		return error('The original folder now points elsewhere. Use Save As to choose a destination.')
+	}
 }
 
 // Check a batch member without writing it or changing the saved baseline.

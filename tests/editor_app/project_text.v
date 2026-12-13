@@ -600,9 +600,10 @@ fn check_project_replace_disk_changes(root &string) ! {
 fn check_project_save_conflict(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'project save conflict')
-		os.mkdir_all(project)!
+		folder := os.join_path(project, 'src')
+		os.mkdir_all(folder)!
 		first := os.join_path(project, 'open.txt')
-		last := os.join_path(project, 'preview.txt')
+		last := os.join_path(folder, 'preview.txt')
 		os.write_file(first, 'cat')!
 		os.write_file(last, 'cat')!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
@@ -626,6 +627,20 @@ fn check_project_save_conflict(root &string) ! {
 		assert editor.status.contains('read-only') && editor.search_tab_unsaved()
 		assert os.read_file(first)! == 'cat'
 		os.chmod(last, 0o644)!
+		// Identical bytes in a replacement folder aren't the saved file.
+		moved := os.join_path(project, 'moved')
+		other := os.join_path(*root, 'other save folder')
+		os.mkdir_all(other)!
+		os.write_file(os.join_path(other, 'preview.txt'), 'cat')!
+		os.rename(folder, moved)!
+		os.symlink(other, folder)!
+		for shortcut in [cmd, cmd | platform.mod_alt] {
+			send(mut editor, `s`, shortcut, '')
+			assert editor.search_tab_unsaved() && editor.status.contains('preview.txt'), editor.status
+			assert os.read_file(first)! == 'cat' && os.read_file(last)! == 'cat'
+		}
+		os.rm(folder)!
+		os.rename(moved, folder)!
 		send(mut editor, `s`, cmd, '')
 		assert !editor.search_tab_unsaved() && editor.status == 'Saved 2 files.'
 		assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'dog'
