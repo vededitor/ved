@@ -2,6 +2,19 @@
 module editorhost
 
 import editorplatform
+import ui
+
+fn test_tick_worker_stops_once_and_cannot_restart_after_cleanup() {
+	mut ticks := HostTicks{}
+	ticks.start(ui.UiDispatcher{})
+	assert ticks.worker != none
+	ticks.stop()
+	assert ticks.stopping.load()
+	assert ticks.worker == none
+	ticks.stop()
+	ticks.start(ui.UiDispatcher{})
+	assert ticks.worker == none
+}
 
 fn test_keys_keep_previous_host_identities() {
 	assert editor_key(65) == u64(`a`)

@@ -11,6 +11,7 @@ import editorplatform
 import editorui
 import gg
 import sokol.sapp
+import sync.arc
 import time
 import ui
 
@@ -32,12 +33,21 @@ mut:
 	image_index  int = -1
 	image_width  int
 	image_height int
-	dispatcher   ui.UiDispatcher
+	ticks        HostTicks
 	buttons      u32
 	text         TextInput
 	wheel        WheelAccumulator
 	clicks       ClickCounter
-	tick_queued  bool
+}
+
+// Only the UI thread accesses Host. The worker owns clones of these atomic
+// handles and posts callbacks through the window dispatcher.
+struct HostTicks {
+mut:
+	queued       arc.Atomic[bool] = arc.new_atomic(false)
+	stopping     arc.Atomic[bool] = arc.new_atomic(false)
+	dragging     arc.Atomic[bool] = arc.new_atomic(false)
+	worker       ?thread
 }
 
 __global g_host = &Host(unsafe { nil })
@@ -79,8 +89,12 @@ pub fn run(editor editorui.Editor) ! {
 		sample_count:         1
 		render_root_surfaces: true
 	}, build_screen, handle_action)
+	host.ticks.stop()
 	host.closed = true
 	g_host = unsafe { nil }
+	host.ticks.queued.drop()
+	host.ticks.stopping.drop()
+	host.ticks.dragging.drop()
 	if host.failure.len > 0 { return error(host.failure) }
 }
 
@@ -89,7 +103,6 @@ fn handle_action(_ string) {}
 fn window_ready(_ voidptr) {
 	mut host := g_host
 	if isnil(host) { return }
-	host.dispatcher = ui.ui_dispatcher()
 	$if macos {
 		host.editor.window.attach_native_window(sapp.macos_get_window()) or {
 			host.fail(err)
@@ -100,7 +113,7 @@ fn window_ready(_ voidptr) {
 		ui.set_window_chrome(.hidden_titlebar)
 	}
 	host.ready = true
-	spawn tick_loop()
+	host.ticks.start(ui.ui_dispatcher())
 	pump()
 }
 
@@ -109,7 +122,22 @@ fn window_cleanup() {
 	if isnil(host) { return }
 	host.ready = false
 	host.closed = true
+	host.ticks.stop()
 	host.release_image()
+}
+
+fn (mut ticks HostTicks) start(dispatcher ui.UiDispatcher) {
+	if ticks.worker != none || ticks.stopping.load() { return }
+	ticks.worker = spawn tick_loop(dispatcher, ticks.stopping.clone(), ticks.queued.clone(),
+		ticks.dragging.clone())
+}
+
+fn (mut ticks HostTicks) stop() {
+	ticks.stopping.store(true)
+	if worker := ticks.worker {
+		worker.wait()
+		ticks.worker = none
+	}
 }
 
 // UI2 builds a frame before its render pass: hand over the latest raster.
@@ -208,13 +236,12 @@ fn (mut host Host) sync_window() ! {
 
 // The previous hosts polled every 30 ms. Ticks run on the UI thread outside
 // UI2's frame: from the main run loop on macOS, before the next frame elsewhere.
-fn tick_loop() {
-	for {
-		mut host := g_host
-		if isnil(host) || host.closed { return }
-		time.sleep((if host.buttons != 0 { 16 } else { 30 }) * time.millisecond)
-		if isnil(g_host) || host.closed { return }
-		if host.tick_queued {
+fn tick_loop(dispatcher ui.UiDispatcher, stop arc.Atomic[bool], queued arc.Atomic[bool],
+	dragging arc.Atomic[bool]) {
+	for !stop.load() {
+		time.sleep((if dragging.load() { 16 } else { 30 }) * time.millisecond)
+		if stop.load() { return }
+		if queued.swap(true) {
 			$if linux {
 				// A post between UI2 draining tasks and starting a frame can
 				// lose its wake to that frame. Wake the loop again without
@@ -223,11 +250,10 @@ fn tick_loop() {
 			}
 			continue
 		}
-		host.tick_queued = true
 		$if macos {
 			editorplatform.main_async(run_tick, unsafe { nil })
 		} $else {
-			host.dispatcher.post(fn () { run_tick(unsafe { nil }) })
+			if !dispatcher.post(fn () { run_tick(unsafe { nil }) }) { return }
 		}
 	}
 }
@@ -235,7 +261,7 @@ fn tick_loop() {
 fn run_tick(_ voidptr) {
 	mut host := g_host
 	if isnil(host) { return }
-	host.tick_queued = false
+	host.ticks.queued.store(false)
 	pump()
 }
 
@@ -262,6 +288,7 @@ fn window_event(event &gg.Event) bool {
 		.mouse_scroll { host.scroll(x, y, f64(event.scroll_x), f64(event.scroll_y)) }
 		.focused, .unfocused {
 			host.buttons = 0
+			host.ticks.dragging.store(false)
 			host.queue(editorplatform.Event{ kind: .focus, focused: event.typ == .focused })
 			consumed = false
 		}
@@ -302,6 +329,7 @@ fn (mut host Host) mouse_down(sokol_button int, x f64, y f64, sokol_modifiers u3
 	button := editor_button(sokol_button)
 	if button == 0 { return }
 	host.buttons |= u32(1) << button
+	host.ticks.dragging.store(true)
 	clicks := $if macos {
 		editorplatform.current_click_count()
 	} $else {
@@ -314,6 +342,7 @@ fn (mut host Host) mouse_up(sokol_button int, x f64, y f64, sokol_modifiers u32)
 	button := editor_button(sokol_button)
 	if button == 0 { return }
 	host.buttons &= ~(u32(1) << button)
+	host.ticks.dragging.store(host.buttons != 0)
 	host.queue(editorplatform.Event{ kind: .mouse_up, x: x, y: y, button: button, modifiers: editor_modifiers(sokol_modifiers) })
 }
 
