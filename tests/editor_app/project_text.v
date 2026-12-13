@@ -899,11 +899,43 @@ fn check_project_replacement_recovery(root &string) ! {
 	}
 }
 
+// A fresh folder scan can't discover a deleted file on disk.
+fn check_project_replacement_rescan(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project replacement rescan')
+		folder := os.join_path(project, 'src')
+		os.mkdir_all(folder)!
+		path := os.join_path(folder, 'note.txt')
+		marker := os.join_path(folder, 'marker.txt')
+		os.write_file(path, 'cat cat')!
+		os.write_file(marker, '')!
+		os.write_file(os.join_path(project, 'outside.txt'), 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		os.rm(path)!
+		editor.open_path(marker.clone())!
+		reveal_active_project_file(mut editor)
+		send(mut editor, `f`, cmd | platform.mod_alt | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['note.txt', 'note.txt']
+		open_project_match(mut editor)
+		assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
+		assert editor.document().selected_text() == 'dog' && !os.exists(path)
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
 	check_project_replacement_history(root)!
 	check_project_replace_scope(root)!

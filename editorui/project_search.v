@@ -18,6 +18,7 @@ mut:
 	matches      []editorapp.ProjectTextMatch
 	seen         map[string]bool
 	next_tab     int
+	pending_paths []string
 	next_file    int
 	selected     int
 	// macOS's search tab: its scroll offset in points, whether the results
@@ -134,8 +135,15 @@ fn (mut editor Editor) reset_project_search() {
 }
 
 fn (mut editor Editor) keep_unsaved_search_buffers() {
+	// Snapshot paths because opening a result can transfer its buffer to a
+	// tab between search batches. A fresh disk scan may miss deleted files.
+	editor.project_search.pending_paths = []string{}
 	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
-		if !editor.project_search.buffers[index].document.is_dirty() { editor.project_search.buffers.delete(index) }
+		if editor.project_search.buffers[index].document.is_dirty() {
+			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
+		} else {
+			editor.project_search.buffers.delete(index)
+		}
 	}
 }
 
@@ -311,7 +319,8 @@ fn (editor &Editor) project_search_error() string {
 fn (editor &Editor) project_search_pending() bool {
 	return editor.project_search.searched.len > 0
 		&& editor.project_search.matches.len < project_search_limit
-		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.files.scanning()
+		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.pending_paths.len > 0
+		|| editor.project_search.files.scanning()
 		|| editor.project_search.next_file < editor.project_search.files.len())
 }
 
@@ -349,17 +358,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
 	}
-	if editor.project_search.next_file >= editor.project_search.files.len() {
-		editor.project_search.files.scan(64)
-		if editor.project_search.next_file >= editor.project_search.files.len() { return false }
-	}
-	index := editor.project_search.next_file
-	editor.project_search.next_file++
-	indexed := editor.project_search.files.relative_path(index)
-	defer { drop_owned(indexed) }
-	path := os.join_path(editor.project_search.files.root, indexed)
-	defer { drop_owned(path) }
-	target := os.real_path(path)
+	target := editor.next_project_search_path() or { return false }
 	defer { drop_owned(target) }
 	relative := editor.project_search_relative(&target) or { return true }
 	defer { drop_owned(relative) }
@@ -378,6 +377,23 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	editorapp.search_project_file(&target, &relative, query, project_search_limit,
 		mut editor.project_search.matches, editor.project_search_options)
 	return true
+}
+
+fn (mut editor Editor) next_project_search_path() ?string {
+	if editor.project_search.pending_paths.len > 0 {
+		return editor.project_search.pending_paths.pop()
+	}
+	if editor.project_search.next_file >= editor.project_search.files.len() {
+		editor.project_search.files.scan(64)
+		if editor.project_search.next_file >= editor.project_search.files.len() { return none }
+	}
+	index := editor.project_search.next_file
+	editor.project_search.next_file++
+	indexed := editor.project_search.files.relative_path(index)
+	defer { drop_owned(indexed) }
+	path := os.join_path(editor.project_search.files.root, indexed)
+	defer { drop_owned(path) }
+	return os.real_path(path)
 }
 
 fn (editor &Editor) project_search_relative(path &string) ?string {
