@@ -1685,7 +1685,9 @@ PY
 xdotool key --clearmodifiers ctrl+Home shift+End "ctrl+shift+$f10_keycode" Down Return
 wait_for_clipboard 'café text'
 drag_file="$test_directory/text-drag.txt"
-printf 'café move\nsecond\n' > "$drag_file"
+drag_original=$'café move\nsecond\n'
+drag_selection='café move'
+printf '%s' "$drag_original" > "$drag_file"
 xdotool key --clearmodifiers ctrl+shift+e ctrl+o
 xdotool type --clearmodifiers --delay 15 "$drag_file"
 xdotool key --clearmodifiers Return
@@ -1747,19 +1749,19 @@ done
 printf 'X11 application: Escape and drops over the tab bar or source preserve the selection and text\n'
 check_drag_history() {
     local dropped_text="$1" extend="$2" extended_drop="$3" extended_source="$4" step
-    wait_for_tab 'text-drag.txt *'
+    wait_for_tab "${drag_file##*/} *"
     # The source and copy have identical text. Extend from the active end
     # to verify which occurrence is selected and which way it faces.
     for step in drop redo; do
         if [[ "$step" == redo ]]; then xdotool key --clearmodifiers ctrl+shift+z; fi
         xdotool key --clearmodifiers ctrl+s ctrl+c
         wait_for_file_bytes "$drag_file" "$dropped_text"
-        wait_for_clipboard_bytes 'café move'
+        wait_for_clipboard_bytes "$drag_selection"
         xdotool key --clearmodifiers "$extend" ctrl+c
         wait_for_clipboard_bytes "$extended_drop"
         xdotool key --clearmodifiers ctrl+z ctrl+s ctrl+c
-        wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
-        wait_for_clipboard_bytes 'café move'
+        wait_for_file_bytes "$drag_file" "$drag_original"
+        wait_for_clipboard_bytes "$drag_selection"
         xdotool key --clearmodifiers shift+Right ctrl+c
         wait_for_clipboard_bytes "$extended_source"
     done
@@ -1775,28 +1777,30 @@ check_drag_history $'café move\ncafé movesecond\n' shift+Left $'\ncafé move' 
 printf 'X11 application: Undo and Redo restore the position and direction of moved and copied selections\n'
 # A single glyph puts the selected line break just inside the next cell.
 # Clipboard selections use LF while the saved document must retain CRLF.
-break_file="$test_directory/drag-break.txt"
-printf 'a\r\nsecond\r\nlast\r\n' > "$break_file"
+drag_file="$test_directory/drag-break.txt"
+drag_original=$'a\r\nsecond\r\nlast\r\n'
+drag_selection=$'\n'
+printf '%s' "$drag_original" > "$drag_file"
 xdotool key --clearmodifiers ctrl+o
-xdotool type --clearmodifiers --delay 15 "$break_file"
+xdotool type --clearmodifiers --delay 15 "$drag_file"
 xdotool key --clearmodifiers Return
 wait_for_tab drag-break.txt
-xdotool key --clearmodifiers ctrl+Home End shift+Right
-xdotool mousemove --window "$window_id" 314 118 mousedown 1 mousemove --window "$window_id" 300 170 mouseup 1
-wait_for_tab 'drag-break.txt *'
-xdotool key --clearmodifiers ctrl+s ctrl+c
-wait_for_file_bytes "$break_file" $'asecond\r\n\r\nlast\r\n'
-wait_for_clipboard_bytes $'\n'
-xdotool key --clearmodifiers shift+Right ctrl+c
-wait_for_clipboard_bytes $'\nl'
-xdotool key --clearmodifiers ctrl+z ctrl+s ctrl+c
-wait_for_file_bytes "$break_file" $'a\r\nsecond\r\nlast\r\n'
-wait_for_clipboard_bytes $'\n'
-xdotool key --clearmodifiers shift+Right ctrl+c
-wait_for_clipboard_bytes $'\ns'
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home End shift+Right
+    xdotool mousemove --window "$window_id" 314 118 mousedown 1
+    if [[ "$drag_mode" == copy ]]; then
+        xdotool keydown Control_L
+        dropped_bytes=$'a\r\nsecond\r\n\r\nlast\r\n'
+    else
+        dropped_bytes=$'asecond\r\n\r\nlast\r\n'
+    fi
+    xdotool mousemove --window "$window_id" 300 170 mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    check_drag_history "$dropped_bytes" shift+Right $'\nl' $'\ns'
+done
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
-printf 'X11 application: moving a selected line break and undoing it preserve CRLF on disk\n'
+printf 'X11 application: moving and copying a line break preserve CRLF and selection history\n'
 drag_scroll_file="$test_directory/drag-scroll.txt"
 for row in $(seq 1 60); do printf 'row %02d\n' "$row"; done > "$drag_scroll_file"
 xdotool key --clearmodifiers ctrl+o
