@@ -310,6 +310,46 @@ fn check_search_within_selection() ! {
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: the search bar searches and replaces within the selection, as Zed toggles it')
 	check_multiline_search_query()!
+	check_multiline_buffer_replacement()!
+}
+
+fn check_multiline_buffer_replacement() ! {
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (_ string) bool { return true }
+		clipboard_text: fn () ?string { return 'one\r\ntwo\r\n三\r\nfour'.to_owned() }
+	}
+	original := 'a.b\nπ\naxb\nπ\na.b\nπ'
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.hosted(760, 610, services)!, 760, 610)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'a.b\nπ')
+	send(mut editor, `h`, platform.mod_control, '')
+	editor.frame()!
+	_, before := editor.search_field_center(true)
+	send(mut editor, `v`, platform.mod_super, '')
+	reply := editor.window.poll(0)!
+	assert reply.kind == .clipboard
+	editor.handle_event(&reply)!
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	send(mut editor, 0, 0, 'five')
+	editor.frame()!
+	assert editor.document().text() == original
+	assert editor.search_query_row_count() == 2 && editor.search_match_count() == 2
+	x, center := editor.search_field_center(true)
+	assert center - before == 25
+	// The fifth line scrolls the first out of view. Click after 三.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center - 9 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 9 })!
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, 0, 0, '?')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	block := 'one\n?two\n三!\nfour\nfive'
+	assert editor.document().text() == block + '\naxb\nπ\n' + block
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `z`, platform.mod_super, '')
+	assert editor.document().text() == original
 }
 
 // check_multiline_search_query follows Zed's query editor, which takes a

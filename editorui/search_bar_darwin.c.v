@@ -59,9 +59,43 @@ fn in_search_button(x f64, y f64, left f64, center f64) bool {
 		&& y < center + search_button_size / 2
 }
 
+fn (editor &Editor) search_replacement_input(input editorplatform.Rect) editorplatform.Rect {
+	return editorplatform.Rect{ ...input, y: input.y + editor.search_replace_offset(),
+		height: search_query_height(editor.search_replacement_rows) }
+}
+
+fn (editor &Editor) search_replacement_width() f64 {
+	layout := if editor.search_view_active() { editor.search_view_layout() } else { editor.search_bar_layout() }
+	return layout.input.width - search_query_text_left - 5
+}
+
+fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool, input editorplatform.Rect, x f64, y f64) !int {
+	width := if replace { editor.search_replacement_width() } else { editor.search_query_width() }
+	rows := editor.search_query_row_list(text, width)!
+	defer { drop_owned(rows) }
+	first := if focused { imax(0, query_row_of(&rows, editor.prompt_cursor) - search_query_max_rows + 1) } else { 0 }
+	offset := imax(0, imin(search_query_max_rows - 1, int((y - input.y - 5) / search_query_row_height)))
+	row := rows[imin(rows.len - 1, first + offset)]
+	line := (*text)[row.start..row.end]
+	column := editor.window.hit_test(&line, search_query_size, x - input.x - search_query_text_left - row.indent)!
+	return row.start + column
+}
+
+fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rect, x f64, y f64) ! {
+	if input.height <= 32 {
+		editor.focus_search_field(replace)
+		return
+	}
+	text := if replace { editor.search_bar_replacement() } else { editor.search_bar_query() }
+	defer { drop_owned(text) }
+	cursor := editor.search_field_hit(&text, replace, editor.search_in_replace == replace, input, x, y)!
+	editor.focus_search_field(replace)
+	editor.prompt_cursor = cursor
+}
+
 // press_search_bar handles a click on the bar: the fields take the
 // keyboard, and the buttons run their actions.
-fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
+fn (mut editor Editor) press_search_bar(x f64, y f64) !bool {
 	layout := editor.search_bar_layout()
 	top := layout.input.y
 	if y < top - 6 || y >= top + editor.search_bar_extent() - 6 { return false }
@@ -77,7 +111,7 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		}
 	}
 	if contains_point(layout.input, x, y) {
-		editor.focus_search_field(false)
+		editor.press_search_input(false, layout.input, x, y)!
 		return true
 	}
 	if in_search_button(x, y, layout.modes_left, center) {
@@ -101,9 +135,10 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		return true
 	}
 	if editor.search_replace {
-		replace_center := layout.input.y + editor.search_replace_offset() + 16
-		if contains_point(editorplatform.Rect{ ...layout.input, y: layout.input.y + editor.search_replace_offset(), height: 32 }, x, y) {
-			editor.focus_search_field(true)
+		input := editor.search_replacement_input(layout.input)
+		replace_center := input.y + input.height / 2
+		if contains_point(input, x, y) {
+			editor.press_search_input(true, input, x, y)!
 			return true
 		}
 		for index in 0 .. 2 {
@@ -167,13 +202,18 @@ fn (mut editor Editor) draw_search_bar() ! {
 	}
 	if editor.search_replace {
 		// The replace row: its input and Replace Next and Replace All.
-		replace_center := input.y + editor.search_replace_offset() + 16
-		replace_input := editorplatform.Rect{ ...input, y: input.y + editor.search_replace_offset(), height: 32 }
+		replace_input := editor.search_replacement_input(input)
+		replace_center := replace_input.y + replace_input.height / 2
 		editor.window.stroke_rounded_rect(replace_input, search_input_radius, theme.border)!
 		replacement := editor.search_bar_replacement()
 		defer { drop_owned(replacement) }
-		editor.draw_search_field(&replacement, editor.search_in_replace, 'Replace with…', theme.foreground, replace_input.x + 12.75,
-			replace_center, replace_input.width - 1 - 4 - 12.75, false)!
+		if editor.search_replacement_rows > 1 {
+			editor.draw_search_query_rows(&replacement, editor.search_in_replace, theme.foreground, replace_input,
+				replace_input.x + replace_input.width - 5, false)!
+		} else {
+			editor.draw_search_field(&replacement, editor.search_in_replace, 'Replace with…', theme.foreground,
+				replace_input.x + search_query_text_left, replace_center, editor.search_replacement_width(), false)!
+		}
 		editor.draw_search_button(.replace_next, input.x + input.width + 8, replace_center, false, true)!
 		editor.draw_search_button(.replace_all, input.x + input.width + 8 + search_button_pitch, replace_center, false, true)!
 	}
@@ -322,10 +362,11 @@ fn (mut editor Editor) refresh_search_query_rows() {
 	query := if editor.search_view_active() { editor.search_view_field_text(0) } else { editor.search_bar_query() }
 	defer { drop_owned(query) }
 	editor.search_query_rows = editor.search_field_rows(&query, editor.search_query_width())
-	if editor.search_view_active() && editor.project_search.replace {
-		text := editor.search_view_field_text(3)
+	editor.search_replacement_rows = 1
+	if (editor.search_view_active() && editor.project_search.replace) || (editor.search_bar_shown() && editor.search_replace) {
+		text := if editor.search_view_active() { editor.search_view_field_text(3) } else { editor.search_bar_replacement() }
 		defer { drop_owned(text) }
-		editor.project_search.replacement_rows = editor.search_field_rows(&text, editor.search_view_replace_width())
+		editor.search_replacement_rows = editor.search_field_rows(&text, editor.search_replacement_width())
 	}
 }
 
@@ -400,8 +441,9 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 fn (mut editor Editor) move_search_query_row(step int) !bool {
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
-	width := if editor.search_view_active() && editor.project_search.field == 3 {
-		editor.search_view_replace_width()
+	width := if (editor.search_view_active() && editor.project_search.field == 3)
+		|| (editor.search_bar_shown() && editor.search_in_replace) {
+		editor.search_replacement_width()
 	} else { editor.search_query_width() }
 	if !editor.search_query_wraps(&text, width) { return false }
 	rows := editor.search_query_row_list(&text, width)!
@@ -476,7 +518,7 @@ const search_query_text_top = search_query_line_height / 2
 // the replacement, for tests.
 pub fn (editor &Editor) search_field_center(replace bool) (f64, f64) {
 	layout := editor.search_bar_layout()
-	y := if replace { layout.input.y + editor.search_replace_offset() + 16 } else { layout.center }
+	y := if replace { layout.input.y + editor.search_replace_offset() + search_query_height(editor.search_replacement_rows) / 2 } else { layout.center }
 	return layout.input.x + layout.input.width / 2, title_bar_band + y
 }
 

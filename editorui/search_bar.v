@@ -26,7 +26,7 @@ fn (editor &Editor) search_bar_shown() bool {
 fn (editor &Editor) search_bar_extent() f64 {
 	if !editor.search_bar_shown() { return 0 }
 	return search_bar_height + editor.search_query_extra() + editor.search_error_extent()
-		+ if editor.search_replace { search_replace_height } else { 0.0 }
+		+ if editor.search_replace { search_replace_height + search_query_height(editor.search_replacement_rows) - 32 } else { 0.0 }
 }
 
 // search_replace_offset is how far the replace row sits below the query.

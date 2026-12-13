@@ -172,7 +172,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 fn (mut editor Editor) insert_prompt_text(text string, join_digits bool) {
 	// Keep paths and filters on one line, even when pasting into a search tab.
 	multiline := $if macos {
-		(editor.search_bar_shown() && !editor.search_in_replace)
+		editor.search_bar_shown()
 			|| (editor.prompt == .project_search && editor.project_search.field in [0, 3] && !editor.project_search.results_focused)
 	} $else { false }
 	if (!multiline && (text.contains('\n') || text.contains('\r'))) || text.contains('\x00') {
@@ -278,21 +278,25 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	$if macos {
+		project_input := editor.prompt == .project_search && editor.project_search.field in [0, 3]
+			&& !editor.project_search.results_focused
+		if editor.search_bar_shown() || project_input {
+			if modifiers == 0 && key in [editorplatform.key_home, editorplatform.key_end] {
+				at := editor.prompt_cursor
+				editor.prompt_cursor = if key == editorplatform.key_home {
+					(editor.prompt_text[..at].last_index('\n') or { -1 }) + 1
+				} else {
+					editor.prompt_text.index_after('\n', at) or { editor.prompt_text.len }
+				}
+				editor.prompt_selection_end = 0
+				editor.needs_redraw = true
+				return
+			}
+		}
 		if editor.prompt == .project_search && editor.search_view_active() {
-			if editor.project_search.field in [0, 3] && !editor.project_search.results_focused {
+			if project_input {
 				if key == editorplatform.key_enter && modifiers == editorplatform.mod_control {
 					editor.prompt_insert('\n')
-					return
-				}
-				if modifiers == 0 && key in [editorplatform.key_home, editorplatform.key_end] {
-					at := editor.prompt_cursor
-					editor.prompt_cursor = if key == editorplatform.key_home {
-						(editor.prompt_text[..at].last_index('\n') or { -1 }) + 1
-					} else {
-						editor.prompt_text.index_after('\n', at) or { editor.prompt_text.len }
-					}
-					editor.prompt_selection_end = 0
-					editor.needs_redraw = true
 					return
 				}
 				if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down]
@@ -463,10 +467,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	$if macos {
 		// Up and Down move between the rows of a query over several lines.
-		if editor.search_bar_shown() && !editor.search_in_replace && modifiers == 0
+		if editor.search_bar_shown() && modifiers == 0
 			&& key in [editorplatform.key_up, editorplatform.key_down] {
 			up := key == editorplatform.key_up
-			if editor.search_history_navigates(up) {
+			if !editor.search_in_replace && editor.search_history_navigates(up) {
 				editor.step_search_history(up)
 			} else {
 				editor.move_search_query_row(if up { -1 } else { 1 })!
@@ -536,6 +540,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editorplatform.key_enter {
 			if editor.prompt == .go_to_line {
 				editor.submit_line_prompt(modifiers == editorplatform.mod_shift)
+			} else if editor.search_bar_shown() && editor.search_in_replace && modifiers == editorplatform.mod_shift {
+				editor.prompt_insert('\n')
 			} else if editor.search_bar_shown() && editor.search_in_replace {
 				// In the replacement, Enter replaces the active match and
 				// Cmd+Enter every match.

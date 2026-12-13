@@ -345,6 +345,12 @@ enabled, a match must have no adjacent letter, number, underscore, or
 combining mark. Match Case is on by default. Turn it off to match Unicode case
 variants such as `Straße` and `STRASSE` and replace the original text.
 
+In the macOS single-file Find and Replace bar, both fields accept multiline
+pastes and grow to four visible rows. Insert a line break with **Control+Enter**
+in the query or **Shift+Enter** in the replacement. In the replacement field,
+**Enter** replaces the current match and **Command+Enter** or **Control+Enter**
+replaces all matches.
+
 The document supports insertion, selection replacement, newline, tab,
 backspace/delete, and grouped undo/redo. Cursor and deletion commands use
 native grapheme boundaries for combining sequences and ZWJ emoji. Byte offsets

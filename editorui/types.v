@@ -195,8 +195,9 @@ mut:
 	pending_chord_at i64
 	// Zed's Selection Menu setting, off: the toolbar hides its button.
 	selection_menu_hidden bool
-	// The rows the search bar's query shows, from 1 to Zed's 4.
+	// Visible rows in each search input, from one to four.
 	search_query_rows int = 1
+	search_replacement_rows int = 1
 	// Zed's buffer search history, and its project search histories of the
 	// query, include and exclude fields, which outlive the search tab.
 	search_history        QueryHistory = QueryHistory{ limit: 50, replace_if_contains: true }
@@ -574,7 +575,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
 				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
 			$if macos {
-				if editor.search_bar_shown() && event.button == 1 && !secondary && editor.press_search_bar(event.x, event.y) {
+				if editor.search_bar_shown() && event.button == 1 && !secondary && editor.press_search_bar(event.x, event.y)! {
 					return
 				}
 			}

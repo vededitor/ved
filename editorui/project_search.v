@@ -60,7 +60,6 @@ mut:
 	// Zed's replace row and its text.
 	replace         bool
 	replacement     string
-	replacement_rows int = 1
 	// Where Up and Down are in the project's histories of the query and
 	// the filters, and whether the search was confirmed into them.
 	query_cursor    QueryHistoryCursor
