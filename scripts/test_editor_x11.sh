@@ -1812,17 +1812,21 @@ xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$drag_file"
 xdotool key --clearmodifiers Return
 wait_for_tab drag-break.txt
+drag_selected_text() {
+    local mode="$1" from_x="$2" from_y="$3" to_x="$4" to_y="$5"
+    xdotool mousemove --window "$window_id" "$from_x" "$from_y" mousedown 1
+    if [[ "$mode" == copy ]]; then xdotool keydown Control_L; fi
+    xdotool mousemove --window "$window_id" "$to_x" "$to_y" mouseup 1
+    if [[ "$mode" == copy ]]; then xdotool keyup Control_L; fi
+}
 for drag_mode in move copy; do
     xdotool key --clearmodifiers ctrl+Home End shift+Right
-    xdotool mousemove --window "$window_id" 314 118 mousedown 1
+    drag_selected_text "$drag_mode" 314 118 300 170
     if [[ "$drag_mode" == copy ]]; then
-        xdotool keydown Control_L
         dropped_bytes=$'a\r\nsecond\r\n\r\nlast\r\n'
     else
         dropped_bytes=$'asecond\r\n\r\nlast\r\n'
     fi
-    xdotool mousemove --window "$window_id" 300 170 mouseup 1
-    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
     check_drag_history "$dropped_bytes" shift+Right $'\nl' $'\ns'
 done
 printf 'X11 application: moving and copying a line break preserve CRLF and selection history\n'
@@ -1831,18 +1835,29 @@ printf 'X11 application: moving and copying a line break preserve CRLF and selec
 drag_selection=$'ond\nla'
 for drag_mode in move copy; do
     xdotool key --clearmodifiers ctrl+Home Down Down Right Right shift+Home shift+Left shift+Left shift+Left shift+Left
-    xdotool mousemove --window "$window_id" 300 170 mousedown 1
+    drag_selected_text "$drag_mode" 300 170 314 118
     if [[ "$drag_mode" == copy ]]; then
-        xdotool keydown Control_L
         dropped_bytes=$'aond\r\nla\r\nsecond\r\nlast\r\n'
     else
         dropped_bytes=$'aond\r\nla\r\nsecst\r\n'
     fi
-    xdotool mousemove --window "$window_id" 314 118 mouseup 1
-    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
     check_drag_history "$dropped_bytes" shift+Left $'aond\nla' $'nd\nla'
 done
 printf 'X11 application: multiline moves and copies preserve CRLF and backward selection history\n'
+# Drop after the "l" in "last". Removing the source shifts the drop
+# from the third line to the second, while copying keeps it on the third.
+drag_selection=$'a\nsec'
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home shift+End shift+Right shift+Right shift+Right shift+Right
+    drag_selected_text "$drag_mode" 300 146 314 170
+    if [[ "$drag_mode" == copy ]]; then
+        dropped_bytes=$'a\r\nsecond\r\nla\r\nsecast\r\n'
+    else
+        dropped_bytes=$'ond\r\nla\r\nsecast\r\n'
+    fi
+    check_drag_history "$dropped_bytes" shift+Right $'a\nseca' $'a\nseco'
+done
+printf 'X11 application: forward multiline drops after the source preserve CRLF and selection history\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
 drag_scroll_file="$test_directory/drag-scroll.txt"
