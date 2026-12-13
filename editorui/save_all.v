@@ -27,13 +27,15 @@ fn (mut editor Editor) advance_save_all() {
 		// Save the group at its first dirty member. Later members will
 		// already be clean when the loop reaches them.
 		if search_tab >= 0 && (index == search_tab || editor.search_shows_tab(index)) {
-			saved := editor.save_search_buffers() or {
+			mut progress := editor.save_all
+			editor.save_search_batch(mut progress) or {
+				editor.save_all.saved = progress.saved
 				editor.pending = .none
 				editor.activate_tab(search_tab)
 				editor.report('${editor.save_all.summary()} ${err.msg()}')
 				return
 			}
-			editor.save_all.saved += saved
+			editor.save_all.saved = progress.saved
 			continue
 		}
 		if editor.tabs[index].document.path.len == 0 && !editor.tabs[index].project_search {

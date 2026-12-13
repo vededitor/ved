@@ -186,6 +186,16 @@ fn (editor &Editor) has_clean_tab() bool {
 // save_search_buffers saves the files the search tab changed, as saving
 // Zed's search multibuffer does, and returns how many it saved.
 fn (mut editor Editor) save_search_buffers() !int {
+	mut progress := SaveAll{}
+	editor.save_search_batch(mut progress) or {
+		return error('${progress.summary()} ${err.msg()}')
+	}
+	return progress.saved
+}
+
+// Count each completed write immediately. A later file can still fail
+// after all destinations have passed the initial checks.
+fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 	mut tabs := []int{}
 	mut buffers := []int{}
 	for index in 0 .. editor.tabs.len {
@@ -201,9 +211,18 @@ fn (mut editor Editor) save_search_buffers() !int {
 		document.check_save() or { return error('Cannot save ${document.path}. ${err.msg()}') }
 		buffers << index
 	}
-	for index in tabs { editor.save_tab(index)! }
-	for index in buffers { editor.project_search.buffers[index].document.save()! }
-	return tabs.len + buffers.len
+	for index in tabs {
+		editor.save_tab(index) or {
+			return error('Cannot save ${editor.tabs[index].document.path}. ${err.msg()}')
+		}
+		progress.saved++
+	}
+	for index in buffers {
+		editor.project_search.buffers[index].document.save() or {
+			return error('Cannot save ${editor.project_search.buffers[index].document.path}. ${err.msg()}')
+		}
+		progress.saved++
+	}
 }
 
 // unsaved_search_buffer is the search tab's unsaved copy of a file.

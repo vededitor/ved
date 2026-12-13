@@ -671,11 +671,47 @@ fn check_project_save_all(root &string) ! {
 	}
 }
 
+// Both files pass the content checks. Only the second directory refuses
+// creation of the temporary file used for atomic replacement.
+fn check_partial_project_save(root &string) ! {
+	$if macos {
+		if os.getuid() == 0 { return }
+		cmd := platform.mod_super
+		for shortcut in [cmd, cmd | platform.mod_alt] {
+			project := os.join_path(*root, 'partial project save ' + shortcut.str())
+			locked := os.join_path(project, 'locked')
+			os.mkdir_all(locked)!
+			first := os.join_path(project, 'open.txt')
+			last := os.join_path(locked, 'preview.txt')
+			os.write_file(first, 'cat')!
+			os.write_file(last, 'cat')!
+			mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths().len == 2
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			os.chmod(locked, 0o555)!
+			send(mut editor, `s`, shortcut, '')
+			os.chmod(locked, 0o755)!
+			assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'cat'
+			assert editor.status.contains('Saved 1 file.') && editor.status.contains('preview.txt'), editor.status
+			assert editor.status.contains('Cannot create a save file in ' + locked), editor.status
+			assert editor.search_tab_unsaved()
+			send(mut editor, `s`, shortcut, '')
+			assert editor.status == 'Saved 1 file.' && !editor.search_tab_unsaved()
+			assert os.read_file(last)! == 'dog'
+		}
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_partial_project_save(root)!
 	check_project_save_all(root)!
 	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!

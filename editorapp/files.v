@@ -261,7 +261,7 @@ fn new_temporary_directory(parent &string) !string {
 		path := os.join_path(*parent, name)
 		os.mkdir(path, mode: 0o700) or {
 			if os.exists(path) { continue }
-			return error('Cannot create a save file in ${parent}: ${err}')
+			return error('Cannot create a save file in ${*parent}: ${err}')
 		}
 		return path
 	}
