@@ -1668,6 +1668,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
 	check_search_viewport()!
+	check_selection_search_viewport()!
 	check_cancel_picker_viewport(root)!
 	check_focus_and_resize_preserve_viewport()!
 	check_navigation_restores_viewport()!
@@ -1730,6 +1731,34 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_selection_search_viewport() ! {
+	width := 640
+	height := 359
+	control := platform.mod_control
+	occurrence := control | platform.mod_alt
+	mut editor := navigation_view_editor(width, height)!
+	for _ in 0 .. 6 { send(mut editor, platform.key_right, platform.mod_shift, '') }
+	assert editor.document().selected_text() == 'row 1 '
+	origin := navigation_view_checksum(mut editor, width, height)!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 480, y: 224, wheel_x: 4, wheel_y: 8 })!
+	scrolled := navigation_view_checksum(mut editor, width, height)!
+	assert scrolled != origin
+
+	send(mut editor, `e`, control, '')
+	assert navigation_view_checksum(mut editor, width, height)! == scrolled
+	for modifiers in [occurrence, occurrence | platform.mod_shift] {
+		send(mut editor, `g`, modifiers, '')
+		assert editor.status.contains('No other occurrence')
+		assert editor.document().selected_text() == 'row 1 ' && editor.document().anchor == 0
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+	}
+	// Find Next can still use the seeded query and wrap to the original match.
+	send(mut editor, `g`, find_step_modifier, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'row 1 '
+	assert navigation_view_checksum(mut editor, width, height)! != scrolled
+	println('editor integration: setting the Find query and missing selection occurrences preserve scrolling')
 }
 
 fn check_search_viewport() ! {

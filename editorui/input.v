@@ -611,14 +611,16 @@ fn (mut editor Editor) search(backwards bool) {
 	editor.changed()
 }
 
-fn (mut editor Editor) find_selection_occurrence(backwards bool) ! {
+fn (mut editor Editor) find_selection_occurrence(backwards bool) !bool {
 	active := editor.active_tab
 	if !editor.tabs[active].document.has_selection() {
 		editor.select_word_at_caret()!
-		return
+		return editor.tabs[active].document.has_selection()
 	}
 	options := editor.tabs[active].search_options
 	if !editor.tabs[active].document.find_selection_occurrence(backwards, options) {
 		editor.report('No other occurrence of the selection.')
+		return false
 	}
+	return true
 }

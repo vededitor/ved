@@ -471,9 +471,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.find_next_selection_occurrence, .find_previous_selection_occurrence {
-			editor.find_selection_occurrence(command == .find_previous_selection_occurrence)!
+			editor.focus_document()
+			if !editor.find_selection_occurrence(command == .find_previous_selection_occurrence)! { return }
 		}
-		.use_selection_for_find { editor.use_selection_for_find()! }
+		.use_selection_for_find {
+			editor.focus_document()
+			editor.use_selection_for_find()!
+			editor.needs_redraw = true
+			return
+		}
 		.find_project {
 			editor.begin_project_search(editor.local_search_root(), ''.to_owned())
 			return
