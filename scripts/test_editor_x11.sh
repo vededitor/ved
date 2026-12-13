@@ -522,8 +522,25 @@ xdotool key --clearmodifiers shift+End ctrl+c
 wait_for_clipboard_bytes 'stored first'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
-rm -- "$batch_alias" "$batch_first" "$batch_skipped"
 printf 'X11 application: Shift+Enter opens the saved mark and refreshes a retargeted link at the same column\n'
+# Clear both marks after the link changes again, without retyping the range.
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 '"./batch link.txt":1-2'
+xdotool key --clearmodifiers Tab
+paste_file_marks './src/zz-batch-skip.txt'
+xdotool key --clearmodifiers ctrl+shift+c
+wait_for_clipboard_bytes "$direct_notes"$'\n'"$batch_skipped"
+ln -sfn -- "$batch_first" "$batch_alias"
+xdotool key --clearmodifiers shift+Escape ctrl+alt+shift+c
+wait_for_clipboard_bytes 'src/zz-batch-a.txt'
+xdotool key --clearmodifiers Return
+wait_for_tab zz-batch-a.txt
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard_bytes $'restored first\nrestored second\n'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
+rm -- "$batch_alias" "$batch_first" "$batch_skipped"
+printf 'X11 application: Shift+Escape clears marked files and restores the range on the new link destination\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers shift+Return
