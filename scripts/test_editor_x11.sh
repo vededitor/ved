@@ -1893,7 +1893,7 @@ wait_for_tab text-drag.txt
 check_grapheme_drag() {
     local drag_file="$test_directory/$1" grapheme="$2" drag_original drag_mode dropped_bytes
     local drag_selection="$grapheme"
-    printf -v drag_original '%sx\né界\n' "$drag_selection"
+    printf -v drag_original '%s\né界\n' "$drag_selection"
     printf '%s' "$drag_original" > "$drag_file"
     xdotool key --clearmodifiers ctrl+o
     xdotool type --clearmodifiers --delay 15 "$drag_file"
@@ -1903,22 +1903,35 @@ check_grapheme_drag() {
         xdotool key --clearmodifiers ctrl+Home shift+Right
         drag_selected_text "$drag_mode" 300 118 314 146
         if [[ "$drag_mode" == copy ]]; then
-            printf -v dropped_bytes '%sx\né%s界\n' "$drag_selection" "$drag_selection"
+            printf -v dropped_bytes '%s\né%s界\n' "$drag_selection" "$drag_selection"
         else
-            printf -v dropped_bytes 'x\né%s界\n' "$drag_selection"
+            printf -v dropped_bytes '\né%s界\n' "$drag_selection"
         fi
-        check_drag_history "$dropped_bytes" shift+Right "${drag_selection}界" "${drag_selection}x"
+        check_drag_history "$dropped_bytes" shift+Right "${drag_selection}界" "$drag_selection"$'\n'
     done
-    # Reverse the drag. Extending the dropped selection should include
+    # Drop at line end to land after the grapheme regardless of its width.
+    # A backward selection lets Shift+Left cross it in one step.
+    drag_selection='é界'
+    for drag_mode in move copy; do
+        xdotool key --clearmodifiers ctrl+Home Down End shift+Home
+        drag_selected_text "$drag_mode" 300 146 500 118
+        if [[ "$drag_mode" == copy ]]; then
+            printf -v dropped_bytes '%sé界\né界\n' "$grapheme"
+        else
+            printf -v dropped_bytes '%sé界\n\n' "$grapheme"
+        fi
+        check_drag_history "$dropped_bytes" shift+Left "$grapheme$drag_selection" '界'
+    done
+    # Drop before the grapheme. Extending the selection should include
     # the entire adjacent grapheme in one step, even after Redo.
     drag_selection='é'
     for drag_mode in move copy; do
         xdotool key --clearmodifiers ctrl+Home Down shift+Right
         drag_selected_text "$drag_mode" 300 146 300 118
         if [[ "$drag_mode" == copy ]]; then
-            printf -v dropped_bytes 'é%sx\né界\n' "$grapheme"
+            printf -v dropped_bytes 'é%s\né界\n' "$grapheme"
         else
-            printf -v dropped_bytes 'é%sx\n界\n' "$grapheme"
+            printf -v dropped_bytes 'é%s\n界\n' "$grapheme"
         fi
         check_drag_history "$dropped_bytes" shift+Right "é$grapheme" 'é界'
     done
