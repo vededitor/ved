@@ -886,6 +886,13 @@ fn check_project_replacement_alias(root &string) ! {
 		select_project_match_in(mut editor, 'b.txt', 0)
 		open_project_match(mut editor)
 		assert editor.status.contains('match changed') && editor.search_tab_unsaved(), editor.status
+		// A new query must not offer that stale disk match again.
+		send(mut editor, `1`, cmd, '')
+		find_project_text(mut editor, 'dog')
+		assert editor.project_match_paths() == ['a.txt']
+		send(mut editor, `1`, cmd, '')
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 0, editor.project_match_paths().join(', ')
 		editor.open_path(alias.clone())!
 		assert editor.document().path == os.real_path(path)
 		assert editor.document().text() == 'dog' && editor.document().is_dirty()
@@ -894,6 +901,16 @@ fn check_project_replacement_alias(root &string) ! {
 		send(mut editor, `z`, cmd | platform.mod_shift, '')
 		assert editor.document().text() == 'dog' && editor.document().is_dirty()
 		assert os.read_file(alias)! == 'cat'
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 0, editor.project_match_paths().join(', ')
+		// A new file at the old alias must be searched independently.
+		os.rm(alias)!
+		os.write_file(alias, 'cat again')!
+		send(mut editor, `1`, cmd, '')
+		find_project_text(mut editor, 'again')
+		assert editor.project_match_paths() == ['b.txt']
+		os.rm(alias)!
+		os.link(path, alias)!
 
 		// A batch can edit both names before either is opened. Opening one
 		// must not hide the other's independent replacement transaction.
@@ -903,6 +920,9 @@ fn check_project_replacement_alias(root &string) ! {
 		send(mut batch, `h`, cmd | platform.mod_shift, '')
 		send(mut batch, 0, 0, 'fox')
 		send(mut batch, platform.key_enter, cmd, '')
+		send(mut batch, `1`, cmd, '')
+		find_project_text(mut batch, 'fox')
+		assert batch.project_match_paths() == ['a.txt', 'b.txt']
 		batch.open_path(alias.clone())!
 		assert batch.document().path == os.real_path(alias) && batch.document().text() == 'fox'
 		send(mut batch, `z`, cmd, '')

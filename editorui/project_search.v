@@ -17,6 +17,7 @@ mut:
 	query        string
 	matches      []editorapp.ProjectTextMatch
 	seen         map[string]bool
+	edited_links map[string]bool
 	next_tab     int
 	pending_paths []string
 	next_file    int
@@ -128,6 +129,7 @@ fn (mut editor Editor) reset_project_search() {
 	editor.keep_unsaved_search_buffers()
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.seen = map[string]bool{}
+	editor.project_search.edited_links = map[string]bool{}
 	editor.project_search.next_tab = 0
 	editor.project_search.next_file = 0
 	editor.project_search.selected = 0
@@ -356,6 +358,21 @@ fn (mut editor Editor) advance_project_search() {
 	}
 }
 
+fn project_hard_link_key(path &string) ?string {
+	metadata := os.stat(*path) or { return none }
+	if metadata.nlink < 2 || metadata.get_filetype() != .regular { return none }
+	return '${metadata.dev}:${metadata.inode}'
+}
+
+fn (mut search ProjectTextSearch) remember_edited_link(path &string) {
+	key := project_hard_link_key(path) or { return }
+	if !editorapp.is_canonical_path(path) {
+		drop_owned(key)
+		return
+	}
+	search.edited_links[key] = true
+}
+
 fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	// Search open buffers first so modified and newly named files participate.
 	// The canonical project-relative identity prevents duplicate disk results.
@@ -367,6 +384,9 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
+		if editor.tabs[index].document.is_dirty() {
+			editor.project_search.remember_edited_link(&editor.tabs[index].document.path)
+		}
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
@@ -383,9 +403,18 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
 	if buffer := editor.unsaved_search_buffer(&target) {
+		editor.project_search.remember_edited_link(&target)
 		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
+	}
+	// All edited buffers run before disk candidates. Keep independent edits
+	// under both names, but don't offer stale disk matches through an alias.
+	if editor.project_search.edited_links.len > 0 {
+		if key := project_hard_link_key(&target) {
+			defer { drop_owned(key) }
+			if key in editor.project_search.edited_links { return true }
+		}
 	}
 	editorapp.search_project_file(&target, &relative, query, project_search_limit,
 		mut editor.project_search.matches, editor.project_search_options)
