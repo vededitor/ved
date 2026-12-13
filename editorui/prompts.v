@@ -148,13 +148,13 @@ fn (mut editor Editor) request_reload() {
 fn (mut editor Editor) reload_document() {
 	editor.dismiss_prompt()
 	active := editor.active_tab
-	editor.tabs[active].document.reload() or {
+	top := editor.tabs[active].viewport_offset()
+	adjusted := editor.tabs[active].document.reload_tracking(top) or {
 		editor.report(err.msg())
 		return
 	}
-	editor.tabs[active].preferred_x = -1
-	editor.tabs[active].caret_at_wrap_end = false
-	editor.changed()
+	editor.tabs[active].restore_reloaded_view(adjusted)
+	editor.redraw_with_caret()
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }
 

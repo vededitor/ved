@@ -94,6 +94,11 @@ pub fn open_document(path string) !Document {
 // Reload the original file into the existing buffer. Callers confirm unsaved
 // changes before invoking this operation. Reading and validation precede edits.
 pub fn (mut d Document) reload() ! {
+	d.reload_tracking(0)!
+}
+
+// reload_tracking maps a byte offset through the same edit as the selections.
+pub fn (mut d Document) reload_tracking(offset int) !int {
 	if !d.has_saved_file() || d.path.len == 0 {
 		return error('This tab has no file to reload.')
 	}
@@ -101,10 +106,15 @@ pub fn (mut d Document) reload() ! {
 		return error('The original file is now a symbolic link. Open its target separately.')
 	}
 	stamp := disk_stamp(&d.path)
-	d.apply_disk_snapshot(read_document_file(&d.path)!, stamp)!
+	return d.apply_disk_snapshot_tracking(read_document_file(&d.path)!, stamp, offset)
 }
 
 fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
+	d.apply_disk_snapshot_tracking(bytes, stamp, 0)!
+}
+
+fn (mut d Document) apply_disk_snapshot_tracking(bytes string, stamp DiskStamp, offset int) !int {
+	mut tracked := d.clip_offset(offset)
 	bom := document_bom_length(&bytes)
 	text, ending := normalize_reload_text(&bytes[bom..]) or {
 		drop_owned(bytes)
@@ -113,6 +123,7 @@ fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
 	mut transaction := ?tb.Lamport(none)
 	if d.buffer.snapshot_value.visible_text != text {
 		start, old_end, new_end := reload_range(&d.buffer.snapshot_value.visible_text, &text)
+		tracked = reloaded_offset(tracked, start, old_end, new_end, &text)
 		mut selections := d.selections()
 		for mut selection in selections {
 			selection = SelectionState{
@@ -142,6 +153,7 @@ fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
 	d.has_bom = bom > 0
 	d.observed_disk = stamp
 	d.disk_status_value = .current
+	return tracked
 }
 
 fn normalize_reload_text(contents &string) !(string, tb.LineEnding) {

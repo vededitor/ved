@@ -11,9 +11,9 @@ pub fn (mut editor Editor) check_disk_changes() {
 	editor.check_project_changes()
 	for index in 0 .. editor.tabs.len {
 		previous := editor.tabs[index].document.disk_status()
-		if editor.tabs[index].document.check_disk() {
-			editor.tabs[index].preferred_x = -1
-			editor.tabs[index].caret_at_wrap_end = false
+		top := editor.tabs[index].viewport_offset()
+		if adjusted := editor.tabs[index].document.check_disk_tracking(top) {
+			editor.tabs[index].restore_reloaded_view(adjusted)
 			editor.needs_redraw = true
 			if index == editor.active_tab {
 				editor.report('Reloaded ' + editor.tabs[index].document.path)
@@ -23,6 +23,20 @@ pub fn (mut editor Editor) check_disk_changes() {
 			if index == editor.active_tab { editor.status = '' }
 		}
 	}
+}
+
+fn (tab &Tab) viewport_offset() int {
+	return tab.document.line_start(tab.scroll_row) + tab.scroll_column
+}
+
+fn (mut tab Tab) restore_reloaded_view(offset int) {
+	// Keep the start of the file pinned when the user has not scrolled.
+	if tab.scroll_row != 0 || tab.scroll_column != 0 {
+		tab.scroll_row = tab.document.position(offset).row
+		tab.scroll_column = if tab.soft_wrap { offset - tab.document.line_start(tab.scroll_row) } else { 0 }
+	}
+	tab.preferred_x = -1
+	tab.caret_at_wrap_end = false
 }
 
 fn disk_status_message(status editorapp.DiskStatus) string {

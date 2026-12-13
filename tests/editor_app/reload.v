@@ -6,7 +6,53 @@ import editorplatform as platform
 import editorui
 import os
 
+fn check_reload_viewport(root &string) ! {
+	path := os.join_path(*root, 'reload-viewport.txt')
+	mut lines := []string{}
+	for row in 1 .. 61 { lines << 'row ${row}' }
+	text := lines.join('\n')
+	for automatic in [false, true] {
+		os.write_file(path, text.clone())!
+		mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 })!
+		editor.frame()!
+		os.write_file(path, '追加\nsecond\n' + text)!
+		if automatic {
+			editor.check_disk_changes()
+		} else {
+			send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+		}
+		assert editor.document().line_count() == 62
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: 119, button: 1 })!
+		assert editor.document().selected_text() == 'row 25\n'
+	}
+	// A hidden tab's top wrapped segment follows deletion of a UTF-8 line.
+	peer := os.join_path(*root, 'reload-peer.txt')
+	os.write_file(peer, 'peer')!
+	wrapped := 'abc 文 '.repeat(120)
+	os.write_file(path, '削除\n' + wrapped)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(260, 309)!, 260, 309)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	editor.frame()!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 139, wheel_y: 1 })!
+	editor.frame()!
+	editor.open_path(peer.clone())!
+	os.write_file(path, wrapped.clone())!
+	editor.check_disk_changes()
+	assert editor.document().text() == 'peer'
+	next_tab(mut editor)
+	assert editor.document().text() == wrapped
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: editor.text_left(), y: 119, button: 1 })!
+	assert editor.document().cursor == starts[2]
+	println('editor integration: reload preserves the top visible text in active and background tabs')
+}
+
 fn check_reload(root &string) ! {
+	check_reload_viewport(root)!
 	check_reload_selections(root)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	shortcut := platform.mod_control | platform.mod_shift

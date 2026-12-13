@@ -125,37 +125,41 @@ pub fn (d &Document) disk_status() DiskStatus { return d.disk_status_value }
 // Return true when a clean document accepted a newer disk snapshot. Remember
 // the examined metadata so unchanged files do not cause reads or redraws.
 pub fn (mut d Document) check_disk() bool {
+	return d.check_disk_tracking(0) != none
+}
+
+// Return the adjusted byte offset only when a new disk snapshot was applied.
+pub fn (mut d Document) check_disk_tracking(offset int) ?int {
 	$if !linux && !macos {
-		return false
+		return none
 	}
-	if !d.has_saved_file() || d.path.len == 0 { return false }
+	if !d.has_saved_file() || d.path.len == 0 { return none }
 	stamp := disk_stamp(&d.path)
 	if previous := d.observed_disk {
-		if previous == stamp { return false }
+		if previous == stamp { return none }
 	}
 	d.observed_disk = stamp
 	d.disk_status_value = stamp.status
-	if stamp.status != .current { return false }
+	if stamp.status != .current { return none }
 	if stamp.size > auto_reload_max_bytes {
 		d.disk_status_value = .changed
-		return false
+		return none
 	}
 	bytes := read_monitored_file(&d.path, stamp) or {
 		d.disk_status_value = .unavailable
-		return false
+		return none
 	}
 	if bytes == d.disk_bytes {
 		drop_owned(bytes)
-		return false
+		return none
 	}
 	if d.is_dirty() {
 		drop_owned(bytes)
 		d.disk_status_value = .changed
-		return false
+		return none
 	}
-	d.apply_disk_snapshot(bytes, stamp) or {
+	return d.apply_disk_snapshot_tracking(bytes, stamp, offset) or {
 		d.disk_status_value = .unavailable
-		return false
+		return none
 	}
-	return true
 }
