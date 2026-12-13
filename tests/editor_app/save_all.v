@@ -63,7 +63,39 @@ fn check_save_viewport(root &string) ! {
 	println('editor integration: save, canceled save dialogs and disk conflicts preserve manual scrolling')
 }
 
+fn check_redirected_overwrite(root &string) ! {
+	folder := os.join_path(*root, 'overwrite folder')
+	moved := folder + ' moved'
+	other := os.join_path(*root, 'other overwrite folder')
+	os.mkdir_all(folder)!
+	os.mkdir_all(other)!
+	path := os.join_path(folder, 'note.txt')
+	destination := os.join_path(other, 'note.txt')
+	os.write_file(path, 'original')!
+	os.write_file(destination, 'other')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
+	send(mut editor, 0, 0, 'draft')
+	send(mut editor, `s`, platform.mod_control | platform.mod_alt, '')
+	submit_save_path(mut editor, &path)
+	assert editor.prompt == .confirm_overwrite
+	os.rename(folder, moved)!
+	os.symlink(other, folder)!
+	send(mut editor, `y`, 0, '')
+	assert editor.prompt == .save_as && editor.document().is_dirty(), editor.status
+	assert editor.document().text() == 'draft' && editor.document().path == ''
+	assert os.read_file(destination)! == 'other'
+	assert os.read_file(os.join_path(moved, 'note.txt'))! == 'original'
+	// Choosing the alias explicitly now requires a fresh confirmation.
+	submit_save_path(mut editor, &path)
+	assert editor.prompt == .confirm_overwrite
+	send(mut editor, `y`, 0, '')
+	assert editor.prompt == .none && editor.status == 'Saved 1 file.', editor.status
+	assert editor.document().path == os.real_path(destination) && !editor.document().is_dirty()
+	assert os.read_file(destination)! == 'draft'
+}
+
 fn check_save_all(root &string) ! {
+	check_redirected_overwrite(root)!
 	check_save_viewport(root)!
 	first := os.join_path(*root, 'save-all-first.txt')
 	second := os.join_path(*root, 'save-all-second.txt')

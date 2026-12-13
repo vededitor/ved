@@ -753,12 +753,20 @@ fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
 }
 
 fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
+	// Only the editor's overwrite prompt stores a previously resolved path.
+	// The native Save panel can return a newly chosen folder alias.
+	confirming_overwrite := editor.prompt == .confirm_overwrite
 	// Re-enter the path prompt on an error while retaining a pending close
 	// decision. Only a successful atomic save may complete that decision.
 	editor.prompt = .save_as
 	editor.pending_save_path = ''
 	resolved := editorapp.document_path(&path) or {
 		editor.report(err.msg())
+		return false
+	}
+	if confirming_overwrite && resolved != path {
+		editor.begin_prompt(.save_as, path)
+		editor.report('The destination changed. Choose where to save again.')
 		return false
 	}
 	if index := editor.tab_for_path(&resolved) {
