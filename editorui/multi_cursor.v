@@ -68,7 +68,8 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	}
 	if command := shortcut {
 		if command in [.save, .save_as, .new_tab, .close_tab, .reopen_tab] { return false }
-		if !alt && command in [.copy, .increase_font, .decrease_font, .reset_font, .select_all, .select_line] {
+		if !alt && command in [.copy, .increase_font, .decrease_font, .reset_font, .select_all, .select_line,
+			.find_text, .replace, .find_next, .find_previous] {
 			return false
 		}
 	}

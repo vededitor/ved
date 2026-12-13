@@ -142,7 +142,13 @@ fn (mut editor Editor) open_search_bar(initial string, replace bool) {
 	editor.search_in_replace = false
 	editor.search_bar_other = editor.tabs[editor.active_tab].replacement.clone()
 	if replace && seeded { editor.focus_search_field(true) }
-	editor.select_closest_search_match()
+	// Keep every range available for Search in Selection until the user
+	// changes the query or moves to a match.
+	if editor.document().has_other_selections() {
+		editor.prepare_search_bar_matches()
+	} else {
+		editor.select_closest_search_match()
+	}
 	if seeded { editor.add_search_history() }
 }
 
@@ -222,7 +228,10 @@ fn (mut editor Editor) replace_search_match(all bool) {
 	} else if all {
 		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
 	} else {
-		if editor.search_bar_active_index() < 0 { return }
+		index := editor.search_bar_active_index()
+		if index < 0 { return }
+		// Opening the bar left multiple carets in place. Replace the highlighted match.
+		if editor.document().has_other_selections() { editor.select_search_match(index) }
 		editor.tabs[active].document.replace_next(&query, &replacement, options) or { editor.report(err.msg()) }
 	}
 	if editor.document().revision() != revision { editor.changed() }
@@ -350,7 +359,7 @@ fn (mut editor Editor) select_all_search_matches() {
 		found := editor.tabs[active].search_highlights.range(index)
 		all << editorapp.SelectionState{ anchor: found.start, cursor: found.end, id: index }
 	}
-	editor.tabs[active].document.set_selections(&all)
+	editor.tabs[active].document.select_ranges(&all)
 	drop_owned(all)
 	editor.cancel_prompt()
 	editor.changed()

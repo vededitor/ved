@@ -160,7 +160,7 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 
 // replace_ranges replaces each range, sorted and apart, with its text as
 // one undo step, as Zed's project search replaces matches in a buffer. The
-// selection stays on the text it was on.
+// selections follow the text they covered.
 pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, texts &[]string) ! {
 	if d.read_only { return error('The document is read-only.') }
 	if ranges.len == 0 || texts.len != ranges.len { return }
@@ -176,9 +176,21 @@ pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, texts &[]string
 		lengths << normalized.len
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
 	}
-	cursor := shift_past_ranges(d.cursor, ranges, &lengths)
-	anchor := shift_past_ranges(d.anchor, ranges, &lengths)
-	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: anchor })
+	mut selections := d.selections()
+	for mut selection in selections {
+		selection = SelectionState{
+			id: selection.id
+			cursor: shift_past_ranges(selection.cursor, ranges, &lengths)
+			anchor: shift_past_ranges(selection.anchor, ranges, &lengths)
+		}
+	}
+	if selections.len == 1 {
+		d.apply_separate_edits(edits, selections[0])
+	} else {
+		d.break_undo_group()
+		d.apply_multi_edits(edits, &selections, true)
+		d.break_undo_group()
+	}
 }
 
 // shift_past_ranges moves an offset by the replacements before it; one

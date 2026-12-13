@@ -9,6 +9,7 @@ import editorui
 // changes; Enter and Shift+Enter move between matches with the bar open,
 // and the editor's shortcuts close it, keeping the query.
 fn check_search_bar() ! {
+	check_search_bar_selections()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
 	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
@@ -77,6 +78,49 @@ fn check_search_bar() ! {
 	send(mut editor, 0, 0, 'ox'.to_owned())
 	assert editor.document().text() == 'ox dog ox dog ox'
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
+}
+
+fn check_search_bar_selections() ! {
+	cmd := platform.mod_super
+	mut editor := editorui.new_editor(editorapp.new_document('one one alone one')!, platform.headless(760, 359)!, 760, 359)!
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	assert pair.map(it.cursor) == [3, 7]
+	for key in [u64(`f`), `h`] {
+		send(mut editor, key, platform.mod_control, '')
+		editor.frame()!
+		assert editor.prompt == .find && editor.search_text() == 'one'
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.document().selections() == pair
+	}
+	send(mut editor, `f`, cmd, '')
+	send(mut editor, platform.key_enter, platform.mod_alt, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 13, 17]
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == pair
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+
+	// Restrict replacement to the three selected words.
+	send(mut editor, `f`, cmd, '')
+	send(mut editor, `l`, cmd | platform.mod_alt, '')
+	editor.frame()!
+	assert editor.search_match_count() == 3
+	send(mut editor, `h`, platform.mod_control, '')
+	before := editor.document().selections()
+	send(mut editor, 0, 0, 'four')
+	send(mut editor, platform.key_enter, platform.mod_control, '')
+	assert editor.document().text() == 'four four alone four'
+	send(mut editor, platform.key_escape, 0, '')
+	after := editor.document().selections()
+	assert after.map(it.cursor) == [4, 9, 20]
+	assert after.map(it.anchor) == [0, 5, 16]
+	send(mut editor, `z`, cmd, '')
+	assert editor.document().text() == 'one one alone one' && editor.document().selections() == before
+	send(mut editor, `z`, cmd | platform.mod_shift, '')
+	assert editor.document().text() == 'four four alone four' && editor.document().selections() == after
 }
 
 // Zed's regex option (Alt+Cmd+X) searches with a regex, reports a pattern
