@@ -1108,6 +1108,8 @@ when following file links.
 Press **F5** in Find in Project or Find in Folder to rescan the current folder
 and rerun the query. This picks up new, moved, and deleted files. On macOS,
 the search tab keeps its filters, replacement text, and unsaved edits.
+If a regular expression is invalid, the macOS search tab keeps the previous
+results visible and disables Replace Next and Replace All until you fix the query.
 
 Choose **Find in Folder…** from a sidebar folder's menu to search that folder
 and its descendants. On macOS, Command+Option+Shift+F uses the selected folder

@@ -482,7 +482,7 @@ fn (mut editor Editor) toggle_search_view_replace() {
 
 // draw_search_view_replace draws Zed's replace row: the replacement's input
 // under the query's, with Replace Next and Replace All in the mode column.
-fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout) ! {
+fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout, valid_query bool) ! {
 	theme := editor.theme
 	center := layout.center + editor.search_view_row_offset(1)
 	input := editor.search_view_replace_input()
@@ -493,8 +493,9 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout) ! {
 	editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_view_query_left,
 		center, input.width - search_view_query_left - 5, false)!
 	// Replace Next waits for the search to finish.
-	editor.draw_search_button(.replace_next, layout.modes_left, center, false, !editor.project_search_pending())!
-	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, true)!
+	enabled := valid_query && editor.project_search.matches.len > 0
+	editor.draw_search_button(.replace_next, layout.modes_left, center, false, enabled && !editor.project_search_pending())!
+	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, enabled)!
 }
 
 // Normal disk polling pauses while the search prompt is open. Refresh
@@ -538,6 +539,10 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	count := editor.project_search.matches.len
 	if count == 0 || editor.project_search.searched.len == 0 { return }
 	if !all && editor.project_search_pending() { return }
+	// An invalid regex leaves the last successful search visible.
+	query_error := editor.project_search_error()
+	defer { drop_owned(query_error) }
+	if query_error.len > 0 { return }
 	query := editor.project_search.searched.clone()
 	replacement := editor.project_search.replacement.clone()
 	defer {
@@ -697,7 +702,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
 	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
 	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, editor.project_search.replace, true)!
-	if editor.project_search.replace { editor.draw_search_view_replace(layout)! }
+	if editor.project_search.replace { editor.draw_search_view_replace(layout, query_error.len == 0)! }
 	divider := layout.divider
 	editor.window.fill_rect(editorplatform.Rect{ x: divider, y: center - 10, width: 1, height: 20 }, theme.border_variant)!
 	count := editor.project_search.matches.len

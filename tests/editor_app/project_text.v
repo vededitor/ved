@@ -443,14 +443,21 @@ fn check_project_search_regex(root &string) ! {
 		assert query_error == 'Parsing error at position 11: Opening parenthesis without closing parenthesis', query_error
 		// The last search's results and title stay.
 		assert editor.project_match_paths().len == 2 && (editor.search_tab_title() or { '' }) == '([a-z]\\d+)'
+		// Neither replacement command may edit the previous query's matches.
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, '<\$1>')
 		editor.frame()!
+		send(mut editor, platform.key_enter, 0, '')
+		assert !editor.search_tab_unsaved()
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert !editor.search_tab_unsaved() && editor.project_match_paths().len == 2
+		send(mut editor, platform.key_tab, 0, '')
 		send(mut editor, platform.key_backspace, 0, '')
 		settle_project_search(mut editor)
 		_, query_error = editor.search_tab_query()
 		assert query_error == ''
-		// Replace All expands each match's groups.
-		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
-		send(mut editor, 0, 0, '<\$1>')
+		// After correction, Replace All expands the retained replacement.
+		send(mut editor, platform.key_tab, 0, '')
 		send(mut editor, platform.key_enter, platform.mod_super, '')
 		assert editor.project_match_paths() == ['main.rs', 'main.rs']
 		editor.frame()!
