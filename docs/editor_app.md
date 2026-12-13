@@ -484,6 +484,9 @@ or a row from `info breakpoints` ending in `in main at src/main.c:42`.
 For a breakpoint with multiple locations, paste an individual location row
 such as `1.2  y  0x788 in run at src/main.c:42`. The `<MULTIPLE>` summary
 has no source location and stays as text.
+GDB’s `info line` output also works. For example,
+`Line 3 of "example.c" starts at address 0x768 <main> and ends at 0x76c <main+4>.`
+becomes `3` when `example.c` is active. Lines marked `but contains no code` work too.
 For LLDB, paste the `Breakpoint 1: where = …` line from `breakpoint set`
 or a location such as `1.1: where = …` from `breakpoint list`. Go to Line
 uses the source coordinates before the machine address.

@@ -340,6 +340,26 @@ fn debugger_address_end(text &string, start int) ?int {
 	return end
 }
 
+// GDB's "info line" puts the source line before the quoted filename.
+// Lines without executable code use "is at" instead of "starts at".
+fn (editor &Editor) gdb_info_line_address(text &string) ?string {
+	start := 'Line '.len
+	end := debugger_number_end(text, start) or { return none }
+	marker := ' of "'
+	if text.index_after_(marker, end) != end { return none }
+	frame := (*text)[end + marker.len..]
+	length := editor.active_path_length(&frame) or { return none }
+	for suffix in ['" starts at address ', '" is at address '] {
+		if frame.index_after_(suffix, length) != length { continue }
+		address_end := debugger_address_end(&frame, length + suffix.len) or { return none }
+		if address_end < frame.len && frame[address_end] != ` ` { return none }
+		line := (*text)[start..end]
+		if editorapp.parse_line_location(&line) == none { return none }
+		return line
+	}
+	return none
+}
+
 // GDB reports a new breakpoint as "N at 0x…: file PATH, line N.".
 fn (editor &Editor) gdb_breakpoint_address(text &string, number_end int) ?string {
 	if !text.ends_with('.') { return none }
@@ -467,6 +487,9 @@ fn (editor &Editor) lldb_breakpoint_address(text &string) ?string {
 }
 
 fn (editor &Editor) stack_frame_address(text &string) ?string {
+	if text.starts_with('Line ') {
+		if address := editor.gdb_info_line_address(text) { return address }
+	}
 	for prefix in ['#', 'frame #', '* frame #'] {
 		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix) }
 	}
