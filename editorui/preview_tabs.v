@@ -47,6 +47,7 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 	detach_navigation_locations(mut editor.navigation_forward, &editor.tabs[index])
 	preview.navigation_id = editor.next_tab_id()
 	editor.tabs[index] = preview
+	editor.adopt_search_buffer(index)
 	editor.attach_navigation_for_tab(index)
 	if index == editor.active_tab {
 		editor.note_tab_activation()

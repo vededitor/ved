@@ -102,7 +102,6 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 	} else {
 		tab := editor.read_file_tab(target, allow_new)!
 		editor.insert_tab(tab, editor.tabs.len)
-		editor.adopt_search_buffer(editor.active_tab)
 		if location == none { editor.clamp_reopened_viewport() or {} }
 	}
 	if point := location { editor.go_to_location(point) }
@@ -150,6 +149,7 @@ fn (mut editor Editor) insert_tab(tab Tab, index int) {
 	id := editor.next_tab_id()
 	editor.tabs.insert(index, tab)
 	editor.tabs[index].navigation_id = id
+	editor.adopt_search_buffer(index)
 	editor.attach_navigation_for_tab(index)
 	if index <= editor.active_tab { editor.active_tab++ }
 	editor.activate_tab(index)

@@ -803,11 +803,59 @@ fn check_project_replace_scope(root &string) ! {
 	}
 }
 
+// Opening a search buffer must preserve its disk baseline and each
+// replacement transaction, even if another program changed the file.
+fn check_project_replacement_history(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for route in ['path', 'result', 'preview'] {
+			project := os.join_path(*root, 'project replacement history ' + route)
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'note.txt')
+			os.write_file(path, 'cat cat')!
+			os.write_file(os.join_path(project, 'other.txt'), 'other')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, 0, '')
+			send(mut editor, platform.key_enter, 0, '')
+			os.write_file(path, 'external edit')!
+			match route {
+				'result' { open_project_match(mut editor) }
+				'preview' {
+					send(mut editor, `1`, cmd, '')
+					open_picker(mut editor, 'other.txt')
+					send(mut editor, platform.key_enter, platform.mod_alt, '')
+					assert editor.document().text() == 'other'
+					open_picker(mut editor, 'note.txt')
+					send(mut editor, platform.key_enter, platform.mod_alt, '')
+				}
+				else { editor.open_path(path.clone())! }
+			}
+			assert editor.document().text() == 'dog dog' && editor.document().is_dirty(), route
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(path)! == 'external edit', route
+			assert editor.status.contains('changed on disk')
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'dog cat'
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'cat cat' && !editor.document().is_dirty()
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			assert editor.document().text() == 'dog cat'
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
+		}
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_project_replacement_history(root)!
 	check_project_replace_scope(root)!
 	check_project_close_decisions(root)!
 	check_partial_project_save(root)!

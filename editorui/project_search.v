@@ -241,18 +241,24 @@ fn (editor &Editor) unsaved_search_buffer(absolute_path &string) ?int {
 	return index
 }
 
-// adopt_search_buffer gives a newly opened tab the replacements the search
-// tab holds for its file, which Zed's tab and search share as one buffer.
-// They stay unsaved in the tab, and undo restores the file's text.
+// Transfer the original buffer before attaching navigation anchors. Copying
+// just its text would lose undo history and accept newer disk edits as saved.
 fn (mut editor Editor) adopt_search_buffer(index int) {
-	if editor.project_search.buffers.len == 0 { return }
 	buffer := editor.unsaved_search_buffer(&editor.tabs[index].document.path) or { return }
-	text := editor.project_search.buffers[buffer].document.text()
-	defer { drop_owned(text) }
-	length := editor.tabs[index].document.len()
-	editor.tabs[index].document.replace_range(0, length, text.clone()) or { return }
+	labels := editor.tabs[index].document.bookmark_labels()
+	read_only := editor.tabs[index].document.read_only
+	// Pop owns the removed value. Preserve the save order of the other buffers.
+	mut tail := []SearchViewBuffer{}
+	for editor.project_search.buffers.len > buffer + 1 {
+		tail << editor.project_search.buffers.pop()
+	}
+	owned := editor.project_search.buffers.pop()
+	for tail.len > 0 { editor.project_search.buffers << tail.pop() }
+	editor.tabs[index].document = owned.document
+	editor.tabs[index].document.restore_bookmarks(&labels)
+	editor.tabs[index].document.read_only = read_only
 	editor.tabs[index].document.select_range(0, 0)
-	editor.project_search.buffers.delete(buffer)
+	editor.tabs[index].preview = false
 }
 
 // project_search_skips_ignored reports whether the search leaves a file
@@ -439,7 +445,6 @@ fn (mut editor Editor) open_project_match() {
 			return
 		}
 		editor.insert_tab(tab, editor.tabs.len)
-		editor.adopt_search_buffer(editor.active_tab)
 	}
 	editor.dismiss_prompt()
 	editor.focus_document()
