@@ -487,7 +487,48 @@ fn check_occurrences_across_save_and_tabs() ! {
 	assert editor.document().selections().map(it.cursor) == [7, 17, 27]
 }
 
+fn check_occurrence_edit_history() ! {
+	cmd := platform.mod_super
+	text := 'one alone one alone one\n'
+	for count in [1, 2] {
+		mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+		for _ in 0 .. count { send(mut editor, `d`, cmd, '') }
+		before := editor.document().selections()
+		send(mut editor, 0, 0, 'x')
+		send(mut editor, 0, 0, 'y')
+		edited := editor.document().text()
+		after := editor.document().selections()
+		assert edited != text && after.len == count
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == text && editor.document().selections() == before
+		// An intervening selection changes the primary id without invalidating text redo.
+		send(mut editor, `d`, cmd, '')
+		assert editor.document().selection_count() == count + 1
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == edited && editor.document().selections() == after
+		assert !editor.document().select_next_state().wordwise
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().selections() == before
+		send(mut editor, `d`, cmd, '')
+		expected := if count == 1 { 13 } else { 23 }
+		assert editor.document().cursor == expected
+	}
+
+	// A format-only transaction keeps the original matches on both sides.
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `l`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, `c`, 0, '')
+	assert editor.document().line_ending_label() == 'CRLF'
+	send(mut editor, `z`, cmd, '')
+	send(mut editor, `z`, cmd | platform.mod_shift, '')
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	assert editor.document().selections().map(it.cursor) == [3, 13, 23]
+}
+
 fn check_select_next_occurrence() ! {
+	check_occurrence_edit_history()!
 	check_occurrences_across_save_and_tabs()!
 	check_occurrences_after_copy_and_zoom()!
 	check_keyboard_occurrence_history()!

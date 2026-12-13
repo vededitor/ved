@@ -35,10 +35,12 @@ struct LineEndingChange implements Copy {
 
 struct TransactionHistory implements Copy {
 mut:
-	before        SelectionState
-	after         SelectionState
-	line_ending   ?LineEndingChange
-	change_anchor ?tb.Anchor
+	before          SelectionState
+	after           SelectionState
+	before_wordwise bool
+	after_wordwise  bool
+	line_ending     ?LineEndingChange
+	change_anchor   ?tb.Anchor
 }
 
 // Select Next starts a whole-word search when invoked from a caret.

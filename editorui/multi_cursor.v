@@ -72,7 +72,6 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 			return false
 		}
 	}
-	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	if !multiple { return false }
 	match key {
 		editorplatform.key_backspace, editorplatform.key_delete {
@@ -141,6 +140,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		&& modifiers & (cmd | editorplatform.mod_control) == 0 {
 		return false
 	}
+	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	editor.tabs[active].document.clear_other_selections()
 	return false
 }

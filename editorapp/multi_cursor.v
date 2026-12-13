@@ -231,7 +231,7 @@ fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]Selecti
 	key := completed.id.key()
 	grouped := key in d.transaction_history
 	change := if record_change { ?tb.Anchor(d.navigation_anchor(start)) } else { none }
-	d.record_transaction(completed.id, before, change)
+	d.record_transaction(completed.id, before, change, true)
 	if grouped {
 		if key in d.others_history {
 			d.others_history[key].after = d.others.clone()

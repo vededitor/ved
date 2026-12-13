@@ -7,7 +7,7 @@ import time
 // Apply an ordered batch of validated, nonempty edits with one history entry
 // for both the text and the resulting selection.
 fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, record_change bool) tb.Lamport {
-	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	before := SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
 	// An edit at the newest selection alone leaves the others behind.
 	d.others.clear()
 	start := edits[0].range.start
@@ -19,7 +19,7 @@ fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, r
 	d.anchor = selection.anchor
 	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
 	change := if record_change { ?tb.Anchor(d.navigation_anchor(start)) } else { none }
-	d.record_transaction(completed.id, before, change)
+	d.record_transaction(completed.id, before, change, true)
 	d.refresh_index()
 	return completed.id
 }
@@ -53,16 +53,27 @@ fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
 // 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs
 // the actual history operations. A scalar selection snapshot belongs to its
 // transaction, so UI selection restoration cannot drift from text history.
-fn (mut d Document) record_transaction(id tb.Lamport, before SelectionState, change ?tb.Anchor) {
+fn (mut d Document) record_transaction(id tb.Lamport, before SelectionState, change ?tb.Anchor, text_changed bool) {
+	// Only format changes preserve the occurrence search after an edit.
+	// On restoration recheck for matches instead of caching an exhausted search.
+	before_wordwise := d.select_next.wordwise
+	if text_changed { d.select_next = SelectNextState{} }
 	key := id.key()
-	after := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	after := SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
 	if mut previous := d.transaction_history[key] {
 		// A grouped transaction retains its initial undo selection and the latest
 		// redo selection, along with the location of its first edit.
 		previous.after = after
+		previous.after_wordwise = d.select_next.wordwise
 		d.transaction_history[key] = previous
 	} else {
-		d.transaction_history[key] = TransactionHistory{ before: before, after: after, change_anchor: change }
+		d.transaction_history[key] = TransactionHistory{
+			before: before
+			after: after
+			before_wordwise: before_wordwise
+			after_wordwise: d.select_next.wordwise
+			change_anchor: change
+		}
 	}
 }
 
@@ -80,7 +91,7 @@ fn (mut d Document) record_line_ending_change(ending tb.LineEnding, transaction 
 		// new edit here invalidates redo just as ending a text transaction does.
 		d.buffer.history.redo_stack.clear()
 		metadata_id := d.buffer.push_empty_transaction(time.sys_mono_now())
-		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor }, none)
+		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }, none, false)
 		// Format-only transactions leave every selection at the same offset.
 		// A reload that also edits text already recorded its own before/after sets.
 		if d.has_other_selections() {
@@ -128,6 +139,8 @@ pub fn (mut d Document) undo() bool {
 	if entry := d.transaction_history[transaction.id.key()] {
 		d.cursor = entry.before.cursor
 		d.anchor = entry.before.anchor
+		d.newest_id = entry.before.id
+		d.select_next = SelectNextState{ wordwise: entry.before_wordwise }
 		if ending := entry.line_ending { d.buffer.set_line_ending(ending.before) }
 	}
 	d.refresh_index()
@@ -142,6 +155,8 @@ pub fn (mut d Document) redo() bool {
 	if entry := d.transaction_history[transaction.id.key()] {
 		d.cursor = entry.after.cursor
 		d.anchor = entry.after.anchor
+		d.newest_id = entry.after.id
+		d.select_next = SelectNextState{ wordwise: entry.after_wordwise }
 		if ending := entry.line_ending { d.buffer.set_line_ending(ending.after) }
 	}
 	d.refresh_index()
