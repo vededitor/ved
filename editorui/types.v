@@ -478,13 +478,15 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				editor.cancel_tab_drag()
 				editor.cancel_text_drag()
 				editor.document_drag_scroll = DocumentDragScroll{}
+				// Check the old viewport before reflow changes the visible rows.
+				if !editor.follow_cursor { editor.follow_cursor = editor.caret_in_viewport()! }
 				editor.width = event.width
 				editor.height = event.height - title_bar_band
 				editor.window.resize(event.width, event.height)!
 				editor.scroll_project(0)
 				if editor.is_inline_project_rename() { editor.reveal_project_selection() }
 				editor.reveal_project_creation()
-				editor.changed()
+				editor.redraw_with_caret()
 			}
 		}
 		.focus {
@@ -828,6 +830,18 @@ fn (mut editor Editor) paste_document(text &string) ! {
 			editor.tabs[active].document.break_undo_group()
 		}
 	}
+}
+
+fn (mut editor Editor) caret_in_viewport() !bool {
+	caret := editor.caret_display_line()!
+	top := editor.first_display_line()!
+	if caret.precedes(top) { return false }
+	bottom := editor.offset_display_line(top, editor.visible_rows() - 1)!
+	if bottom.precedes(caret) { return false }
+	if editor.tabs[editor.active_tab].soft_wrap { return true }
+	x := editor.jump_caret_x(caret.row, editor.document().cursor)!
+	left := editor.tabs[editor.active_tab].scroll_x
+	return x >= left && x < left + editor.text_view_width()
 }
 
 fn (mut editor Editor) ensure_visible() ! {

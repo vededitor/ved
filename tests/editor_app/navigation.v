@@ -1667,7 +1667,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
-	check_focus_preserves_viewport()!
+	check_focus_and_resize_preserve_viewport()!
 	check_navigation_restores_viewport()!
 	check_navigation_records_view_only_jumps()!
 	check_navigation_viewport_follows_edits()!
@@ -1730,7 +1730,7 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
 }
 
-fn check_focus_preserves_viewport() ! {
+fn check_focus_and_resize_preserve_viewport() ! {
 	width := 480
 	height := 359
 	for scroll in [
@@ -1742,6 +1742,10 @@ fn check_focus_preserves_viewport() ! {
 		editor.handle_event(&scroll)!
 		scrolled := navigation_view_checksum(mut editor, width, height)!
 		assert scrolled != origin
+		editor.handle_event(&platform.Event{ kind: .resize, width: width + 80, height: height + 60 })!
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .resize, width: width, height: height })!
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
 		editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
 		editor.frame()!
 		editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
@@ -1759,7 +1763,16 @@ fn check_focus_preserves_viewport() ! {
 		assert editor.document().cursor == 1
 		assert navigation_view_checksum(mut editor, width, height)! != scrolled
 	}
-	println('editor integration: focus changes preserve manual scrolling until the caret moves')
+	// Shrinking a window should keep a previously visible caret on screen.
+	mut editor := navigation_view_editor(width, height)!
+	send(mut editor, platform.key_end, platform.mod_control, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .resize, width: 360, height: 280 })!
+	resized := navigation_view_checksum(mut editor, 360, 280)!
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_right, 0, '')
+	assert navigation_view_checksum(mut editor, 360, 280)! == resized
+	println('editor integration: focus and resize preserve manual scrolling and keep a visible caret in view')
 }
 
 fn check_navigation_restores_viewport() ! {
