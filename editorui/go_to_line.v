@@ -312,19 +312,44 @@ fn (editor &Editor) php_diagnostic_address(text &string) ?string {
 	return none
 }
 
-fn (editor &Editor) numbered_frame_address(text &string, prefix_len int) ?string {
-	mut start := prefix_len
+// GDB can prefix a breakpoint stop with Thread N "name" hit or Thread N hit.
+fn gdb_thread_stop(text &string) ?string {
+	mut end := 'Thread '.len
+	for end < text.len && (*text)[end].is_digit() { end++ }
+	if end == 'Thread '.len { return none }
+	if text.index_after_(' "', end) == end {
+		end += 2
+		for end < text.len && (*text)[end] != `"` { end++ }
+		if end == text.len { return none }
+		end++
+	}
+	if text.index_after_(' hit ', end) != end { return none }
+	return (*text)[end + ' hit '.len..]
+}
+
+fn (editor &Editor) numbered_frame_address(text &string, prefix string) ?string {
+	mut start := prefix.len
 	for start < text.len && (*text)[start].is_digit() { start++ }
-	if start == prefix_len { return none }
-	lldb := (*text)[0] != `#`
+	if start == prefix.len { return none }
+	lldb := prefix in ['frame #', '* frame #']
 	if lldb {
 		if start == text.len || (*text)[start] != `:` { return none }
+		start++
+	} else if prefix != '#' {
+		// A breakpoint with multiple locations can stop at e.g. 2.1.
+		if start < text.len && (*text)[start] == `.` {
+			start++
+			location_start := start
+			for start < text.len && (*text)[start].is_digit() { start++ }
+			if start == location_start { return none }
+		}
+		if start == text.len || (*text)[start] != `,` { return none }
 		start++
 	}
 	if start == text.len || (*text)[start] !in [` `, `\t`] { return none }
 	frame := (*text)[start..].trim_space()
 	// PHP and GDB both start with #N. Prefer an explicit PHP path.
-	if !lldb {
+	if prefix == '#' {
 		if length := editor.active_path_length(&frame) {
 			if length < frame.len && frame[length] == `(` {
 				return editorapp.parenthesized_line_address(&frame, length)
@@ -369,7 +394,11 @@ fn debugger_source_separator(frame &string) ?int {
 
 fn (editor &Editor) stack_frame_address(text &string) ?string {
 	for prefix in ['#', 'frame #', '* frame #'] {
-		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix.len) }
+		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix) }
+	}
+	stop := if text.starts_with('Thread ') { gdb_thread_stop(text) or { *text } } else { *text }
+	for prefix in ['Breakpoint ', 'Temporary breakpoint '] {
+		if stop.starts_with(prefix) { return editor.numbered_frame_address(&stop, prefix) }
 	}
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()

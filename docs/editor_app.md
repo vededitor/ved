@@ -476,6 +476,9 @@ becomes `12`. You can also paste `at Main.run(Main.java:12)` when
 For a GDB or LLDB backtrace, paste a numbered frame such as
 `#0  main () at src/main.c:42` or `* frame #0: app main at src/main.c:12:3`.
 Go to Line uses the source location after `at` when it matches the active file.
+GDB breakpoint stops also work, including temporary breakpoints and
+thread names. For example, `Thread 2 "worker" hit Breakpoint 1, run () at src/main.c:42`
+becomes `42` when `src/main.c` is active.
 For PHP, paste a numbered frame such as `#0 src/main.php(42): run()`
 or the final line `thrown in src/main.php on line 42`. You can also paste
 a diagnostic such as `PHP Warning: Undefined variable in src/main.php on line 42`.
