@@ -332,6 +332,48 @@ fn gdb_thread_stop(text &string) ?string {
 	return (*text)[end + ' hit '.len..]
 }
 
+fn debugger_address_end(text &string, start int) ?int {
+	if text.index_after_('0x', start) != start { return none }
+	mut end := start + 2
+	for end < text.len && (*text)[end].is_hex_digit() { end++ }
+	if end == start + 2 { return none }
+	return end
+}
+
+// GDB reports a new breakpoint as "N at 0x…: file PATH, line N.".
+fn (editor &Editor) gdb_breakpoint_address(text &string, number_end int) ?string {
+	if !text.ends_with('.') { return none }
+	end := debugger_address_end(text, number_end + ' at '.len) or { return none }
+	marker := ': file '
+	if text.index_after_(marker, end) != end { return none }
+	frame := (*text)[..text.len - 1]
+	return editor.marked_stack_line_address(&frame, end + marker.len, ', line ')
+}
+
+// Parse the fixed columns of "info breakpoints" without splitting the
+// function or source path on spaces.
+fn (editor &Editor) gdb_breakpoint_row(text &string) ?string {
+	mut end := debugger_number_end(text, 0) or { return none }
+	for column in 0 .. 3 {
+		start := end
+		for end < text.len && (*text)[end] in [` `, `\t`] { end++ }
+		if end == start { return none }
+		word := end
+		for end < text.len && (*text)[end] !in [` `, `\t`] { end++ }
+		value := (*text)[word..end]
+		if (column == 0 && value != 'breakpoint') || (column == 1 && value !in ['keep', 'del', 'dis'])
+			|| (column == 2 && value !in ['y', 'n']) { return none }
+	}
+	for end < text.len && (*text)[end] in [` `, `\t`] { end++ }
+	address_end := debugger_address_end(text, end) or { return none }
+	if text.index_after_(' in ', address_end) != address_end { return none }
+	frame := (*text)[address_end + 4..]
+	separator := debugger_source_separator(&frame) or { return none }
+	if separator == 0 { return none }
+	location := frame[separator + 4..]
+	return editor.stack_location_address(&location)
+}
+
 fn (editor &Editor) numbered_frame_address(text &string, prefix string) ?string {
 	mut start := debugger_number_end(text, prefix.len) or { return none }
 	lldb := prefix in ['frame #', '* frame #']
@@ -339,6 +381,9 @@ fn (editor &Editor) numbered_frame_address(text &string, prefix string) ?string 
 		if start == text.len || (*text)[start] != `:` { return none }
 		start++
 	} else if prefix != '#' {
+		if text.index_after_(' at ', start) == start {
+			return editor.gdb_breakpoint_address(text, start)
+		}
 		// A breakpoint with multiple locations can stop at e.g. 2.1.
 		if start < text.len && (*text)[start] == `.` {
 			start = debugger_number_end(text, start + 1) or { return none }
@@ -418,6 +463,9 @@ fn (editor &Editor) lldb_breakpoint_address(text &string) ?string {
 fn (editor &Editor) stack_frame_address(text &string) ?string {
 	for prefix in ['#', 'frame #', '* frame #'] {
 		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix) }
+	}
+	if text.len > 0 && (*text)[0].is_digit() && text.contains('breakpoint') {
+		if address := editor.gdb_breakpoint_row(text) { return address }
 	}
 	if text.contains(': where = ') {
 		if address := editor.lldb_breakpoint_address(text) { return address }

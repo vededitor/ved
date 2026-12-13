@@ -479,6 +479,8 @@ Go to Line uses the source location after `at` when it matches the active file.
 GDB breakpoint stops also work, including temporary breakpoints and
 thread names. For example, `Thread 2 "worker" hit Breakpoint 1, run () at src/main.c:42`
 becomes `42` when `src/main.c` is active.
+You can also paste GDB’s `Breakpoint 1 at 0x768: file src/main.c, line 42.`
+or a row from `info breakpoints` ending in `in main at src/main.c:42`.
 For LLDB, paste the `Breakpoint 1: where = …` line from `breakpoint set`
 or a location such as `1.1: where = …` from `breakpoint list`. Go to Line
 uses the source coordinates before the machine address.
