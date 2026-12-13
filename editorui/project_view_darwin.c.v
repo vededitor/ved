@@ -273,7 +273,7 @@ fn (mut editor Editor) reveal_search_view_match() {
 	mut y := 0.0
 	for row in rows {
 		height := editor.search_row_height(row)
-		if row.kind == .line && editor.search_row_selected(row) {
+		if editor.search_row_selected(row) {
 			view := editor.search_view_body_height()
 			if y < editor.project_search.scroll + 2 * editor.line_height {
 				editor.project_search.scroll = fmax(0, y - 2 * editor.line_height)
@@ -290,6 +290,10 @@ fn (editor &Editor) search_row_selected(row SearchViewRow) bool {
 	selected := editor.project_search.selected
 	if selected < 0 || selected >= editor.project_search.matches.len { return false }
 	found := &editor.project_search.matches[selected]
+	if row.kind == .header {
+		return selected >= row.first && selected < row.end && found.path in editor.project_search.folded
+	}
+	if row.kind != .line { return false }
 	return found.path == editor.project_search.matches[row.first].path && int(found.location.line) - 1 == row.row
 }
 

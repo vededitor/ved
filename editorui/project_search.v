@@ -160,6 +160,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	selected := editor.project_search.selected
 	if !refresh_files {
 		editor.project_search.refresh_path = ''
+		editor.project_search.folded = []string{}
 	} else if selected >= 0 && selected < editor.project_search.matches.len
 		&& (editor.project_search.refresh_path.len == 0 || editor.project_search.chosen) {
 		result := &editor.project_search.matches[selected]
@@ -179,7 +180,6 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.confirmed = false
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
-	editor.project_search.folded = []string{}
 	// A new search reads files that changed on disk again, but keeps the
 	// replacements not yet saved.
 	editor.keep_unsaved_search_buffers()
@@ -418,9 +418,18 @@ fn (mut editor Editor) advance_project_search() {
 	$if macos {
 		if editor.project_search.matches.len != before { editor.sort_project_matches() }
 	}
-	if editor.project_search.refresh_path.len > 0 && !editor.project_search_pending() {
-		editor.restore_project_match()
+	if editor.project_search_pending() { return }
+	// A folded file can appear in a later batch. Prune its fold only
+	// after the last candidate has been searched.
+	$if macos {
+		for i := editor.project_search.folded.len - 1; i >= 0; i-- {
+			path := editor.project_search.folded[i]
+			if !editor.project_search.matches.any(it.path == path) {
+				editor.project_search.folded.delete(i)
+			}
+		}
 	}
+	if editor.project_search.refresh_path.len > 0 { editor.restore_project_match() }
 }
 
 // Excerpts render each tab as one space. Count only leading indentation,

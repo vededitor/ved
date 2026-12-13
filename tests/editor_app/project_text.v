@@ -237,6 +237,23 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.folded_search_files() == ['README.md', 'src/main.rs']
 		editor.frame()!
 		assert editor.cursor_position_label() == '2:1 (8 characters)'
+		// F5 keeps the selected file folded, drops obsolete folds and
+		// leaves newly matching files expanded.
+		original := os.read_file(main_file)!
+		added := os.join_path(project, 'Added.md')
+		os.write_file(main_file, 'no match')!
+		os.write_file(added, 'words')!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		editor.frame()!
+		assert editor.project_match_paths() == ['Added.md', 'README.md']
+		assert editor.folded_search_files() == ['README.md']
+		assert editor.cursor_position_label() == '2:1 (8 characters)'
+		os.rm(added)!
+		os.write_file(main_file, original)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.folded_search_files() == ['README.md']
 		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
 		assert editor.folded_search_files().len == 0
 		assert editor.cursor_position_label() == '1:8 (5 characters)'
