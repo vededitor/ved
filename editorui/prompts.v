@@ -723,21 +723,23 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			replacement := editor.tabs[active].replacement.clone()
 			options := editor.tabs[active].search_options
 			if all {
+				revision := editor.document().revision()
 				count := editor.tabs[active].document.replace_all(&query, &replacement, options) or {
 					editor.report(err.msg())
 					return
 				}
 				editor.report('Replaced ' + count.str() + ' occurrence(s).')
+				if editor.document().revision() == revision { return }
 			} else {
 				replaced := editor.tabs[active].document.replace_next(&query, &replacement, options) or {
 					editor.report(err.msg())
 					return
 				}
-				editor.report(if replaced {
-					'Replaced one occurrence. Enter replaces the next.'
-				} else {
-					'No matching text.'
-				})
+				if !replaced {
+					editor.report('No matching text.')
+					return
+				}
+				editor.report('Replaced one occurrence. Enter replaces the next.')
 			}
 		}
 		else {}

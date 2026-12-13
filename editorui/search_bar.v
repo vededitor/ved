@@ -216,18 +216,16 @@ fn (mut editor Editor) replace_search_match(all bool) {
 		drop_owned(replacement)
 	}
 	options := editor.tabs[active].search_options
+	revision := editor.document().revision()
 	if editor.tabs[active].search_within_on && editor.tabs[active].search_highlights.within().len > 0 {
 		editor.replace_search_matches_within(all, &query, &replacement)
-		editor.changed()
-		return
-	}
-	if all {
+	} else if all {
 		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
 	} else {
 		if editor.search_bar_active_index() < 0 { return }
 		editor.tabs[active].document.replace_next(&query, &replacement, options) or { editor.report(err.msg()) }
 	}
-	editor.changed()
+	if editor.document().revision() != revision { editor.changed() }
 }
 
 // replace_search_matches_within replaces the active match, or every match,

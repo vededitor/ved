@@ -1760,6 +1760,16 @@ fn check_search_viewport() ! {
 			send(mut editor, platform.key_enter, 0, '')
 			assert editor.prompt == .replace_value
 		}
+		if key == `h` {
+			$if macos { send(mut editor, platform.key_tab, 0, '') }
+			send(mut editor, 0, 0, 'replacement')
+			revision := editor.document().revision()
+			for modifiers in [u32(0), control] {
+				send(mut editor, platform.key_enter, modifiers, '')
+				assert editor.document().revision() == revision && editor.document().cursor == 0
+				editor.frame()!
+			}
+		}
 		editor.frame()!
 		send(mut editor, platform.key_escape, 0, '')
 		assert editor.prompt == .none && editor.document().cursor == 0
@@ -1789,6 +1799,29 @@ fn check_search_viewport() ! {
 		confirm_find(mut editor)
 		assert editor.document().selected_text() == 'row 1 '
 		assert navigation_view_checksum(mut editor, width, height)! != scrolled
+	}
+	// Compare an identical Replace All with simply dismissing the same prompt.
+	mut dismissed := u64(0)
+	for submit in [false, true] {
+		mut editor := navigation_view_editor(width, height)!
+		send(mut editor, `f`, control, '')
+		send(mut editor, 0, 0, 'row 1 ')
+		confirm_find(mut editor)
+		assert editor.document().selected_text() == 'row 1 '
+		send(mut editor, `h`, control, '')
+		confirm_replace_query(mut editor)
+		send(mut editor, 0, 0, 'row 1 ')
+		editor.frame()!
+		editor.handle_event(&scroll)!
+		if submit {
+			revision := editor.document().revision()
+			send(mut editor, platform.key_enter, control, '')
+			assert editor.document().revision() == revision
+		}
+		send(mut editor, platform.key_escape, 0, '')
+		view := navigation_view_checksum(mut editor, width, height)!
+		if submit { assert view == dismissed }
+		dismissed = view
 	}
 	println('editor integration: unmatched Find and Replace preserve manual scrolling')
 }
