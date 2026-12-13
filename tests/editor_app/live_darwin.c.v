@@ -4,6 +4,7 @@ module main
 import editorapp
 import editorplatform as platform
 import editorui
+import math
 import os
 import time
 
@@ -44,7 +45,7 @@ fn C.zp_test_finish_alerts(&char, &char, int, int) int
 fn C.zp_test_restore_trashed_fixture(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
-	pump_appkit_until(mut editor, kind, 0, 0, '')
+	pump_appkit_until(mut editor, &platform.Event{ kind: kind })
 }
 
 // Post one native key and wait for the corresponding platform event.
@@ -74,22 +75,64 @@ fn appkit_key(mut editor editorui.Editor, characters string, virtual_key u32, mo
 	// retains its modifiers for sidebar commands.
 	committed := key < 0xff00 && modifiers & (platform.mod_super | platform.mod_control) == 0
 	expected := if committed && key != ` ` { u32(0) } else { modifiers }
-	pump_appkit_until(mut editor, .key_down, key, expected, characters)
+	pump_appkit_until(mut editor, &platform.Event{ kind: .key_down, key: key, modifiers: expected, text: characters.clone() })
 }
 
-// Dispatch intervening events, including other shortcuts on the same key.
-fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, key u64, modifiers u32, characters string) {
+@[params]
+struct AppKitPointer {
+	button int = 1
+	count int = 1
+	option bool
+	posted bool
+}
+
+fn appkit_pointer(mut editor editorui.Editor, kind platform.EventKind, x f64, y f64, opts AppKitPointer) {
+	pressed := int(kind == .mouse_down)
+	sent := match opts.button {
+		0 { C.zp_test_post_mouse_move(x, y) }
+		2 { C.zp_test_post_middle_click(x, y, pressed) }
+		3 { C.zp_test_post_right_click(x, y) }
+		else {
+			if opts.posted {
+				if kind == .mouse_move { C.zp_test_post_drag(x, y) } else { C.zp_test_post_click(x, y, opts.count, pressed) }
+			} else if kind == .mouse_move {
+				C.zp_test_send_primary_drag(x, y, int(opts.option))
+			} else {
+				C.zp_test_send_primary_click(x, y, pressed, int(opts.option))
+			}
+		}
+	}
+	assert sent != 0
+	pump_appkit_until(mut editor, &platform.Event{
+		kind: kind
+		x: x
+		y: y
+		button: opts.button
+		click_count: if kind == .mouse_down { opts.count } else { 0 }
+		modifiers: if opts.option { platform.mod_alt } else { 0 }
+	})
+}
+
+// Dispatch intervening events, including other shortcuts and pointer moves.
+fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
 		event := editor.window.poll(10) or { panic(err) }
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
-		if event.kind != kind { continue }
-		if characters.len == 0 { return }
-		if event.key == key && event.modifiers == modifiers && (key != 0 || event.text == characters) { return }
+		if event.kind != expected.kind { continue }
+		if event.kind == .key_down {
+			if event.key != expected.key || event.modifiers != expected.modifiers { continue }
+			if event.key == 0 && event.text != expected.text { continue }
+		} else if event.kind in [.mouse_down, .mouse_up, .mouse_move] {
+			// AppKit converts between view and window coordinates.
+			if event.button != expected.button || event.modifiers != expected.modifiers
+				|| event.click_count != expected.click_count || math.abs(event.x - expected.x) > 0.5
+				|| math.abs(event.y - expected.y) > 0.5 { continue }
+		}
+		return
 	}
-	if characters.len > 0 { panic('Missing AppKit input ${characters.bytes()} (key ${key}, modifiers ${modifiers})') }
-	panic('Missing AppKit event: ${kind}')
+	panic('Missing AppKit event: ${expected.kind} key=${expected.key} text=${expected.text.bytes()} modifiers=${expected.modifiers} button=${expected.button} clicks=${expected.click_count} at (${expected.x}, ${expected.y})')
 }
 
 fn check_line_paste(mut editor editorui.Editor, reference &string, expected &string) {
@@ -110,91 +153,72 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	editor.open_path(fixture.clone()) or { panic(err) }
 	editor.frame() or { panic(err) }
 	bottom := f64(editor.window.height - 40)
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, 123, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(editor.text_left() + 1, bottom, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 1, 123)
+	// Queue a drag at the anchor before the one at the bottom edge.
+	assert C.zp_test_send_primary_drag(editor.text_left() + 1, 123, 0) != 0
+	appkit_pointer(mut editor, .mouse_move, editor.text_left() + 1, bottom)
 	before := editor.document().cursor
+	assert before > 0
 	time.sleep(130 * time.millisecond)
 	pump_appkit(mut editor, .none)
 	assert editor.document().cursor > before && editor.document().anchor == 0
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, bottom, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, bottom)
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
 	right := f64(editor.window.width - 10)
 	y := 112 + editor.row_height() * 0.75
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(right, y, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 1, y)
+	appkit_pointer(mut editor, .mouse_move, right, y)
 	horizontal_before := editor.document().cursor
 	time.sleep(130 * time.millisecond)
 	pump_appkit(mut editor, .none)
 	assert editor.document().cursor > horizontal_before && editor.document().position(editor.document().cursor).row == 0
-	assert C.zp_test_send_primary_click(right, y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, right, y)
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
 	assert C.zp_test_send_scroll(100, 0) != 0
 	pump_appkit(mut editor, .scroll)
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 1, y)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, y)
 	assert editor.document().cursor > long_line.len / 2 && editor.document().cursor < long_line.len
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame() or { panic(err) }
 	bar_y := f64(editor.window.height - 34)
-	assert C.zp_test_send_primary_click(editor.text_left() + 10, bar_y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(right + 6, bar_y, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(right + 6, bar_y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 10, bar_y)
+	appkit_pointer(mut editor, .mouse_move, right + 6, bar_y)
+	appkit_pointer(mut editor, .mouse_up, right + 6, bar_y)
 	assert editor.document().cursor == 1 && editor.document().selected_text() == '0'
 	// Past the line's end, left of the 15-point vertical scrollbar.
-	assert C.zp_test_send_primary_click(right - 12, y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(right - 12, y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, right - 12, y)
+	appkit_pointer(mut editor, .mouse_up, right - 12, y)
 	assert editor.document().cursor == long_line.len
 
 	selected := editor.document().selected_text()
 	cursor := editor.document().cursor
 	scrollbar_x := f64(editor.window.width - 4)
-	assert C.zp_test_send_primary_click(scrollbar_x, 123, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(scrollbar_x, bottom, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(scrollbar_x, bottom, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, scrollbar_x, 123)
+	appkit_pointer(mut editor, .mouse_move, scrollbar_x, bottom)
+	appkit_pointer(mut editor, .mouse_up, scrollbar_x, bottom)
 	assert editor.document().cursor == cursor && editor.document().selected_text() == selected
-	assert C.zp_test_send_primary_click(36, 123, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(36, 123, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	scrollbar_row := editor.document().position(editor.document().cursor).row
 	assert scrollbar_row > 20
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
 	assert C.zp_test_send_scroll(0, 100) != 0
 	pump_appkit(mut editor, .scroll)
-	assert C.zp_test_send_primary_click(36, 123, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(36, 123, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().cursor).row == scrollbar_row
 	status_x := editor.status_position_x() or { panic(err) }
 	status_y := f64(editor.window.height - 13)
-	assert C.zp_test_send_primary_click(status_x, status_y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(status_x, status_y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, status_x, status_y)
+	appkit_pointer(mut editor, .mouse_up, status_x, status_y)
 	assert editor.prompt == .go_to_line
 	appkit_key(mut editor, '2', 19, 0)
 	appkit_key(mut editor, '-', 27, 0)
@@ -409,8 +433,7 @@ fn check_live_project_trash(directory &string) ! {
 	send(mut editor, 0, 0, ' draft')
 	editor.frame()!
 	// The folder's row, below the root's header row and the title bar.
-	assert C.zp_test_post_right_click(project_left(editor.window.width) + 55, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, project_left(editor.window.width) + 55, 85, button: 3)
 	assert editor.prompt == .project_menu
 	// Zed's folder menu ends with Trash, Delete, Expand All and Collapse All.
 	send(mut editor, platform.key_end, 0, '')
@@ -667,8 +690,7 @@ fn check_live_copy_paths(directory &string) ! {
 
 	// The compact "src / 資料" row, below the root's header row and the
 	// 35-point title bar.
-	assert C.zp_test_post_right_click(project_left(editor.window.width) + 55, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, project_left(editor.window.width) + 55, 85, button: 3)
 	assert editor.prompt == .project_menu
 	assert editor.project_focused()
 	send(mut editor, platform.key_escape, 0, '')
@@ -680,8 +702,7 @@ fn check_live_copy_paths(directory &string) ! {
 	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src') != 0, live_clipboard()
 
-	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, f64(editor.window.width) - 14, 85, button: 3)
 	send(mut editor, platform.key_escape, 0, '')
 	appkit_key(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料') != 0, live_clipboard()
@@ -690,8 +711,7 @@ fn check_live_copy_paths(directory &string) ! {
 	// the 35-point title bar.
 	report_tab_x := editor.tab_x(1, 0.5)
 	for item in [1, 2] {
-		assert C.zp_test_post_right_click(report_tab_x, 51) != 0
-		pump_appkit(mut editor, .mouse_down)
+		appkit_pointer(mut editor, .mouse_down, report_tab_x, 51, button: 3)
 		assert editor.prompt == .tab_menu
 		// Zed's menu ends with Reveal in Finder, Pin Tab, Reveal In Project
 		// Panel and Open in Terminal after the two Copy entries.
@@ -861,8 +881,7 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	editor.frame()!
 	// The report's tab, between the untitled one and the active notes, below
 	// the 35-point title bar.
-	assert C.zp_test_post_right_click(editor.tab_x(1, 0.5), 51) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(1, 0.5), 51, button: 3)
 	assert editor.prompt == .tab_menu
 	C.zp_test_capture_finder_selection()
 	// Reveal in Finder is three above the end of Zed's menu.
@@ -878,8 +897,7 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	assert C.zp_test_finish_finder_selection(second.str) != 0
 
 	// The expanded compact folder occupies the row after the root's.
-	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 76) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, f64(editor.window.width) - 14, 76, button: 3)
 	assert editor.prompt == .project_menu
 	C.zp_test_capture_finder_selection()
 	send(mut editor, platform.key_home, 0, '')
@@ -916,8 +934,7 @@ fn check_live_open_in_default_app(directory &string) ! {
 	send(mut editor, platform.key_right, 0, '')
 	editor.frame()!
 	// The report's row, below the title bar.
-	assert C.zp_test_post_right_click(project_left(editor.window.width) + 54, 109) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, project_left(editor.window.width) + 54, 109, button: 3)
 	assert editor.prompt == .project_menu
 	C.zp_test_capture_default_app_open(1)
 	// Zed's menu opens without a selection; Open in Default App is its fourth item.
@@ -1016,22 +1033,17 @@ fn check_live_project_folder_folding(directory &string) ! {
 	editor.open_path(project.clone())!
 	editor.frame()!
 	x := project_left(editor.window.width) + 20
-	assert C.zp_test_post_right_click(x, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, x, 85, button: 3)
 	assert editor.prompt == .project_menu
 	// Unfold Directory follows New File, New Folder, Reveal in Finder, Open in
 	// Default App, Open in Terminal and Find in Folder in Zed's menu.
 	for _ in 0 .. 7 { send(mut editor, platform.key_down, 0, '') }
 	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none
-	assert C.zp_test_send_primary_click(x, 109, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(x, 109, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_send_primary_click(x, 133, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(x, 133, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, x, 109)
+	appkit_pointer(mut editor, .mouse_up, x, 109)
+	appkit_pointer(mut editor, .mouse_down, x, 133)
+	appkit_pointer(mut editor, .mouse_up, x, 133)
 	assert editor.document().path == os.real_path(file)
 	println('editor integration: AppKit unfolds a compact directory from its menu and opens a file in the expanded rows')
 }
@@ -1050,20 +1062,14 @@ fn check_live_compact_project(directory &string) ! {
 	editor.open_path(project.clone())!
 	editor.frame()!
 	left := project_left(editor.window.width)
-	assert C.zp_test_send_primary_click(left + 20, 85, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 20, 85, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_send_primary_click(left + 20, 109, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 20, 109, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 20, 85)
+	appkit_pointer(mut editor, .mouse_up, left + 20, 85)
+	appkit_pointer(mut editor, .mouse_down, left + 20, 109)
+	appkit_pointer(mut editor, .mouse_up, left + 20, 109)
 	assert editor.document().path == os.real_path(file)
 
-	assert C.zp_test_send_primary_click(left + 15, 109, 1, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 15, 109, 0, 1) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 15, 109, option: true)
+	appkit_pointer(mut editor, .mouse_up, left + 15, 109, option: true)
 	assert editor.document().path == os.real_path(file)
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, ` `, 0, ' ')
@@ -1081,8 +1087,7 @@ fn check_live_compact_project(directory &string) ! {
 	editor.open_path(file.clone())!
 
 	// The compact row's first component, "core".
-	assert C.zp_test_post_right_click(left + 55, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, left + 55, 85, button: 3)
 	assert editor.prompt == .project_menu
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_f2, 0, '')
@@ -1146,10 +1151,8 @@ fn check_live_compact_project(directory &string) ! {
 	lines := editor.window.wrap_ui_starts(&failure, 13, 400)!
 	close_y := editor.window.height - 31 - 12 - (lines.len * 17 + 24) + 16
 	close_x := editor.window.width - 28
-	assert C.zp_test_send_primary_click(close_x, close_y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(close_x, close_y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, close_x, close_y)
+	appkit_pointer(mut editor, .mouse_up, close_x, close_y)
 	assert editor.project_copy_failure().len == 0
 	println('editor integration: native AppKit dismisses a background copy failure without opening another entry')
 	println('editor integration: AppKit creates nested files and folders in the inline name field')
@@ -1172,12 +1175,9 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	left := project_left(editor.window.width)
 	y := f64(editor.window.height - 35)
 	end := f64(editor.window.width - 12)
-	assert C.zp_test_send_primary_click(left + 14, y, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(end, y, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(end, y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 14, y)
+	appkit_pointer(mut editor, .mouse_move, end, y)
+	appkit_pointer(mut editor, .mouse_up, end, y)
 	panned := os.join_path(*directory, 'sidebar-after-drag.png')
 	editor.window.save_png(&panned)!
 	assert os.read_bytes(panned)! != os.read_bytes(initial)!
@@ -1200,16 +1200,14 @@ fn check_live_project_tooltip(directory &string) ! {
 	before := os.join_path(*directory, 'project-before-hover.png')
 	editor.window.save_png(&before)!
 	left := project_left(editor.window.width)
-	assert C.zp_test_post_mouse_move(left + 52, 85) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_move, left + 52, 85, button: 0)
 	time.sleep(1600 * time.millisecond)
 	editor.run_step()!
 	visible := os.join_path(*directory, 'project-path-tooltip.png')
 	editor.window.save_png(&visible)!
 	assert os.read_bytes(visible)! != os.read_bytes(before)!
 	// Into the text, below the toolbar, whose buttons highlight on hover.
-	assert C.zp_test_post_mouse_move(left - 200, 160) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_move, left - 200, 160, button: 0)
 	after := os.join_path(*directory, 'project-after-hover.png')
 	editor.window.save_png(&after)!
 	assert os.read_bytes(after)! == os.read_bytes(before)!
@@ -1230,26 +1228,18 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	editor.open_path(project.clone())!
 	left := project_left(editor.window.width)
 	// Expand through AppKit and scroll several rows out of view.
-	assert C.zp_test_send_primary_click(left + 52, 85, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 52, 85, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 52, 85)
+	appkit_pointer(mut editor, .mouse_up, left + 52, 85)
 	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 52, y: 129, wheel_y: 2 })!
 	editor.frame()!
-	assert C.zp_test_send_primary_click(left + 52, 85, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 52, 85, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 52, 85)
+	appkit_pointer(mut editor, .mouse_up, left + 52, 85)
 	assert editor.document().path.len == 0
-	assert C.zp_test_send_primary_click(left + 52, 109, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 52, 109, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 52, 109)
+	appkit_pointer(mut editor, .mouse_up, left + 52, 109)
 	assert editor.document().text() == 'entry 0'
-	assert C.zp_test_send_primary_click(left + 52, 157, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 52, 157, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 52, 157)
+	appkit_pointer(mut editor, .mouse_up, left + 52, 157)
 	assert editor.document().text() == 'entry 2'
 	println('editor integration: AppKit clicks return from a pinned folder to its naturally ordered files')
 }
@@ -1270,10 +1260,8 @@ fn check_live_recursive_project_expansion(directory &string) ! {
 	appkit_key(mut editor, '\uf703', 124, platform.mod_super)
 	wait_for_project_expansion(mut editor)!
 	left := project_left(editor.window.width)
-	assert C.zp_test_send_primary_click(left + 72, 133, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 72, 133, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 72, 133)
+	appkit_pointer(mut editor, .mouse_up, left + 72, 133)
 	assert editor.document().path == os.real_path(file)
 	println('editor integration: native Cmd+Right opens nested project folders')
 }
@@ -1294,10 +1282,8 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	left := project_left(editor.window.width)
 	selections := ['a.txt', '']
 	for index, y in [85.0, 109.0] {
-		assert C.zp_test_send_primary_click(left + 60, y, 1, 0) != 0
-		pump_appkit(mut editor, .mouse_down)
-		assert C.zp_test_send_primary_click(left + 60, y, 0, 0) != 0
-		pump_appkit(mut editor, .mouse_up)
+		appkit_pointer(mut editor, .mouse_down, left + 60, y)
+		appkit_pointer(mut editor, .mouse_up, left + 60, y)
 		assert editor.document().selected_text() == selections[index]
 	}
 	appkit_key(mut editor, '2', 19, platform.mod_super)
@@ -1620,8 +1606,7 @@ fn check_live_macos(path &string) {
 	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none && editor.document().selected_text() == 'First line'
 	// Inside the selected first line, below the title bar, tab bar and toolbar.
-	assert C.zp_test_post_right_click(editor.text_left() + 20, 123) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 20, 123, button: 3)
 	assert editor.prompt == .document_menu && editor.document().selected_text() == 'First line'
 	// Zed's menu opens without a selection. With text selected, Cut follows
 	// its eight language server items, Format Buffer, Show Code Actions and
@@ -1692,13 +1677,10 @@ fn check_live_macos(path &string) {
 	appkit_key(mut editor, '1', 18, platform.mod_super)
 	assert editor.document().path == os.real_path(*path) && editor.document().text() == initial
 	// AppKit can filter a synthetic first click while the CLI window is inactive.
-	assert C.zp_test_post_click(editor.tab_x(1, 0.5), 51, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(1, 0.5), 51, posted: true, count: 2)
 	// Dropping on the first tab's left part moves the dragged tab before it.
-	assert C.zp_test_post_drag(editor.tab_x(0, 0.2), 51) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_post_click(editor.tab_x(0, 0.2), 51, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_move, editor.tab_x(0, 0.2), 51, posted: true)
+	appkit_pointer(mut editor, .mouse_up, editor.tab_x(0, 0.2), 51, posted: true, count: 2)
 	assert editor.document().path == os.real_path(background_save)
 	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_shift)
 	appkit_key(mut editor, 's', 1, 0)
@@ -1709,8 +1691,7 @@ fn check_live_macos(path &string) {
 	appkit_key(mut editor, '\uf701', 125, 0)
 	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .none && editor.document().text() == initial
-	assert C.zp_test_post_right_click(editor.tab_x(0, 0.5), 51) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(0, 0.5), 51, button: 3)
 	assert editor.prompt == .tab_menu
 	// Zed's tab menu opens without a selection; Close is its first item.
 	appkit_key(mut editor, '\uf701', 125, 0)
@@ -1726,10 +1707,8 @@ fn check_live_macos(path &string) {
 	other := os.join_path(os.dir(*path), 'appkit-reopen.txt')
 	os.write_file(other, 'Reopen sample\n') or { panic(err) }
 	editor.open_path(other.clone()) or { panic(err) }
-	assert C.zp_test_post_middle_click(editor.tab_x(1, 0.5), 51, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_post_middle_click(editor.tab_x(1, 0.5), 51, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(1, 0.5), 51, button: 2)
+	appkit_pointer(mut editor, .mouse_up, editor.tab_x(1, 0.5), 51, button: 2)
 	assert editor.document().text() == initial
 	appkit_key(mut editor, 'p', 35, platform.mod_super | platform.mod_shift)
 	appkit_key(mut editor, 'r', 15, 0)
@@ -1742,8 +1721,7 @@ fn check_live_macos(path &string) {
 	assert editor.prompt == .closed_tab_picker
 	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.document().text() == 'Reopen sample\n'
-	assert C.zp_test_post_right_click(editor.tab_x(1, 0.5), 51) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(1, 0.5), 51, button: 3)
 	assert editor.prompt == .tab_menu
 	for _ in 0 .. 3 {
 		appkit_key(mut editor, '\uf701', 125, 0)
@@ -1766,63 +1744,46 @@ fn check_live_macos(path &string) {
 	// Each Cmd+= adds a point.
 	zoomed_size := editorui.default_editor_font_size + 12
 	zoomed_x := editor.text_left() + (editor.window.measure_text(&zoomed, zoomed_size) or { panic(err) }).width
-	assert C.zp_test_post_click(zoomed_x, 123, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, zoomed_x, 123, posted: true, count: 2)
 	assert editor.document().selected_text() == 'First'
-	assert C.zp_test_post_click(zoomed_x, 123, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, zoomed_x, 123, posted: true, count: 2)
 	appkit_key(mut editor, '0', 29, platform.mod_super)
 	probe := 'First l'
 	default_x := editor.text_left() + (editor.window.measure_text(&probe, editorui.default_editor_font_size) or { panic(err) }).width
-	assert C.zp_test_post_click(default_x, 123, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, default_x, 123, posted: true, count: 2)
 	assert editor.document().selected_text() == 'line'
-	assert C.zp_test_post_click(default_x, 123, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, default_x, 123, posted: true, count: 2)
 
-	assert C.zp_test_post_click(editor.text_left() + 10, 123, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 10, 123, posted: true, count: 2)
 	assert editor.document().selected_text() == 'First'
-	assert C.zp_test_post_click(editor.text_left() + 10, 123, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 10, 123, posted: true, count: 2)
 	appkit_key(mut editor, 'i', 34, platform.mod_super)
 	assert editor.document().selected_text() == 'First line\n'
 	appkit_key(mut editor, 'i', 34, platform.mod_super)
 	assert editor.document().selected_text() == initial
-	assert C.zp_test_post_click(editor.text_left() + 10, 123, 3, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 10, 123, posted: true, count: 3)
 	assert editor.document().selected_text() == 'First line\n'
-	assert C.zp_test_post_click(editor.text_left() + 10, 123, 3, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 10, 123, posted: true, count: 3)
 
 	gutter_y := 118 + editor.row_height()
-	assert C.zp_test_post_click(36, gutter_y, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, 36, gutter_y, posted: true, count: 2)
 	assert editor.document().selected_text() == 'Second line\n'
-	assert C.zp_test_post_drag(100, 123) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_move, 100, 123, posted: true)
 	assert editor.document().selected_text() == initial && editor.document().cursor == 0
-	assert C.zp_test_post_click(100, 123, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, 100, 123, posted: true, count: 2)
 
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 	send(mut editor, platform.key_end, platform.mod_shift, '')
-	assert C.zp_test_send_primary_click(editor.text_left() + 20, 123, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(editor.text_left() + 1, gutter_y, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 20, 123)
+	appkit_pointer(mut editor, .mouse_move, editor.text_left() + 1, gutter_y)
 	assert editor.document().text() == initial
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, gutter_y, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, gutter_y)
 	assert editor.document().text() == '\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
 	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
-	assert C.zp_test_send_primary_click(editor.text_left() + 20, 123, 1, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(editor.text_left() + 1, gutter_y, 1) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(editor.text_left() + 1, gutter_y, 0, 1) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 20, 123, option: true)
+	appkit_pointer(mut editor, .mouse_move, editor.text_left() + 1, gutter_y, option: true)
+	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, gutter_y, option: true)
 	assert editor.document().text() == 'First line\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
 	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
@@ -2037,25 +1998,17 @@ fn check_live_macos(path &string) {
 	os.mkdir_all(source) or { panic(err) }
 	editor.open_path(project.clone()) or { panic(err) }
 	divider := project_left(editor.window.width) + 1
-	assert C.zp_test_send_primary_click(divider, 90, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(divider - 36, 90, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(divider - 36, 90, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_post_right_click(divider - 18, 50) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, divider, 90)
+	appkit_pointer(mut editor, .mouse_move, divider - 36, 90)
+	appkit_pointer(mut editor, .mouse_up, divider - 36, 90)
+	appkit_pointer(mut editor, .mouse_down, divider - 18, 50, button: 3)
 	assert editor.prompt == .project_menu
 	appkit_key(mut editor, '\x1b', 53, 0)
-	assert C.zp_test_send_primary_click(divider - 36, 90, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(divider, 90, 0) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_send_primary_click(divider, 90, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, divider - 36, 90)
+	appkit_pointer(mut editor, .mouse_move, divider, 90)
+	appkit_pointer(mut editor, .mouse_up, divider, 90)
 	// The folder's row, below the root's header row and the title bar.
-	assert C.zp_test_post_right_click(project_left(editor.window.width) + 55, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, project_left(editor.window.width) + 55, 85, button: 3)
 	assert editor.prompt == .project_menu && editor.document().is_dirty()
 	// New Folder follows New File in Zed's menu.
 	for _ in 0 .. 2 {
@@ -2070,8 +2023,7 @@ fn check_live_macos(path &string) {
 	assert editor.prompt == .project_menu
 	appkit_key(mut editor, '\x1b', 53, 0)
 	assert editor.prompt == .none
-	assert C.zp_test_post_right_click(editor.tab_x(0, 0.5), 51) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, editor.tab_x(0, 0.5), 51, button: 3)
 	assert editor.prompt == .tab_menu
 	// Close Others, after Close in Zed's tab menu.
 	for _ in 0 .. 2 {
@@ -2083,16 +2035,12 @@ fn check_live_macos(path &string) {
 	assert editor.running && editor.prompt == .none && editor.document().path.len == 0
 	appkit_key(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
 	assert editor.document().text() == 'external\n'
-	assert C.zp_test_post_click(58, 51, 2, 1) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_post_drag(246, 51) != 0
-	pump_appkit(mut editor, .mouse_move)
+	appkit_pointer(mut editor, .mouse_down, 58, 51, posted: true, count: 2)
+	appkit_pointer(mut editor, .mouse_move, 246, 51, posted: true)
 	time.sleep(230 * time.millisecond)
 	pump_appkit(mut editor, .none)
-	assert C.zp_test_post_drag(158, 51) != 0
-	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_post_click(158, 51, 2, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_move, 158, 51, posted: true)
+	appkit_pointer(mut editor, .mouse_up, 158, 51, posted: true, count: 2)
 	assert editor.document().text() == 'external\n'
 	// Zed's tab bar has no overflow list button; Switch Tab lists the tabs.
 	open_command_palette(mut editor, 'Switch Tab')
@@ -2126,10 +2074,8 @@ fn check_live_folder_search(directory &string) ! {
 	editor.open_path(project.clone())!
 	editor.frame()!
 	left := project_left(editor.window.width)
-	assert C.zp_test_send_primary_click(left + 20, 85, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 20, 85, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 20, 85)
+	appkit_pointer(mut editor, .mouse_up, left + 20, 85)
 	appkit_key(mut editor, 'f', 3, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert editor.prompt == .project_search
 	send(mut editor, 0, 0, 'needle')
@@ -2140,8 +2086,7 @@ fn check_live_folder_search(directory &string) ! {
 	println('editor integration: the native macOS folder search shortcut opens a match from the selected sidebar folder')
 
 	editor.open_path(outside.clone())!
-	assert C.zp_test_post_right_click(left + 20, 85) != 0
-	pump_appkit(mut editor, .mouse_down)
+	appkit_pointer(mut editor, .mouse_down, left + 20, 85, button: 3)
 	assert editor.prompt == .project_menu
 	// Zed's menu has no Find File in Folder; zed.v's is in the palette, and
 	// runs on the folder the menu selected.
@@ -2334,18 +2279,14 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	defer { editor.window.drop() }
 	editor.open_path(project.clone())!
 	left := project_left(editor.window.width)
-	assert C.zp_test_send_primary_click(left + 60, 85, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 60, 85, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 60, 85)
+	appkit_pointer(mut editor, .mouse_up, left + 60, 85)
 	assert editor.document().path == os.real_path(first)
 	find_project_text(mut editor, 'needle')
 	open_project_match(mut editor)
 	assert editor.document().selected_text() == 'needle'
-	assert C.zp_test_send_primary_click(left + 60, 109, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 60, 109, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 60, 109)
+	appkit_pointer(mut editor, .mouse_up, left + 60, 109)
 	assert editor.document().text() == 'another file'
 	appkit_key(mut editor, '2', 19, platform.mod_super)
 	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
@@ -2355,10 +2296,8 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	send(mut editor, 0, 0, 'b.txt')
 	appkit_key(mut editor, '\r', 36, platform.mod_shift)
 	assert editor.prompt == .none && editor.document().text() == 'another file'
-	assert C.zp_test_send_primary_click(left + 60, 133, 1, 0) != 0
-	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_click(left + 60, 133, 0, 0) != 0
-	pump_appkit(mut editor, .mouse_up)
+	appkit_pointer(mut editor, .mouse_down, left + 60, 133)
+	appkit_pointer(mut editor, .mouse_up, left + 60, 133)
 	assert editor.document().text() == 'last file'
 	// The search tab follows the file it was opened from.
 	appkit_key(mut editor, '4', 21, platform.mod_super)
