@@ -1284,6 +1284,34 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 	}
 }
 
+// Measure the distance to each highlighted span, including zero-width
+// replacements. Tabs and Unicode text can make columns unevenly spaced.
+fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) ! {
+	line := editor.search_line(row)
+	defer { drop_owned(line) }
+	mut nearest := -1
+	mut distance := 0.0
+	for index in row.first .. row.end {
+		found := &editor.project_search.matches[index]
+		if int(found.location.line) != row.row + 1 { continue }
+		start := found.range.start - line.line_start
+		end := found.range.end - line.line_start
+		if start < 0 || end > line.text.len { continue }
+		a := editor.window.caret_x(&line.text, editor.font_size, start)!
+		b := editor.window.caret_x(&line.text, editor.font_size, end)!
+		gap := fmax(0, fmax(fmin(a, b) - x, x - fmax(a, b)))
+		if nearest < 0 || gap < distance {
+			nearest = index
+			distance = gap
+			if gap == 0 { break }
+		}
+	}
+	if nearest >= 0 {
+		editor.project_search.selected = nearest
+		editor.project_search.chosen = true
+	}
+}
+
 fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 	rows := editor.search_view_rows()
 	defer { drop_owned(rows) }
@@ -1312,14 +1340,7 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 				.line {
 					editor.project_search.results_focused = true
 					editor.record_project_search_history(false)
-					// A click selects the match on its line nearest the click.
-					for index in row.first .. row.end {
-						if int(editor.project_search.matches[index].location.line) - 1 == row.row {
-							editor.project_search.selected = index
-							editor.project_search.chosen = true
-							break
-						}
-					}
+					editor.select_search_line_match(row, x - editor.search_gutter(&rows).text_left)!
 				}
 				.boundary {}
 			}
@@ -1634,6 +1655,23 @@ fn (mut editor Editor) draw_search_view_empty() ! {
 		editor.draw_search_landing_button(&buttons[index], left, top)!
 		top += search_landing_button_height + search_landing_gap
 	}
+}
+
+// Window coordinates at a byte offset on the first result line for input tests.
+pub fn (mut editor Editor) search_tab_line_point(offset int) !(f64, f64) {
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	mut y := title_bar_band + editor.text_view_top() - editor.project_search.scroll
+	for row in rows {
+		if row.kind == .line {
+			line := editor.search_line(row)
+			defer { drop_owned(line) }
+			x := editor.window.caret_x(&line.text, editor.font_size, offset)!
+			return editor.search_gutter(&rows).text_left + x, y + editor.line_height / 2
+		}
+		y += editor.search_row_height(row)
+	}
+	return error('No search result line')
 }
 
 // Window coordinates of the Match Case button for input tests.

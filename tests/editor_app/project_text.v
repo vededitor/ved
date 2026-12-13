@@ -193,6 +193,36 @@ fn check_project_search_keeps_preview(root &string) ! {
 	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
+fn check_project_search_click(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search result clicks')
+		os.mkdir_all(project)!
+		prefix := 'π cat\t資料     '
+		os.write_file(os.join_path(project, 'notes.txt'), prefix + 'cat    cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		editor.frame()!
+		click := fn (mut editor editorui.Editor, offset int) ! {
+			x, y := editor.search_tab_line_point(offset)!
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		}
+		click(mut editor, prefix.len + 1)!
+		assert editor.cursor_position_label() == '1:17 (3 characters)'
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		editor.frame()!
+		click(mut editor, prefix.len + 4)!
+		assert editor.cursor_position_label() == '1:17 (3 characters)'
+		click(mut editor, prefix.len + 6)!
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().text() == prefix + 'dog    cat'
+		assert editor.document().anchor == prefix.len + 7 && editor.document().selected_text() == 'cat'
+	}
+}
+
 fn check_project_search_pages(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search result pages')
@@ -410,6 +440,7 @@ fn check_project_search_tab(root &string) ! {
 		check_project_search_pending_folds(root)!
 		check_project_search_fold_navigation(root)!
 		check_project_search_pages(root)!
+		check_project_search_click(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
 	}
