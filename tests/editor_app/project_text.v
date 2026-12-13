@@ -1931,6 +1931,12 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		assert editor.status == 'No unsaved files.', editor.status
 		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
 
+		check_search_save_retries(mut editor, pending, saved)!
+	}
+}
+
+fn check_search_save_retries(mut editor editorui.Editor, pending &string, saved &string) ! {
+	$if macos {
 		// Save All focuses Project Search on conflict. Retry there with Cmd+S
 		// to save the reloaded text while the file tab stays in the background.
 		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
@@ -1972,7 +1978,10 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		os.write_file(*pending, 'recreated')!
 		check_search_retry_failure(mut editor, 'changed on disk')
 		assert os.read_file(*pending)! == 'recreated' && os.read_file(*saved)! == 'hare'
-		os.write_file(*pending, 'fox')!
+		// Restoring the saved bytes through a hard link allows the retry.
+		// The atomic save must split the two names again.
+		os.rm(pending.clone())!
+		os.link(target, pending.clone())!
 		send(mut editor, `s`, platform.mod_super, '')
 		assert editor.status == 'Saved 1 file.', editor.status
 		assert editor.prompt == .project_search && !editor.search_tab_unsaved()
@@ -1980,6 +1989,16 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		assert os.read_file(target)! == 'fox'
 		editor.open_path(pending.clone())!
 		assert editor.document().text() == 'external' && !editor.document().is_dirty()
+
+		find_project_text(mut editor, 'external')
+		assert editor.project_match_paths() == ['pending/a.txt']
+		editor.open_path(pending.clone())!
+		find_project_text(mut editor, 'fox')
+		assert (editor.search_tab_title() or { '' }) == 'fox'
+		// The target was created after the search tab collected its file list.
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['pending/a.txt.target']
 	}
 }
 
