@@ -488,8 +488,13 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			editor.cancel_document_scrollbar_drag()
 			editor.mouse_selection = MouseSelection{}
 			editor.cancel_text_drag()
-			if !event.focused { editor.cancel_tab_drag() }
-			if !event.focused && editor.is_context_menu() { editor.cancel_prompt() }
+			if !event.focused {
+				editor.cancel_tab_drag()
+				if editor.is_context_menu() { editor.cancel_prompt() }
+				$if macos {
+					if editor.prompt == .tab_switcher { editor.dismiss_tab_switcher() }
+				}
+			}
 			editor.changed()
 		}
 		.key_down { editor.key_down(event)! }

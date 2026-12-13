@@ -72,6 +72,8 @@ unmodified V 0.5.3 at revision
 
 The shortcuts below use Ctrl and Alt on Linux and Command and Option on macOS.
 Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
+On macOS, hold Ctrl to preview tabs and release it to activate the selected tab.
+Pressing Escape or switching to another window cancels the preview and restores the original tab.
 
 | Action | Input |
 | --- | --- |

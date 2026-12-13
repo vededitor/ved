@@ -469,7 +469,17 @@ fn check_tab_switcher(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .key_up, modifiers: 0 })!
 	assert editor.prompt == .none && editor.document().path == paths[1]
 
-	// b is now the most recent, then a.
+	// Losing focus can send the Control release to another application.
+	// Discard the preview even if a delayed release arrives after refocus.
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.prompt == .tab_switcher && editor.document().path == paths[0]
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	assert editor.prompt == .none && editor.document().path == paths[1]
+	editor.handle_event(&platform.Event{ kind: .focus, focused: true })!
+	editor.handle_event(&platform.Event{ kind: .key_up, modifiers: 0 })!
+	assert editor.prompt == .none && editor.document().path == paths[1]
+
+	// b is still the most recent, then a.
 	send(mut editor, platform.key_tab, platform.mod_control, '')
 	assert editor.document().path == paths[0]
 	send(mut editor, platform.key_escape, 0, '')
@@ -480,7 +490,7 @@ fn check_tab_switcher(root &string) ! {
 	assert editor.document().path == paths[2]
 	send(mut editor, `[`, platform.mod_super | platform.mod_shift, '')
 	assert editor.document().path == paths[1]
-	println('editor integration: the tab switcher previews recent tabs, confirms on release, and restores on Escape')
+	println('editor integration: the tab switcher previews recent tabs, confirms on release, and restores on Escape or focus loss')
 }
 
 fn check_keep_preview_tab(root &string) ! {
