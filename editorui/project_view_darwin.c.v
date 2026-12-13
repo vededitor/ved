@@ -599,7 +599,7 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout, valid_qu
 	defer { drop_owned(text) }
 	focused := editor.prompt == .project_search && !editor.project_search.results_focused && editor.project_search.field == 3
 	if editor.search_replacement_rows > 1 {
-		editor.draw_search_query_rows(&text, focused, theme.foreground, input, input.x + input.width - 5, false)!
+		editor.draw_search_query_rows(&text, true, focused, theme.foreground, input, input.x + input.width - 5, false)!
 	} else {
 		editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_query_text_left,
 			center, editor.search_replacement_width(), false)!
@@ -814,7 +814,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 		&& editor.project_search.matches.len == 0
 	query_color := if no_matches { theme.error_color } else { theme.foreground }
 	if editor.search_query_rows > 1 {
-		editor.draw_search_query_rows(&query, focused, query_color, layout.input, layout.options_left, options.regex)!
+		editor.draw_search_query_rows(&query, false, focused, query_color, layout.input, layout.options_left, options.regex)!
 	} else {
 		editor.draw_search_field(&query, focused, 'Search all files…', query_color,
 			layout.input.x + search_query_text_left, center, layout.options_left - layout.input.x - search_query_text_left, options.regex)!

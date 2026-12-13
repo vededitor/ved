@@ -13,6 +13,7 @@ fn check_search_bar() ! {
 	check_search_field_clicks()!
 	check_search_field_drag()!
 	check_search_field_drag_scroll()!
+	check_search_field_wheel()!
 	check_search_field_multi_click()!
 	check_search_field_keys()!
 	check_search_field_column()!
@@ -255,6 +256,34 @@ fn check_search_field_multi_click() ! {
 	send(mut editor, platform.key_backspace, 0, '')
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'one\nfour'
+}
+
+fn check_search_field_wheel() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('hit')!, platform.headless(760, 520)!, 760, 520)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'a\nb\nc\nd\ne\nf\ng\nh')
+	editor.frame()!
+	x, center := editor.search_field_center(false)
+	for _ in 0 .. 4 {
+		editor.handle_event(&platform.Event{ kind: .scroll, x: x, y: center, wheel_y: -0.25 })!
+	}
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center - 27 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 27 })!
+	send(mut editor, 0, 0, '!')
+	assert editor.search_text() == 'a\nb!\nc\nd\ne\nf\ng\nh'
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'hit')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'a\nb\nc\nd\ne\nf')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	editor.frame()!
+	rx, ry := editor.search_field_center(true)
+	editor.handle_event(&platform.Event{ kind: .scroll, x: rx, y: ry, wheel_y: -10 })!
+	editor.frame()!
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'a\nb\nc\nd\ne\n!'
 }
 
 fn check_search_field_drag_scroll() ! {

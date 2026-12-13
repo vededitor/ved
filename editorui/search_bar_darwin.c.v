@@ -91,6 +91,44 @@ fn (mut editor Editor) search_input_range(text &string, start int, end int, x f6
 	return editorapp.SelectionRange{ start: first + word.start, end: first + word.end }
 }
 
+fn (editor &Editor) search_field_offset(replace bool, focused bool, caret_row int) f64 {
+	offset := if replace { editor.search_field_scroll.replacement } else { editor.search_field_scroll.query }
+	if offset >= 0 { return offset }
+	return if focused { f64(imax(0, caret_row - search_query_max_rows + 1)) } else { 0.0 }
+}
+
+fn (mut editor Editor) scroll_search_field(event &editorplatform.Event) !bool {
+	project := editor.search_view_active() && editor.prompt in [.none, .project_search]
+	if !project && !editor.search_bar_shown() { return false }
+	input := if project { editor.search_view_layout().input } else { editor.search_bar_layout().input }
+	replace := !contains_point(input, event.x, event.y)
+	if replace {
+		if (project && !editor.project_search.replace) || (!project && !editor.search_replace) { return false }
+		field := if project { editor.search_view_replace_input() } else { editor.search_replacement_input(input) }
+		if !contains_point(field, event.x, event.y) { return false }
+	}
+	visible := if replace { editor.search_replacement_rows } else { editor.search_query_rows }
+	if visible < search_query_max_rows { return false }
+	field := if replace { 3 } else { 0 }
+	text := if project { editor.search_view_field_text(field) } else if replace {
+		editor.search_bar_replacement()
+	} else { editor.search_bar_query() }
+	defer { drop_owned(text) }
+	width := if replace { editor.search_replacement_width() } else { editor.search_query_width() }
+	rows := editor.search_query_row_list(&text, width)!
+	defer { drop_owned(rows) }
+	if rows.len <= visible { return false }
+	if editor.search_input_drag != none { return true }
+	focused := if project {
+		editor.prompt == .project_search && editor.project_search.field == field && !editor.project_search.results_focused
+	} else { editor.search_in_replace == replace }
+	offset := editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor))
+	next := fmax(0, fmin(f64(rows.len - visible), offset + event.wheel_y * 3))
+	if replace { editor.search_field_scroll.replacement = next } else { editor.search_field_scroll.query = next }
+	editor.needs_redraw = true
+	return true
+}
+
 fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool, input editorplatform.Rect, x f64, y f64, mode MouseSelectionMode) !(editorapp.SelectionRange, int, f64) {
 	width := if replace { editor.search_replacement_width() } else { editor.search_query_width() }
 	if input.height <= 32 {
@@ -101,7 +139,7 @@ fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool
 	}
 	rows := editor.search_query_row_list(text, width)!
 	defer { drop_owned(rows) }
-	first := if focused { imax(0, query_row_of(&rows, editor.prompt_cursor) - search_query_max_rows + 1) } else { 0 }
+	first := int(math.round(editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor))))
 	hit := editor.search_row_hit(text, &rows, first, input, x, y, mode)!
 	return hit, first, 0.0
 }
@@ -188,6 +226,7 @@ fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rec
 	} else {
 		editor.focus_search_field(replace)
 	}
+	if replace { editor.search_field_scroll.replacement = -1 } else { editor.search_field_scroll.query = -1 }
 	editor.select_prompt_range(anchor, hit.end)
 	editor.search_input_drag = SearchInputDrag{
 		input: input
@@ -288,7 +327,7 @@ fn (mut editor Editor) draw_search_bar() ! {
 	no_matches := query.len > 0 && editor.tabs[editor.active_tab].search_highlights.count() == 0
 	query_color := if no_matches { theme.error_color } else { theme.foreground }
 	if editor.search_query_wraps(&query, editor.search_query_width()) {
-		editor.draw_search_query_rows(&query, !editor.search_in_replace, query_color, input, options_left, options.regex)!
+		editor.draw_search_query_rows(&query, false, !editor.search_in_replace, query_color, input, options_left, options.regex)!
 	} else {
 		editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', query_color, input.x + search_query_text_left, center,
 			editor.search_query_width(), options.regex)!
@@ -316,7 +355,7 @@ fn (mut editor Editor) draw_search_bar() ! {
 		replacement := editor.search_bar_replacement()
 		defer { drop_owned(replacement) }
 		if editor.search_replacement_rows > 1 {
-			editor.draw_search_query_rows(&replacement, editor.search_in_replace, theme.foreground, replace_input,
+			editor.draw_search_query_rows(&replacement, true, editor.search_in_replace, theme.foreground, replace_input,
 				replace_input.x + replace_input.width - 5, false)!
 		} else {
 			editor.draw_search_field(&replacement, editor.search_in_replace, 'Replace with…', theme.foreground,
@@ -502,13 +541,13 @@ fn query_row_of(rows &[]QueryRow, offset int) int {
 
 // draw_search_query_rows draws a query over several rows, scrolled to keep
 // the caret in view, with its selection, caret and regex colors.
-fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color editorplatform.Color, input editorplatform.Rect, options_left f64, regex bool) ! {
+fn (mut editor Editor) draw_search_query_rows(text &string, replace bool, focused bool, color editorplatform.Color, input editorplatform.Rect, options_left f64, regex bool) ! {
 	rows := editor.search_query_row_list(text, options_left - input.x - search_query_text_left)!
 	defer { drop_owned(rows) }
 	x := input.x + search_query_text_left
 	editor.window.push_clip(editorplatform.Rect{ x: x - 2, y: input.y + 1, width: options_left - x + 2, height: input.height - 2 })!
 	caret_row := query_row_of(&rows, editor.prompt_cursor)
-	mut first := if focused && caret_row >= search_query_max_rows { caret_row - search_query_max_rows + 1 } else { 0 }
+	mut first := int(math.round(editor.search_field_offset(replace, focused, caret_row)))
 	if drag := editor.search_input_drag {
 		if focused { first = drag.first }
 	}

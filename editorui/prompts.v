@@ -9,6 +9,7 @@ import os
 
 fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.search_input_drag = none
+	editor.search_field_scroll = SearchFieldScroll{}
 	editor.search_preferred_x = -1
 	editor.cancel_paste()
 	editor.clear_project_name_feedback()
@@ -76,6 +77,7 @@ fn (mut editor Editor) cancel_prompt() {
 
 fn (mut editor Editor) dismiss_prompt() {
 	editor.search_input_drag = none
+	editor.search_field_scroll = SearchFieldScroll{}
 	editor.clear_project_name_feedback()
 	if editor.prompt == .go_to_line {
 		editor.line_undo = []LinePromptEdit{}

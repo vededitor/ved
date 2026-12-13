@@ -9,6 +9,14 @@ import time
 
 pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 
+// Negative offsets follow the caret. Wheel events can scroll either field
+// independently without moving its selection.
+struct SearchFieldScroll {
+mut:
+	query f64 = -1
+	replacement f64 = -1
+}
+
 // Keep the pressed field and selection anchor while scrolling its viewport.
 struct SearchInputDrag implements Copy {
 	input editorplatform.Rect
@@ -225,6 +233,7 @@ mut:
 	search_in_replace bool
 	search_bar_other  string
 	search_input_drag ?SearchInputDrag
+	search_field_scroll SearchFieldScroll
 	search_preferred_x f64 = -1
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
@@ -416,6 +425,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	$if macos {
 		if event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
 			editor.search_input_drag = none
+			if event.kind != .mouse_down { editor.search_field_scroll = SearchFieldScroll{} }
 			if event.kind != .key_down { editor.search_preferred_x = -1 }
 		}
 	}
@@ -795,6 +805,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			if (editor.is_inline_project_rename() || editor.project.creation_parent != none)
 				&& editor.project_contains(event.x, event.y) { return }
 			$if macos {
+				if editor.scroll_search_field(event)! { return }
 				if editor.search_view_active() && editor.prompt in [.none, .project_search] {
 					if editor.project_contains(event.x, event.y) {
 						editor.scroll_project(int(event.wheel_y * 3))
