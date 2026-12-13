@@ -1938,6 +1938,16 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		os.write_file(*pending, 'another edit')!
 		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
 		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
+
+		// Change the failure reason so a stale Save All message cannot pass
+		// the Cmd+S checks. Restoring permissions leaves the edit unresolved.
+		os.chmod(pending.clone(), 0o444)!
+		send(mut editor, `s`, platform.mod_super, '')
+		os.chmod(pending.clone(), 0o644)!
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('read-only'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'another edit' && os.read_file(*saved)! == 'hare'
 		send(mut editor, `s`, platform.mod_super, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
 		assert editor.search_tab_unsaved() && os.read_file(*pending)! == 'another edit'
