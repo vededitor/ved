@@ -1930,6 +1930,24 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
 		assert editor.status == 'No unsaved files.', editor.status
 		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
+
+		// Save All focuses Project Search on conflict. Retry there with Cmd+S
+		// to save the reloaded text while the file tab stays in the background.
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'external' && editor.document().is_dirty()
+		os.write_file(*pending, 'another edit')!
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		send(mut editor, `s`, platform.mod_super, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
+		assert editor.search_tab_unsaved() && os.read_file(*pending)! == 'another edit'
+		os.write_file(*pending, 'fox')!
+		send(mut editor, `s`, platform.mod_super, '')
+		assert editor.status == 'Saved 1 file.', editor.status
+		assert editor.prompt == .project_search && !editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
+		editor.open_path(pending.clone())!
+		assert editor.document().text() == 'external' && !editor.document().is_dirty()
 	}
 }
 
