@@ -81,6 +81,8 @@ wait_for_clipboard() {
 wait_for_clipboard_bytes() {
     local attempt
     for attempt in $(seq 1 25); do
+        # A paste can finish after the first copy shortcut reaches Find File.
+        if [[ -n "${2:-}" ]]; then xdotool key --clearmodifiers "$2"; fi
         if timeout 1s xclip -selection clipboard -out 2>/dev/null | cmp -s - <(printf '%s' "$1"); then
             return
         fi
@@ -382,6 +384,31 @@ batch_first="$project_directory/src/zz-batch-a.txt"
 batch_skipped="$project_directory/src/zz-batch-skip.txt"
 printf 'first marked file\n' > "$batch_first"
 printf 'skipped marked file\n' > "$batch_skipped"
+# Paste into a typed folder, keeping the first location for each file.
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers Return
+printf 'zz-batch-skip.txt:1:4\r\n\r\n./zz-batch-a.txt:1-2\r\n./zz-batch-skip.txt:1:2' | xclip -selection clipboard -in
+xdotool key --clearmodifiers ctrl+shift+v
+wait_for_clipboard_bytes $'zz-batch-skip.txt\nzz-batch-a.txt' ctrl+shift+r
+xdotool key --clearmodifiers ctrl+shift+c
+wait_for_clipboard_bytes "$batch_skipped"$'\n'"$batch_first"
+xdotool key --clearmodifiers ctrl+shift+u
+batch_links="$(python3 - "$batch_skipped" "$batch_first" <<'PYLINK'
+from pathlib import Path
+import sys
+print(Path(sys.argv[1]).as_uri() + '#L1C4')
+print(Path(sys.argv[2]).as_uri() + '#L1-L2')
+PYLINK
+)"
+wait_for_clipboard_bytes "$batch_links"
+# Start a fresh picker so the locations must come from the copied links.
+xdotool key --clearmodifiers Escape Escape ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers Return ctrl+shift+v
+wait_for_clipboard_bytes $'zz-batch-skip.txt:1:4\nzz-batch-a.txt:1-2' ctrl+shift+l
+xdotool key --clearmodifiers Escape Escape
+printf 'X11 application: Find File round-trips marked locations through file links in a typed folder\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'zz-batch-a'
 xdotool key --clearmodifiers Tab ctrl+a
