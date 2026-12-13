@@ -1899,6 +1899,24 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
 		assert editor.status == 'No unsaved files.', editor.status
 		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
+
+		// Undo restores the replacement, but the reloaded bytes remain the
+		// save baseline. Even the original search text is now an external edit.
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		os.write_file(*pending, 'cat')!
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'cat' && os.read_file(*saved)! == 'hare'
+
+		editor.open_path(pending.clone())!
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		os.write_file(*pending, 'external')!
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.status == 'Saved 1 file.', editor.status
+		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
 	}
 }
 
