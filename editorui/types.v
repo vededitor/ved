@@ -221,6 +221,7 @@ mut:
 	search_in_replace bool
 	search_bar_other  string
 	search_input_drag ?SearchInputDrag
+	search_preferred_x f64 = -1
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
@@ -411,6 +412,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	$if macos {
 		if event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
 			editor.search_input_drag = none
+			if event.kind != .key_down { editor.search_preferred_x = -1 }
 		}
 	}
 	// Pointer coordinates are relative to the workspace below the title bar.

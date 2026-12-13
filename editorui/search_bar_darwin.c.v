@@ -518,7 +518,7 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 
 // Shift at the first or last display row selects to the field boundary
 // without recalling history or changing the selected search result.
-fn (mut editor Editor) move_search_query_row(step int, extend bool) ! {
+fn (mut editor Editor) move_search_query_row(step int, extend bool, preferred_x f64) ! {
 	anchor := editor.prompt_anchor()
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
@@ -534,14 +534,18 @@ fn (mut editor Editor) move_search_query_row(step int, extend bool) ! {
 		if extend { editor.select_prompt_range(anchor, if step < 0 { 0 } else { text.len }) }
 		return
 	}
-	row := rows[current]
-	row_text := text[row.start..row.end]
-	x := row.indent + editor.window.caret_x(&row_text, search_query_size, editor.prompt_cursor - row.start)!
+	mut x := preferred_x
+	if x < 0 {
+		row := rows[current]
+		row_text := text[row.start..row.end]
+		x = row.indent + editor.window.caret_x(&row_text, search_query_size, editor.prompt_cursor - row.start)!
+	}
 	next := rows[target]
 	next_text := text[next.start..next.end]
 	column := editor.window.hit_test(&next_text, search_query_size, x - next.indent)!
 	cursor := next.start + column
 	editor.select_prompt_range(if extend { anchor } else { cursor }, cursor)
+	editor.search_preferred_x = x
 }
 
 // draw_search_field draws a field in the buffer font, or its placeholder,

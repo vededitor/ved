@@ -9,6 +9,7 @@ import os
 
 fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.search_input_drag = none
+	editor.search_preferred_x = -1
 	editor.cancel_paste()
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
@@ -317,6 +318,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	$if macos {
+		// Only another vertical move in the same field carries the column forward.
+		preferred_x := editor.search_preferred_x
+		editor.search_preferred_x = -1
 		project_input := editor.prompt == .project_search && editor.project_search.field in [0, 3]
 			&& !editor.project_search.results_focused
 		if editor.search_bar_shown() || project_input {
@@ -346,7 +350,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				if !shift && query && editor.search_history_navigates(up) {
 					if project_input { editor.step_project_search_history(up) } else { editor.step_search_history(up) }
 				} else {
-					editor.move_search_query_row(if up { -1 } else { 1 }, shift)!
+					editor.move_search_query_row(if up { -1 } else { 1 }, shift, preferred_x)!
 				}
 				return
 			}

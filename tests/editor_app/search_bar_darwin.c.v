@@ -14,6 +14,7 @@ fn check_search_bar() ! {
 	check_search_field_drag()!
 	check_search_field_multi_click()!
 	check_search_field_keys()!
+	check_search_field_column()!
 	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
@@ -111,6 +112,33 @@ fn check_search_field_deletion() ! {
 	assert editor.document().text() == 'cat cat'
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'red\ndog red\ndog'
+}
+
+fn check_search_field_column() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('hit')!, platform.headless(760, 520)!, 760, 520)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'abcdEF\nx\nabcd')
+	send(mut editor, platform.key_up, 0, '')
+	editor.frame()!
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, 0, 0, '!')
+	assert editor.search_text() == 'abcd!EF\nx\nabcd'
+	// A horizontal move starts a new column for the downward selection.
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_down, platform.mod_shift, '')
+	send(mut editor, platform.key_down, platform.mod_shift, '')
+	send(mut editor, 0, 0, '-')
+	assert editor.search_text() == 'abc-d'
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'hit')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'abcdEF\n\nabcd')
+	send(mut editor, platform.key_up, platform.mod_shift, '')
+	send(mut editor, platform.key_up, platform.mod_shift, '')
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'abcd!'
 }
 
 fn check_search_field_keys() ! {

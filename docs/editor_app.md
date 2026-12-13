@@ -351,7 +351,9 @@ Double-click to select a word or triple-click to select a logical line,
 including its trailing newline. Drag after either gesture
 to extend the selection by whole words or lines.
 **Shift+click** extends the selection within that field. Hold **Shift** while pressing the arrow
-keys to extend the selection from the keyboard. **Option+Left/Right** moves
+keys to extend the selection from the keyboard. Repeated **Up** or **Down**
+moves return to the original horizontal position after crossing shorter rows.
+**Option+Left/Right** moves
 by word and **Command+Left/Right** moves to the start or end of the line.
 Add **Shift** to either shortcut to select the text you move across.
 With **Backspace** or **Delete**, hold **Option** to delete by word or
