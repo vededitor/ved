@@ -479,6 +479,9 @@ Go to Line uses the source location after `at` when it matches the active file.
 GDB breakpoint stops also work, including temporary breakpoints and
 thread names. For example, `Thread 2 "worker" hit Breakpoint 1, run () at src/main.c:42`
 becomes `42` when `src/main.c` is active.
+For LLDB, paste the `Breakpoint 1: where = …` line from `breakpoint set`
+or a location such as `1.1: where = …` from `breakpoint list`. Go to Line
+uses the source coordinates before the machine address.
 For PHP, paste a numbered frame such as `#0 src/main.php(42): run()`
 or the final line `thrown in src/main.php on line 42`. You can also paste
 a diagnostic such as `PHP Warning: Undefined variable in src/main.php on line 42`.

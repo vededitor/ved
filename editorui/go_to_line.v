@@ -312,11 +312,16 @@ fn (editor &Editor) php_diagnostic_address(text &string) ?string {
 	return none
 }
 
+fn debugger_number_end(text &string, start int) ?int {
+	mut end := start
+	for end < text.len && (*text)[end].is_digit() { end++ }
+	if end == start { return none }
+	return end
+}
+
 // GDB can prefix a breakpoint stop with Thread N "name" hit or Thread N hit.
 fn gdb_thread_stop(text &string) ?string {
-	mut end := 'Thread '.len
-	for end < text.len && (*text)[end].is_digit() { end++ }
-	if end == 'Thread '.len { return none }
+	mut end := debugger_number_end(text, 'Thread '.len) or { return none }
 	if text.index_after_(' "', end) == end {
 		end += 2
 		for end < text.len && (*text)[end] != `"` { end++ }
@@ -328,9 +333,7 @@ fn gdb_thread_stop(text &string) ?string {
 }
 
 fn (editor &Editor) numbered_frame_address(text &string, prefix string) ?string {
-	mut start := prefix.len
-	for start < text.len && (*text)[start].is_digit() { start++ }
-	if start == prefix.len { return none }
+	mut start := debugger_number_end(text, prefix.len) or { return none }
 	lldb := prefix in ['frame #', '* frame #']
 	if lldb {
 		if start == text.len || (*text)[start] != `:` { return none }
@@ -338,10 +341,7 @@ fn (editor &Editor) numbered_frame_address(text &string, prefix string) ?string 
 	} else if prefix != '#' {
 		// A breakpoint with multiple locations can stop at e.g. 2.1.
 		if start < text.len && (*text)[start] == `.` {
-			start++
-			location_start := start
-			for start < text.len && (*text)[start].is_digit() { start++ }
-			if start == location_start { return none }
+			start = debugger_number_end(text, start + 1) or { return none }
 		}
 		if start == text.len || (*text)[start] != `,` { return none }
 		start++
@@ -392,9 +392,35 @@ fn debugger_source_separator(frame &string) ?int {
 	return none
 }
 
+// LLDB prints "Breakpoint N" when setting a breakpoint and "N.M" for
+// each location in the list. The address that follows is not a source column.
+fn (editor &Editor) lldb_breakpoint_address(text &string) ?string {
+	creating := text.starts_with('Breakpoint ')
+	start := if creating { 'Breakpoint '.len } else { 0 }
+	mut end := debugger_number_end(text, start) or { return none }
+	if !creating {
+		if end == text.len || (*text)[end] != `.` { return none }
+		end = debugger_number_end(text, end + 1) or { return none }
+	}
+	marker := ': where = '
+	if text.index_after_(marker, end) != end { return none }
+	frame := (*text)[end + marker.len..]
+	separator := debugger_source_separator(&frame) or { return none }
+	address_marker := ', address = '
+	address := frame.last_index(address_marker) or { return none }
+	if separator == 0 || address <= separator + 4 || address + address_marker.len == frame.len {
+		return none
+	}
+	location := frame[separator + 4..address]
+	return editor.stack_location_address(&location)
+}
+
 fn (editor &Editor) stack_frame_address(text &string) ?string {
 	for prefix in ['#', 'frame #', '* frame #'] {
 		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix) }
+	}
+	if text.contains(': where = ') {
+		if address := editor.lldb_breakpoint_address(text) { return address }
 	}
 	stop := if text.starts_with('Thread ') { gdb_thread_stop(text) or { *text } } else { *text }
 	for prefix in ['Breakpoint ', 'Temporary breakpoint '] {
