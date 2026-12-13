@@ -2092,20 +2092,31 @@ check_failed_drag_reopen() {
     wait_for_tab text-drag.txt
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
-    if [[ "$replacement" == missing ]]; then
-        rm "$source_file"
-    else
-        cp "$replacement" "$source_file"
-    fi
+    mv "$source_file" "$source_file.original"
+    case "$replacement" in
+        missing) ;;
+        directory)
+            mkdir "$source_file"
+            printf 'keep' > "$source_file/marker"
+            ;;
+        # A blocking read would stall the editor because there is no writer.
+        fifo) mkfifo "$source_file" ;;
+        *) cp "$replacement" "$source_file" ;;
+    esac
     xdotool key --clearmodifiers ctrl+shift+t ctrl+c
     wait_for_clipboard_bytes 'café move'
     wait_for_tab text-drag.txt
-    if [[ "$replacement" == missing ]]; then
-        [[ ! -e "$source_file" ]]
-    else
-        cmp "$replacement" "$source_file"
-    fi
-    printf '%s' "$drag_original" > "$source_file"
+    case "$replacement" in
+        missing) [[ ! -e "$source_file" ]] ;;
+        directory)
+            wait_for_file_bytes "$source_file/marker" 'keep'
+            rm "$source_file/marker"
+            rmdir "$source_file"
+            ;;
+        fifo) [[ -p "$source_file" ]] ;;
+        *) cmp "$replacement" "$source_file" ;;
+    esac
+    mv "$source_file.original" "$source_file"
     xdotool key --clearmodifiers ctrl+shift+t
     wait_for_tab drag-break.txt
     xdotool key --clearmodifiers ctrl+c
@@ -2118,10 +2129,12 @@ printf 'before\xffafter' > "$test_directory/invalid-utf8"
 printf 'before\0after' > "$test_directory/embedded-nul"
 for drag_mode in move copy; do
     check_failed_drag_reopen "$drag_mode" missing
+    check_failed_drag_reopen "$drag_mode" directory
+    check_failed_drag_reopen "$drag_mode" fifo
     check_failed_drag_reopen "$drag_mode" "$test_directory/invalid-utf8"
     check_failed_drag_reopen "$drag_mode" "$test_directory/embedded-nul"
 done
-printf 'X11 application: missing or invalid drag sources preserve the active selection and previous closed tab\n'
+printf 'X11 application: failed drag source reopens preserve the active selection and previous closed tab\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
