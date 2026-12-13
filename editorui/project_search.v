@@ -31,6 +31,7 @@ mut:
 	refresh_start int
 	refresh_excerpt string
 	refresh_column u32
+	refresh_ignore_indent bool
 	// macOS's search tab: its scroll offset in points, whether the results
 	// have the keyboard, and the files it shows that no tab has open.
 	scroll          f64
@@ -168,9 +169,11 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		// Replaced matches retain the old excerpt. Only track a move when
 		// the original context identifies one unreplaced occurrence.
 		editor.project_search.refresh_excerpt = if result.replacement == none
-			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column) == selected {
+			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 			result.excerpt.clone()
 		} else { ''.to_owned() }
+		editor.project_search.refresh_ignore_indent = editor.project_search.refresh_excerpt.len > 0
+			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false
@@ -420,10 +423,25 @@ fn (mut editor Editor) advance_project_search() {
 	}
 }
 
-fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32) int {
+// Excerpts render each tab as one space. Count only leading indentation,
+// never whitespace inside the match or a clipped line's visible fragment.
+fn excerpt_indent(text &string) int {
+	mut indent := 0
+	for indent < text.len && (*text)[indent] == ` ` { indent++ }
+	return indent
+}
+
+fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32, ignore_indent bool) int {
+	indent := if ignore_indent { excerpt_indent(excerpt) } else { 0 }
+	if column <= u32(indent) { return -1 }
 	mut found := -1
 	for index, result in search.matches {
-		if result.location.column != column || result.path != *path || result.excerpt != *excerpt { continue }
+		if result.path != *path { continue }
+		if ignore_indent {
+			other := excerpt_indent(&result.excerpt)
+			if result.location.column <= u32(other) || result.location.column - u32(other) != column - u32(indent)
+				|| result.excerpt[other..] != (*excerpt)[indent..] { continue }
+		} else if result.location.column != column || result.excerpt != *excerpt { continue }
 		if found >= 0 { return -1 }
 		found = index
 	}
@@ -440,7 +458,11 @@ fn (mut editor Editor) restore_project_match() {
 	mut selected := -1
 	if editor.project_search.refresh_excerpt.len > 0 {
 		selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
-			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column)
+			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, false)
+		if selected < 0 && editor.project_search.refresh_ignore_indent {
+			selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
+				&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, true)
+		}
 	}
 	if selected < 0 {
 		for index, result in editor.project_search.matches {

@@ -1112,9 +1112,10 @@ when following file links.
 Press **F5** in Find in Project or Find in Folder to rescan the current folder
 and rerun the query. This picks up new, moved, and deleted files. Refresh
 follows a match to a new line when its excerpt and column uniquely identify
-it in the same file before and after the scan. Otherwise it looks for a match
-at the original byte offset. Selecting another match during the scan takes
-precedence.
+it in the same file before and after the scan. If indentation changed, refresh
+also checks the text and column relative to the first nonblank character.
+When that comparison is ambiguous, it falls back to the original byte offset.
+Selecting another match during the scan takes precedence.
 
 F5 also checks open tabs in that folder for disk changes, preserving unsaved edits
 and flagging conflicts. On macOS, the search tab keeps its filters and
