@@ -272,6 +272,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	// Only consecutive edits of the same kind within a number share an undo step.
 	previous := editor.line_digit_edit
 	editor.line_digit_edit = .none
+	if editor.prompt == .project_search && key == editorplatform.key_f5 && modifiers == 0 {
+		editor.restart_project_search(true)
+		return
+	}
 	$if macos {
 		if editor.prompt == .project_search && editor.search_view_active() {
 			if editor.search_view_key(key, modifiers) { return }

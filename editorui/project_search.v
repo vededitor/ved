@@ -114,11 +114,26 @@ fn (mut editor Editor) reset_project_search() {
 		}
 		else { editor.project_search.query = editor.prompt_text.clone() }
 	}
+	editor.restart_project_search(false)
+}
+
+// Rerun the stored query without changing the field being edited. F5 also
+// rebuilds the file list so newly created and moved files participate.
+fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	// Zed doesn't search for a query that doesn't parse; the results of the
 	// last search stay.
 	query_error := editor.project_search_error()
 	defer { drop_owned(query_error) }
 	if query_error.len > 0 { return }
+	if refresh_files {
+		// Read first so a failed refresh leaves the previous results usable.
+		files := editorapp.project_files(editor.project_search.files.root.clone()) or {
+			editor.report(err.msg())
+			return
+		}
+		editor.project_search.files = files
+		editor.needs_redraw = true
+	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false
 	editor.project_search.scroll = 0
@@ -547,11 +562,11 @@ fn (mut editor Editor) draw_project_search() ! {
 	} else if editor.project_search_pending() {
 		'Searching…'
 	} else if count == 0 {
-		'No matches'
+		'No matches     F5  Refresh'
 	} else if count >= project_search_limit {
-		'First ${project_search_limit} matches     ↑ ↓  Select     Enter  Open'
+		'First ${project_search_limit} matches     ↑ ↓  Select     Enter  Open     F5  Refresh'
 	} else {
-		'${count} found     ↑ ↓  Select     Enter  Open     Esc  Close'
+		'${count} found     ↑ ↓  Select     Enter  Open     F5  Refresh     Esc  Close'
 	}
 	footer_top := layout.top + layout.height - 58
 	whole_word, match_case := search_option_labels(editor.project_search_options, editorplatform.shortcut_modifier())

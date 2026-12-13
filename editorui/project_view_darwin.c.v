@@ -651,20 +651,8 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 fn (mut editor Editor) toggle_search_view_filters() {
 	editor.project_search.filters = !editor.project_search.filters
 	if !editor.project_search.filters && editor.project_search.field != 0 { editor.focus_search_view_field(0) }
-	editor.restart_project_search()
+	editor.restart_project_search(false)
 	editor.needs_redraw = true
-}
-
-// restart_project_search searches again for the query with the current
-// filters, keeping the field the prompt edits.
-fn (mut editor Editor) restart_project_search() {
-	field := editor.project_search.field
-	text := editor.prompt_text.clone()
-	editor.project_search.field = 0
-	editor.prompt_text = editor.project_search.query.clone()
-	editor.reset_project_search()
-	editor.project_search.field = field
-	editor.prompt_text = text
 }
 
 fn (mut editor Editor) draw_search_view() ! {
@@ -1185,7 +1173,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		}
 		if in_search_button(x, y, layout.modes_left, filter_center) {
 			editor.project_search.open_only = !editor.project_search.open_only
-			editor.restart_project_search()
+			editor.restart_project_search(false)
 			editor.needs_redraw = true
 			return
 		}
@@ -1194,7 +1182,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 				...editor.project_search_options
 				include_ignored: !editor.project_search_options.include_ignored
 			}
-			editor.restart_project_search()
+			editor.restart_project_search(false)
 			editor.needs_redraw = true
 			return
 		}

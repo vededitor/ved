@@ -288,6 +288,15 @@ fn check_project_search_filters(root &string) ! {
 		settle_project_search(mut editor)
 		assert editor.project_match_paths().len == 0
 		editor.frame()!
+		added := os.join_path(project, 'src', 'new.md')
+		os.write_file(added, 'needle\n')!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['src/new.md']
+		os.rm(added)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
 		// Hiding the row searches without the filters again.
 		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
 		settle_project_search(mut editor)
@@ -297,7 +306,29 @@ fn check_project_search_filters(root &string) ! {
 	println('editor integration: the project search filter row narrows the search with include and exclude globs')
 }
 
+fn check_project_search_refresh(root &string) ! {
+	project := os.join_path(*root, 'refresh project search')
+	os.mkdir_all(project)!
+	before := os.join_path(project, 'before.txt')
+	after := os.join_path(project, 'new', 'after.txt')
+	os.write_file(before, 'needle')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+	editor.open_path(project.clone())!
+	find_project_text(mut editor, 'needle')
+	$if macos {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	os.mkdir_all(os.dir(after))!
+	os.rename(before, after)!
+	send(mut editor, platform.key_f5, 0, '')
+	settle_project_search(mut editor)
+	open_project_match(mut editor)
+	assert editor.document().path == os.real_path(after), editor.status
+	assert editor.document().selected_text() == 'needle'
+}
+
 fn check_project_text_search(root &string) ! {
+	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
 	project := os.join_path(*root, 'text-search')
 	source := os.join_path(project, 'src')
@@ -1142,11 +1173,35 @@ fn check_project_replacement_rescan(root &string) ! {
 	}
 }
 
+fn check_refresh_replacements(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'refresh replacements')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'first.txt')
+		second := os.join_path(project, 'second.txt')
+		os.write_file(first, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		os.write_file(second, 'cat')!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['second.txt'] && editor.search_tab_unsaved()
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(first)! == 'dog' && os.read_file(second)! == 'dog'
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_refresh_replacements(root)!
 	check_project_replacement_alias(root)!
 	check_save_as_over_project_replacement(root)!
 	check_project_replacement_link(root)!

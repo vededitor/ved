@@ -1105,6 +1105,10 @@ contribute their current buffers, including unsaved edits to named files.
 Disk search reads regular UTF-8 files up to 4 MiB and stays within the root
 when following file links.
 
+Press **F5** in Find in Project or Find in Folder to rescan the current folder
+and rerun the query. This picks up new, moved, and deleted files. On macOS,
+the search tab keeps its filters, replacement text, and unsaved edits.
+
 Choose **Find in Folder…** from a sidebar folder's menu to search that folder
 and its descendants. On macOS, Command+Option+Shift+F uses the selected folder
 or the selected file's parent. **Find in Folder** in the Command Palette
