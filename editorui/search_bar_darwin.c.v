@@ -144,7 +144,7 @@ fn (mut editor Editor) draw_search_bar() ! {
 	defer { drop_owned(query) }
 	no_matches := query.len > 0 && editor.tabs[editor.active_tab].search_highlights.count() == 0
 	query_color := if no_matches { theme.error_color } else { theme.foreground }
-	if editor.search_query_wraps(&query) {
+	if editor.search_query_wraps(&query, editor.search_query_width()) {
 		editor.draw_search_query_rows(&query, !editor.search_in_replace, query_color, input, options_left, options.regex)!
 	} else {
 		editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', query_color, input.x + 12.75, center,
@@ -228,17 +228,16 @@ fn (editor &Editor) search_query_width() f64 {
 }
 
 // search_query_wraps reports whether the query needs more than one row.
-fn (mut editor Editor) search_query_wraps(text &string) bool {
+fn (mut editor Editor) search_query_wraps(text &string, available f64) bool {
 	if text.contains('\n') { return true }
 	width := editor.window.caret_x(text, search_query_size, text.len) or { return false }
-	return width > editor.search_query_width()
+	return width > available
 }
 
 // search_query_row_list lays the query out as Zed's auto-height query
 // editor does: a row per line, each soft-wrapped at the input's width after
 // whitespace, a wrapped row indented like its line.
-fn (mut editor Editor) search_query_row_list(text &string) ![]QueryRow {
-	width := editor.search_query_width()
+fn (mut editor Editor) search_query_row_list(text &string, width f64) ![]QueryRow {
 	mut rows := []QueryRow{}
 	mut line_start := 0
 	for {
@@ -307,7 +306,14 @@ fn query_row_guides(row QueryRow) int {
 	return if row.guides < 0 { -1 - row.guides } else { row.guides }
 }
 
-// refresh_search_query_rows sizes the query's input for this frame.
+fn (mut editor Editor) search_field_rows(text &string, width f64) int {
+	if !editor.search_query_wraps(text, width) { return 1 }
+	rows := editor.search_query_row_list(text, width) or { return 1 }
+	defer { drop_owned(rows) }
+	return imax(1, imin(search_query_max_rows, rows.len))
+}
+
+// Size the query and replacement independently before laying out the toolbar.
 fn (mut editor Editor) refresh_search_query_rows() {
 	if !editor.search_bar_shown() && !editor.search_view_active() {
 		editor.search_query_rows = 1
@@ -315,13 +321,12 @@ fn (mut editor Editor) refresh_search_query_rows() {
 	}
 	query := if editor.search_view_active() { editor.search_view_field_text(0) } else { editor.search_bar_query() }
 	defer { drop_owned(query) }
-	if !editor.search_query_wraps(&query) {
-		editor.search_query_rows = 1
-		return
+	editor.search_query_rows = editor.search_field_rows(&query, editor.search_query_width())
+	if editor.search_view_active() && editor.project_search.replace {
+		text := editor.search_view_field_text(3)
+		defer { drop_owned(text) }
+		editor.project_search.replacement_rows = editor.search_field_rows(&text, editor.search_view_replace_width())
 	}
-	rows := editor.search_query_row_list(&query) or { []QueryRow{} }
-	editor.search_query_rows = imax(1, imin(search_query_max_rows, rows.len))
-	drop_owned(rows)
 }
 
 // query_row_of is the row that shows an offset, the later at a wrap.
@@ -336,7 +341,7 @@ fn query_row_of(rows &[]QueryRow, offset int) int {
 // draw_search_query_rows draws a query over several rows, scrolled to keep
 // the caret in view, with its selection, caret and regex colors.
 fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color editorplatform.Color, input editorplatform.Rect, options_left f64, regex bool) ! {
-	rows := editor.search_query_row_list(text)!
+	rows := editor.search_query_row_list(text, options_left - input.x - search_query_text_left)!
 	defer { drop_owned(rows) }
 	x := input.x + search_query_text_left
 	editor.window.push_clip(editorplatform.Rect{ x: x - 2, y: input.y + 1, width: options_left - x + 2, height: input.height - 2 })!
@@ -395,8 +400,11 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 fn (mut editor Editor) move_search_query_row(step int) !bool {
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
-	if !editor.search_query_wraps(&text) { return false }
-	rows := editor.search_query_row_list(&text)!
+	width := if editor.search_view_active() && editor.project_search.field == 3 {
+		editor.search_view_replace_width()
+	} else { editor.search_query_width() }
+	if !editor.search_query_wraps(&text, width) { return false }
+	rows := editor.search_query_row_list(&text, width)!
 	defer { drop_owned(rows) }
 	current := query_row_of(&rows, editor.prompt_cursor)
 	target := current + step

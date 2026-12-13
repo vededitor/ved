@@ -1129,9 +1129,12 @@ lines from each side of the gap. Excerpts merge when they meet. Folding a file p
 the extra lines until you refresh or run another search.
 
 On macOS, Project Search accepts multiline selections, pasted text, and
-queries carried over from Find. Press **Control+Enter** to insert a line
-break. The query grows to four visible rows. **Up** and **Down** move
-between lines and recall history at the start or end of the query.
+queries carried over from Find. Both the query and replacement accept
+multiline pastes and grow independently to four visible rows. Press
+**Control+Enter** to insert a line break. **Up** and **Down** move between
+lines and recall history at the start or end of the query. **Home** and **End**
+move to the start and end of the current line. In the replacement field,
+**Enter** replaces the selected match and **Command+Enter** replaces all.
 
 In regex mode, use `\n` to match a line break, including in CRLF files.
 For example, `cat\ndog` matches two consecutive lines, while `cat\\ndog`

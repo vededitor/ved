@@ -267,6 +267,51 @@ fn check_project_search_context(root &string) ! {
 	}
 }
 
+fn check_project_literal_replacement(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'literal project replacement')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		os.write_file(path, 'a.b\nπ\naxb\nπ\na.b\nπ')!
+		services := platform.HostServices{
+			set_title: fn (_ string) {}
+			set_clipboard: fn (_ string) bool { return true }
+			clipboard_text: fn () ?string { return 'one\r\ntwo\r\n三\r\nfour'.to_owned() }
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.hosted(760, 740, services)!, 760, 740)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'a.b\nπ')
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		editor.frame()!
+		_, before := editor.search_tab_line_point(0)!
+		send(mut editor, `v`, platform.mod_super, '')
+		reply := editor.window.poll(0)!
+		assert reply.kind == .clipboard
+		editor.handle_event(&reply)!
+		send(mut editor, platform.key_enter, platform.mod_control, '')
+		send(mut editor, 0, 0, 'five')
+		editor.frame()!
+		_, after := editor.search_tab_line_point(0)!
+		assert after - before == 50 && editor.search_query_row_count() == 2
+		assert !editor.search_tab_unsaved()
+		// The first line has scrolled out. Click the end of the second
+		// visible line (三), then move up to edit the line above it.
+		button_x, center := editor.search_tab_match_case_point()
+		y := center + 40 + 14 + 16
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: button_x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: button_x, y: y })!
+		send(mut editor, 0, 0, '!')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_end, 0, '')
+		send(mut editor, 0, 0, '?')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert editor.search_tab_unsaved()
+		send(mut editor, `s`, platform.mod_super, '')
+		block := 'one\ntwo?\n三!\nfour\nfive'
+		assert os.read_file(path)! == block + '\naxb\nπ\n' + block
+	}
+}
+
 fn check_project_search_multiline_replacement(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'multiline project replacement')
@@ -556,6 +601,7 @@ fn check_project_search_tab(root &string) ! {
 		check_project_search_click(root)!
 		check_project_search_context(root)!
 		check_project_search_multiline_replacement(root)!
+		check_project_literal_replacement(root)!
 		check_project_search_sticky_header(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
