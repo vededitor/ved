@@ -53,6 +53,7 @@ const char *zp_error(void *handle) {
     double _pendingRows;
     NSPoint _scrollOrigin;
     BOOL _hasScrollOrigin;
+    BOOL _awaitingMomentum;
 }
 - (void)resetScrollGesture;
 @property(nonatomic, weak) ZPHost *host;
@@ -297,6 +298,7 @@ static uint64_t key_code(NSEvent *event) {
 
 - (void)resetScrollGesture {
     _hasScrollOrigin = NO;
+    _awaitingMomentum = NO;
     _pendingRows = 0;
 }
 
@@ -305,6 +307,9 @@ static uint64_t key_code(NSEvent *event) {
         [self resetScrollGesture];
         return;
     }
+    // After finger lift only momentum can continue the previous gesture.
+    if (_awaitingMomentum && event.momentumPhase == NSEventPhaseNone) [self resetScrollGesture];
+    _awaitingMomentum = (event.phase & NSEventPhaseEnded) != 0;
     static const double pixels_per_step = 32;
     BOOL precise = event.hasPreciseScrollingDeltas;
     double dx = -event.scrollingDeltaX / (precise ? pixels_per_step : 1);

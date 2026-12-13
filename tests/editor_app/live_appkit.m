@@ -441,6 +441,7 @@ static int send_scroll(int horizontal, int vertical, NSPoint point, CGScrollEven
         if (!event || event.hasPreciseScrollingDeltas != (unit == kCGScrollEventUnitPixel)) return 0;
         if (phase == kCGScrollPhaseBegan && !(event.phase & NSEventPhaseBegan)) return 0;
         if (momentum == kCGMomentumScrollPhaseBegin && !(event.momentumPhase & NSEventPhaseBegan)) return 0;
+        if (phase == kCGScrollPhaseEnded && !(event.phase & NSEventPhaseEnded)) return 0;
         if (phase == kCGScrollPhaseCancelled && !(event.phase & NSEventPhaseCancelled)) return 0;
         if (momentum == kCGMomentumScrollPhaseEnd && !(event.momentumPhase & NSEventPhaseEnded)) return 0;
         [view scrollWheel:event];
@@ -455,6 +456,10 @@ int zp_test_send_scroll(int horizontal, int vertical, double x, double y) {
 int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began, double x, double y) {
     return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel,
                        began ? kCGScrollPhaseBegan : kCGScrollPhaseChanged, kCGMomentumScrollPhaseNone);
+}
+
+int zp_test_end_touch(void) {
+    return send_scroll(0, 0, NSZeroPoint, kCGScrollEventUnitPixel, kCGScrollPhaseEnded, kCGMomentumScrollPhaseNone);
 }
 
 int zp_test_begin_momentum(int horizontal, int vertical, double x, double y) {

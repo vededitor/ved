@@ -19,6 +19,7 @@ fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
 fn C.zp_test_send_scroll(int, int, f64, f64) int
 fn C.zp_test_send_trackpad_scroll(int, int, int, f64, f64) int
+fn C.zp_test_end_touch() int
 fn C.zp_test_begin_momentum(int, int, f64, f64) int
 fn C.zp_test_cancel_scroll() int
 fn C.zp_test_end_momentum(int) int
@@ -286,6 +287,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 3
 	// Momentum needs the eighth of a row left by the 12-pixel gesture.
+	assert C.zp_test_end_touch() != 0
 	assert C.zp_test_begin_momentum(0, -10, 120, 150) != 0
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: -1.0 / 3.0 })
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
@@ -298,6 +300,9 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	// it must use its own location and start with no fractional row.
 	check_scroll_after_interruption(mut editor)
 	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
+	assert C.zp_test_end_touch() != 0
+	check_scroll_after_interruption(mut editor)
+	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
 	assert C.zp_test_cancel_scroll() != 0
 	check_scroll_after_interruption(mut editor)
 	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
@@ -305,7 +310,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	check_scroll_after_interruption(mut editor)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
-	assert editor.document().position(editor.document().anchor).row == 4
+	assert editor.document().position(editor.document().anchor).row == 5
 	appkit_scroll(mut editor, 0, 100)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
@@ -1275,6 +1280,7 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.5 })
 	assert C.zp_test_send_trackpad_scroll(8, 0, 0, 120, 150) != 0
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.25 })
+	assert C.zp_test_end_touch() != 0
 	assert C.zp_test_begin_momentum(8, 0, 120, 150) != 0
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: x, y: 129, wheel_x: 0.25 })
 	swiped := os.join_path(*directory, 'sidebar-swipe.png')
