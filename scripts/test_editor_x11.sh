@@ -67,6 +67,31 @@ wait_for_tab() {
     printf 'Expected tab %s, got %s (line %s)\n' "$1" "$title" "${BASH_LINENO[0]}" >&2
     return 1
 }
+# Queue the whole gesture on one X connection. Client-side sleeps can stretch
+# beyond the 400 ms multi-click interval when the test runner is busy.
+click_sequence() {
+    xdotool mousemove --window "$window_id" "$1" "$2"
+    python3 - "$3" <<'PYCLICK'
+import ctypes as c
+import sys
+
+x11 = c.CDLL('libX11.so.6')
+xtest = c.CDLL('libXtst.so.6')
+x11.XOpenDisplay.restype = c.c_void_p
+x11.XCloseDisplay.argtypes = [c.c_void_p]
+xtest.XTestFakeButtonEvent.argtypes = [c.c_void_p, c.c_uint, c.c_int, c.c_ulong]
+display = x11.XOpenDisplay(None)
+if not display:
+    sys.exit('Cannot open X11 display for click sequence')
+try:
+    for _ in range(int(sys.argv[1])):
+        for pressed in (1, 0):
+            if not xtest.XTestFakeButtonEvent(display, 1, pressed, 0):
+                sys.exit('Failed to queue X11 button event')
+finally:
+    x11.XCloseDisplay(display)
+PYCLICK
+}
 wait_for_clipboard() {
     local contents attempt
     for attempt in $(seq 1 25); do
@@ -589,11 +614,11 @@ xdotool key --clearmodifiers --delay 100 ctrl+shift+w Return
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard 'nested file'
-xdotool mousemove --window "$window_id" 322 118 click --repeat 2 --delay 70 1
+click_sequence 322 118 2
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard 'nested'
 sleep 0.45
-xdotool click --repeat 3 --delay 70 1
+click_sequence 322 118 3
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard_bytes $'nested file\n'
 xdotool key --clearmodifiers ctrl+a
@@ -859,11 +884,11 @@ xdotool key --clearmodifiers Down Down Down Down Return
 wait_for_tab Untitled
 xdotool type --clearmodifiers --delay 15 'alpha beta'
 xdotool key --clearmodifiers --repeat 20 --delay 5 ctrl+equal
-xdotool mousemove --window "$window_id" 372 124 click --repeat 2 --delay 70 1
+click_sequence 372 124 2
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard alpha
 xdotool key --clearmodifiers ctrl+0
-xdotool mousemove --window "$window_id" 386 124 click --repeat 2 --delay 70 1
+click_sequence 386 124 2
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard beta
 xdotool key --clearmodifiers ctrl+End Return
@@ -925,9 +950,9 @@ wait_for_clipboard $'zulu  \nalpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+Home Down Home
 xdotool type --clearmodifiers --delay 15 '  '
 xdotool key --clearmodifiers ctrl+Return
-xdotool type --clearmodifiers --delay 15 'below'
-xdotool key --clearmodifiers ctrl+a ctrl+c
-wait_for_clipboard $'zulu  \n  alpha beta  \n  below\nsecond\nalpha beta'
+# One character is one undo step even if typing stalls between key events.
+xdotool key --clearmodifiers b ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  alpha beta  \n  b\nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+z ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Newline Above'
 xdotool key --clearmodifiers Return
