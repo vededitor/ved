@@ -1775,6 +1775,18 @@ xdotool mousemove --window "$window_id" 322 118 mousedown 1 keydown Control_L
 xdotool mousemove --window "$window_id" 300 146 mouseup 1 keyup Control_L
 check_drag_history $'café move\ncafé movesecond\n' shift+Left $'\ncafé move' 'afé move'
 printf 'X11 application: Undo and Redo restore the position and direction of moved and copied selections\n'
+# Drop before the source and change Ctrl after the last mouse motion.
+# The button release must decide whether to move or copy the selection.
+drag_selection='second'
+xdotool key --clearmodifiers ctrl+Home Down shift+End
+xdotool mousemove --window "$window_id" 322 146 mousedown 1 keydown Control_L
+xdotool mousemove --window "$window_id" 300 118 keyup Control_L mouseup 1
+check_drag_history $'secondcafé move\n\n' shift+Right 'secondc' $'second\n'
+xdotool key --clearmodifiers ctrl+Home Down shift+End
+xdotool mousemove --window "$window_id" 322 146 mousedown 1
+xdotool mousemove --window "$window_id" 300 118 keydown Control_L mouseup 1 keyup Control_L
+check_drag_history $'secondcafé move\nsecond\n' shift+Right 'secondc' $'second\n'
+printf 'X11 application: Ctrl at mouse release chooses move or copy when dropping before the source\n'
 # A single glyph puts the selected line break just inside the next cell.
 # Clipboard selections use LF while the saved document must retain CRLF.
 drag_file="$test_directory/drag-break.txt"
