@@ -91,13 +91,6 @@ fn (mut editor Editor) complete_line_prompt() {
 	}
 }
 
-fn (editor &Editor) line_prompt_anchor() int {
-	if editor.prompt_selection_end == 0 { return editor.prompt_cursor }
-	return if editor.prompt_cursor == editor.prompt_selection_start {
-		editor.prompt_selection_end
-	} else { editor.prompt_selection_start }
-}
-
 fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool, by_word bool) ! {
 	left := key == editorplatform.key_left
 	target := if key == editorplatform.key_home {
@@ -111,19 +104,8 @@ fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool, by_word boo
 	} else {
 		editor.window.cluster_boundary(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 })!
 	}
-	anchor := if extend { editor.line_prompt_anchor() } else { target }
-	editor.select_line_prompt(anchor, target)
-}
-
-fn (mut editor Editor) select_line_prompt(anchor int, target int) {
-	editor.prompt_cursor = target
-	editor.prompt_selection_start = 0
-	editor.prompt_selection_end = 0
-	if target != anchor {
-		editor.prompt_selection_start = imin(anchor, target)
-		editor.prompt_selection_end = imax(anchor, target)
-	}
-	editor.needs_redraw = true
+	anchor := if extend { editor.prompt_anchor() } else { target }
+	editor.select_prompt_range(anchor, target)
 }
 
 struct LineDraftSelection implements Copy {
@@ -923,7 +905,7 @@ fn (mut editor Editor) press_line_prompt(event &editorplatform.Event) ! {
 	if !contains_point(field, event.x, event.y) { return }
 	extend := event.modifiers & editorplatform.mod_shift != 0
 	if !extend && event.click_count >= 3 {
-		editor.select_line_prompt(0, editor.prompt_text.len)
+		editor.select_prompt_range(0, editor.prompt_text.len)
 		return
 	}
 	editor.position_line_prompt(event.x, extend)!
@@ -934,21 +916,21 @@ fn (mut editor Editor) press_line_prompt(event &editorplatform.Event) ! {
 		mut end := start
 		for start > 0 && editor.prompt_text[start - 1].is_digit() { start-- }
 		for end < editor.prompt_text.len && editor.prompt_text[end].is_digit() { end++ }
-		editor.select_line_prompt(start, end)
+		editor.select_prompt_range(start, end)
 		return
 	}
 	editor.line_prompt_dragging = true
 }
 
 fn (mut editor Editor) position_line_prompt(x f64, extend bool) ! {
-	anchor := editor.line_prompt_anchor()
+	anchor := editor.prompt_anchor()
 	field := line_prompt_input(editor.line_prompt_frame or { editor.line_prompt_bounds(none) })
 	$if macos {
 		editor.press_ui_field(field.x + 8, x)!
 	} $else {
 		editor.press_prompt_input(field, editor.font_size, x)!
 	}
-	if extend { editor.select_line_prompt(anchor, editor.prompt_cursor) }
+	if extend { editor.select_prompt_range(anchor, editor.prompt_cursor) }
 }
 
 // Zed's help calls a column a character.

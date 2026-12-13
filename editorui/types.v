@@ -575,7 +575,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
 				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
 			$if macos {
-				if editor.search_bar_shown() && event.button == 1 && !secondary && editor.press_search_bar(event.x, event.y)! {
+				if editor.search_bar_shown() && event.button == 1 && !secondary
+					&& editor.press_search_bar(event.x, event.y, event.modifiers & editorplatform.mod_shift != 0)! {
 					return
 				}
 			}

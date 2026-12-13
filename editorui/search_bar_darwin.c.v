@@ -71,6 +71,11 @@ fn (editor &Editor) search_replacement_width() f64 {
 
 fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool, input editorplatform.Rect, x f64, y f64) !int {
 	width := if replace { editor.search_replacement_width() } else { editor.search_query_width() }
+	if input.height <= 32 {
+		caret := if focused { editor.window.caret_x(text, search_query_size, editor.prompt_cursor)! } else { 0.0 }
+		scroll := if focused { prompt_input_scroll(width, caret) } else { 0.0 }
+		return editor.window.hit_test(text, search_query_size, x - input.x - search_query_text_left + scroll)!
+	}
 	rows := editor.search_query_row_list(text, width)!
 	defer { drop_owned(rows) }
 	first := if focused { imax(0, query_row_of(&rows, editor.prompt_cursor) - search_query_max_rows + 1) } else { 0 }
@@ -81,21 +86,30 @@ fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool
 	return row.start + column
 }
 
-fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rect, x f64, y f64) ! {
-	if input.height <= 32 {
-		editor.focus_search_field(replace)
-		return
-	}
-	text := if replace { editor.search_bar_replacement() } else { editor.search_bar_query() }
+// Measure the visible text before changing focus resets the caret and scroll.
+fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rect, x f64, y f64, extend bool) ! {
+	project := editor.search_view_active()
+	field := if replace { 3 } else { 0 }
+	focused := if project {
+		editor.project_search.field == field && !editor.project_search.results_focused
+	} else { editor.search_in_replace == replace }
+	text := if project { editor.search_view_field_text(field) } else if replace {
+		editor.search_bar_replacement()
+	} else { editor.search_bar_query() }
 	defer { drop_owned(text) }
-	cursor := editor.search_field_hit(&text, replace, editor.search_in_replace == replace, input, x, y)!
-	editor.focus_search_field(replace)
-	editor.prompt_cursor = cursor
+	cursor := editor.search_field_hit(&text, replace, focused, input, x, y)!
+	anchor := if focused && extend { editor.prompt_anchor() } else { cursor }
+	if project {
+		editor.focus_search_view_field(field)
+	} else {
+		editor.focus_search_field(replace)
+	}
+	editor.select_prompt_range(anchor, cursor)
 }
 
 // press_search_bar handles a click on the bar: the fields take the
 // keyboard, and the buttons run their actions.
-fn (mut editor Editor) press_search_bar(x f64, y f64) !bool {
+fn (mut editor Editor) press_search_bar(x f64, y f64, extend bool) !bool {
 	layout := editor.search_bar_layout()
 	top := layout.input.y
 	if y < top - 6 || y >= top + editor.search_bar_extent() - 6 { return false }
@@ -111,7 +125,7 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) !bool {
 		}
 	}
 	if contains_point(layout.input, x, y) {
-		editor.press_search_input(false, layout.input, x, y)!
+		editor.press_search_input(false, layout.input, x, y, extend)!
 		return true
 	}
 	if in_search_button(x, y, layout.modes_left, center) {
@@ -138,7 +152,7 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) !bool {
 		input := editor.search_replacement_input(layout.input)
 		replace_center := input.y + input.height / 2
 		if contains_point(input, x, y) {
-			editor.press_search_input(true, input, x, y)!
+			editor.press_search_input(true, input, x, y, extend)!
 			return true
 		}
 		for index in 0 .. 2 {
@@ -182,8 +196,8 @@ fn (mut editor Editor) draw_search_bar() ! {
 	if editor.search_query_wraps(&query, editor.search_query_width()) {
 		editor.draw_search_query_rows(&query, !editor.search_in_replace, query_color, input, options_left, options.regex)!
 	} else {
-		editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', query_color, input.x + 12.75, center,
-			options_left - input.x - 12.75, options.regex)!
+		editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', query_color, input.x + search_query_text_left, center,
+			editor.search_query_width(), options.regex)!
 	}
 
 	mut x := layout.modes_left

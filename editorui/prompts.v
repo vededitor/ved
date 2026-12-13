@@ -155,6 +155,24 @@ fn (mut editor Editor) reload_document() {
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }
 
+fn (editor &Editor) prompt_anchor() int {
+	if editor.prompt_selection_end == 0 { return editor.prompt_cursor }
+	return if editor.prompt_cursor == editor.prompt_selection_start {
+		editor.prompt_selection_end
+	} else { editor.prompt_selection_start }
+}
+
+fn (mut editor Editor) select_prompt_range(anchor int, target int) {
+	editor.prompt_cursor = target
+	editor.prompt_selection_start = 0
+	editor.prompt_selection_end = 0
+	if target != anchor {
+		editor.prompt_selection_start = imin(anchor, target)
+		editor.prompt_selection_end = imax(anchor, target)
+	}
+	editor.needs_redraw = true
+}
+
 fn (mut editor Editor) press_prompt_input(field editorplatform.Rect, size f64, x f64) ! {
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }

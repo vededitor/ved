@@ -21,8 +21,6 @@ const search_view_center = 22.0
 // The input starts after the toolbar's padding and the 20-point Collapse
 // All button, and the mode column keeps its 256-point minimum after it.
 const search_view_input_left = 38.0
-// The query's text starts this far into the input.
-const search_view_query_left = 12.75
 // Zed's buffer header: 4 points of padding around a box two lines tall,
 // which ends 15 points before the pane's right edge.
 const search_header_padding = 4.0
@@ -603,7 +601,7 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout, valid_qu
 	if editor.search_replacement_rows > 1 {
 		editor.draw_search_query_rows(&text, focused, theme.foreground, input, input.x + input.width - 5, false)!
 	} else {
-		editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_view_query_left,
+		editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_query_text_left,
 			center, editor.search_replacement_width(), false)!
 	}
 	// Replace All needs the complete set of results.
@@ -819,7 +817,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 		editor.draw_search_query_rows(&query, focused, query_color, layout.input, layout.options_left, options.regex)!
 	} else {
 		editor.draw_search_field(&query, focused, 'Search all files…', query_color,
-			layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left, options.regex)!
+			layout.input.x + search_query_text_left, center, layout.options_left - layout.input.x - search_query_text_left, options.regex)!
 	}
 	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
 	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
@@ -1243,7 +1241,7 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 	editor.project.focused = false
 	if editor.prompt == .none { editor.sync_search_view_focus() }
 	if y < editor.text_view_top() {
-		editor.press_search_view_bar(x, y)!
+		editor.press_search_view_bar(x, y, event.modifiers & editorplatform.mod_shift != 0)!
 		return true
 	}
 	if editor.press_search_landing(x, y)! { return true }
@@ -1251,7 +1249,7 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 	return true
 }
 
-fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
+fn (mut editor Editor) press_search_view_bar(x f64, y f64, extend bool) ! {
 	layout := editor.search_view_layout()
 	center := layout.center
 	for index in 0 .. 3 {
@@ -1284,7 +1282,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		replace_center := center + editor.search_view_row_offset(1)
 		input := editor.search_view_replace_input()
 		if contains_point(input, x, y) {
-			editor.press_search_view_input(3, input, x, y)!
+			editor.press_search_input(true, input, x, y, extend)!
 			return
 		}
 		for index in 0 .. 2 {
@@ -1322,24 +1320,8 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		}
 	}
 	if contains_point(layout.input, x, y) {
-		editor.press_search_view_input(0, layout.input, x, y)!
+		editor.press_search_input(false, layout.input, x, y, extend)!
 	}
-}
-
-fn (mut editor Editor) press_search_view_input(field int, input editorplatform.Rect, x f64, y f64) ! {
-	if input.height <= 32 {
-		editor.focus_search_view_field(field)
-		box := editorplatform.Rect{ ...input, x: input.x + search_view_query_left - 2 }
-		editor.press_prompt_input(box, search_query_size, x)!
-		return
-	}
-	// Hit-test the rows visible before focusing resets the caret.
-	text := editor.search_view_field_text(field)
-	defer { drop_owned(text) }
-	focused := editor.project_search.field == field && !editor.project_search.results_focused
-	cursor := editor.search_field_hit(&text, field == 3, focused, input, x, y)!
-	editor.focus_search_view_field(field)
-	editor.prompt_cursor = cursor
 }
 
 // Measure the distance to each highlighted span, including zero-width

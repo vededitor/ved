@@ -893,6 +893,13 @@ fn check_project_multiline_query(root &string) ! {
 		send(mut editor, 0, 0, '!')
 		clicked, _ := editor.search_tab_query()
 		assert clicked == 'axb\nπ!'
+		// Extend backwards from the second line to the end of the first.
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, modifiers: platform.mod_shift, x: x, y: center - 5 })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, modifiers: platform.mod_shift, x: x, y: center - 5 })!
+		editor.frame()!
+		send(mut editor, 0, 0, '?')
+		shortened, _ := editor.search_tab_query()
+		assert shortened == 'axb?'
 	}
 }
 

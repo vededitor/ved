@@ -10,6 +10,7 @@ import editorui
 // and the editor's shortcuts close it, keeping the query.
 fn check_search_bar() ! {
 	check_search_bar_selections()!
+	check_search_field_clicks()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
 	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
@@ -78,6 +79,32 @@ fn check_search_bar() ! {
 	send(mut editor, 0, 0, 'ox'.to_owned())
 	assert editor.document().text() == 'ox dog ox dog ox'
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
+}
+
+fn check_search_field_clicks() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('πcat πcat')!, platform.headless(760, 420)!, 760, 420)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'πct')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'red fox')
+	editor.frame()!
+	click := fn (mut editor editorui.Editor, replace bool, prefix string, extend bool) ! {
+		_, y := editor.search_field_center(replace)
+		x := 8 + 12.75 + editor.window.caret_x(&prefix, 14, prefix.len)!
+		modifiers := if extend { platform.mod_shift } else { u32(0) }
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, modifiers: modifiers, x: x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, modifiers: modifiers, x: x, y: y })!
+	}
+	click(mut editor, false, 'πc', false)!
+	send(mut editor, 0, 0, 'a')
+	assert editor.search_text() == 'πcat' && editor.search_match_count() == 2
+	// Changing fields starts a new anchor, even with Shift held.
+	click(mut editor, true, 'red', true)!
+	click(mut editor, true, '', true)!
+	editor.frame()!
+	send(mut editor, 0, 0, 'blue')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'blue fox blue fox'
 }
 
 fn check_replace_next_history() ! {
