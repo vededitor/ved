@@ -261,6 +261,61 @@ fn check_copy_preserves_viewport() ! {
 	println('editor integration: copying preserves manual scrolling and selections while cutting reveals the edit')
 }
 
+fn check_paste_preserves_viewport() ! {
+	width := 480
+	height := 359
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (_ string) bool { return true }
+		clipboard_text: fn () ?string { return none }
+	}
+	mut document := editorapp.new_document('first line\n' + 'other line\n'.repeat(60))!
+	document.select_range(5, 0)
+	mut editor := editorui.new_editor(document, platform.hosted(width, height, services)!, width, height)!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8 })!
+	scrolled := navigation_view_checksum(mut editor, width, height)!
+	revision := editor.document().revision()
+	for command in ['Paste', 'Paste Above Line', 'Paste with Matching Indentation'] {
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.window.pending_events() == 1
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		editor.run_step()!
+		assert editor.document().revision() == revision && editor.document().selected_text() == 'first'
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+	}
+
+	open_command_palette(mut editor, 'Toggle Line Numbers')
+	send(mut editor, `a`, shortcut, '')
+	send(mut editor, `v`, shortcut, '')
+	editor.run_step()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Line numbers hidden'
+	hidden := navigation_view_checksum(mut editor, width, height)!
+
+	// Replace queued replies to simulate an error, a canceled paste, then success.
+	send(mut editor, `v`, shortcut, '')
+	assert editor.window.poll(0)!.kind == .clipboard
+	editor.handle_event(&platform.Event{ kind: .input_error, clipboard_reply: true, text: 'Unavailable' })!
+	assert editor.status == 'Unavailable'
+	assert navigation_view_checksum(mut editor, width, height)! == hidden
+	reply := platform.Event{ kind: .clipboard, clipboard_reply: true, text: 'new' }
+	send(mut editor, `v`, shortcut, '')
+	assert editor.window.poll(0)!.kind == .clipboard
+	send(mut editor, `c`, shortcut, '')
+	editor.handle_event(&reply)!
+	assert editor.document().revision() == revision
+	assert navigation_view_checksum(mut editor, width, height)! == hidden
+	send(mut editor, `v`, shortcut, '')
+	assert editor.window.poll(0)!.kind == .clipboard
+	editor.handle_event(&reply)!
+	assert editor.document().text().starts_with('new line')
+	assert navigation_view_checksum(mut editor, width, height)! != hidden
+	println('editor integration: pending and empty pastes preserve selections and scrolling')
+}
+
 fn check_cut_line_without_clipboard() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control

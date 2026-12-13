@@ -531,6 +531,9 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .go_to_line {
 				editor.paste_line_address(&event.text)
+			} else if event.text.len == 0 {
+				// A clipboard with no text must not replace the selection.
+				return
 			} else if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .bookmark_label,
 				.replace_query, .replace_value, .new_project_file, .new_project_folder, .rename_project_entry,
 				.move_project_entry] {

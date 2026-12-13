@@ -295,6 +295,7 @@ fn main() {
 	check_case_toggle_commands() or { panic(err) }
 	check_select_line() or { panic(err) }
 	check_copy_preserves_viewport() or { panic(err) }
+	check_paste_preserves_viewport() or { panic(err) }
 	check_cut_line_without_clipboard() or { panic(err) }
 	check_line_comment_keys(&root) or { panic(err) }
 	check_block_comment_palette(&root) or { panic(err) }

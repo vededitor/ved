@@ -858,9 +858,18 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 			if command == .copy { return }
 		}
-		.paste { editor.request_paste(.text) }
-		.paste_above_line { editor.request_paste(.above_line) }
-		.paste_with_matching_indentation { editor.request_paste(.match_indentation) }
+		.paste, .paste_above_line, .paste_with_matching_indentation {
+			mode := match command {
+				.paste_above_line { PasteMode.above_line }
+				.paste_with_matching_indentation { PasteMode.match_indentation }
+				else { PasteMode.text }
+			}
+			// The clipboard reply reveals the caret once the edit succeeds.
+			editor.request_paste(mode)
+			editor.focus_document()
+			editor.needs_redraw = true
+			return
+		}
 		.increase_font, .decrease_font, .reset_font {
 			size := match command {
 				.increase_font { fmin(36, editor.font_size + 1) }
