@@ -460,11 +460,51 @@ fn check_project_search_landing(root &string) ! {
 	check_project_search_replace(root)!
 }
 
+// Deleting adjacent matches leaves distinct results at the same offset.
+fn check_adjacent_project_replacements(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'adjacent project replacements')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'words.txt')
+		os.write_file(path, 'catcat! cat\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 3
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, platform.key_enter, cmd, '')
+		for word in ['dog', '茶', 'fox'] {
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, word.clone())
+			send(mut editor, platform.key_enter, 0, '')
+		}
+		send(mut editor, `s`, cmd, '')
+		saved := os.read_file(path)!
+		assert saved == 'dog茶! fox\n'
+		// Replace All can also refill both empty results in one transaction.
+		send(mut editor, `a`, cmd, '')
+		send(mut editor, platform.key_backspace, 0, '')
+		send(mut editor, platform.key_enter, cmd, '')
+		send(mut editor, 0, 0, 'x')
+		send(mut editor, platform.key_enter, cmd, '')
+		for word in ['first', 'second'] {
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, word.clone())
+			send(mut editor, platform.key_enter, 0, '')
+		}
+		send(mut editor, `s`, cmd, '')
+		refilled := os.read_file(path)!
+		assert refilled == 'firstsecond! x\n'
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_adjacent_project_replacements(root)!
 	$if macos {
 		project := os.join_path(*root, 'project search replace')
 		os.mkdir_all(project)!

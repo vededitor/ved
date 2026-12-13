@@ -536,7 +536,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 				return
 			}
 		}
-		editor.shift_project_matches(&path, &ranges, &texts)
+		editor.shift_project_matches(index, &texts, tab, buffer)
 		drop_owned(ranges)
 		drop_owned(texts)
 		drop_owned(path)
@@ -546,28 +546,18 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	editor.needs_redraw = true
 }
 
-// shift_project_matches keeps a file's matches on their text after the
-// ranges were replaced: as in Zed, a replaced match covers its replacement.
-fn (mut editor Editor) shift_project_matches(path &string, ranges &[]editorapp.SelectionRange, texts &[]string) {
-	tab, buffer := editor.search_buffer(path)
-	for index in 0 .. editor.project_search.matches.len {
-		if editor.project_search.matches[index].path != *path { continue }
+// Results are ordered by file and offset. Track replacements by result
+// index because adjacent deletions can leave several matches at one offset.
+fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int, buffer int) {
+	mut shift := 0
+	for index in first .. editor.project_search.matches.len {
+		if editor.project_search.matches[index].path != editor.project_search.matches[first].path { break }
 		found := editor.project_search.matches[index].range
-		mut shift := 0
-		mut replaced := false
-		mut length := 0
-		for range_index in 0 .. ranges.len {
-			range := ranges[range_index]
-			if range.start == found.start && range.end == found.end {
-				replaced = true
-				length = texts[range_index].len
-				break
-			}
-			if range.start >= found.start { break }
-			shift += texts[range_index].len - (range.end - range.start)
-		}
 		start := found.start + shift
-		end := if replaced { start + length } else { found.end + shift }
+		if index - first < texts.len {
+			shift += texts[index - first].len - (found.end - found.start)
+		}
+		end := found.end + shift
 		position := if tab >= 0 {
 			editor.tabs[tab].document.position(start)
 		} else {
