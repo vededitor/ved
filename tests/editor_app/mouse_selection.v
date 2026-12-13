@@ -410,7 +410,46 @@ fn check_keyboard_occurrence_history() ! {
 	}
 }
 
+fn check_occurrences_after_copy_and_zoom() ! {
+	cmd := platform.mod_super
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (text string) bool { return text == 'one\nONE' }
+		clipboard_text: fn () ?string { return none }
+	}
+	mut editor := editorui.new_editor(editorapp.new_document('one ONE alone one')!, platform.hosted(480, 359, services)!, 480, 359)!
+	send(mut editor, `d`, cmd, '')
+	send(mut editor, `d`, cmd, '')
+	pair := editor.document().selections()
+	assert pair.map(it.cursor) == [3, 7]
+	send(mut editor, `c`, cmd, '')
+	assert editor.status == '' && editor.document().selections() == pair
+	send(mut editor, `d`, cmd, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections() == pair
+
+	height := editor.row_height()
+	for key in [u64(`=`), `-`, `0`] {
+		send(mut editor, key, cmd, '')
+		assert editor.document().selections() == pair
+		if key == `=` { assert editor.row_height() > height }
+	}
+	assert editor.row_height() == height
+	send(mut editor, `z`, cmd | platform.mod_alt, '')
+	assert editor.status == 'Soft wrap on' && editor.document().selections() == pair
+	open_command_palette(mut editor, 'Redo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `l`, cmd | platform.mod_shift, '')
+	assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+}
+
 fn check_select_next_occurrence() ! {
+	check_occurrences_after_copy_and_zoom()!
 	check_keyboard_occurrence_history()!
 	check_mouse_occurrence_history()!
 	check_multi_movement_history()!

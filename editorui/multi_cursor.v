@@ -56,15 +56,20 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.changed()
 		return true
 	}
-	// Selection commands must snapshot every range and the occurrence mode
-	// before replacing or expanding the selection set.
-	shortcut := if modifiers & (cmd | editorplatform.mod_control) != 0 {
+	// Copy and view changes leave the selections and occurrence search intact.
+	// Selection commands capture both in history before changing the ranges.
+	control := modifiers & (cmd | editorplatform.mod_control) != 0
+	alt := modifiers & editorplatform.mod_alt != 0
+	if control && alt && !shift && key == `z` { return false } // Toggle Soft Wrap
+	shortcut := if control {
 		shortcut_command(key, shift)
 	} else {
 		?EditorCommand(none)
 	}
 	if command := shortcut {
-		if command in [.select_all, .select_line] { return false }
+		if !alt && command in [.copy, .increase_font, .decrease_font, .reset_font, .select_all, .select_line] {
+			return false
+		}
 	}
 	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
 	if !multiple { return false }
@@ -110,12 +115,10 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		else {}
 	}
 	// Paste Above Line must keep the selections until the clipboard reply.
-	if key == `v` && !shift && modifiers & (cmd | editorplatform.mod_control) != 0
-		&& modifiers & editorplatform.mod_alt != 0 { return false }
-	// Undo and redo restore every selection; copying, cutting and pasting
-	// use them all.
+	if key == `v` && !shift && control && alt { return false }
+	// Undo and redo restore every selection. Cut and paste use them all.
 	if modifiers & cmd != 0 && modifiers & (editorplatform.mod_alt | editorplatform.mod_control) == 0
-		&& key in [`z`, `c`, `x`, `v`] {
+		&& key in [`z`, `x`, `v`] {
 		return false
 	}
 	if modifiers & (cmd | editorplatform.mod_control | editorplatform.mod_alt) == 0 && event.text.len > 0
