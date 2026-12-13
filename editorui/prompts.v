@@ -170,10 +170,12 @@ fn (mut editor Editor) prompt_insert(text string) {
 }
 
 fn (mut editor Editor) insert_prompt_text(text string, join_digits bool) {
-	// Paths and search fields are single-line. Clipboard contents are not
-	// silently changed into a different path or a multiline query.
-	// Zed's buffer search query grows to take several lines.
-	multiline := editor.search_bar_shown() && !editor.search_in_replace
+	// Only the macOS query editors accept line breaks. Keep paths, filters
+	// and replacement fields on one line.
+	multiline := $if macos {
+		(editor.search_bar_shown() && !editor.search_in_replace)
+			|| (editor.prompt == .project_search && editor.project_search.field == 0 && !editor.project_search.results_focused)
+	} $else { false }
 	if (!multiline && (text.contains('\n') || text.contains('\r'))) || text.contains('\x00') {
 		editor.report_project_name_error('This field accepts one line of text.')
 		return
@@ -278,6 +280,17 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	$if macos {
 		if editor.prompt == .project_search && editor.search_view_active() {
+			if editor.project_search.field == 0 && !editor.project_search.results_focused {
+				if key == editorplatform.key_enter && modifiers == editorplatform.mod_control {
+					editor.prompt_insert('\n')
+					return
+				}
+				if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down]
+					&& !editor.search_history_navigates(key == editorplatform.key_up) {
+					editor.move_search_query_row(if key == editorplatform.key_up { -1 } else { 1 })!
+					return
+				}
+			}
 			if editor.search_view_key(key, modifiers) { return }
 			// The editor's other shortcuts work from the search tab, which
 			// keeps its query and results.

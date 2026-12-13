@@ -76,7 +76,7 @@ const search_expand_down = 2
 // for a regex search.
 fn (editor &Editor) project_search_seed() string {
 	if editor.search_bar_handoff.len > 0 { return editor.search_bar_handoff.clone() }
-	seed := editor.cursor_search_seed(false)
+	seed := editor.cursor_search_seed(true)
 	if seed.len > 0 && editor.project_search_options.regex { return editorapp.regex_escape(seed) }
 	return seed
 }
@@ -495,7 +495,7 @@ fn (editor &Editor) search_view_layout() SearchBarLayout {
 	return SearchBarLayout{
 		center: top + search_view_center
 		right: right
-		input: editorplatform.Rect{ x: input_left, y: top + search_view_input_top, width: input_right - input_left, height: 32 }
+		input: editorplatform.Rect{ x: input_left, y: top + search_view_input_top, width: input_right - input_left, height: search_query_height(editor.search_query_rows) }
 		options_left: input_right - 1 - 4 - 2 * search_button_pitch - search_button_size
 		modes_left: modes_left
 		// Filters and Replace, then the match column's 4-point gap and margin.
@@ -512,7 +512,7 @@ const search_view_filter_left = 9.0
 fn (editor &Editor) search_view_extent() f64 {
 	if !editor.search_view_active() { return 0 }
 	filters := if editor.project_search.filters { search_view_row_pitch } else { 0.0 }
-	return filters + editor.search_view_replace_extent() + editor.search_view_error_extent()
+	return filters + editor.search_query_extra() + editor.search_view_replace_extent() + editor.search_view_error_extent()
 }
 
 // Zed's rows follow the query: its error, the replace row, the filters.
@@ -523,7 +523,7 @@ fn (editor &Editor) search_view_replace_extent() f64 {
 // search_view_row_offset is how far a row's center is below the query's:
 // 1 the replace row, 2 the filters.
 fn (editor &Editor) search_view_row_offset(row int) f64 {
-	offset := search_view_row_pitch + editor.search_view_error_extent()
+	offset := search_view_row_pitch + editor.search_query_extra() + editor.search_view_error_extent()
 	return if row == 2 { offset + editor.search_view_replace_extent() } else { offset }
 }
 
@@ -531,7 +531,7 @@ fn (editor &Editor) search_view_row_offset(row int) f64 {
 // query's.
 fn (editor &Editor) search_view_replace_input() editorplatform.Rect {
 	input := editor.search_view_layout().input
-	return editorplatform.Rect{ ...input, y: input.y + editor.search_view_row_offset(1) }
+	return editorplatform.Rect{ ...input, y: input.y + editor.search_view_row_offset(1), height: 32 }
 }
 
 // An invalid regex query adds Zed's error label under the query row, as
@@ -548,7 +548,7 @@ fn (editor &Editor) search_view_filter_inputs() (editorplatform.Rect, editorplat
 	input := editor.search_view_layout().input
 	width := (input.width - 8) / 2
 	top := input.y + editor.search_view_row_offset(2)
-	include := editorplatform.Rect{ x: input.x, y: top, width: width, height: input.height }
+	include := editorplatform.Rect{ x: input.x, y: top, width: width, height: 32 }
 	exclude := editorplatform.Rect{ ...include, x: input.x + width + 8 }
 	return include, exclude
 }
@@ -808,8 +808,13 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	// The query turns red once a search finds nothing.
 	no_matches := editor.project_search.searched.len > 0 && !editor.project_search_pending()
 		&& editor.project_search.matches.len == 0
-	editor.draw_search_field(&query, focused, 'Search all files…', if no_matches { theme.error_color } else { theme.foreground },
-		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left, options.regex)!
+	query_color := if no_matches { theme.error_color } else { theme.foreground }
+	if editor.search_query_rows > 1 {
+		editor.draw_search_query_rows(&query, focused, query_color, layout.input, layout.options_left, options.regex)!
+	} else {
+		editor.draw_search_field(&query, focused, 'Search all files…', query_color,
+			layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left, options.regex)!
+	}
 	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
 	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
 	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, editor.project_search.replace, true)!
@@ -1313,8 +1318,23 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		}
 	}
 	if contains_point(layout.input, x, y) {
+		// Hit-test the rows visible before focusing resets the caret.
+		if editor.search_query_rows > 1 {
+			query := editor.search_view_field_text(0)
+			defer { drop_owned(query) }
+			rows := editor.search_query_row_list(&query)!
+			defer { drop_owned(rows) }
+			focused := editor.project_search.field == 0 && !editor.project_search.results_focused
+			first := if focused { imax(0, query_row_of(&rows, editor.prompt_cursor) - search_query_max_rows + 1) } else { 0 }
+			offset := imax(0, imin(search_query_max_rows - 1, int((y - layout.input.y - 5) / search_query_row_height)))
+			row := rows[imin(rows.len - 1, first + offset)]
+			line := query[row.start..row.end]
+			column := editor.window.hit_test(&line, search_query_size, x - layout.input.x - search_view_query_left - row.indent)!
+			editor.focus_search_view_field(0)
+			editor.prompt_cursor = row.start + column
+			return
+		}
 		editor.focus_search_view_field(0)
-		editor.project_search.results_focused = false
 		size := search_query_size
 		field := editorplatform.Rect{ ...layout.input, x: layout.input.x + search_view_query_left - 2 }
 		editor.press_prompt_input(field, size, x)!

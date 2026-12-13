@@ -790,6 +790,66 @@ fn check_project_refresh_indentation(root &string) ! {
 	assert editor.document().selected_text() == 'needle'
 }
 
+fn check_project_multiline_query(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'literal multiline project query')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		os.write_file(path, 'a.b\r\nπ\r\naxb\r\nπ\r\na.b\r\nπ')!
+		services := platform.HostServices{
+			set_title: fn (_ string) {}
+			set_clipboard: fn (_ string) bool { return true }
+			clipboard_text: fn () ?string { return 'a.b\r\nπ\r\naxb\r\nπ\r\na.b'.to_owned() }
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.hosted(760, 610, services)!, 760, 610)!
+		editor.open_path(project.clone())!
+		editor.open_path(path.clone())!
+		send(mut editor, platform.key_home, platform.mod_control, '')
+		send(mut editor, platform.key_down, platform.mod_shift, '')
+		send(mut editor, platform.key_end, platform.mod_shift, '')
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		editor.frame()!
+		query, message := editor.search_tab_query()
+		assert query == 'a.b\nπ' && message == '' && !editor.search_tab_options().regex
+		assert editor.search_query_row_count() == 2 && editor.project_match_paths().len == 2
+		send(mut editor, 0, 0, 'a.b')
+		send(mut editor, platform.key_enter, platform.mod_control, '')
+		send(mut editor, 0, 0, 'π')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, 0, 0, 'z')
+		edited, _ := editor.search_tab_query()
+		assert edited == 'az.b\nπ'
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, `v`, platform.mod_super, '')
+		reply := editor.window.poll(0)!
+		assert reply.kind == .clipboard
+		editor.handle_event(&reply)!
+		settle_project_search(mut editor)
+		editor.frame()!
+		assert editor.search_query_row_count() == 4 && editor.project_match_paths().len == 1
+		open_project_match(mut editor)
+		assert editor.document().selected_text() == 'a.b\nπ\naxb\nπ\na.b'
+		send(mut editor, `f`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'axb\nπ')
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		editor.frame()!
+		transferred, _ := editor.search_tab_query()
+		assert transferred == 'axb\nπ' && editor.project_match_paths().len == 1
+		assert editor.search_query_row_count() == 2
+		// Click beyond the end of the second row, before the option buttons.
+		button_x, center := editor.search_tab_match_case_point()
+		x := button_x - 42
+		y := center + 16
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		send(mut editor, 0, 0, '!')
+		clicked, _ := editor.search_tab_query()
+		assert clicked == 'axb\nπ!'
+	}
+}
+
 fn check_project_search_newlines(root &string) ! {
 	project := os.join_path(*root, 'newline regex')
 	os.mkdir_all(project)!
@@ -834,6 +894,7 @@ fn check_project_search_newlines(root &string) ! {
 
 fn check_project_text_search(root &string) ! {
 	check_project_search_newlines(root)!
+	check_project_multiline_query(root)!
 	check_project_refresh_indentation(root)!
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_selection(root)!

@@ -87,7 +87,7 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 }
 
 fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
-	if query.len == 0 || query.contains('\n') || query.contains('\r') { return }
+	if query.len == 0 || query.contains('\r') { return }
 	validate_document_text(query) or { return }
 	matches := search_ranges(text, query, options, limit - results.len)
 	defer { drop_owned(matches) }

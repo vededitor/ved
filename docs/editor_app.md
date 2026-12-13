@@ -1128,6 +1128,11 @@ in that direction. Click the two-way arrow on a divider to reveal up to two
 lines from each side of the gap. Excerpts merge when they meet. Folding a file preserves
 the extra lines until you refresh or run another search.
 
+On macOS, Project Search accepts multiline selections, pasted text, and
+queries carried over from Find. Press **Control+Enter** to insert a line
+break. The query grows to four visible rows. **Up** and **Down** move
+between lines and recall history at the start or end of the query.
+
 In regex mode, use `\n` to match a line break, including in CRLF files.
 For example, `cat\ndog` matches two consecutive lines, while `cat\\ndog`
 matches a literal backslash and n between the words. On macOS, excerpts

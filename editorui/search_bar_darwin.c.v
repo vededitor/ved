@@ -223,7 +223,7 @@ struct QueryRow {
 const search_query_text_left = 12.75
 
 fn (editor &Editor) search_query_width() f64 {
-	layout := editor.search_bar_layout()
+	layout := if editor.search_view_active() { editor.search_view_layout() } else { editor.search_bar_layout() }
 	return layout.options_left - layout.input.x - search_query_text_left
 }
 
@@ -309,11 +309,11 @@ fn query_row_guides(row QueryRow) int {
 
 // refresh_search_query_rows sizes the query's input for this frame.
 fn (mut editor Editor) refresh_search_query_rows() {
-	if !editor.search_bar_shown() {
+	if !editor.search_bar_shown() && !editor.search_view_active() {
 		editor.search_query_rows = 1
 		return
 	}
-	query := editor.search_bar_query()
+	query := if editor.search_view_active() { editor.search_view_field_text(0) } else { editor.search_bar_query() }
 	defer { drop_owned(query) }
 	if !editor.search_query_wraps(&query) {
 		editor.search_query_rows = 1
