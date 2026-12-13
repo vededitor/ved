@@ -301,6 +301,37 @@ fn check_copy_preserves_viewport() ! {
 	println('editor integration: copying preserves manual scrolling and selections while cutting reveals the edit')
 }
 
+fn check_multi_cursor_paste() ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	services := platform.HostServices{
+		set_title: fn (_ string) {}
+		set_clipboard: fn (_ string) bool { return true }
+		clipboard_text: fn () ?string { return none }
+	}
+	for clipboard in ['α\r\nβ', 'α\rβ', 'α\nβ', 'α\r\n', 'α\r\nβ\rγ'] {
+		mut document := editorapp.new_document('one two')!
+		selections := [editorapp.SelectionState{ anchor: 3, cursor: 0, id: 1 },
+			editorapp.SelectionState{ anchor: 7, cursor: 7, id: 2 }]
+		document.set_selections(&selections)
+		mut editor := editorui.new_editor(document, platform.hosted(480, 359, services)!, 480, 359)!
+		send(mut editor, `v`, shortcut, '')
+		assert editor.window.poll(0)!.kind == .clipboard
+		editor.handle_event(&platform.Event{ kind: .clipboard, clipboard_reply: true, text: clipboard.clone() })!
+		expected := match clipboard {
+			'α\r\n' { 'α two' }
+			'α\r\nβ\rγ' { 'α\nβ\nγ twoα\nβ\nγ' }
+			else { 'α twoβ' }
+		}
+		assert editor.document().text() == expected
+		assert editor.document().selection_count() == 2 && editor.document().cursor == expected.len
+		send(mut editor, `z`, shortcut, '')
+		assert editor.document().text() == 'one two' && editor.document().selections() == selections
+		send(mut editor, `z`, shortcut | platform.mod_shift, '')
+		assert editor.document().text() == expected
+	}
+	println('editor integration: multi-cursor paste distributes clipboard lines across line endings')
+}
+
 fn check_paste_preserves_viewport() ! {
 	width := 480
 	height := 359

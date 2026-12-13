@@ -4,6 +4,7 @@ module editorui
 import editorapp
 import editorplatform
 import encoding.utf8
+import textbuffer as tb
 
 // Zed's multiple selections on macOS. Cmd+D adds the next occurrence of
 // the newest selection, Cmd+Shift+L selects every occurrence, Alt+Cmd+Up
@@ -527,7 +528,15 @@ fn (editor &Editor) copy_selections() string {
 fn (mut editor Editor) paste_at_selections(text &string) ! {
 	active := editor.active_tab
 	ranges := editor.selection_ranges()
-	lines := text.split('\n')
+	// Split after normalization so CRLF is one separator and a final
+	// empty line still supplies a value for the last selection.
+	lines := if text.contains('\r') {
+		normalized := tb.normalize_text(text)
+		defer { drop_owned(normalized) }
+		normalized.split('\n')
+	} else {
+		text.split('\n')
+	}
 	defer { drop_owned(lines) }
 	editor.tabs[active].document.break_undo_group()
 	if lines.len == ranges.len {
