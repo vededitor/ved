@@ -5,6 +5,57 @@ import editorapp
 import editorplatform as platform
 import editorui
 
+fn check_duplicate_selection_command(toolbar bool) ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	original := 'ab α\nlast'
+	mut document := editorapp.new_document(original.clone())!
+	before := [
+		editorapp.SelectionState{ anchor: 0, cursor: 0, id: 1 },
+		editorapp.SelectionState{ anchor: 2, cursor: 2, id: 2 },
+		editorapp.SelectionState{ anchor: 5, cursor: 3, id: 4 },
+		editorapp.SelectionState{ anchor: 7, cursor: 9, id: 3 },
+	]
+	document.set_selections(&before)
+	mut editor := editorui.new_editor(document, platform.headless(760, 359)!, 760, 359)!
+	if toolbar {
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 718, y: 89 })!
+		assert editor.prompt == .selections_menu
+		send(mut editor, platform.key_end, 0, '')
+	} else {
+		open_command_palette(mut editor, 'Duplicate Selection')
+	}
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'ab αα\nab α\nlasast'
+	assert editor.document().selected_text() == 'α' && editor.document().cursor == 5
+	after := editor.document().selections()
+	assert after.map(it.cursor) == [5, 8, 10, 19]
+	send(mut editor, `z`, shortcut, '')
+	assert editor.document().text() == original && editor.document().selections() == before
+	send(mut editor, `z`, shortcut | platform.mod_shift, '')
+	assert editor.document().text() == 'ab αα\nab α\nlasast' && editor.document().selections() == after
+}
+
+fn check_duplicate_selections() ! {
+	check_duplicate_selection_command(false)!
+	$if macos { check_duplicate_selection_command(true)! }
+	mut multiline := editorapp.new_document('a\r\nb\r\nlast')!
+	ranges := [editorapp.SelectionState{ anchor: 0, cursor: 3, id: 1 },
+		editorapp.SelectionState{ anchor: 6, cursor: 6, id: 2 }]
+	multiline.set_selections(&ranges)
+	multiline.duplicate_selection()!
+	assert multiline.text() == 'a\nba\nb\nlast\nlast'
+	assert multiline.selections().map(it.cursor) == [6, 14]
+	assert multiline.line_ending_label() == 'CRLF'
+	assert multiline.undo() && multiline.selections() == ranges
+	assert multiline.toggle_read_only()
+	revision := multiline.revision()
+	mut rejected := false
+	multiline.duplicate_selection() or { rejected = true }
+	assert rejected && multiline.revision() == revision && multiline.selections() == ranges
+	println('editor integration: Duplicate Selection copies ranges and shared caret lines in one edit')
+}
+
 fn check_line_edit_keys() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, 'first\ncafé\nlast'.to_owned())

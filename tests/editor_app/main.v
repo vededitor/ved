@@ -283,6 +283,7 @@ fn main() {
 	check_project_text_search(&root) or { panic(err) }
 	check_project_search_options(&root) or { panic(err) }
 	check_project_folder_search(&root) or { panic(err) }
+	check_duplicate_selections() or { panic(err) }
 	check_line_edit_keys() or { panic(err) }
 	check_ensure_final_newline() or { panic(err) }
 	check_remove_blank_lines() or { panic(err) }

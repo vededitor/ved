@@ -126,7 +126,7 @@ const zed_selections_menu = [
 	ZedMenuEntry{ item: zed_unavailable('Previous Hunk'), shortcut: 'Cmd+Shift+F8', enable: .never },
 	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_up, 'Move Line Up' }, shortcut: 'Alt+Up', separator: true },
 	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_down, 'Move Line Down' }, shortcut: 'Alt+Down' },
-	ZedMenuEntry{ item: ContextMenuItem{ .duplicate_lines_down, 'Duplicate Selection' }, shortcut: 'Alt+Shift+Down' },
+	ZedMenuEntry{ item: ContextMenuItem{ .duplicate_selection, 'Duplicate Selection' } },
 ]
 
 // The toolbar's Editor Controls menu from Zed's quick_action_bar.rs as it

@@ -410,12 +410,62 @@ fn (mut d Document) replace_line_block(rows LineRows, text string, cursor int) {
 }
 
 pub fn (mut d Document) duplicate_selection() ! {
+	if d.has_other_selections() {
+		if d.read_only { return error('The document is read-only.') }
+		d.duplicate_selections()
+		return
+	}
 	if !d.has_selection() {
 		d.duplicate_lines(true)!
 		return
 	}
 	end := d.selection_range().end
 	d.copy_selected_text(end)!
+}
+
+// Insert copies in document order. For each row, duplicate explicit
+// selections first, then the original line once for any empty carets.
+fn (mut d Document) duplicate_selections() {
+	all := d.selections()
+	mut edits := []tb.TextEdit{}
+	mut after := []SelectionState{cap: all.len}
+	mut shift := 0
+	mut first := 0
+	for first < all.len {
+		row := d.position(all[first].range().end).row
+		end := d.line_end(row)
+		mut next := first
+		mut copy_line := false
+		for next < all.len && all[next].range().end <= end {
+			selection := all[next]
+			next++
+			range := selection.range()
+			if range.start == range.end {
+				copy_line = true
+				continue
+			}
+			edits << tb.TextEdit{
+				range: tb.Range[int]{ start: range.end, end: range.end }
+				text: d.text_range(range.start, range.end)
+			}
+			shift += range.end - range.start
+			after << SelectionState{ anchor: selection.anchor + shift, cursor: selection.cursor + shift, id: selection.id }
+		}
+		if copy_line {
+			edits << tb.TextEdit{ range: tb.Range[int]{ start: end, end: end }, text: '\n' + d.line(row) }
+			shift += end - d.line_start(row) + 1
+			for i in first .. next {
+				selection := all[i]
+				if selection.anchor != selection.cursor { continue }
+				cursor := selection.cursor + shift
+				after << SelectionState{ anchor: cursor, cursor: cursor, id: selection.id }
+			}
+		}
+		first = next
+	}
+	d.break_undo_group()
+	d.apply_multi_edits(edits, &after, true)
+	d.break_undo_group()
 }
 
 pub fn (mut d Document) duplicate_lines(down bool) ! {
