@@ -16,6 +16,8 @@ pub:
 	excerpt  string
 	location FileLocation
 	range    SelectionRange
+	// Project search keeps replaced results, including empty deletions.
+	replacement ?string
 }
 
 // Check the opened descriptor so a file replaced during the search cannot
@@ -60,11 +62,13 @@ pub fn (d &Document) search_project_buffer(relative &string, query &string, limi
 
 pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &string, options SearchOptions) bool {
 	span := result.range
-	if span.start < 0 || span.end <= span.start || span.end > d.len()
+	if span.start < 0 || span.end < span.start || span.end > d.len()
 		|| d.clip_offset(span.start) != span.start || d.clip_offset(span.end) != span.end {
 		return false
 	}
-	if !range_matches_query(&d.buffer.snapshot_value.visible_text, span, query, options) {
+	if replacement := result.replacement {
+		if d.buffer.snapshot_value.visible_text[span.start..span.end] != replacement { return false }
+	} else if span.end == span.start || !range_matches_query(&d.buffer.snapshot_value.visible_text, span, query, options) {
 		return false
 	}
 	position := d.position(span.start)

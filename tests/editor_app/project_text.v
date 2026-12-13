@@ -499,11 +499,58 @@ fn check_adjacent_project_replacements(root &string) ! {
 	}
 }
 
+// Check all files before replacing any of them, including when an edit
+// in a file tab invalidates a result in the background search tab.
+fn check_stale_project_replacements(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'stale project replacements')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'a.txt')
+		last := os.join_path(project, 'b.txt')
+		os.write_file(first, 'cat')!
+		os.write_file(last, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(last.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths() == ['a.txt', 'b.txt']
+		cmd := platform.mod_super
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, platform.key_home, cmd, '')
+		send(mut editor, 0, 0, 'new ')
+		assert editor.document().text() == 'new cat'
+		send(mut editor, `9`, cmd, '')
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		status := editor.status.clone()
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().text() == 'new cat'
+		assert status.contains('match changed'), status
+		// Restoring the original text makes the match usable again.
+		send(mut editor, `z`, cmd, '')
+		send(mut editor, `9`, cmd, '')
+		select_project_match_in(mut editor, 'b.txt', 0)
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().text() == 'dog'
+		// Undo in the file tab invalidates the replacement shown in search.
+		send(mut editor, `z`, cmd, '')
+		send(mut editor, `9`, cmd, '')
+		send(mut editor, platform.key_enter, cmd, '')
+		assert editor.status.contains('match changed')
+		editor.open_path(first.clone())!
+		assert editor.document().text() == 'cat' && !editor.document().is_dirty()
+	}
+}
+
 // check_project_search_replace follows Zed's project replace: Cmd+Shift+H
 // shows the replace row, Enter replaces the selected match and selects the
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_stale_project_replacements(root)!
 	check_adjacent_project_replacements(root)!
 	$if macos {
 		project := os.join_path(*root, 'project search replace')
@@ -547,8 +594,11 @@ fn check_project_search_replace(root &string) ! {
 		send(mut editor, 0, 0, 'pig')
 		send(mut editor, platform.key_enter, 0, '')
 		assert editor.search_tab_unsaved()
-		editor.open_path(closed.clone())!
+		select_project_match_in(mut editor, 'a.txt', 0)
+		open_project_match(mut editor)
 		assert editor.document().text() == 'pig dog cow\nconcow cow\n' && editor.document().is_dirty()
+		assert editor.document().selected_text() == 'pig'
+		assert os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
 		// Closing the search tab asks to save; Don't Save keeps the tab's edit.
 		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
 		settle_project_search(mut editor)

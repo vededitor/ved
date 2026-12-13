@@ -397,12 +397,20 @@ fn (mut editor Editor) open_project_match() {
 			editor.report(err.msg())
 			return
 		}
-		if !tab.document.project_match_is_current(&result, &query, options) {
+		// The search tab owns any unsaved replacements until the new
+		// file tab adopts them. Validate against the same text we open.
+		current := if buffer := editor.unsaved_search_buffer(&result.path) {
+			editor.project_search.buffers[buffer].document.project_match_is_current(&result, &query, options)
+		} else {
+			tab.document.project_match_is_current(&result, &query, options)
+		}
+		if !current {
 			drop_owned(tab)
 			editor.report('This match changed. Edit the query to search again.')
 			return
 		}
 		editor.insert_tab(tab, editor.tabs.len)
+		editor.adopt_search_buffer(editor.active_tab)
 	}
 	editor.dismiss_prompt()
 	editor.focus_document()

@@ -506,6 +506,23 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	}
 	first := if all { 0 } else { editor.project_search.selected }
 	end := if all { count } else { first + 1 }
+	// Validate the entire batch before the first edit. Another tab may
+	// have changed a later file since these results were collected.
+	for item in first .. end {
+		path := editor.project_search.matches[item].path.clone()
+		tab, buffer := editor.search_buffer(&path)
+		drop_owned(path)
+		result := &editor.project_search.matches[item]
+		current := if tab >= 0 {
+			editor.tabs[tab].document.project_match_is_current(result, &query, editor.project_search_options)
+		} else {
+			editor.project_search.buffers[buffer].document.project_match_is_current(result, &query, editor.project_search_options)
+		}
+		if !current {
+			editor.report('This match changed. Edit the query to search again.')
+			return
+		}
+	}
 	mut index := first
 	for index < end {
 		// The matches of one file, in order, replace as one edit.
@@ -563,7 +580,14 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 		} else {
 			editor.project_search.buffers[buffer].document.position(start)
 		}
+		mut replacement := ?string(none)
+		if index - first < texts.len {
+			replacement = texts[index - first].clone()
+		} else if previous := editor.project_search.matches[index].replacement {
+			replacement = previous.clone()
+		}
 		editor.project_search.matches[index] = editorapp.ProjectTextMatch{
+			replacement: replacement
 			path: editor.project_search.matches[index].path.clone()
 			excerpt: editor.project_search.matches[index].excerpt.clone()
 			range: editorapp.SelectionRange{ start: start, end: end }
