@@ -423,28 +423,36 @@ int zp_test_send_primary_drag(double x, double y, int option) {
     return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES, option ? NSEventModifierFlagOption : 0);
 }
 
-static int send_scroll(int horizontal, int vertical, CGScrollEventUnit unit, CGScrollPhase phase) {
+static int send_scroll(int horizontal, int vertical, CGScrollEventUnit unit, CGScrollPhase phase,
+                       CGMomentumScrollPhase momentum) {
     @autoreleasepool {
         NSView *view = test_editor_window().contentView;
         if (!view) return 0;
         CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, unit, 2, -vertical, -horizontal);
         if (!wheel) return 0;
         if (phase) CGEventSetIntegerValueField(wheel, kCGScrollWheelEventScrollPhase, phase);
+        if (momentum) CGEventSetIntegerValueField(wheel, kCGScrollWheelEventMomentumPhase, momentum);
         NSEvent *event = [NSEvent eventWithCGEvent:wheel];
         CFRelease(wheel);
         if (!event || event.hasPreciseScrollingDeltas != (unit == kCGScrollEventUnitPixel)) return 0;
         if (phase == kCGScrollPhaseBegan && !(event.phase & NSEventPhaseBegan)) return 0;
+        if (momentum == kCGMomentumScrollPhaseBegin && !(event.momentumPhase & NSEventPhaseBegan)) return 0;
         [view scrollWheel:event];
         return 1;
     }
 }
 
 int zp_test_send_scroll(int horizontal, int vertical) {
-    return send_scroll(horizontal, vertical, kCGScrollEventUnitLine, 0);
+    return send_scroll(horizontal, vertical, kCGScrollEventUnitLine, 0, kCGMomentumScrollPhaseNone);
 }
 
-int zp_test_send_trackpad_scroll(int pixels, int began) {
-    return send_scroll(0, pixels, kCGScrollEventUnitPixel, began ? kCGScrollPhaseBegan : kCGScrollPhaseChanged);
+int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began) {
+    return send_scroll(horizontal, vertical, kCGScrollEventUnitPixel,
+                       began ? kCGScrollPhaseBegan : kCGScrollPhaseChanged, kCGMomentumScrollPhaseNone);
+}
+
+int zp_test_begin_momentum(int vertical) {
+    return send_scroll(0, vertical, kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseBegin);
 }
 
 int zp_test_post_right_click(double x, double y) {
