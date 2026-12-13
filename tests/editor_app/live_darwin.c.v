@@ -17,7 +17,8 @@ fn C.zp_test_post_drag(f64, f64) int
 fn C.zp_test_post_mouse_move(f64, f64) int
 fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
-fn C.zp_test_send_scroll(int, int, int) int
+fn C.zp_test_send_scroll(int, int) int
+fn C.zp_test_send_trackpad_scroll(int, int) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_clipboard_text() &char
 fn C.zp_test_post_middle_click(f64, f64, int) int
@@ -115,7 +116,7 @@ fn appkit_pointer(mut editor editorui.Editor, kind platform.EventKind, x f64, y 
 
 // The test bridge sends discrete wheel steps on each axis.
 fn appkit_scroll(mut editor editorui.Editor, horizontal int, vertical int) {
-	assert C.zp_test_send_scroll(horizontal, vertical, 0) != 0
+	assert C.zp_test_send_scroll(horizontal, vertical) != 0
 	pump_appkit_until(mut editor, &platform.Event{
 		kind: .scroll
 		wheel_x: horizontal
@@ -226,7 +227,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	editor.frame() or { panic(err) }
 	// A smaller queued wheel event must not finish the wait. Hit-test
 	// synchronously so another poll cannot consume a missed scroll.
-	assert C.zp_test_send_scroll(0, 1, 0) != 0
+	assert C.zp_test_send_scroll(0, 1) != 0
 	appkit_scroll(mut editor, 0, 100)
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 36, y: 123 }) or { panic(err) }
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 36, y: 123 }) or { panic(err) }
@@ -236,15 +237,21 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().selected_text() == long_line + '\n'
 	// A partial row up must leave the next wheel step at three rows down.
-	assert C.zp_test_send_scroll(0, -8, 1) != 0
+	assert C.zp_test_send_trackpad_scroll(-8, 1) != 0
 	appkit_scroll(mut editor, 0, 1)
 	// The next two eight-pixel movements should accumulate one fresh row.
-	assert C.zp_test_send_scroll(0, 8, 1) != 0
-	assert C.zp_test_send_scroll(0, 8, 1) != 0
+	assert C.zp_test_send_trackpad_scroll(8, 0) != 0
+	assert C.zp_test_send_trackpad_scroll(8, 0) != 0
 	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_y: 1.0 / 3.0 })
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 4
+	// A new gesture must not inherit the remaining half row down.
+	assert C.zp_test_send_trackpad_scroll(-12, 1) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, wheel_y: -1.0 / 3.0 })
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
+	assert editor.document().position(editor.document().anchor).row == 3
 	appkit_scroll(mut editor, 0, 100)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)

@@ -297,6 +297,8 @@ static uint64_t key_code(NSEvent *event) {
     double dx = -event.scrollingDeltaX / (precise ? pixels_per_step : 1);
     double dy = -event.scrollingDeltaY;
     if (precise) {
+        // Momentum continues the current gesture. Only a new touch starts fresh.
+        if (event.phase & NSEventPhaseBegan) _pendingRows = 0;
         // Accumulate trackpad pixels until they cover a whole editor row.
         _pendingRows += dy * 3 / pixels_per_step;
         double rows = trunc(_pendingRows);
