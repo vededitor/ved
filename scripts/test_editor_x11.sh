@@ -487,8 +487,32 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab zz-batch-a.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
-rm -- "$batch_first" "$batch_skipped"
 printf 'X11 application: Alt+Down reorders marked Find File results and Tab removes a mark\n'
+# Wait for the mark before retargeting its alias. Both destinations still exist.
+batch_alias="$project_directory/batch link.txt"
+ln -s -- "$batch_first" "$batch_alias"
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 '"./batch link.txt":1:3'
+xdotool key --clearmodifiers Tab shift+Tab ctrl+shift+l
+wait_for_clipboard_bytes 'src/zz-batch-a.txt:1:3'
+ln -sfn -- "$direct_notes" "$batch_alias"
+xdotool key --clearmodifiers shift+Return
+wait_for_tab zz-batch-a.txt
+# Consuming the last mark returns to the original query with its new target.
+xdotool key --clearmodifiers ctrl+alt+c
+wait_for_clipboard_bytes "$direct_notes"
+xdotool key --clearmodifiers Return
+wait_for_tab 'direct notes.txt'
+xdotool key --clearmodifiers shift+End ctrl+c
+wait_for_clipboard_bytes 'rst'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab zz-batch-a.txt
+xdotool key --clearmodifiers shift+End ctrl+c
+wait_for_clipboard_bytes 'stored first'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
+rm -- "$batch_alias" "$batch_first" "$batch_skipped"
+printf 'X11 application: Shift+Enter opens the saved mark and refreshes a retargeted link at the same column\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers shift+Return
