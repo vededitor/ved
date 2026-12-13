@@ -680,7 +680,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: layout.right - left,
 		height: toolbar_height - 1 + editor.search_view_extent() }, theme.background)!
 	// Collapse All, or Expand All while a file is folded.
-	collapse_icon := if editor.project_search.folded.len > 0 { editorplatform.UiIcon.chevron_up_down } else { .chevron_down_up }
+	collapse_icon := if editor.project_search.has_folds() { editorplatform.UiIcon.chevron_up_down } else { .chevron_down_up }
 	editor.draw_search_button(collapse_icon, left + 10, center, false, true)!
 	query_error := editor.project_search_error()
 	defer { drop_owned(query_error) }
@@ -1659,17 +1659,29 @@ pub fn (editor &Editor) project_search_filters_shown() bool { return editor.proj
 // path_glob_matches exposes the filters' path matching, for tests.
 pub fn path_glob_matches(relative string, patterns string) bool { return path_matches_any(&relative, &patterns) }
 
+fn (search &ProjectTextSearch) has_folds() bool {
+	return search.fold_pending || search.folded.len > 0
+}
+
+// Fold only the newly appended batch before sorting, so manually expanded
+// files from earlier batches stay open.
+fn (mut search ProjectTextSearch) fold_results_from(first int) {
+	for index in first .. search.matches.len {
+		if search.matches[index].path !in search.folded {
+			search.folded << search.matches[index].path.clone()
+		}
+	}
+}
+
 // toggle_all_search_results folds every file's excerpts, or unfolds them
 // all while any is folded.
 fn (mut editor Editor) toggle_all_search_results() {
-	if editor.project_search.folded.len > 0 {
+	if editor.project_search.has_folds() {
+		editor.project_search.fold_pending = false
 		editor.project_search.folded = []string{}
 	} else {
-		mut paths := []string{}
-		for found in editor.project_search.matches {
-			if found.path !in paths { paths << found.path.clone() }
-		}
-		editor.project_search.folded = paths
+		editor.project_search.fold_pending = editor.project_search_pending()
+		editor.project_search.fold_results_from(0)
 	}
 	editor.project_search.scroll = 0
 	editor.needs_redraw = true

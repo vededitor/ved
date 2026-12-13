@@ -1120,7 +1120,9 @@ Selecting another match during the scan takes precedence.
 F5 also checks open tabs in that folder for disk changes, preserving unsaved edits
 and flagging conflicts. On macOS, the search tab keeps its filters,
 replacement text, and folds for files that still match. Newly matching files
-appear expanded.
+appear expanded. During a scan, **Command+Shift+Enter** collapses both
+current and incoming files. Press it again to expand all results.
+
 If a regular expression is invalid, the macOS search tab keeps the previous
 results visible and disables Replace Next and Replace All until you fix the query.
 Both commands wait for the scan to finish. If the count shows **100+**, narrow

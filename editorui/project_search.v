@@ -59,6 +59,7 @@ mut:
 	confirmed       bool
 	// The files whose excerpts are folded under their headers.
 	folded          []string
+	fold_pending    bool
 	// The file the project panel last revealed for the selected match.
 	revealed        string
 	// Whether the user chose the selected match; until then the first match
@@ -180,6 +181,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.confirmed = false
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
+	editor.project_search.fold_pending = false
 	// A new search reads files that changed on disk again, but keeps the
 	// replacements not yet saved.
 	editor.keep_unsaved_search_buffers()
@@ -416,9 +418,13 @@ fn (mut editor Editor) advance_project_search() {
 	}
 	// Zed's search tab lists files in path order.
 	$if macos {
-		if editor.project_search.matches.len != before { editor.sort_project_matches() }
+		if editor.project_search.matches.len != before {
+			if editor.project_search.fold_pending { editor.project_search.fold_results_from(before) }
+			editor.sort_project_matches()
+		}
 	}
 	if editor.project_search_pending() { return }
+	editor.project_search.fold_pending = false
 	// A folded file can appear in a later batch. Prune its fold only
 	// after the last candidate has been searched.
 	$if macos {

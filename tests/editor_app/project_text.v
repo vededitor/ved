@@ -193,6 +193,36 @@ fn check_project_search_keeps_preview(root &string) ! {
 	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
+fn check_project_search_pending_folds(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'collapse pending search')
+		os.mkdir_all(project)!
+		// More than one batch of 32 candidates, with two matches per file.
+		for i in 0 .. 40 {
+			os.write_file(os.join_path(project, 'file${i}.txt'), 'needle needle')!
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(os.join_path(project, 'file0.txt'))!
+		find_project_text(mut editor, 'needle')
+		toggle := platform.mod_super | platform.mod_shift
+		send(mut editor, platform.key_f5, 0, '')
+		editor.handle_event(&platform.Event{ kind: .none })!
+		assert editor.project_match_paths().len > 0 && editor.project_match_paths().len < 80
+		send(mut editor, platform.key_enter, toggle, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 80
+		assert editor.folded_search_files().len == 40
+		send(mut editor, platform.key_enter, toggle, '')
+		send(mut editor, platform.key_f5, 0, '')
+		// Collapse and expand before any results arrive.
+		send(mut editor, platform.key_enter, toggle, '')
+		send(mut editor, platform.key_enter, toggle, '')
+		settle_project_search(mut editor)
+		assert editor.folded_search_files().len == 0
+	}
+}
+
 // check_project_search_tab follows Zed's project search on macOS: a tab
 // titled with the query, files in path order, Enter giving the read-only
 // results the keyboard, Escape returning it to the query, and the editor's
@@ -266,6 +296,7 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.search_tab_title() == none && editor.document().path == os.real_path(main_file)
 		assert editor.prompt == .none
 		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
+		check_project_search_pending_folds(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
 	}
