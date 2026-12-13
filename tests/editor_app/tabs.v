@@ -1500,10 +1500,13 @@ fn check_recently_closed_tab_picker(root &string) ! {
 fn check_closed_picker_alias_retry(project &string, live bool) ! {
 	source := os.join_path(*project, 'picker-source.txt')
 	target := os.join_path(*project, 'picker-target.txt')
+	older := os.join_path(*project, 'picker-older.txt')
+	alias := os.join_path(*project, 'picker-alias.txt')
+	hardlink := os.join_path(*project, 'picker-hardlink.txt')
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	// The filtered source precedes the target in history, with another tab between them.
-	for name in ['older', 'source', 'newer', 'target'] {
+	for name in ['older', 'alias', 'source', 'newer', 'hardlink', 'target'] {
 		path := os.join_path(*project, 'picker-${name}.txt')
 		os.write_file(path, name.clone())!
 		editor.open_path(path.clone())!
@@ -1511,6 +1514,9 @@ fn check_closed_picker_alias_retry(project &string, live bool) ! {
 		send(mut editor, `w`, control, '')
 	}
 	if live {
+		// The older tab keeps its own edit even if its path later points at target.
+		editor.open_path(older.clone())!
+		send(mut editor, 0, 0, 'my ')
 		editor.open_path(target.clone())!
 		send(mut editor, 0, 0, 'edited')
 		send(mut editor, platform.key_home, platform.mod_shift, '')
@@ -1524,9 +1530,21 @@ fn check_closed_picker_alias_retry(project &string, live bool) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .closed_tab_picker && editor.status.contains('picker-source.txt')
 
-	// Retry the same match after the missing path becomes a link.
+	// Paths on both sides of the filtered match now lead to the same tab.
+	os.rm(alias)!
+	os.rm(hardlink)!
+	os.link(target, hardlink)!
+	os.symlink(source, alias)!
 	os.symlink(target, source)!
-	defer { os.rm(source) or {} }
+	if live {
+		os.rm(older)!
+		os.symlink(target, older)!
+	}
+	defer {
+		os.rm(alias) or {}
+		os.rm(hardlink) or {}
+		os.rm(source) or {}
+	}
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(target)
 	if live {
@@ -1537,10 +1555,10 @@ fn check_closed_picker_alias_retry(project &string, live bool) ! {
 	} else {
 		assert editor.document().selected_text() == 'target'
 	}
-	for expected in ['newer', 'older'] {
-		send(mut editor, `t`, control | platform.mod_shift, '')
-		assert editor.document().text() == expected
-	}
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().text() == 'newer'
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().text() == if live { 'my older' } else { 'older' }
 	send(mut editor, `t`, control | platform.mod_shift, '')
 	assert editor.status.contains('No closed file tabs')
 }

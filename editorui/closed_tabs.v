@@ -102,11 +102,18 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		editor.clamp_reopened_viewport() or {}
 		target
 	}
-	editor.closed_tabs.delete(history_index)
-	// A replaced path can resolve to a tab with its own closed entry.
-	// Consume both only after restoring the target's state.
-	if resolved := editor.closed_tab_for_path(&editor.tabs[index].document.path) {
-		editor.closed_tabs.delete(resolved)
+	// Consume aliases only after restoring the target's state. An exact tab
+	// or an unsaved search buffer can still own a different edit of an alias.
+	resolved := &editor.tabs[index].document.path
+	for row := editor.closed_tabs.len - 1; row >= 0; row-- {
+		path := &editor.closed_tabs[row].path
+		if row != history_index && *path != *resolved {
+			if !buffer_has_file_alias(resolved, path) { continue }
+			if editor.tab_for_exact_path(path) != none || editor.unsaved_search_buffer(path) != none {
+				continue
+			}
+		}
+		editor.closed_tabs.delete(row)
 	}
 	editor.record_navigation(origin)
 	editor.remember_recent_file(index)
