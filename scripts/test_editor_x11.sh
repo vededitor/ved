@@ -167,6 +167,19 @@ wait_for_file_bytes() {
     printf 'Unexpected bytes in %s\n' "$path" >&2
     return 1
 }
+resize_window() {
+    local width="$1" height="$2" geometry attempt
+    xdotool windowsize "$window_id" "$width" "$height"
+    for attempt in $(seq 1 100); do
+        geometry="$(xdotool getwindowgeometry --shell "$window_id")"
+        if grep -qx "WIDTH=$width" <<< "$geometry" && grep -qx "HEIGHT=$height" <<< "$geometry"; then
+            return
+        fi
+        sleep 0.05
+    done
+    printf 'Expected window size %sx%s, got %s\n' "$width" "$height" "$geometry" >&2
+    return 1
+}
 xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
 # A file argument starts in the document. The first Ctrl+Shift+E focuses the
@@ -771,13 +784,7 @@ done
 xdotool key --clearmodifiers ctrl+z
 wait_for_tab 'roundtrip.txt *'
 xdotool key --clearmodifiers ctrl+shift+r r
-xdotool windowsize "$window_id" 760 500
-for attempt in $(seq 1 100); do
-    geometry="$(xdotool getwindowgeometry --shell "$window_id")"
-    if [[ "$geometry" == *'WIDTH=760'* && "$geometry" == *'HEIGHT=500'* ]]; then break; fi
-    sleep 0.05
-done
-[[ "$geometry" == *'WIDTH=760'* && "$geometry" == *'HEIGHT=500'* ]]
+resize_window 760 500
 xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+w
@@ -1733,7 +1740,7 @@ printf 'X11 application: five pixels collapse the selection and six start a text
 # Leave one edit available to Redo. Each canceled drag must preserve it
 # along with the selected text, even after the mouse button is released.
 xdotool key --clearmodifiers ctrl+End x ctrl+z
-for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source source_end; do
+for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source source_end resize resize_copy; do
     xdotool key --clearmodifiers ctrl+Home shift+End
     xdotool mousemove --window "$window_id" 322 118 mousedown 1
     if [[ "$cancel_drag" == *_copy ]]; then xdotool keydown Control_L; fi
@@ -1744,7 +1751,14 @@ for cancel_drag in escape escape_copy tab_bar tab_bar_copy source_start source s
         source_start) xdotool mousemove --window "$window_id" 300 118 ;;
         source) xdotool mousemove --window "$window_id" 314 118 ;;
         source_end) xdotool mousemove --window "$window_id" 500 118 ;;
+        # Resize with the button held over a valid target, then restore
+        # the original dimensions during the Ctrl-drag.
+        resize) resize_window 800 520 ;;
+        resize_copy) resize_window 760 500 ;;
     esac
+    # Sokol samples X11 geometry at frame start. Keep the button down
+    # until the editor has had time to process the new size.
+    if [[ "$cancel_drag" == resize* ]]; then sleep 0.15; fi
     xdotool mouseup 1
     if [[ "$cancel_drag" == *_copy ]]; then xdotool keyup Control_L; fi
     xdotool key --clearmodifiers ctrl+c
