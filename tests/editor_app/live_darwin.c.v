@@ -138,31 +138,50 @@ fn appkit_scroll(mut editor editorui.Editor, horizontal int, vertical int, at Ap
 	})
 }
 
+// The bridge calls scrollWheel: synchronously. Dispatch earlier input in
+// order, but paint only once the requested scroll has reached the editor.
+fn pump_queued_scroll(mut editor editorui.Editor, expected &platform.Event) {
+	mut seen := 0
+	mut last := platform.Event{}
+	for {
+		event := editor.window.poll(0) or { panic(err) }
+		if event.kind == .none { break }
+		editor.handle_event(&event) or { panic(err) }
+		if event.kind != .scroll { continue }
+		if event.wheel_x == expected.wheel_x && event.wheel_y == expected.wheel_y
+			&& math.abs(event.x - expected.x) <= 0.5 && math.abs(event.y - expected.y) <= 0.5 {
+			if editor.running { editor.frame() or { panic(err) } }
+			return
+		}
+		seen++
+		last = platform.Event{ x: event.x, y: event.y, wheel_x: event.wheel_x, wheel_y: event.wheel_y }
+	}
+	missing := 'Missing AppKit scroll: horizontal=${expected.wheel_x} vertical=${expected.wheel_y} at (${expected.x}, ${expected.y})'
+	if seen == 0 { panic('${missing}, no scroll queued') }
+	panic('${missing}, saw ${seen}, last horizontal=${last.wheel_x} vertical=${last.wheel_y} at (${last.x}, ${last.y})')
+}
+
 // Dispatch intervening events until the requested input reaches the editor.
 fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
+	if expected.kind == .scroll {
+		pump_queued_scroll(mut editor, expected)
+		return
+	}
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
 		event := editor.window.poll(10) or { panic(err) }
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
 		if event.kind != expected.kind { continue }
-		if event.kind in [.scroll, .mouse_down, .mouse_up, .mouse_move] {
-			// AppKit converts between view and window coordinates.
-			if math.abs(event.x - expected.x) > 0.5 || math.abs(event.y - expected.y) > 0.5 { continue }
-		}
 		if event.kind == .key_down {
 			if event.key != expected.key || event.modifiers != expected.modifiers { continue }
 			if event.key == 0 && event.text != expected.text { continue }
-		} else if event.kind == .scroll {
-			if event.wheel_x != expected.wheel_x || event.wheel_y != expected.wheel_y { continue }
 		} else if event.kind in [.mouse_down, .mouse_up, .mouse_move] {
+			if math.abs(event.x - expected.x) > 0.5 || math.abs(event.y - expected.y) > 0.5 { continue }
 			if event.button != expected.button || event.modifiers != expected.modifiers
 				|| event.click_count != expected.click_count { continue }
 		}
 		return
-	}
-	if expected.kind == .scroll {
-		panic('Missing AppKit scroll: horizontal=${expected.wheel_x} vertical=${expected.wheel_y} at (${expected.x}, ${expected.y})')
 	}
 	panic('Missing AppKit event: ${expected.kind} key=${expected.key} text=${expected.text.bytes()} modifiers=${expected.modifiers} button=${expected.button} clicks=${expected.click_count} at (${expected.x}, ${expected.y})')
 }
@@ -1386,8 +1405,10 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	// Expand through AppKit and scroll several rows out of view.
 	appkit_pointer(mut editor, .mouse_down, left + 52, 85)
 	appkit_pointer(mut editor, .mouse_up, left + 52, 85)
-	// An identical wheel step over the document must not finish the sidebar wait.
+	// Identical deltas over the document and title bar differ from the
+	// sidebar target in just one coordinate each.
 	assert C.zp_test_send_scroll(0, 2, 120, 129) != 0
+	assert C.zp_test_send_scroll(0, 2, left + 52, 12) != 0
 	appkit_scroll(mut editor, 0, 2, x: left + 52, y: 129)
 	// Hit-test before another poll could deliver a missed sidebar scroll.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left + 52, y: 85 })!
