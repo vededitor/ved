@@ -596,6 +596,41 @@ fn check_project_replace_disk_changes(root &string) ! {
 	}
 }
 
+// Save As must not give a second tab the path of a dirty search buffer,
+// even if the disk copy disappears while the path prompt is open.
+fn check_save_as_over_project_replacement(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'save over project replacement')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'note.txt')
+		copy := os.join_path(project, 'draft.txt')
+		os.write_file(path, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, 0, 0, 'draft')
+		send(mut editor, `s`, cmd | platform.mod_shift, '')
+		submit_save_path(mut editor, &path)
+		assert editor.prompt == .save_as && editor.status.contains('Project Search'), editor.status
+		assert os.read_file(path)! == 'cat'
+		os.rm(path)!
+		submit_save_path(mut editor, &path)
+		assert editor.prompt == .save_as && !os.exists(path)
+		assert editor.document().is_dirty() && editor.document().path == ''
+		submit_save_path(mut editor, &copy)
+		assert os.read_file(copy)! == 'draft'
+		editor.open_path(path.clone())!
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		assert !os.exists(path)
+	}
+}
+
 // A conflict in a search-only buffer must not save the open tab first.
 fn check_project_save_conflict(root &string) ! {
 	$if macos {
@@ -1020,6 +1055,7 @@ fn check_project_replacement_rescan(root &string) ! {
 // next, Cmd+Enter replaces every match, and the search tab holds the files
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
+	check_save_as_over_project_replacement(root)!
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!

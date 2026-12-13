@@ -775,6 +775,10 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 			return false
 		}
 	}
+	if editor.unsaved_search_buffer(&resolved) != none {
+		editor.report('This file has unsaved changes in Project Search. Choose another path.')
+		return false
+	}
 	link := os.is_link(path.clone())
 	target := if link { os.abs_path(path) } else { resolved.clone() }
 	active := editor.active_tab
