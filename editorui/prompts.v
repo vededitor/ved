@@ -319,12 +319,19 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			&& !editor.project_search.results_focused
 		if editor.search_bar_shown() || project_input {
 			motion := modifiers & ~editorplatform.mod_shift
-			if key in [editorplatform.key_left, editorplatform.key_right]
+			deleting := key in [editorplatform.key_backspace, editorplatform.key_delete]
+			if (deleting || key in [editorplatform.key_left, editorplatform.key_right])
 				&& motion in [0, editorplatform.mod_alt, editorplatform.mod_super] {
-				target := if motion == editorplatform.mod_super {
-					if key == editorplatform.key_left { editorplatform.key_home } else { editorplatform.key_end }
-				} else { key }
-				editor.move_prompt_cursor(target, shift, motion == editorplatform.mod_alt)!
+				// Delete the same span Shift+motion would select. An existing
+				// selection takes precedence, including across line breaks.
+				if !deleting || editor.prompt_selection_end == 0 {
+					left := key in [editorplatform.key_left, editorplatform.key_backspace]
+					target := if motion == editorplatform.mod_super {
+						if left { editorplatform.key_home } else { editorplatform.key_end }
+					} else if left { editorplatform.key_left } else { editorplatform.key_right }
+					editor.move_prompt_cursor(target, shift || deleting, motion == editorplatform.mod_alt)!
+				}
+				if deleting && editor.prompt_selection_end > 0 { editor.prompt_insert(''.to_owned()) }
 				return
 			}
 			if motion == 0 && key in [editorplatform.key_home, editorplatform.key_end] {

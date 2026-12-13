@@ -12,6 +12,7 @@ fn check_search_bar() ! {
 	check_search_bar_selections()!
 	check_search_field_clicks()!
 	check_search_field_keys()!
+	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
 	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
@@ -80,6 +81,34 @@ fn check_search_bar() ! {
 	send(mut editor, 0, 0, 'ox'.to_owned())
 	assert editor.document().text() == 'ox dog ox dog ox'
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
+}
+
+fn check_search_field_deletion() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('cat cat')!, platform.headless(760, 420)!, 760, 420)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'cat café  ')
+	send(mut editor, platform.key_backspace, platform.mod_alt, '')
+	assert editor.search_text() == 'cat '
+	send(mut editor, platform.key_backspace, 0, '')
+	assert editor.search_text() == 'cat' && editor.search_match_count() == 2
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	send(mut editor, platform.key_delete, platform.mod_super, '')
+	assert editor.search_text() == 'at'
+	send(mut editor, 0, 0, 'c')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'red fox\nblue dog')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_delete, platform.mod_alt, '')
+	send(mut editor, platform.key_delete, 0, '')
+	send(mut editor, platform.key_backspace, platform.mod_super, '')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_right, platform.mod_alt, '')
+	send(mut editor, platform.key_delete, platform.mod_super, '')
+	send(mut editor, platform.key_delete, platform.mod_super, '')
+	assert editor.document().text() == 'cat cat'
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'red\ndog red\ndog'
 }
 
 fn check_search_field_keys() ! {

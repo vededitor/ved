@@ -900,6 +900,13 @@ fn check_project_multiline_query(root &string) ! {
 		send(mut editor, 0, 0, '?')
 		shortened, _ := editor.search_tab_query()
 		assert shortened == 'axb?'
+		send(mut editor, platform.key_backspace, platform.mod_super, '')
+		send(mut editor, 0, 0, 'a.b\nπ extra')
+		send(mut editor, platform.key_backspace, platform.mod_alt, '')
+		send(mut editor, platform.key_backspace, 0, '')
+		settle_project_search(mut editor)
+		trimmed, _ := editor.search_tab_query()
+		assert trimmed == 'a.b\nπ' && editor.project_match_paths().len == 2
 		// Extend across rows without navigating search history or results.
 		send(mut editor, `a`, platform.mod_super, '')
 		send(mut editor, 0, 0, 'a.b\nxyz')
@@ -910,8 +917,10 @@ fn check_project_multiline_query(root &string) ! {
 		updated, _ := editor.search_tab_query()
 		assert updated == 'a.b\nπ' && editor.project_match_paths().len == 2
 		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
-		send(mut editor, 0, 0, 'abc\ndef')
+		send(mut editor, 0, 0, 'abc\nextra def')
 		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_delete, platform.mod_alt, '')
+		send(mut editor, platform.key_delete, 0, '')
 		send(mut editor, platform.key_up, 0, '')
 		send(mut editor, platform.key_down, platform.mod_shift, '')
 		send(mut editor, 0, 0, 'π')

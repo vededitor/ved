@@ -351,6 +351,9 @@ that field, including across lines. Hold **Shift** while pressing the arrow
 keys to extend the selection from the keyboard. **Option+Left/Right** moves
 by word and **Command+Left/Right** moves to the start or end of the line.
 Add **Shift** to either shortcut to select the text you move across.
+With **Backspace** or **Delete**, hold **Option** to delete by word or
+**Command** to delete to the start or end of the current line. If text is
+selected, these shortcuts delete only the selection.
 
 In the macOS single-file Find and Replace bar, both fields accept multiline
 pastes and grow to four visible rows. Insert a line break with **Control+Enter**
