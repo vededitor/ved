@@ -1948,13 +1948,8 @@ for drag_mode in move copy; do
     check_drag_history "$dropped_bytes" shift+Left $'sst\n' $'t\n'
 done
 printf 'X11 application: moving or copying the final line break preserves selection history and CRLF encoding\n'
-xdotool key --clearmodifiers ctrl+w
-wait_for_tab text-drag.txt
-# Both selections span bytes 2..8. Closing the drag source must cancel
-# the drop even when the newly active tab has the same selection range.
-for drag_mode in move copy; do
-    xdotool key --clearmodifiers ctrl+Home Right Right shift+End shift+Left shift+Left ctrl+shift+t
-    wait_for_tab drag-break.txt
+request_close_during_drag() {
+    local drag_mode="$1"
     xdotool key --clearmodifiers ctrl+Home Down shift+End
     xdotool mousemove --window "$window_id" 322 146 mousedown 1
     if [[ "$drag_mode" == copy ]]; then xdotool keydown Control_L; fi
@@ -1964,6 +1959,32 @@ for drag_mode in move copy; do
     else
         xdotool key ctrl+w
     fi
+}
+# Release over the document while the save prompt is open. Canceling
+# must leave the unsaved edit as the only new step in the undo history.
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+End x
+    wait_for_tab 'drag-break.txt *'
+    request_close_during_drag "$drag_mode"
+    xdotool mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    xdotool key --clearmodifiers c ctrl+c
+    wait_for_clipboard_bytes 'second'
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'a\nsecond\nlast\nx'
+    wait_for_file_bytes "$drag_file" "$drag_original"
+    xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'a\nsecond\nlast\n'
+done
+printf 'X11 application: canceling close during a drag preserves unsaved text, selection, and undo history\n'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab text-drag.txt
+# Both selections span bytes 2..8. Closing the drag source must cancel
+# the drop even when the newly active tab has the same selection range.
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home Right Right shift+End shift+Left shift+Left ctrl+shift+t
+    wait_for_tab drag-break.txt
+    request_close_during_drag "$drag_mode"
     wait_for_tab text-drag.txt
     xdotool mouseup 1
     if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
