@@ -57,8 +57,6 @@ fn (mut editor Editor) cancel_prompt() {
 		editor.save_search_bar_fields()
 		editor.clear_search_selection()
 	}
-	// Only buffer search can change the selection while editing the query.
-	follow_match := editor.prompt in [.find, .replace_query, .replace_value]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
@@ -71,7 +69,7 @@ fn (mut editor Editor) cancel_prompt() {
 	editor.pending = .none
 	editor.pending_save_path = ''
 	editor.status = message
-	if follow_match { editor.changed() } else { editor.needs_redraw = true }
+	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) dismiss_prompt() {
@@ -715,6 +713,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			}
 			editor.tabs[active].search_query = text
 			editor.begin_prompt(.replace_value, editor.tabs[active].replacement.clone())
+			return
 		}
 		.replace_value {
 			editor.tabs[active].replacement = text

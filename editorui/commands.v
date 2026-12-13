@@ -462,6 +462,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			} $else {
 				editor.begin_prompt(.find, initial)
 			}
+			editor.focus_document()
+			return
 		}
 		.find_next, .find_previous { editor.search(command == .find_previous) }
 		.find_next_selection_occurrence, .find_previous_selection_occurrence {
@@ -482,6 +484,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			} $else {
 				editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone())
 			}
+			editor.focus_document()
+			return
 		}
 		.go_to_line {
 			editor.line_prompt_frame = none

@@ -304,6 +304,8 @@ fn (mut editor Editor) select_search_match(index int) {
 	active := editor.active_tab
 	found := editor.tabs[active].search_highlights.range(index)
 	editor.tabs[active].document.select_range(found.start, found.end)
+	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].caret_at_wrap_end = false
 	editor.changed()
 }
 

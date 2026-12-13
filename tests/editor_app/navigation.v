@@ -1667,6 +1667,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
+	check_search_viewport()!
 	check_cancel_picker_viewport(root)!
 	check_focus_and_resize_preserve_viewport()!
 	check_navigation_restores_viewport()!
@@ -1729,6 +1730,42 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_search_viewport() ! {
+	width := 640
+	height := 359
+	control := platform.mod_control
+	scroll := platform.Event{ kind: .scroll, x: 480, y: 224, wheel_x: 4, wheel_y: 8 }
+	for key in [`f`, `h`] {
+		mut editor := navigation_view_editor(width, height)!
+		// Start on an empty line so Find has no word to select.
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_home, control, '')
+		origin := navigation_view_checksum(mut editor, width, height)!
+		editor.handle_event(&scroll)!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		assert scrolled != origin
+		send(mut editor, u64(key), control, '')
+		assert editor.prompt in [.find, .replace_query]
+		send(mut editor, 0, 0, 'missing')
+		if editor.prompt == .replace_query {
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .replace_value
+		}
+		editor.frame()!
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.prompt == .none && editor.document().cursor == 0
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+
+		// A real match above the viewport should still bring the caret back.
+		send(mut editor, `f`, control, '')
+		send(mut editor, 0, 0, 'row 1 ')
+		confirm_find(mut editor)
+		assert editor.document().selected_text() == 'row 1 '
+		assert navigation_view_checksum(mut editor, width, height)! != scrolled
+	}
+	println('editor integration: unmatched Find and Replace preserve manual scrolling')
 }
 
 fn check_cancel_picker_viewport(root &string) ! {
