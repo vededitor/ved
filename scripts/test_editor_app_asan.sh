@@ -22,4 +22,4 @@ flags=(-ownership -enable-globals -nocache -no-parallel -gc none -cc gcc
 "$v_compiler" "${flags[@]}" -o build/editor-ui/document_asan editorapp/document_test.v
 bash scripts/run_editor_test.sh ./build/editor-ui/document_asan
 "$v_compiler" "${flags[@]}" -o build/editor-ui/integration_asan tests/editor_app
-bash scripts/run_editor_test.sh ./build/editor-ui/integration_asan
+bash scripts/run_editor_test.sh --timeout 180 ./build/editor-ui/integration_asan

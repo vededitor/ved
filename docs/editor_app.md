@@ -1336,6 +1336,11 @@ rejections through the real `new_editor` constructor. Using either the document
 or window after moving it into the editor must fail at the marked source line
 with the intended moved-value diagnostic. No rejection fixture is executed.
 
+The editor test runner allows 60 seconds per command by default. The
+sanitized integration suite uses `--timeout 180` to allow for instrumentation
+overhead. A timeout stops the test process group, returns status 124, and
+saves the output and timeout message in `build/editor-ui/<executable>.log`.
+
 The editor tests fail on duplicate frees and sanitizer errors even when the
 process exits successfully. Run `bash scripts/test_editor_log.sh` to check
 log handling alone. Concurrent test runs check their own output before
