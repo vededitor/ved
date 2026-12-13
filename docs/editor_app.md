@@ -1123,7 +1123,8 @@ replacement text, and folds for files that still match. Newly matching files
 appear expanded.
 
 On macOS, click a match or press **Enter** from the query to focus the results.
-On lines with several matches, a click selects the nearest one. Use **Left**
+On lines with several matches, a click selects the nearest one. Double-click
+a result to open its file with that match selected. Use **Left**
 to collapse the selected file and **Right** to expand it. **Up** and **Down**
 visit each folded file once and each visible match individually. **Home** or
 **Command+Up** jumps to the first match. **End** or **Command+Down** jumps

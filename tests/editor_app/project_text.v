@@ -198,7 +198,7 @@ fn check_project_search_click(root &string) ! {
 		project := os.join_path(*root, 'search result clicks')
 		os.mkdir_all(project)!
 		prefix := 'π cat\t資料     '
-		os.write_file(os.join_path(project, 'notes.txt'), prefix + 'cat    cat')!
+		os.write_file(os.join_path(project, 'notes.txt'), prefix + 'cat    cat\ncontext')!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'cat')
@@ -216,9 +216,18 @@ fn check_project_search_click(root &string) ! {
 		editor.frame()!
 		click(mut editor, prefix.len + 4)!
 		assert editor.cursor_position_label() == '1:17 (3 characters)'
+		// A double-click on a context line must not open the old selection.
+		x, y := editor.search_tab_line_point(prefix.len + 8)!
+		context_y := y + editor.row_height()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: x, y: context_y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: context_y })!
+		assert editor.prompt == .project_search
 		click(mut editor, prefix.len + 6)!
-		send(mut editor, platform.key_enter, 0, '')
-		assert editor.document().text() == prefix + 'dog    cat'
+		assert editor.prompt == .project_search && editor.cursor_position_label() == '1:24 (3 characters)'
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		assert editor.prompt == .none
+		assert editor.document().text() == prefix + 'dog    cat\ncontext'
 		assert editor.document().anchor == prefix.len + 7 && editor.document().selected_text() == 'cat'
 	}
 }

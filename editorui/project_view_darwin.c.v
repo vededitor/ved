@@ -1199,7 +1199,7 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 		return true
 	}
 	if editor.press_search_landing(x, y)! { return true }
-	editor.press_search_view_results(x, y)!
+	editor.press_search_view_results(x, y, event.click_count == 2)!
 	return true
 }
 
@@ -1286,7 +1286,7 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 
 // Measure the distance to each highlighted span, including zero-width
 // replacements. Tabs and Unicode text can make columns unevenly spaced.
-fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) ! {
+fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) !bool {
 	line := editor.search_line(row)
 	defer { drop_owned(line) }
 	mut nearest := -1
@@ -1306,13 +1306,13 @@ fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) ! {
 			if gap == 0 { break }
 		}
 	}
-	if nearest >= 0 {
-		editor.project_search.selected = nearest
-		editor.project_search.chosen = true
-	}
+	if nearest < 0 { return false }
+	editor.project_search.selected = nearest
+	editor.project_search.chosen = true
+	return true
 }
 
-fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
+fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool) ! {
 	rows := editor.search_view_rows()
 	defer { drop_owned(rows) }
 	body_top := editor.text_view_top()
@@ -1340,7 +1340,8 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 				.line {
 					editor.project_search.results_focused = true
 					editor.record_project_search_history(false)
-					editor.select_search_line_match(row, x - editor.search_gutter(&rows).text_left)!
+					selected := editor.select_search_line_match(row, x - editor.search_gutter(&rows).text_left)!
+					if selected && double_click { editor.open_project_match() }
 				}
 				.boundary {}
 			}
