@@ -138,6 +138,13 @@ pub fn (mut d Document) check_disk_tracking(offset int) ?int {
 	if previous := d.observed_disk {
 		if previous == stamp { return none }
 	}
+	// Never adopt a redirected file's identity or read it into this tab.
+	// Forget the old stamp so restoring the same file clears the warning.
+	if stamp.status == .current && !d.has_canonical_parent() {
+		d.observed_disk = none
+		d.disk_status_value = .unavailable
+		return none
+	}
 	d.observed_disk = stamp
 	d.disk_status_value = stamp.status
 	if stamp.status != .current { return none }

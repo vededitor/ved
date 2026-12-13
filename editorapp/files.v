@@ -105,6 +105,9 @@ pub fn (mut d Document) reload_tracking(offset int) !int {
 	if os.is_link(d.path) {
 		return error('The original file is now a symbolic link. Open its target separately.')
 	}
+	if !d.has_canonical_parent() {
+		return error('The original folder now points elsewhere. Open its target separately.')
+	}
 	stamp := disk_stamp(&d.path)
 	return d.apply_disk_snapshot_tracking(read_document_file(&d.path)!, stamp, offset)
 }
@@ -188,16 +191,20 @@ fn reloaded_offset(offset int, start int, old_end int, new_end int, text &string
 	return floor_boundary(text, imin(offset, new_end))
 }
 
+// Stored document paths are resolved when opened. Check the folder
+// separately because a new or deleted file may not exist yet.
+fn (d &Document) has_canonical_parent() bool {
+	parent := os.dir(d.path.clone())
+	defer { drop_owned(parent) }
+	return is_canonical_path(&parent)
+}
+
 fn (d &Document) check_save_path() ! {
 	if d.path.len == 0 { return error('Untitled documents require Save As.') }
 	if !d.has_disk_snapshot && os.exists(d.path) {
 		return error('The file appeared on disk after this document was created; use Save As to confirm replacement.')
 	}
-	// Save reuses a resolved path, even before the first write. Save As
-	// chooses a destination explicitly and may use a folder alias.
-	parent := os.dir(d.path.clone())
-	defer { drop_owned(parent) }
-	if !is_canonical_path(&parent) {
+	if !d.has_canonical_parent() {
 		return error('The original folder now points elsewhere. Use Save As to choose a destination.')
 	}
 }

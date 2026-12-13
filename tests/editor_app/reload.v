@@ -187,7 +187,39 @@ fn check_reload_selections(root &string) ! {
 	println('editor integration: manual and automatic reload preserve multiple selections through undo and redo')
 }
 
+fn check_redirected_reload(root &string) ! {
+	folder := os.join_path(*root, 'reload folder')
+	moved := folder + ' moved'
+	other := os.join_path(*root, 'reload destination')
+	os.mkdir_all(folder)!
+	os.mkdir_all(other)!
+	path := os.join_path(folder, 'note.txt')
+	os.write_file(path, 'original')!
+	os.write_file(os.join_path(other, 'note.txt'), 'other')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(520, 359)!, 520, 359)!
+	os.rename(folder, moved)!
+	os.symlink(other, folder)!
+	editor.check_disk_changes()
+	assert editor.document().text() == 'original' && editor.document().disk_status() == .unavailable
+	send(mut editor, 0, 0, 'local ')
+	send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+	assert editor.prompt == .confirm_reload
+	send(mut editor, `r`, 0, '')
+	assert editor.status.contains('original folder'), editor.status
+	assert editor.document().text() == 'local original' && editor.document().is_dirty()
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == 'original' && !editor.document().is_dirty()
+	os.rm(folder)!
+	os.rename(moved, folder)!
+	editor.check_disk_changes()
+	assert editor.document().disk_status() == .current
+	os.write_file(path, 'restored')!
+	editor.check_disk_changes()
+	assert editor.document().text() == 'restored'
+}
+
 fn check_disk_monitor(root &string) ! {
+	check_redirected_reload(root)!
 	first := os.join_path(*root, 'monitor-first.txt')
 	second := os.join_path(*root, 'monitor-second.txt')
 	os.write_file(first, 'before\n')!
