@@ -91,10 +91,18 @@ fn (mut editor Editor) search_input_range(text &string, start int, end int, x f6
 	return editorapp.SelectionRange{ start: first + word.start, end: first + word.end }
 }
 
-fn (editor &Editor) search_field_offset(replace bool, focused bool, caret_row int) f64 {
-	offset := if replace { editor.search_field_scroll.replacement } else { editor.search_field_scroll.query }
-	if offset >= 0 { return offset }
-	return if focused { f64(imax(0, caret_row - search_query_max_rows + 1)) } else { 0.0 }
+fn (editor &Editor) search_field_offset(replace bool, focused bool, caret_row int, count int) f64 {
+	scroll := &editor.search_field_scroll
+	offset := if replace { scroll.replacement } else { scroll.query }
+	last := imax(0, count - search_query_max_rows)
+	if !focused || scroll.manual { return fmin(offset, f64(last)) }
+	// Reveal the caret with the smallest possible change to the viewport.
+	first := int(math.round(offset))
+	return f64(imin(last, imax(caret_row - search_query_max_rows + 1, imin(first, caret_row))))
+}
+
+fn (mut editor Editor) set_search_field_offset(replace bool, offset f64) {
+	if replace { editor.search_field_scroll.replacement = offset } else { editor.search_field_scroll.query = offset }
 }
 
 fn (mut editor Editor) scroll_search_field(event &editorplatform.Event) !bool {
@@ -122,9 +130,10 @@ fn (mut editor Editor) scroll_search_field(event &editorplatform.Event) !bool {
 	focused := if project {
 		editor.prompt == .project_search && editor.project_search.field == field && !editor.project_search.results_focused
 	} else { editor.search_in_replace == replace }
-	offset := editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor))
+	offset := editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor), rows.len)
 	next := fmax(0, fmin(f64(rows.len - visible), offset + event.wheel_y * 3))
-	if replace { editor.search_field_scroll.replacement = next } else { editor.search_field_scroll.query = next }
+	editor.set_search_field_offset(replace, next)
+	editor.search_field_scroll.manual = true
 	editor.needs_redraw = true
 	return true
 }
@@ -139,7 +148,7 @@ fn (mut editor Editor) search_field_hit(text &string, replace bool, focused bool
 	}
 	rows := editor.search_query_row_list(text, width)!
 	defer { drop_owned(rows) }
-	first := int(math.round(editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor))))
+	first := int(math.round(editor.search_field_offset(replace, focused, query_row_of(&rows, editor.prompt_cursor), rows.len)))
 	hit := editor.search_row_hit(text, &rows, first, input, x, y, mode)!
 	return hit, first, 0.0
 }
@@ -187,6 +196,7 @@ fn (mut editor Editor) drag_search_input(drag SearchInputDrag, x f64, y f64) ! {
 				y: y
 			}
 		}
+		editor.set_search_field_offset(drag.replace, first)
 		if y < input.y && first == 0 {
 			editorapp.SelectionRange{}
 		} else if y >= input.y + input.height && first == last {
@@ -226,7 +236,8 @@ fn (mut editor Editor) press_search_input(replace bool, input editorplatform.Rec
 	} else {
 		editor.focus_search_field(replace)
 	}
-	if replace { editor.search_field_scroll.replacement = -1 } else { editor.search_field_scroll.query = -1 }
+	editor.search_field_scroll.manual = false
+	editor.set_search_field_offset(replace, first)
 	editor.select_prompt_range(anchor, hit.end)
 	editor.search_input_drag = SearchInputDrag{
 		input: input
@@ -547,9 +558,12 @@ fn (mut editor Editor) draw_search_query_rows(text &string, replace bool, focuse
 	x := input.x + search_query_text_left
 	editor.window.push_clip(editorplatform.Rect{ x: x - 2, y: input.y + 1, width: options_left - x + 2, height: input.height - 2 })!
 	caret_row := query_row_of(&rows, editor.prompt_cursor)
-	mut first := int(math.round(editor.search_field_offset(replace, focused, caret_row)))
+	mut first := int(math.round(editor.search_field_offset(replace, focused, caret_row, rows.len)))
 	if drag := editor.search_input_drag {
 		if focused { first = drag.first }
+	}
+	if focused && !editor.search_field_scroll.manual {
+		editor.set_search_field_offset(replace, first)
 	}
 	colors := if regex && color != editor.theme.error_color { editor.regex_query_colors(text) } else { []editorplatform.TextColor{} }
 	defer { drop_owned(colors) }

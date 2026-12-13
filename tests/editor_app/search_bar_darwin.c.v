@@ -272,6 +272,20 @@ fn check_search_field_wheel() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 27 })!
 	send(mut editor, 0, 0, '!')
 	assert editor.search_text() == 'a\nb!\nc\nd\ne\nf\ng\nh'
+	// Clicking and editing the top visible row must leave the next row in place.
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center - 9 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 9 })!
+	send(mut editor, 0, 0, '?')
+	assert editor.search_text() == 'a\nb!\nc?\nd\ne\nf\ng\nh'
+	// Move just above the viewport. Only one new row should be revealed.
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center - 27 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center - 27 })!
+	send(mut editor, 0, 0, '.')
+	assert editor.search_text() == 'a.\nb!\nc?\nd\ne\nf\ng\nh'
 	send(mut editor, `a`, platform.mod_super, '')
 	send(mut editor, 0, 0, 'hit')
 	send(mut editor, `h`, platform.mod_control, '')

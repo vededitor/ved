@@ -9,12 +9,12 @@ import time
 
 pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 
-// Negative offsets follow the caret. Wheel events can scroll either field
-// independently without moving its selection.
+// Wheel scrolling can temporarily take the caret out of view.
 struct SearchFieldScroll {
 mut:
-	query f64 = -1
-	replacement f64 = -1
+	query f64
+	replacement f64
+	manual bool
 }
 
 // Keep the pressed field and selection anchor while scrolling its viewport.
@@ -425,7 +425,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	$if macos {
 		if event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
 			editor.search_input_drag = none
-			if event.kind != .mouse_down { editor.search_field_scroll = SearchFieldScroll{} }
+			if event.kind != .mouse_down { editor.search_field_scroll.manual = false }
 			if event.kind != .key_down { editor.search_preferred_x = -1 }
 		}
 	}
