@@ -516,6 +516,15 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 	editor.window.pop_clip()!
 }
 
+// A single visible row always recalls history. In a taller query, leave
+// the arrows available for moving between rows, including soft wraps.
+fn (mut editor Editor) search_history_navigates(up bool) bool {
+	offset := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
+	if (up && offset == 0) || (!up && offset == editor.prompt_text.len) { return true }
+	width := editor.search_query_width()
+	return !editor.search_query_wraps(&editor.prompt_text, width)
+}
+
 // Shift at the first or last display row selects to the field boundary
 // without recalling history or changing the selected search result.
 fn (mut editor Editor) move_search_query_row(step int, extend bool, preferred_x f64) ! {
@@ -543,7 +552,12 @@ fn (mut editor Editor) move_search_query_row(step int, extend bool, preferred_x 
 	next := rows[target]
 	next_text := text[next.start..next.end]
 	column := editor.window.hit_test(&next_text, search_query_size, x - next.indent)!
-	cursor := next.start + column
+	// The insertion point at a soft break belongs to the following row.
+	// Keep the caret on the target row when the preferred column overshoots.
+	cursor := if column > 0 && column == next_text.len && target + 1 < rows.len
+		&& rows[target + 1].start == next.end {
+		next.start + editor.window.cluster_boundary(&next_text, column, -1)!
+	} else { next.start + column }
 	editor.select_prompt_range(if extend { anchor } else { cursor }, cursor)
 	editor.search_preferred_x = x
 }

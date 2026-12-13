@@ -169,15 +169,6 @@ fn (mut editor Editor) add_search_history() {
 	editor.search_history.add(mut editor.search_history_cursor, query)
 }
 
-// search_history_navigates reports whether Up or Down steps through the
-// history, as Zed's should_navigate_history decides: always for a query
-// of one line, and for one of several only from its start or its end.
-fn (editor &Editor) search_history_navigates(up bool) bool {
-	if !editor.prompt_text.contains('\n') { return true }
-	offset := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
-	return if up { offset == 0 } else { offset == editor.prompt_text.len }
-}
-
 // step_search_history recalls the previous or the next query.
 fn (mut editor Editor) step_search_history(up bool) {
 	current := editor.prompt_text.clone()

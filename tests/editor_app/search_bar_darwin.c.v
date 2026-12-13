@@ -609,7 +609,30 @@ fn check_multiline_search_query() ! {
 	assert editor.search_text() == 'one\ntywo\nx'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	check_search_history()!
+	check_wrapped_search_history()!
 	println('editor integration: the search bar query takes several lines and grows as in Zed')
+}
+
+fn check_wrapped_search_history() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'previous')
+	send(mut editor, `a`, platform.mod_super, '')
+	word := 'w'.repeat(120)
+	send(mut editor, 0, 0, 'π ' + word)
+	editor.frame()!
+	assert editor.search_query_row_count() > 1
+	// The long word wraps after the space. Down starts at the word.
+	send(mut editor, platform.key_up, platform.mod_super, '')
+	send(mut editor, platform.key_down, 0, '')
+	for _ in 0 .. 3 { send(mut editor, platform.key_right, 0, '') }
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, 0, 0, '!')
+	assert editor.search_text() == 'π! ' + word
+	// At the start of the field, Up still recalls a prior query.
+	send(mut editor, platform.key_up, platform.mod_super, '')
+	send(mut editor, platform.key_up, 0, '')
+	assert editor.search_text() == 'π ' + word
 }
 
 // check_search_history follows Zed's buffer search history: typing a word
