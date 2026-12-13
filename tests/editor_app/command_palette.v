@@ -257,7 +257,45 @@ fn check_insert_uuid_commands() ! {
 	println('editor integration: both UUID commands preserve line endings and restore a backward selection on undo')
 }
 
+fn check_multi_base64() ! {
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	for text in ['/w== YWI=', 'Y2Fmw6k= /w==', 'Y2Fmw6k= YWI='] {
+		first := text.all_before(' ')
+		mut document := editorapp.new_document(text.clone())!
+		selections := [
+			editorapp.SelectionState{ anchor: first.len, cursor: 0, id: 2 },
+			editorapp.SelectionState{ anchor: first.len + 1, cursor: first.len + 1, id: 1 },
+			editorapp.SelectionState{ anchor: text.len, cursor: text.len, id: 3 },
+		]
+		document.set_selections(&selections)
+		mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
+		revision := editor.document().revision()
+		open_command_palette(mut editor, 'Convert from Base64')
+		send(mut editor, platform.key_enter, 0, '')
+		if text.contains('/w==') {
+			assert editor.status == 'The editor requires valid UTF-8 text.'
+			assert editor.document().text() == text && editor.document().revision() == revision
+			assert editor.document().selections() == selections
+			continue
+		}
+		assert editor.document().text() == 'café ab'
+		decoded := editor.document().selections()
+		assert decoded.len == 2 && decoded[0].anchor == 'café'.len && decoded[0].cursor == 0
+		assert editor.document().selected_text() == 'ab'
+		send(mut editor, `z`, shortcut, '')
+		assert editor.document().text() == text && editor.document().selections() == selections
+		send(mut editor, `z`, shortcut | platform.mod_shift, '')
+		assert editor.document().text() == 'café ab' && editor.document().selections() == decoded
+		open_command_palette(mut editor, 'Convert to Base64')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().text() == text && editor.document().selected_text() == 'YWI='
+		send(mut editor, `z`, shortcut, '')
+		assert editor.document().text() == 'café ab' && editor.document().selections() == decoded
+	}
+}
+
 fn check_base64_commands() ! {
+	check_multi_base64()!
 	original := '  café!\n8J+RqeKAjfCfkrs=\n/w==\n'
 	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })

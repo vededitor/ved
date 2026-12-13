@@ -32,9 +32,20 @@ fn (mut d Document) replace_transformed_text(range SelectionRange, original &str
 	d.apply_separate_edits([tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: converted }], selection)
 }
 
-// Carets can expand to the same word or overlap an explicit selection.
-// Merge those targets before converting so a toggle runs only once.
+enum Base64Operation {
+	encode
+	decode
+}
+
+type SelectionConversion = Base64Operation | textcase.Style
+
 pub fn (mut d Document) convert_case_at_selections(ranges &[]SelectionRange, style textcase.Style) ! {
+	d.convert_selections(ranges, style)!
+}
+
+// Merge overlapping words or tokens and prepare every edit before changing
+// the document. A failed conversion leaves all selections untouched.
+fn (mut d Document) convert_selections(ranges &[]SelectionRange, operation SelectionConversion) ! {
 	if d.read_only { return error('The document is read-only.') }
 	all := d.selections()
 	if ranges.len != all.len { return error('Each selection needs one range.') }
@@ -43,7 +54,7 @@ pub fn (mut d Document) convert_case_at_selections(ranges &[]SelectionRange, sty
 		d.validate_edit_range(range.start, range.end)!
 		original := all[index].range()
 		if range.start > original.start || range.end < original.end {
-			return error('Case conversion must cover its selection.')
+			return error('Conversion must cover its selection.')
 		}
 		mut target := range
 		for targets.len > 0 && targets.last().end > target.start {
@@ -59,7 +70,16 @@ pub fn (mut d Document) convert_case_at_selections(ranges &[]SelectionRange, sty
 	mut index := 0
 	for target in targets {
 		original := d.text_range(target.start, target.end)
-		converted := textcase.convert(&original, style)
+		converted := match operation {
+			textcase.Style { textcase.convert(&original, operation) }
+			Base64Operation {
+				transform_base64(&original, operation == .decode) or {
+					drop_owned(original)
+					drop_owned(edits)
+					return err
+				}
+			}
+		}
 		changed := original != converted
 		drop_owned(original)
 		for index < all.len && all[index].range().end <= target.end {

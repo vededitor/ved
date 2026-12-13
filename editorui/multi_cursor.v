@@ -721,7 +721,6 @@ pub fn (editor &Editor) selection_occurrence_count() int { return editor.occurre
 // selections that share rows; moving and duplicating lines run once for
 // selections on touching rows, which move together.
 const commands_at_each_selection = [EditorCommand.toggle_comment, .indent_lines, .outdent_lines,
-	.convert_to_base64, .convert_from_base64,
 	.delete_to_beginning_of_line, .delete_to_end_of_line, .transpose_characters, .delete_lines,
 	.join_lines, .join_lines_without_spaces, .move_lines_up, .move_lines_down, .duplicate_lines_up,
 	.duplicate_lines_down]

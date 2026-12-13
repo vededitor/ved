@@ -794,18 +794,30 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.convert_to_pascal_case { editor.convert_text_case(.upper_camel)! }
 		.convert_to_base64, .convert_from_base64 {
 			decode := command == .convert_from_base64
-			range := if editor.tabs[active].document.has_selection() {
-				editor.tabs[active].document.selection_range()
-			} else if decode {
-				editor.tabs[active].document.base64_range_at_caret()
+			if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
+				ranges := editor.conversion_ranges(decode)!
+				if ranges.any(it.start == it.end) {
+					editor.report(if decode { 'No Base64 text at the caret.' } else { 'No word at the caret.' })
+					return
+				}
+				editor.tabs[active].document.convert_base64_at_selections(&ranges, decode) or {
+					editor.report(err.msg())
+					return
+				}
 			} else {
-				editor.word_at_caret()!
+				range := if editor.tabs[active].document.has_selection() {
+					editor.tabs[active].document.selection_range()
+				} else if decode {
+					editor.tabs[active].document.base64_range_at_caret()
+				} else {
+					editor.word_at_caret()!
+				}
+				if range.start == range.end {
+					editor.report(if decode { 'No Base64 text at the caret.' } else { 'No word at the caret.' })
+					return
+				}
+				editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
 			}
-			if range.start == range.end {
-				editor.report(if decode { 'No Base64 text at the caret.' } else { 'No word at the caret.' })
-				return
-			}
-			editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
 		}
 		.select_all { editor.tabs[active].document.select_all() }
 		.select_next_occurrence, .select_next_replacing_newest {
@@ -938,17 +950,25 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 	editor.changed()
 }
 
+fn (mut editor Editor) conversion_ranges(decode_base64 bool) ![]editorapp.SelectionRange {
+	active := editor.active_tab
+	mut ranges := []editorapp.SelectionRange{}
+	for selection in editor.tabs[active].document.selections() {
+		ranges << if selection.anchor != selection.cursor {
+			selection.range()
+		} else if decode_base64 {
+			editor.tabs[active].document.base64_range_at_offset(selection.cursor)
+		} else {
+			editor.word_at_offset(selection.cursor)!
+		}
+	}
+	return ranges
+}
+
 fn (mut editor Editor) convert_text_case(style textcase.Style) ! {
 	active := editor.active_tab
 	if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
-		mut ranges := []editorapp.SelectionRange{}
-		for selection in editor.tabs[active].document.selections() {
-			ranges << if selection.anchor == selection.cursor {
-				editor.word_at_offset(selection.cursor)!
-			} else {
-				selection.range()
-			}
-		}
+		ranges := editor.conversion_ranges(false)!
 		editor.tabs[active].document.convert_case_at_selections(&ranges, style) or { editor.report(err.msg()) }
 		return
 	}
