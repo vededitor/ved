@@ -197,6 +197,11 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		}
 		return true
 	}
+	if editor.project_search.results_focused && modifiers == 0
+		&& key in [editorplatform.key_page_up, editorplatform.key_page_down] {
+		editor.page_search_results(if key == editorplatform.key_page_up { -1 } else { 1 })
+		return true
+	}
 	if editor.project_search.results_focused
 		&& ((modifiers == 0 && key in [editorplatform.key_home, editorplatform.key_end])
 		|| (modifiers == editorplatform.mod_super && key in [editorplatform.key_up, editorplatform.key_down])) {
@@ -278,6 +283,44 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	return false
 }
 
+// Measure a page in rendered rows. Context and boundaries take space but
+// cannot be selected. All matches in a folded file share its header.
+fn (mut editor Editor) page_search_results(direction int) {
+	count := editor.project_search.matches.len
+	if count == 0 { return }
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	mut offsets := []f64{len: count, init: -1.0}
+	mut y := 0.0
+	for row in rows {
+		if row.kind == .header && editor.project_search.matches[row.first].path in editor.project_search.folded {
+			for i in row.first .. row.end { offsets[i] = y }
+		} else if row.kind == .line {
+			for i in row.first .. row.end {
+				if int(editor.project_search.matches[i].location.line) == row.row + 1 { offsets[i] = y }
+			}
+		}
+		y += editor.search_row_height(row)
+	}
+	selected := editor.project_search.selected
+	if offsets[selected] < 0 { return }
+	// Leave room for the sticky file header.
+	page := fmax(editor.line_height, editor.search_view_body_height() - 2 * editor.line_height)
+	mut target := selected
+	for i := selected + direction; i >= 0 && i < count; i += direction {
+		if offsets[i] < 0 { continue }
+		if offsets[i] == offsets[selected] && editor.project_search.matches[i].path in editor.project_search.folded { continue }
+		target = i
+		if (offsets[i] - offsets[selected]) * direction >= page { break }
+	}
+	if target == selected { return }
+	editor.project_search.scroll = fmax(0, editor.project_search.scroll + offsets[target] - offsets[selected])
+	editor.project_search.selected = target
+	editor.project_search.chosen = true
+	editor.reveal_search_row(&rows)
+	editor.needs_redraw = true
+}
+
 // Arrow keys leave a folded header in one step. Match commands still
 // visit each occurrence, including those inside folded files.
 fn (search &ProjectTextSearch) visible_match_step(direction int) int {
@@ -307,6 +350,10 @@ fn (mut editor Editor) select_search_view_match(step int) {
 fn (mut editor Editor) reveal_search_view_match() {
 	rows := editor.search_view_rows()
 	defer { drop_owned(rows) }
+	editor.reveal_search_row(&rows)
+}
+
+fn (mut editor Editor) reveal_search_row(rows &[]SearchViewRow) {
 	mut y := 0.0
 	for row in rows {
 		height := editor.search_row_height(row)

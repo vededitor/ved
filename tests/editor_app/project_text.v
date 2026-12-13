@@ -193,6 +193,45 @@ fn check_project_search_keeps_preview(root &string) ! {
 	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
+fn check_project_search_pages(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search result pages')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'a.txt'), 'cat\n'.repeat(60))!
+		os.write_file(os.join_path(project, 'b.txt'), 'cat cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		editor.frame()!
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_page_down, 0, '')
+		row := editor.cursor_position_label().all_before(':').int()
+		assert row > 2 && row < 60, row.str()
+		send(mut editor, platform.key_page_up, 0, '')
+		send(mut editor, platform.key_page_up, 0, '')
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
+		// Two extra toolbar rows reduce the space available for paging.
+		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, platform.key_escape, 0, '')
+		editor.frame()!
+		send(mut editor, platform.key_page_down, 0, '')
+		shorter := editor.cursor_position_label().all_before(':').int()
+		assert shorter > 1 && shorter < row, shorter.str()
+		send(mut editor, platform.key_home, 0, '')
+		// A folded file occupies only its header, even with sixty matches.
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, platform.key_page_down, 0, '')
+		send(mut editor, platform.key_page_down, 0, '')
+		assert editor.cursor_position_label() == '1:8 (3 characters)'
+		assert editor.folded_search_files() == ['a.txt']
+		send(mut editor, platform.key_page_up, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.cursor_position_label() == '1:4 (3 characters)'
+	}
+}
+
 fn check_project_search_fold_navigation(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'fold navigation')
@@ -370,6 +409,7 @@ fn check_project_search_tab(root &string) ! {
 		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
 		check_project_search_pending_folds(root)!
 		check_project_search_fold_navigation(root)!
+		check_project_search_pages(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
 	}
