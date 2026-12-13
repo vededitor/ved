@@ -1999,6 +1999,26 @@ fn check_search_save_retries(mut editor editorui.Editor, pending &string, saved 
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == ['pending/a.txt.target']
+
+		// The replace row is still open. Edit only the newly discovered file.
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'lynx')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert editor.search_tab_unsaved() && os.read_file(target)! == 'fox'
+		send(mut editor, `s`, platform.mod_super, '')
+		assert editor.status == 'Saved 1 file.', editor.status
+		assert !editor.search_tab_unsaved() && os.read_file(target)! == 'lynx'
+		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
+
+		// The original tab must still undo its own Reload independently.
+		editor.open_path(pending.clone())!
+		assert editor.document().text() == 'external' && !editor.document().is_dirty()
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		assert !editor.search_tab_unsaved() && os.read_file(target)! == 'lynx'
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'external' && !editor.document().is_dirty()
 	}
 }
 
