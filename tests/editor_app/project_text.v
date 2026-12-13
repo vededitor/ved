@@ -1954,6 +1954,21 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		os.rm(pending.clone())!
 		check_search_retry_failure(mut editor, 'no longer readable')
 		assert !os.exists(*pending) && os.read_file(*saved)! == 'hare'
+
+		os.mkdir(pending.clone())!
+		check_search_retry_failure(mut editor, 'not a regular file')
+		assert os.is_dir(*pending)
+		os.rmdir(pending.clone())!
+
+		// Matching the saved bytes does not make a symlink a valid destination.
+		target := pending.clone() + '.target'
+		os.write_file(target, 'fox')!
+		os.symlink(target, pending.clone())!
+		check_search_retry_failure(mut editor, 'symbolic links')
+		assert os.is_link(*pending) && os.real_path(pending.clone()) == os.real_path(target)
+		assert os.read_file(target)! == 'fox'
+		os.rm(pending.clone())!
+
 		os.write_file(*pending, 'recreated')!
 		check_search_retry_failure(mut editor, 'changed on disk')
 		assert os.read_file(*pending)! == 'recreated' && os.read_file(*saved)! == 'hare'
@@ -1962,6 +1977,7 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		assert editor.status == 'Saved 1 file.', editor.status
 		assert editor.prompt == .project_search && !editor.search_tab_unsaved()
 		assert os.read_file(*pending)! == 'external' && os.read_file(*saved)! == 'hare'
+		assert os.read_file(target)! == 'fox'
 		editor.open_path(pending.clone())!
 		assert editor.document().text() == 'external' && !editor.document().is_dirty()
 	}
