@@ -49,7 +49,7 @@ pub fn (mut d Document) select_lines() {
 		for selection in d.selections() {
 			expanded << d.expand_to_lines(selection)
 		}
-		d.set_selections(&expanded)
+		d.select_ranges(&expanded)
 		return
 	}
 	line := d.expand_to_lines(SelectionState{ anchor: d.anchor, cursor: d.cursor })

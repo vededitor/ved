@@ -56,8 +56,8 @@ mut:
 	line_starts         []int
 	transaction_history map[string]TransactionHistory
 	change_navigation_index ?int
-	selection_undo      []AnchoredSelection
-	selection_redo      []AnchoredSelection
+	selection_undo      []SelectionSnapshot
+	selection_redo      []SelectionSnapshot
 	bracket_pairs       []AutoBracketPair
 	// The selections besides the newest one, which cursor and anchor hold,
 	// in no order, and the ones each transaction restores on undo and redo.

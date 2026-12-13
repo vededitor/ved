@@ -72,7 +72,7 @@ fn (mut editor Editor) select_words() ! {
 		}
 	}
 	if found {
-		editor.tabs[active].document.set_selections(&words)
+		editor.tabs[active].document.select_ranges(&words)
 	} else {
 		editor.report('No word at the caret.')
 	}

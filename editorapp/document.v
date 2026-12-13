@@ -110,7 +110,7 @@ pub fn (mut d Document) select_range(start int, end int) {
 pub fn (mut d Document) update_selection(anchor int, cursor int, record_history bool) bool {
 	next_anchor := d.clip_offset(anchor)
 	next_cursor := d.clip_offset(cursor)
-	changed := next_anchor != d.anchor || next_cursor != d.cursor
+	changed := next_anchor != d.anchor || next_cursor != d.cursor || d.has_other_selections()
 	if changed && record_history { d.remember_selection() }
 	d.break_undo_group()
 	d.others.clear()

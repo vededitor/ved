@@ -5,28 +5,62 @@ import textbuffer as tb
 
 const selection_history_limit = 128
 
-struct AnchoredSelection {
+struct AnchoredSelection implements Copy {
+	id       int
 	range    tb.Range[tb.Anchor]
 	backward bool
 }
 
-fn (d &Document) anchored_selection() AnchoredSelection {
-	if !d.has_selection() {
-		point := d.caret_anchor()
-		return AnchoredSelection{ range: tb.Range[tb.Anchor]{ start: point, end: point } }
+struct SelectionSnapshot implements Owned {
+	newest AnchoredSelection
+	others []AnchoredSelection
+}
+
+fn (d &Document) anchor_selection(selection SelectionState) AnchoredSelection {
+	range := selection.range()
+	if range.start == range.end {
+		point := d.navigation_anchor(range.start)
+		return AnchoredSelection{ id: selection.id, range: tb.Range[tb.Anchor]{ start: point, end: point } }
 	}
-	range := d.selection_range()
 	return AnchoredSelection{
+		id: selection.id
 		range: d.buffer.snapshot_value.anchor_range_inside(tb.Range[int]{ start: range.start, end: range.end })
-		backward: d.cursor < d.anchor
+		backward: selection.cursor < selection.anchor
+	}
+}
+
+fn (d &Document) selection_snapshot() SelectionSnapshot {
+	newest := SelectionState{ anchor: d.anchor, cursor: d.cursor, id: d.newest_id }
+	return SelectionSnapshot{ newest: d.anchor_selection(newest), others: d.others.map(d.anchor_selection(it)) }
+}
+
+fn (d &Document) resolve_selection(selection AnchoredSelection) SelectionState {
+	start := d.offset_for_anchor(&selection.range.start)
+	end := imax(start, d.offset_for_anchor(&selection.range.end))
+	return SelectionState{
+		anchor: if selection.backward { end } else { start }
+		cursor: if selection.backward { start } else { end }
+		id: selection.id
 	}
 }
 
 fn (mut d Document) remember_selection() {
-	selection := d.anchored_selection()
+	d.record_selection(d.selection_snapshot())
+}
+
+fn (mut d Document) record_selection(selection SelectionSnapshot) {
 	if d.selection_undo.len == selection_history_limit { d.selection_undo.delete(0) }
 	d.selection_undo << selection
 	d.selection_redo.clear()
+}
+
+// Record the user command once, after merging overlaps. Internal selection
+// updates during editing and history restoration still use set_selections.
+pub fn (mut d Document) select_ranges(all &[]SelectionState) {
+	before := d.selections()
+	previous := d.selection_snapshot()
+	d.set_selections(all)
+	if d.selections() != before { d.record_selection(previous) }
 }
 
 pub fn (mut d Document) undo_selection() bool { return d.restore_selection(false) }
@@ -37,20 +71,21 @@ fn (mut d Document) restore_selection(redo bool) bool {
 	for {
 		count := if redo { d.selection_redo.len } else { d.selection_undo.len }
 		if count == 0 { return false }
-		selection := if redo { d.selection_redo.pop() } else { d.selection_undo.pop() }
-		start := d.offset_for_anchor(&selection.range.start)
-		end := imax(start, d.offset_for_anchor(&selection.range.end))
-		anchor := if selection.backward { end } else { start }
-		cursor := if selection.backward { start } else { end }
-		// Deleted text can make two historical selections resolve to one point.
-		if anchor == d.anchor && cursor == d.cursor { continue }
-		previous := d.anchored_selection()
+		snapshot := if redo { d.selection_redo.pop() } else { d.selection_undo.pop() }
+		newest := d.resolve_selection(snapshot.newest)
+		mut restored := snapshot.others.map(d.resolve_selection(it))
+		restored << newest
+		before := d.selections()
+		previous := d.selection_snapshot()
+		d.set_selections(&restored)
+		// Deleted text can make historical ranges collapse or merge.
+		if before == d.selections() { continue }
 		if redo {
 			d.selection_undo << previous
 		} else {
 			d.selection_redo << previous
 		}
-		return d.update_selection(anchor, cursor, false)
+		return true
 	}
 	return false
 }

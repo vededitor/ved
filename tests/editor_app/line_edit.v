@@ -262,6 +262,30 @@ fn check_multi_select_word_and_line() ! {
 	assert editor.document().selected_text() == 'middle\nlast!'
 	assert editor.document().revision() == revision && editor.document().text() == text
 
+	for expected in [lines.clone(), words.clone(), selections.clone()] {
+		open_command_palette(mut editor, 'Undo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	for expected in [words.clone(), lines.clone(), expanded.clone()] {
+		open_command_palette(mut editor, 'Redo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == expected
+	}
+	assert editor.document().revision() == revision
+
+	// Selection history follows edits without reverting the inserted text.
+	mut shifted := editorapp.new_document(text.clone())!
+	shifted.set_selections(&selections)
+	shifted.select_lines()
+	shifted.replace_range(0, 0, 'λ ')!
+	assert shifted.undo_selection()
+	restored := shifted.selections()
+	assert restored.map(it.anchor) == [4, 6, 10, 25] && restored.map(it.cursor) == [4, 6, 10, 23]
+	assert restored.map(it.id) == [1, 2, 3, 4]
+	assert shifted.text() == 'λ ' + text
+	assert shifted.redo_selection() && shifted.cursor == 3 && shifted.selection_count() == 1
+
 	// A caret on a blank line survives when another caret finds a word.
 	mut mixed := editorapp.new_document(text.clone())!
 	mixed.add_selection(10, 10)
@@ -271,6 +295,15 @@ fn check_multi_select_word_and_line() ! {
 	partial := blank.document().selections()
 	assert partial.map(it.anchor) == [0, 10] && partial.map(it.cursor) == [5, 10]
 	assert blank.document().cursor == 10
+	// The newest caret did not move, but the other selection changed.
+	open_command_palette(mut blank, 'Undo Selection')
+	send(mut blank, platform.key_enter, 0, '')
+	assert blank.document().selections().map(it.cursor) == [0, 10]
+	open_command_palette(mut blank, 'Select Line')
+	send(mut blank, platform.key_enter, 0, '')
+	open_command_palette(mut blank, 'Redo Selection')
+	send(mut blank, platform.key_enter, 0, '')
+	assert blank.status == 'No later selection.'
 	println('editor integration: Select Word and Select Line expand multiple selections and merge overlaps')
 }
 
