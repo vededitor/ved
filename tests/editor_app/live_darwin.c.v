@@ -113,7 +113,17 @@ fn appkit_pointer(mut editor editorui.Editor, kind platform.EventKind, x f64, y 
 	})
 }
 
-// Dispatch intervening events, including other shortcuts and pointer moves.
+// The test bridge sends discrete wheel steps on each axis.
+fn appkit_scroll(mut editor editorui.Editor, horizontal int, vertical int) {
+	assert C.zp_test_send_scroll(horizontal, vertical) != 0
+	pump_appkit_until(mut editor, &platform.Event{
+		kind: .scroll
+		wheel_x: horizontal
+		wheel_y: vertical
+	})
+}
+
+// Dispatch intervening events until the requested input reaches the editor.
 fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
@@ -124,6 +134,8 @@ fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
 		if event.kind == .key_down {
 			if event.key != expected.key || event.modifiers != expected.modifiers { continue }
 			if event.key == 0 && event.text != expected.text { continue }
+		} else if event.kind == .scroll {
+			if event.wheel_x != expected.wheel_x || event.wheel_y != expected.wheel_y { continue }
 		} else if event.kind in [.mouse_down, .mouse_up, .mouse_move] {
 			// AppKit converts between view and window coordinates.
 			if event.button != expected.button || event.modifiers != expected.modifiers
@@ -131,6 +143,9 @@ fn pump_appkit_until(mut editor editorui.Editor, expected &platform.Event) {
 				|| math.abs(event.y - expected.y) > 0.5 { continue }
 		}
 		return
+	}
+	if expected.kind == .scroll {
+		panic('Missing AppKit scroll: horizontal=${expected.wheel_x} vertical=${expected.wheel_y}')
 	}
 	panic('Missing AppKit event: ${expected.kind} key=${expected.key} text=${expected.text.bytes()} modifiers=${expected.modifiers} button=${expected.button} clicks=${expected.click_count} at (${expected.x}, ${expected.y})')
 }
@@ -178,8 +193,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
-	assert C.zp_test_send_scroll(100, 0) != 0
-	pump_appkit(mut editor, .scroll)
+	appkit_scroll(mut editor, 100, 0)
 	appkit_pointer(mut editor, .mouse_down, editor.text_left() + 1, y)
 	appkit_pointer(mut editor, .mouse_up, editor.text_left() + 1, y)
 	assert editor.document().cursor > long_line.len / 2 && editor.document().cursor < long_line.len
@@ -210,8 +224,18 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert scrollbar_row > 20
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
-	assert C.zp_test_send_scroll(0, 100) != 0
-	pump_appkit(mut editor, .scroll)
+	// A smaller queued wheel event must not finish the wait. Hit-test
+	// synchronously so another poll cannot consume a missed scroll.
+	assert C.zp_test_send_scroll(0, 1) != 0
+	appkit_scroll(mut editor, 0, 100)
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 36, y: 123 }) or { panic(err) }
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 36, y: 123 }) or { panic(err) }
+	assert editor.document().position(editor.document().cursor).row == scrollbar_row
+	appkit_scroll(mut editor, 0, -100)
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
+	assert editor.document().selected_text() == long_line + '\n'
+	appkit_scroll(mut editor, 0, 100)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().cursor).row == scrollbar_row
@@ -2209,10 +2233,8 @@ fn check_live_folder_search(directory &string) ! {
 	open_picker(mut editor, 'choice-a.txt')
 	os.rm(os.join_path(project, 'choice-a.txt'))!
 	appkit_key(mut editor, '\uf708', 96, 0)
-	assert C.zp_test_send_scroll(1, 0) != 0
-	pump_appkit(mut editor, .scroll)
-	assert C.zp_test_send_scroll(0, 1) != 0
-	pump_appkit(mut editor, .scroll)
+	appkit_scroll(mut editor, 1, 0)
+	appkit_scroll(mut editor, 0, 1)
 	appkit_key(mut editor, '\r', 36, 0)
 	assert editor.prompt == .file_picker && editor.document().text() == 'second'
 	send(mut editor, platform.key_escape, 0, '')
