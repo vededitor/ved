@@ -1657,10 +1657,13 @@ fn check_project_replacement_alias(root &string) ! {
 fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict'] {
+		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict',
+			'partial'] {
+			if action == 'partial' && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'reopened replacements ' + action)
-			os.mkdir_all(project)!
-			path := os.join_path(project, 'a.txt')
+			folder := if action == 'partial' { os.join_path(project, 'pending') } else { project.clone() }
+			os.mkdir_all(folder.clone())!
+			path := os.join_path(folder, 'a.txt')
 			alias := os.join_path(project, 'b.txt')
 			os.write_file(path, 'cat')!
 			os.link(path, alias)!
@@ -1682,7 +1685,19 @@ fn check_reopened_project_replacements(root &string) ! {
 				// Distinguish the live tab's edit from the pending search edit.
 				send(mut history, `a`, cmd, '')
 				send(mut history, 0, 0, 'owl')
-				if action == 'permissions' {
+				if action == 'partial' {
+					// Both files pass the initial checks. Only the pending file's
+					// directory blocks creation of the temporary save file.
+					os.chmod(folder.clone(), 0o555)!
+					send(mut history, `s`, cmd | platform.mod_alt, '')
+					os.chmod(folder.clone(), 0o755)!
+					assert history.status.contains('Saved 1 file.') && history.status.contains('a.txt'), history.status
+					assert history.status.contains('Cannot create a save file in ' + folder), history.status
+					assert history.prompt == .project_search && history.search_tab_unsaved()
+					assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'cat'
+					history.open_path(alias.clone())!
+					assert history.document().text() == 'owl' && !history.document().is_dirty()
+				} else if action == 'permissions' {
 					// Permissions are shared. Changing a.txt also blocks saving b.txt.
 					os.chmod(path, 0o444)!
 					check_reopened_save_failure(mut history, &alias, 'b.txt', 'read-only')!
@@ -1711,7 +1726,8 @@ fn check_reopened_project_replacements(root &string) ! {
 					os.link(other, changed)!
 				}
 				send(mut history, `s`, cmd | platform.mod_alt, '')
-				assert history.status == 'Saved 2 files.', history.status
+				expected := if action == 'partial' { 'Saved 1 file.' } else { 'Saved 2 files.' }
+				assert history.status == expected, history.status
 				assert history.document().path == os.real_path(alias)
 				assert !history.document().is_dirty() && !history.search_tab_unsaved()
 				assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'fox'
