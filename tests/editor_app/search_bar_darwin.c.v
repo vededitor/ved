@@ -11,6 +11,7 @@ import editorui
 fn check_search_bar() ! {
 	check_search_bar_selections()!
 	check_search_field_clicks()!
+	check_search_field_drag()!
 	check_search_field_keys()!
 	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
@@ -139,6 +140,36 @@ fn check_search_field_keys() ! {
 	send(mut editor, 0, 0, 'blue')
 	send(mut editor, platform.key_enter, platform.mod_super, '')
 	assert editor.document().text() == 'blue dog blue dog'
+}
+
+fn check_search_field_drag() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('πcat πcat')!, platform.headless(760, 520)!, 760, 520)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'πdog')
+	editor.frame()!
+	right, y := editor.search_field_center(false)
+	prefix := 'π'
+	left := 8 + 12.75 + editor.window.caret_x(&prefix, 14, prefix.len)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left, y: y })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: left, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: y })!
+	send(mut editor, 0, 0, 'cat')
+	assert editor.search_text() == 'πcat' && editor.search_match_count() == 2
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'one\ntwo\n三\nfour\nfive')
+	editor.frame()!
+	x, center := editor.search_field_center(true)
+	// Drag from the end of two to the end of four in a scrolled field.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center - 27 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: center - 9 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: center + 9 })!
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'one\ntwo!\nfive one\ntwo!\nfive'
 }
 
 fn check_search_field_clicks() ! {

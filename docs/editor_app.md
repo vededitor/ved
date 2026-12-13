@@ -346,8 +346,8 @@ combining mark. Match Case is on by default. Turn it off to match Unicode case
 variants such as `Straße` and `STRASSE` and replace the original text.
 
 In macOS Find and Replace and Project Search, click to place the caret in
-the query or replacement. **Shift+click** extends the selection within
-that field, including across lines. Hold **Shift** while pressing the arrow
+the query or replacement. Drag to select text across one or more lines.
+**Shift+click** extends the selection within that field. Hold **Shift** while pressing the arrow
 keys to extend the selection from the keyboard. **Option+Left/Right** moves
 by word and **Command+Left/Right** moves to the start or end of the line.
 Add **Shift** to either shortcut to select the text you move across.

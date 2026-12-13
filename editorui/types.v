@@ -9,6 +9,15 @@ import time
 
 pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 
+// Keep the pressed field and its viewport fixed while selecting text.
+struct SearchInputDrag implements Copy {
+	input editorplatform.Rect
+	replace bool
+	anchor int
+	first int
+	scroll f64
+}
+
 pub enum PromptKind {
 	none
 	open
@@ -210,6 +219,7 @@ mut:
 	search_replace    bool
 	search_in_replace bool
 	search_bar_other  string
+	search_input_drag ?SearchInputDrag
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
@@ -397,6 +407,11 @@ pub fn (editor &Editor) button_tooltip_text() string {
 // Event delivery is serialized. The native boundary copies a clipboard reply
 // before releasing its reusable event storage.
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
+	$if macos {
+		if event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
+			editor.search_input_drag = none
+		}
+	}
 	// Pointer coordinates are relative to the workspace below the title bar.
 	if event.kind in [.mouse_down, .mouse_up, .mouse_move, .scroll] {
 		if event.kind == .mouse_down && event.y < title_bar_band {
@@ -423,6 +438,15 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	}
 	active := editor.active_tab
 	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_digit_edit = .none }
+	$if macos {
+		if drag := editor.search_input_drag {
+			if event.kind == .mouse_move || (event.kind == .mouse_up && event.button == 1) {
+				if event.kind == .mouse_up { editor.search_input_drag = none }
+				editor.drag_search_input(drag, event.x, event.y)!
+				return
+			}
+		}
+	}
 	if editor.line_prompt_dragging {
 		if editor.prompt != .go_to_line || event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
 			editor.line_prompt_dragging = false

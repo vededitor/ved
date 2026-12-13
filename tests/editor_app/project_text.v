@@ -900,6 +900,14 @@ fn check_project_multiline_query(root &string) ! {
 		send(mut editor, 0, 0, '?')
 		shortened, _ := editor.search_tab_query()
 		assert shortened == 'axb?'
+		// Dragging back across the query must leave the results alone.
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: center })!
+		editor.handle_event(&platform.Event{ kind: .mouse_move, x: 42, y: center })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 42, y: center })!
+		send(mut editor, 0, 0, 'π')
+		dragged, _ := editor.search_tab_query()
+		assert dragged == 'π'
 		send(mut editor, platform.key_backspace, platform.mod_super, '')
 		send(mut editor, 0, 0, 'a.b\nπ extra')
 		send(mut editor, platform.key_backspace, platform.mod_alt, '')

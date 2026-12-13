@@ -8,6 +8,7 @@ import editorplatform
 import os
 
 fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
+	editor.search_input_drag = none
 	editor.cancel_paste()
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
@@ -73,6 +74,7 @@ fn (mut editor Editor) cancel_prompt() {
 }
 
 fn (mut editor Editor) dismiss_prompt() {
+	editor.search_input_drag = none
 	editor.clear_project_name_feedback()
 	if editor.prompt == .go_to_line {
 		editor.line_undo = []LinePromptEdit{}
