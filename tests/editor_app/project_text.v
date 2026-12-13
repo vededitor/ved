@@ -1917,6 +1917,19 @@ fn check_reload_search_conflict(mut editor editorui.Editor, pending &string, sav
 		assert editor.status == 'Saved 1 file.', editor.status
 		assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
 		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
+
+		// The retry moved the save point to the replacement. Redo must still
+		// reach the reloaded text, now as an unsaved change in both views.
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'external' && editor.document().is_dirty()
+		assert editor.search_tab_unsaved()
+		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'fox' && !editor.document().is_dirty()
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `s`, platform.mod_super | platform.mod_alt, '')
+		assert editor.status == 'No unsaved files.', editor.status
+		assert os.read_file(*pending)! == 'fox' && os.read_file(*saved)! == 'hare'
 	}
 }
 
