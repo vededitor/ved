@@ -327,7 +327,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editorplatform.key_escape {
 			editor.status = ''
 		}
-		u64(0xffc0) { editor.search(shift) }
+		u64(0xffc0) {
+			editor.search(shift)
+			return
+		}
 		else {
 			// Native text input supplies committed UTF-8, including AltGr input.
 			if event.text.len > 0 && !event.text.bytes().any(it < 32 && it != 9 && it != 10 && it != 13) {
@@ -601,7 +604,11 @@ fn (mut editor Editor) search(backwards bool) {
 	query := editor.tabs[active].search_query.clone()
 	if !editor.tabs[active].document.find_next(&query, backwards, editor.tabs[active].search_options) {
 		editor.report('No matches for "' + query + '".')
+		return
 	}
+	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].caret_at_wrap_end = false
+	editor.changed()
 }
 
 fn (mut editor Editor) find_selection_occurrence(backwards bool) ! {

@@ -704,7 +704,9 @@ fn (mut editor Editor) submit_prompt(all bool) {
 		.find {
 			editor.tabs[active].search_query = text
 			editor.prompt = .none
+			editor.needs_redraw = true
 			if editor.tabs[active].search_query.len > 0 { editor.search(false) }
+			return
 		}
 		.replace_query {
 			if text.len == 0 {

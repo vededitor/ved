@@ -1746,6 +1746,13 @@ fn check_search_viewport() ! {
 		editor.handle_event(&scroll)!
 		scrolled := navigation_view_checksum(mut editor, width, height)!
 		assert scrolled != origin
+		if key == `f` {
+			send(mut editor, `g`, find_step_modifier, '')
+			assert editor.prompt == .find
+			editor.frame()!
+			send(mut editor, platform.key_escape, 0, '')
+			assert navigation_view_checksum(mut editor, width, height)! == scrolled
+		}
 		send(mut editor, u64(key), control, '')
 		assert editor.prompt in [.find, .replace_query]
 		send(mut editor, 0, 0, 'missing')
@@ -1757,6 +1764,24 @@ fn check_search_viewport() ! {
 		send(mut editor, platform.key_escape, 0, '')
 		assert editor.prompt == .none && editor.document().cursor == 0
 		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+
+		if key == `f` {
+			// The modal prompt only remembers a query after Enter.
+			$if !macos {
+				send(mut editor, `f`, control, '')
+				send(mut editor, 0, 0, 'missing')
+				confirm_find(mut editor)
+				assert navigation_view_checksum(mut editor, width, height)! == scrolled
+			}
+			for shift in [u32(0), platform.mod_shift] {
+				send(mut editor, `g`, find_step_modifier | shift, '')
+				assert editor.status.contains('No matches') && editor.document().cursor == 0
+				assert navigation_view_checksum(mut editor, width, height)! == scrolled
+				send(mut editor, 0xffc0, shift, '') // F3 and Shift+F3
+				assert editor.status.contains('No matches') && editor.document().cursor == 0
+				assert navigation_view_checksum(mut editor, width, height)! == scrolled
+			}
+		}
 
 		// A real match above the viewport should still bring the caret back.
 		send(mut editor, `f`, control, '')

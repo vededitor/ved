@@ -465,7 +465,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.focus_document()
 			return
 		}
-		.find_next, .find_previous { editor.search(command == .find_previous) }
+		.find_next, .find_previous {
+			editor.focus_document()
+			editor.search(command == .find_previous)
+			return
+		}
 		.find_next_selection_occurrence, .find_previous_selection_occurrence {
 			editor.find_selection_occurrence(command == .find_previous_selection_occurrence)!
 		}
