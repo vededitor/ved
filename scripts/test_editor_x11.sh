@@ -2238,6 +2238,46 @@ for drag_mode in move copy; do
     check_independent_drag_reopen "$drag_mode" parent
 done
 printf 'X11 application: reopening a drag source with identical disk contents keeps edits and saves independent\n'
+# Reopening resolves a new target once. Retargeting the link afterwards
+# must not redirect Save or the next reopen to a different file.
+check_drag_reopen_target() {
+    local drag_mode="$1" source_file="$test_directory/drag-link.txt"
+    local target="drag-target-$drag_mode.txt"
+    printf '%s' "$drag_original" > "$source_file"
+    printf 'first\nsecond\n' > "$test_directory/$target"
+    xdotool key --clearmodifiers ctrl+o
+    xdotool type --clearmodifiers --delay 15 "$source_file"
+    xdotool key --clearmodifiers Return
+    wait_for_tab drag-link.txt
+    request_close_during_drag "$drag_mode"
+    wait_for_tab text-drag.txt
+    xdotool mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    mv "$source_file" "$source_file.original"
+    ln -s "$target" "$source_file"
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab "$target"
+    [[ "$(readlink "$source_file")" == "$target" ]]
+    ln -sfn drag-link.txt.original "$source_file"
+    # A fresh target starts at the beginning without the source selection.
+    xdotool key --clearmodifiers x ctrl+s
+    wait_for_file_bytes "$test_directory/$target" $'xfirst\nsecond\n'
+    [[ "$(readlink "$source_file")" == drag-link.txt.original ]]
+    wait_for_file_bytes "$source_file.original" "$drag_original"
+    xdotool key --clearmodifiers ctrl+w
+    wait_for_tab text-drag.txt
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab "$target"
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    wait_for_clipboard_bytes $'xfirst\nsecond\n'
+    xdotool key --clearmodifiers ctrl+w
+    wait_for_tab text-drag.txt
+    mv "$source_file.original" "$source_file"
+}
+for drag_mode in move copy; do
+    check_drag_reopen_target "$drag_mode"
+done
+printf 'X11 application: saving and reopening a drag source follow the resolved target after its link changes\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
