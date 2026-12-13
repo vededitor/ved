@@ -423,21 +423,17 @@ fn (mut editor Editor) click_project_match(x f64, y f64) {
 fn (mut editor Editor) open_project_match() {
 	if editor.project_search.matches.len == 0 { return }
 	result := editor.project_search.matches[editor.project_search.selected].clone()
-	path := os.join_path(editor.project_search.files.root, result.path)
-	// A replacement link can point at another open tab with a matching
-	// excerpt. Prefer the document that supplied this result.
-	target := if editor.tab_for_exact_path(&path) != none || editor.unsaved_search_buffer(&path) != none {
-		path.clone()
-	} else {
-		editorapp.document_path(&path) or {
-			editor.report(err.msg())
-			return
-		}
+	target := os.join_path(editor.project_search.files.root, result.path)
+	buffer := editor.unsaved_search_buffer(&target) or { -1 }
+	// Results already use canonical paths. A new link must not redirect a
+	// disk result, but the original in-memory document is still available.
+	if buffer < 0 && editor.tab_for_exact_path(&target) == none && !editorapp.is_canonical_path(&target) {
+		editor.report('This match changed. Edit the query to search again.')
+		return
 	}
 	query := editor.project_search.searched.clone()
 	options := editor.project_search_options
 	origin := editor.navigation_location()
-	buffer := editor.unsaved_search_buffer(&target) or { -1 }
 	index := if buffer >= 0 { -1 } else { editor.tab_for_path(&target) or { -1 } }
 	if index >= 0 {
 		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {

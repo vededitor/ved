@@ -298,6 +298,7 @@ fn check_project_search_filters(root &string) ! {
 }
 
 fn check_project_text_search(root &string) ! {
+	check_project_stale_link(root)!
 	project := os.join_path(*root, 'text-search')
 	source := os.join_path(project, 'src')
 	os.mkdir_all(source)!
@@ -896,6 +897,42 @@ fn check_project_replacement_recovery(root &string) ! {
 				assert !os.exists(path)
 			}
 		}
+	}
+}
+
+// A disk result must not redirect to a different file with the same match.
+fn check_project_stale_link(root &string) ! {
+	for route in ['file', 'folder'] {
+		project := os.join_path(*root, 'project stale link ' + route)
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'note.txt')
+		outside := os.join_path(*root, 'outside ' + route)
+		os.mkdir_all(outside)!
+		other := os.join_path(outside, 'note.txt')
+		os.write_file(path, 'cat original')!
+		os.write_file(other, 'cat other')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		if route == 'folder' {
+			editor.frame()!
+			os.rename(project, project + ' moved')!
+			os.symlink(outside, project)!
+		} else {
+			os.rm(path)!
+			os.symlink(other, path)!
+		}
+		open_project_match(mut editor)
+		assert editor.prompt == .project_search && editor.status.contains('match changed'), editor.status
+		$if macos {
+			editor.frame()!
+			cmd := platform.mod_super
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			assert !editor.search_tab_unsaved() && editor.status.contains('match changed'), editor.status
+		}
+		assert os.read_file(other)! == 'cat other'
 	}
 }
 

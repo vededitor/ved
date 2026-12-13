@@ -312,7 +312,12 @@ fn (mut editor Editor) search_buffer(relative &string) (int, int) {
 		if editor.tabs[index].document.path == path { return index, -1 }
 	}
 	if index := editor.search_buffer_index(&path) { return -1, index }
-	document := editorapp.open_document(path.clone()) or { editorapp.new_untitled() }
+	// Don't preview a different file if the result path became a link.
+	document := if editorapp.is_canonical_path(&path) {
+		editorapp.open_document(path.clone()) or { editorapp.new_untitled() }
+	} else {
+		editorapp.new_untitled()
+	}
 	editor.project_search.buffers << SearchViewBuffer{ absolute_path: path.clone(), document: document }
 	return -1, editor.project_search.buffers.len - 1
 }
@@ -497,6 +502,15 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout) ! {
 // Normal disk polling pauses while the search prompt is open. Refresh
 // each target once before validating its matches, preserving dirty text.
 fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
+	// A preview or tab may predate a link replacing the file or its parent.
+	path := if tab >= 0 {
+		&editor.tabs[tab].document.path
+	} else {
+		&editor.project_search.buffers[buffer].absolute_path
+	}
+	if !editorapp.is_canonical_path(path) {
+		return error('This match changed. Edit the query to search again.')
+	}
 	if tab >= 0 {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
 		top := editor.tabs[tab].viewport_offset()
