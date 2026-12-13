@@ -902,9 +902,7 @@ xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+End ctrl+c
 wait_for_clipboard second
-xdotool key --clearmodifiers ctrl+Home Right Right ctrl+alt+v
-sleep 0.15
-xdotool key --clearmodifiers ctrl+a ctrl+c
+xdotool key --clearmodifiers ctrl+Home Right Right ctrl+alt+v ctrl+a ctrl+c
 wait_for_clipboard $'second\nalpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
@@ -1251,8 +1249,7 @@ xdotool key --clearmodifiers Return
 wait_for_tab match-indent.v
 xdotool key --clearmodifiers ctrl+Home Down End Home shift+End ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Paste with Matching Indentation'
-printf '      café\r\n\t\tmore\r\n  \t\r\n      tail' | xclip -selection clipboard -in
-xdotool key --clearmodifiers Return
+paste_clipboard $'      café\r\n\t\tmore\r\n  \t\r\n      tail' Return
 wait_for_tab 'match-indent.v *'
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'before\n    café\n      more\n\n    tail'
@@ -1269,14 +1266,17 @@ xdotool type --clearmodifiers --delay 15 "$read_only_file"
 xdotool key --clearmodifiers Return
 wait_for_tab read-only.txt
 xdotool key --clearmodifiers ctrl+End
-xdotool type --clearmodifiers --delay 15 'local edit'
+paste_clipboard 'local edit' ctrl+v
 wait_for_tab 'read-only.txt *'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
 xdotool key --clearmodifiers Return
-printf 'clipboard sentinel' | xclip -selection clipboard -in
-xdotool key --clearmodifiers ctrl+a ctrl+x
-wait_for_clipboard 'clipboard sentinel'
+xdotool key --clearmodifiers ctrl+Home shift+End ctrl+c
+wait_for_clipboard_bytes 'first'
+# Read the clipboard through the editor after Cut. Appending a period makes
+# the prompt copy distinguishable from the original selection.
+xdotool key --clearmodifiers ctrl+a ctrl+x ctrl+o ctrl+v period ctrl+a ctrl+c Escape
+wait_for_clipboard_bytes 'first.'
 xdotool key --clearmodifiers ctrl+v a Delete ctrl+z ctrl+c
 wait_for_clipboard $'first\nsecond\nlocal edit'
 xdotool key --clearmodifiers ctrl+shift+p
