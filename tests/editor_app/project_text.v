@@ -1658,7 +1658,7 @@ fn check_reopened_project_replacements(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for action in ['undo', 'save', 'save all', 'permissions', 'search conflict', 'tab conflict', 'shared conflict',
-			'partial external', 'partial edit', 'partial undo', 'partial undo pending'] {
+			'partial external', 'partial edit', 'partial undo', 'partial undo pending', 'partial undo conflict'] {
 			partial := action.starts_with('partial ')
 			if partial && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'reopened replacements ' + action)
@@ -1698,8 +1698,8 @@ fn check_reopened_project_replacements(root &string) ! {
 					assert os.read_file(alias)! == 'owl' && os.read_file(path)! == 'cat'
 					history.open_path(alias.clone())!
 					assert history.document().text() == 'owl' && !history.document().is_dirty()
-					if action == 'partial undo pending' {
-						check_undo_pending_replacement(mut history, &path, &alias)!
+					if action in ['partial undo pending', 'partial undo conflict'] {
+						check_undo_pending_replacement(mut history, &path, &alias, action == 'partial undo conflict')!
 						continue
 					}
 				}
@@ -1816,7 +1816,7 @@ fn check_reopened_project_replacements(root &string) ! {
 
 // Undoing the last pending replacement leaves nothing to save. A no-op
 // Save All must preserve the replacement's redo history in the reopened tab.
-fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, saved &string) ! {
+fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, saved &string, undo_conflict bool) ! {
 	$if macos {
 		cmd := platform.mod_super
 		send(mut editor, `t`, cmd | platform.mod_shift, '')
@@ -1843,6 +1843,28 @@ fn check_undo_pending_replacement(mut editor editorui.Editor, pending &string, s
 
 		editor.open_path(pending.clone())!
 		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		if undo_conflict {
+			// Undo removes the conflict from the batch without resolving it on disk.
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'cat' && !editor.document().is_dirty()
+			assert !editor.search_tab_unsaved()
+			editor.open_path(saved.clone())!
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'hare')
+			send(mut editor, `s`, cmd | platform.mod_alt, '')
+			assert editor.status == 'Saved 1 file.', editor.status
+			assert !editor.document().is_dirty() && !editor.search_tab_unsaved()
+			assert os.read_file(*saved)! == 'hare' && os.read_file(*pending)! == 'external'
+
+			editor.open_path(pending.clone())!
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			assert editor.document().text() == 'fox' && editor.document().is_dirty()
+			send(mut editor, `s`, cmd | platform.mod_alt, '')
+			assert editor.status.contains('Saved 0 files.') && editor.status.contains('changed on disk'), editor.status
+			assert editor.prompt == .project_search && editor.search_tab_unsaved()
+			assert os.read_file(*saved)! == 'hare' && os.read_file(*pending)! == 'external'
+			return
+		}
 		os.write_file(*pending, 'cat')!
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status == 'Saved 1 file.', editor.status
