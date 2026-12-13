@@ -441,6 +441,8 @@ static int send_scroll(int horizontal, int vertical, NSPoint point, CGScrollEven
         if (!event || event.hasPreciseScrollingDeltas != (unit == kCGScrollEventUnitPixel)) return 0;
         if (phase == kCGScrollPhaseBegan && !(event.phase & NSEventPhaseBegan)) return 0;
         if (momentum == kCGMomentumScrollPhaseBegin && !(event.momentumPhase & NSEventPhaseBegan)) return 0;
+        if (phase == kCGScrollPhaseCancelled && !(event.phase & NSEventPhaseCancelled)) return 0;
+        if (momentum == kCGMomentumScrollPhaseEnd && !(event.momentumPhase & NSEventPhaseEnded)) return 0;
         [view scrollWheel:event];
         return 1;
     }
@@ -457,6 +459,24 @@ int zp_test_send_trackpad_scroll(int horizontal, int vertical, int began, double
 
 int zp_test_begin_momentum(int horizontal, int vertical, double x, double y) {
     return send_scroll(horizontal, vertical, NSMakePoint(x, y), kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseBegin);
+}
+
+int zp_test_cancel_scroll(void) {
+    return send_scroll(0, 0, NSZeroPoint, kCGScrollEventUnitPixel, kCGScrollPhaseCancelled, kCGMomentumScrollPhaseNone);
+}
+
+int zp_test_end_momentum(int vertical) {
+    return send_scroll(0, vertical, NSZeroPoint, kCGScrollEventUnitPixel, 0, kCGMomentumScrollPhaseEnd);
+}
+
+int zp_test_cycle_window_focus(void) {
+    @autoreleasepool {
+        NSWindow *window = test_editor_window();
+        if (!window.delegate) return 0;
+        [window.delegate windowDidResignKey:[NSNotification notificationWithName:NSWindowDidResignKeyNotification object:window]];
+        [window.delegate windowDidBecomeKey:[NSNotification notificationWithName:NSWindowDidBecomeKeyNotification object:window]];
+        return 1;
+    }
 }
 
 int zp_test_post_right_click(double x, double y) {

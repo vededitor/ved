@@ -54,6 +54,7 @@ const char *zp_error(void *handle) {
     NSPoint _scrollOrigin;
     BOOL _hasScrollOrigin;
 }
+- (void)resetScrollGesture;
 @property(nonatomic, weak) ZPHost *host;
 @property(nonatomic) CGImageRef image;
 @property(nonatomic, copy) NSAttributedString *markedText;
@@ -87,6 +88,7 @@ const char *zp_error(void *handle) {
 }
 
 - (void)windowDidResignKey:(NSNotification *)notification {
+    [self.view resetScrollGesture];
     [self queue:(zp_event){.kind = ZP_FOCUS} text:nil];
 }
 
@@ -293,7 +295,16 @@ static uint64_t key_code(NSEvent *event) {
 }
 - (void)rightMouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP button:3]; }
 
+- (void)resetScrollGesture {
+    _hasScrollOrigin = NO;
+    _pendingRows = 0;
+}
+
 - (void)scrollWheel:(NSEvent *)event {
+    if ((event.phase | event.momentumPhase) & NSEventPhaseCancelled) {
+        [self resetScrollGesture];
+        return;
+    }
     static const double pixels_per_step = 32;
     BOOL precise = event.hasPreciseScrollingDeltas;
     double dx = -event.scrollingDeltaX / (precise ? pixels_per_step : 1);
@@ -309,10 +320,6 @@ static uint64_t key_code(NSEvent *event) {
         _pendingRows = 0;
     }
     if (_hasScrollOrigin) point = _scrollOrigin;
-    if ((event.phase & NSEventPhaseCancelled) ||
-        (event.momentumPhase & (NSEventPhaseEnded | NSEventPhaseCancelled))) {
-        _hasScrollOrigin = NO;
-    }
     if (precise) {
         // Accumulate trackpad pixels until they cover a whole editor row.
         _pendingRows += dy * 3 / pixels_per_step;
@@ -323,6 +330,8 @@ static uint64_t key_code(NSEvent *event) {
         // A vertical wheel step starts a new scroll without trackpad residue.
         _pendingRows = 0;
     }
+    // Apply the last momentum delta before discarding any fractional row.
+    if (event.momentumPhase & NSEventPhaseEnded) [self resetScrollGesture];
     if (dx || dy) {
         [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = dy,
                                     .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];

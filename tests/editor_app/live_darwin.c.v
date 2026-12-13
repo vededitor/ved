@@ -20,6 +20,9 @@ fn C.zp_test_send_primary_drag(f64, f64, int) int
 fn C.zp_test_send_scroll(int, int, f64, f64) int
 fn C.zp_test_send_trackpad_scroll(int, int, int, f64, f64) int
 fn C.zp_test_begin_momentum(int, int, f64, f64) int
+fn C.zp_test_cancel_scroll() int
+fn C.zp_test_end_momentum(int) int
+fn C.zp_test_cycle_window_focus() int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_clipboard_text() &char
 fn C.zp_test_post_middle_click(f64, f64, int) int
@@ -172,6 +175,11 @@ fn check_line_paste(mut editor editorui.Editor, reference &string, expected &str
 	send(mut editor, platform.key_escape, 0, '')
 }
 
+fn check_scroll_after_interruption(mut editor editorui.Editor) {
+	assert C.zp_test_send_trackpad_scroll(0, 12, 0, 180, 160) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 180, y: 160, wheel_y: 1.0 / 3.0 })
+}
+
 fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	fixture := os.join_path(os.dir(*path), 'appkit-drag in @scroll.txt:42')
 	long_line := '0123456789'.repeat(16)
@@ -283,6 +291,21 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
 	assert editor.document().position(editor.document().anchor).row == 2
+	// Deliver the final whole row at the gesture origin before clearing it.
+	assert C.zp_test_end_momentum(-18) != 0
+	pump_appkit_until(mut editor, &platform.Event{ kind: .scroll, x: 120, y: 150, wheel_y: -1.0 / 3.0 })
+	// A changed event can arrive without a local begin. After interruption
+	// it must use its own location and start with no fractional row.
+	check_scroll_after_interruption(mut editor)
+	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
+	assert C.zp_test_cancel_scroll() != 0
+	check_scroll_after_interruption(mut editor)
+	assert C.zp_test_send_trackpad_scroll(0, -8, 1, 120, 150) != 0
+	assert C.zp_test_cycle_window_focus() != 0
+	check_scroll_after_interruption(mut editor)
+	appkit_pointer(mut editor, .mouse_down, 36, 123)
+	appkit_pointer(mut editor, .mouse_up, 36, 123)
+	assert editor.document().position(editor.document().anchor).row == 4
 	appkit_scroll(mut editor, 0, 100)
 	appkit_pointer(mut editor, .mouse_down, 36, 123)
 	appkit_pointer(mut editor, .mouse_up, 36, 123)
