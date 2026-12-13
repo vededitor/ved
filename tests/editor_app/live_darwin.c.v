@@ -44,13 +44,21 @@ fn C.zp_test_finish_alerts(&char, &char, int, int) int
 fn C.zp_test_restore_trashed_fixture(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
+	pump_appkit_until(mut editor, kind, 0)
+}
+
+// Dispatch intervening input, but only finish a shortcut check when its
+// Command key combination has reached the editor.
+fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, command_key u64) {
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
 		event := editor.window.poll(10) or { panic(err) }
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
-		if event.kind == kind { return }
+		if event.kind == kind && (command_key == 0
+			|| (event.key == command_key && event.modifiers == platform.mod_super)) { return }
 	}
+	if command_key != 0 { panic('Missing AppKit Command+${rune(command_key)}') }
 	panic('Missing AppKit event: ${kind}')
 }
 
@@ -282,12 +290,13 @@ fn check_live_project_cut_paste(directory &string) ! {
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
 	assert C.zp_test_post_key(c'x', 7, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	pump_appkit_until(mut editor, .key_down, `x`)
 	canonical := os.real_path(original.clone())
-	assert C.zp_test_clipboard_matches(canonical.str) != 0 && os.exists(original)
+	assert os.exists(original), editor.status
+	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
 	assert C.zp_test_post_key(c'v', 9, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	pump_appkit_until(mut editor, .key_down, `v`)
 	moved := os.join_path(folder, 'notes.txt')
 	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
 	assert editor.document().text() == 'notes draft' && !os.exists(original)
@@ -429,13 +438,16 @@ fn check_live_project_paste(directory &string) ! {
 	editor.frame()!
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
+	// Queue End first. It selects notes.txt, the last entry, and must
+	// not satisfy the wait for Copy.
+	assert C.zp_test_post_key(c'\xef\x9c\xab', 119, 0) != 0
 	assert C.zp_test_post_key(c'c', 8, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	pump_appkit_until(mut editor, .key_down, `c`)
 	canonical := os.real_path(original)
-	assert C.zp_test_clipboard_matches(canonical.str) != 0
+	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
 	assert C.zp_test_post_key(c'v', 9, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	pump_appkit_until(mut editor, .key_down, `v`)
 	assert editor.project_duplicate_pending()
 	wait_for_project_duplicate(mut editor)!
 	assert os.read_file(os.join_path(destination, 'notes.txt'))! == 'saved notes'
