@@ -65,6 +65,7 @@ struct SearchViewRow implements Copy {
 	end    int
 	row    int
 	expand int
+	expand_match int
 }
 
 const search_expand_up = 1
@@ -417,6 +418,25 @@ fn (mut editor Editor) search_line_count(relative &string) int {
 	}
 }
 
+fn (search &ProjectTextSearch) expansion_index(path &string, ordinal int) ?int {
+	for i, extra in search.expansions {
+		if extra.ordinal == ordinal && extra.path == *path { return i }
+	}
+	return none
+}
+
+fn (search &ProjectTextSearch) excerpt_range(first int, index int, last int) (int, int) {
+	found := &search.matches[index]
+	line := int(found.location.line) - 1
+	mut start := line - search_view_context
+	mut stop := line + search_view_context
+	if i := search.expansion_index(&found.path, index - first) {
+		start -= search.expansions[i].above
+		stop += search.expansions[i].below
+	}
+	return imax(0, start), imin(last, stop)
+}
+
 // search_view_rows lays the matches out as Zed's multibuffer does: a header
 // for each file, then its excerpts, which merge when their context lines
 // touch, with a boundary row between two excerpts of one file.
@@ -440,14 +460,13 @@ fn (mut editor Editor) search_view_rows() []SearchViewRow {
 		}
 		mut index := first
 		for index < end {
-			match_row := int(editor.project_search.matches[index].location.line) - 1
-			start := imax(0, match_row - search_view_context)
-			mut stop := imin(last, match_row + search_view_context)
+			head := index
+			start, mut stop := editor.project_search.excerpt_range(first, index, last)
 			index++
 			for index < end {
-				next := int(editor.project_search.matches[index].location.line) - 1
-				if next - search_view_context > stop + 1 { break }
-				stop = imin(last, imax(stop, next + search_view_context))
+				next, next_stop := editor.project_search.excerpt_range(first, index, last)
+				if next > stop + 1 { break }
+				stop = imax(stop, next_stop)
 				index++
 			}
 			if rows.last().kind != .header {
@@ -457,7 +476,8 @@ fn (mut editor Editor) search_view_rows() []SearchViewRow {
 				mut expand := 0
 				if row == start && start > 0 { expand |= search_expand_up }
 				if row == stop && stop < last { expand |= search_expand_down }
-				rows << SearchViewRow{ kind: .line, first: first, end: end, row: row, expand: expand }
+				rows << SearchViewRow{ kind: .line, first: first, end: end, row: row, expand: expand,
+					expand_match: if row == start { head } else { index - 1 } }
 			}
 		}
 		first = end
@@ -1337,6 +1357,17 @@ fn (mut editor Editor) press_search_header(row SearchViewRow, box editorplatform
 	editor.toggle_search_file_fold(editor.project_search.matches[row.first].path.clone())
 }
 
+fn (mut search ProjectTextSearch) expand_excerpt(row SearchViewRow) {
+	path := &search.matches[row.first].path
+	ordinal := row.expand_match - row.first
+	index := search.expansion_index(path, ordinal) or {
+		search.expansions << SearchExpansion{ path: path.clone(), ordinal: ordinal }
+		search.expansions.len - 1
+	}
+	if row.expand & search_expand_up != 0 { search.expansions[index].above += search_view_context }
+	if row.expand & search_expand_down != 0 { search.expansions[index].below += search_view_context }
+}
+
 fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool) ! {
 	rows := editor.search_view_rows()
 	defer { drop_owned(rows) }
@@ -1361,6 +1392,12 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64, double_click bool
 					}
 				}
 				.line {
+					left := editor.editor_left() + search_expand_icon_left
+					if row.expand != 0 && x >= left && x < left + 1.2 * editor.font_size {
+						editor.project_search.expand_excerpt(row)
+						editor.needs_redraw = true
+						return
+					}
 					editor.project_search.results_focused = true
 					editor.record_project_search_history(false)
 					selected := editor.select_search_line_match(row, x - editor.search_gutter(&rows).text_left)!
@@ -1679,6 +1716,18 @@ fn (mut editor Editor) draw_search_view_empty() ! {
 		editor.draw_search_landing_button(&buttons[index], left, top)!
 		top += search_landing_button_height + search_landing_gap
 	}
+}
+
+// Result line numbers and excerpt separators (zero) for layout tests.
+pub fn (mut editor Editor) search_tab_lines() []int {
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	mut lines := []int{}
+	for row in rows {
+		if row.kind == .line { lines << row.row + 1 }
+		if row.kind == .boundary { lines << 0 }
+	}
+	return lines
 }
 
 // Window coordinates at a byte offset on the first result line for input tests.

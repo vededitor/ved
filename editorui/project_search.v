@@ -12,6 +12,15 @@ const project_search_limit = 100
 const project_search_probe_limit = project_search_limit + 1
 const project_search_row_height = 42
 
+// Match order within a file stays stable when later batches reorder files.
+struct SearchExpansion implements Owned {
+	path string
+	ordinal int
+mut:
+	above int
+	below int
+}
+
 struct ProjectTextSearch implements Owned {
 mut:
 	files        editorapp.ProjectFiles
@@ -59,6 +68,7 @@ mut:
 	confirmed       bool
 	// The files whose excerpts are folded under their headers.
 	folded          []string
+	expansions      []SearchExpansion
 	fold_pending    bool
 	// The file the project panel last revealed for the selected match.
 	revealed        string
@@ -186,6 +196,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	// replacements not yet saved.
 	editor.keep_unsaved_search_buffers()
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
+	editor.project_search.expansions = []SearchExpansion{}
 	editor.project_search.truncated = false
 	editor.project_search.seen = map[string]bool{}
 	editor.project_search.edited_links = map[string]bool{}

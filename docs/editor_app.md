@@ -1123,6 +1123,10 @@ replacement text, and folds for files that still match. Newly matching files
 appear expanded.
 
 On macOS, click a match or press **Enter** from the query to focus the results.
+Click the up or down arrow beside an excerpt to reveal up to two more lines
+in that direction. Excerpts merge when they meet. Folding a file preserves
+the extra lines until you refresh or run another search.
+
 On lines with several matches, a click selects the nearest one. Double-click
 a result to open its file with that match selected. While scrolling, click the
 pinned file header to collapse its results or **Open File** to open the selected

@@ -229,6 +229,38 @@ fn check_project_search_sticky_header(root &string) ! {
 	}
 }
 
+fn check_project_search_context(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'expand search context')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'notes.txt'), '1\n2\n3\ncat\n5\n6\n7\n8\n9\n10\ncat\n12\n13')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 610)!, 760, 610)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		editor.frame()!
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 9, 10, 11, 12, 13]
+		_, y := editor.search_tab_line_point(0)!
+		click := fn (mut editor editorui.Editor, top f64) ! {
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 18, y: top })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 18, y: top })!
+			editor.frame()!
+		}
+		click(mut editor, y + 4 * editor.row_height())!
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+		click(mut editor, y)!
+		assert editor.search_tab_lines() == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+		assert editor.cursor_position_label() == '4:4 (3 characters)'
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_left, 0, '')
+		assert editor.search_tab_lines().len == 0
+		send(mut editor, platform.key_right, 0, '')
+		assert editor.search_tab_lines().len == 13
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.search_tab_lines() == [2, 3, 4, 5, 6, 0, 9, 10, 11, 12, 13]
+	}
+}
+
 fn check_project_search_click(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search result clicks')
@@ -486,6 +518,7 @@ fn check_project_search_tab(root &string) ! {
 		check_project_search_fold_navigation(root)!
 		check_project_search_pages(root)!
 		check_project_search_click(root)!
+		check_project_search_context(root)!
 		check_project_search_sticky_header(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
