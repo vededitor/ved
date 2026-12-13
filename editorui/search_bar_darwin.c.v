@@ -449,32 +449,32 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 	editor.window.pop_clip()!
 }
 
-// move_search_query_row moves the caret a row up or down at the same
-// point, as Zed's query editor does over several rows. It reports false on
-// the first or last row.
-fn (mut editor Editor) move_search_query_row(step int) !bool {
+// Shift at the first or last display row selects to the field boundary
+// without recalling history or changing the selected search result.
+fn (mut editor Editor) move_search_query_row(step int, extend bool) ! {
+	anchor := editor.prompt_anchor()
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
 	width := if (editor.search_view_active() && editor.project_search.field == 3)
 		|| (editor.search_bar_shown() && editor.search_in_replace) {
 		editor.search_replacement_width()
 	} else { editor.search_query_width() }
-	if !editor.search_query_wraps(&text, width) { return false }
 	rows := editor.search_query_row_list(&text, width)!
 	defer { drop_owned(rows) }
 	current := query_row_of(&rows, editor.prompt_cursor)
 	target := current + step
-	if target < 0 || target >= rows.len { return false }
+	if target < 0 || target >= rows.len {
+		if extend { editor.select_prompt_range(anchor, if step < 0 { 0 } else { text.len }) }
+		return
+	}
 	row := rows[current]
 	row_text := text[row.start..row.end]
 	x := row.indent + editor.window.caret_x(&row_text, search_query_size, editor.prompt_cursor - row.start)!
 	next := rows[target]
 	next_text := text[next.start..next.end]
 	column := editor.window.hit_test(&next_text, search_query_size, x - next.indent)!
-	editor.prompt_cursor = next.start + column
-	editor.prompt_selection_end = 0
-	editor.needs_redraw = true
-	return true
+	cursor := next.start + column
+	editor.select_prompt_range(if extend { anchor } else { cursor }, cursor)
 }
 
 // draw_search_field draws a field in the buffer font, or its placeholder,

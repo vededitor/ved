@@ -11,6 +11,7 @@ import editorui
 fn check_search_bar() ! {
 	check_search_bar_selections()!
 	check_search_field_clicks()!
+	check_search_field_keys()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
 	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
@@ -79,6 +80,36 @@ fn check_search_bar() ! {
 	send(mut editor, 0, 0, 'ox'.to_owned())
 	assert editor.document().text() == 'ox dog ox dog ox'
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
+}
+
+fn check_search_field_keys() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('cat cat')!, platform.headless(760, 420)!, 760, 420)!
+	shift := platform.mod_shift
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'ca👩‍💻')
+	send(mut editor, platform.key_left, shift, '')
+	send(mut editor, 0, 0, 't')
+	assert editor.search_text() == 'cat' && editor.search_match_count() == 2
+	// Shrink a backward selection by one character, then collapse to its start.
+	send(mut editor, platform.key_home, shift, '')
+	send(mut editor, platform.key_right, shift, '')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, 0, 0, 'o')
+	assert editor.search_text() == 'coat'
+	send(mut editor, platform.key_right, platform.mod_super, '')
+	send(mut editor, platform.key_up, shift, '')
+	send(mut editor, 0, 0, 'cat')
+	assert editor.search_text() == 'cat'
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'red fox')
+	send(mut editor, platform.key_left, shift | platform.mod_alt, '')
+	send(mut editor, 0, 0, 'dog')
+	send(mut editor, platform.key_left, shift | platform.mod_super, '')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_right, shift | platform.mod_alt, '')
+	send(mut editor, 0, 0, 'blue')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'blue dog blue dog'
 }
 
 fn check_search_field_clicks() ! {

@@ -900,6 +900,24 @@ fn check_project_multiline_query(root &string) ! {
 		send(mut editor, 0, 0, '?')
 		shortened, _ := editor.search_tab_query()
 		assert shortened == 'axb?'
+		// Extend across rows without navigating search history or results.
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'a.b\nxyz')
+		send(mut editor, platform.key_up, platform.mod_shift, '')
+		editor.frame()!
+		send(mut editor, 0, 0, '\nπ')
+		settle_project_search(mut editor)
+		updated, _ := editor.search_tab_query()
+		assert updated == 'a.b\nπ' && editor.project_match_paths().len == 2
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'abc\ndef')
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_down, platform.mod_shift, '')
+		send(mut editor, 0, 0, 'π')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(path)! == 'πdef\r\naxb\r\nπ\r\nπdef'
 	}
 }
 

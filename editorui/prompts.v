@@ -173,6 +173,25 @@ fn (mut editor Editor) select_prompt_range(anchor int, target int) {
 	editor.needs_redraw = true
 }
 
+fn (mut editor Editor) move_prompt_cursor(key u64, extend bool, by_word bool) ! {
+	at := editor.prompt_cursor
+	left := key == editorplatform.key_left
+	target := if key == editorplatform.key_home {
+		(editor.prompt_text[..at].last_index('\n') or { -1 }) + 1
+	} else if key == editorplatform.key_end {
+		editor.prompt_text.index_after('\n', at) or { editor.prompt_text.len }
+	} else if editor.prompt_selection_end > 0 && !extend {
+		if left { editor.prompt_selection_start } else { editor.prompt_selection_end }
+	} else if by_word {
+		motion := if editor.prompt == .go_to_line { WordMotion.address } else { WordMotion.word }
+		editor.line_word_target(&editor.prompt_text, at, if left { -1 } else { 1 }, motion)!
+	} else {
+		editor.window.cluster_boundary(&editor.prompt_text, at, if left { -1 } else { 1 })!
+	}
+	anchor := if extend { editor.prompt_anchor() } else { target }
+	editor.select_prompt_range(anchor, target)
+}
+
 fn (mut editor Editor) press_prompt_input(field editorplatform.Rect, size f64, x f64) ! {
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
@@ -299,29 +318,34 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		project_input := editor.prompt == .project_search && editor.project_search.field in [0, 3]
 			&& !editor.project_search.results_focused
 		if editor.search_bar_shown() || project_input {
-			if modifiers == 0 && key in [editorplatform.key_home, editorplatform.key_end] {
-				at := editor.prompt_cursor
-				editor.prompt_cursor = if key == editorplatform.key_home {
-					(editor.prompt_text[..at].last_index('\n') or { -1 }) + 1
+			motion := modifiers & ~editorplatform.mod_shift
+			if key in [editorplatform.key_left, editorplatform.key_right]
+				&& motion in [0, editorplatform.mod_alt, editorplatform.mod_super] {
+				target := if motion == editorplatform.mod_super {
+					if key == editorplatform.key_left { editorplatform.key_home } else { editorplatform.key_end }
+				} else { key }
+				editor.move_prompt_cursor(target, shift, motion == editorplatform.mod_alt)!
+				return
+			}
+			if motion == 0 && key in [editorplatform.key_home, editorplatform.key_end] {
+				editor.move_prompt_cursor(key, shift, false)!
+				return
+			}
+			if motion == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
+				up := key == editorplatform.key_up
+				query := if project_input { editor.project_search.field == 0 } else { !editor.search_in_replace }
+				if !shift && query && editor.search_history_navigates(up) {
+					if project_input { editor.step_project_search_history(up) } else { editor.step_search_history(up) }
 				} else {
-					editor.prompt_text.index_after('\n', at) or { editor.prompt_text.len }
+					editor.move_search_query_row(if up { -1 } else { 1 }, shift)!
 				}
-				editor.prompt_selection_end = 0
-				editor.needs_redraw = true
 				return
 			}
 		}
 		if editor.prompt == .project_search && editor.search_view_active() {
-			if project_input {
-				if key == editorplatform.key_enter && modifiers == editorplatform.mod_control {
-					editor.prompt_insert('\n')
-					return
-				}
-				if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down]
-					&& (editor.project_search.field == 3 || !editor.search_history_navigates(key == editorplatform.key_up)) {
-					editor.move_search_query_row(if key == editorplatform.key_up { -1 } else { 1 })!
-					return
-				}
+			if project_input && key == editorplatform.key_enter && modifiers == editorplatform.mod_control {
+				editor.prompt_insert('\n')
+				return
 			}
 			if editor.search_view_key(key, modifiers) { return }
 			// The editor's other shortcuts work from the search tab, which
@@ -475,24 +499,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		by_word := word_modifier(modifiers)
 		if ((plain || by_word) && key in [editorplatform.key_left, editorplatform.key_right])
 			|| (plain && key in [editorplatform.key_home, editorplatform.key_end]) {
-			editor.move_line_prompt_cursor(key, shift, by_word)!
+			editor.move_prompt_cursor(key, shift, by_word)!
 			return
 		}
 		if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
 			editor.step_line_history(key == editorplatform.key_up)
-			return
-		}
-	}
-	$if macos {
-		// Up and Down move between the rows of a query over several lines.
-		if editor.search_bar_shown() && modifiers == 0
-			&& key in [editorplatform.key_up, editorplatform.key_down] {
-			up := key == editorplatform.key_up
-			if !editor.search_in_replace && editor.search_history_navigates(up) {
-				editor.step_search_history(up)
-			} else {
-				editor.move_search_query_row(if up { -1 } else { 1 })!
-			}
 			return
 		}
 	}
