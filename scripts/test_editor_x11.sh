@@ -508,8 +508,7 @@ xdotool type --clearmodifiers --delay 15 'Select All'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'original'
 xdotool key --clearmodifiers ctrl+a Tab ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == $'\toriginal' ]]
+wait_for_clipboard $'\toriginal'
 xdotool key --clearmodifiers shift+Tab ctrl+a ctrl+c
 wait_for_clipboard 'original'
 xdotool key --clearmodifiers ctrl+a
@@ -531,16 +530,13 @@ xdotool type --clearmodifiers --delay 15 'top'
 xdotool key --clearmodifiers Return
 xdotool type --clearmodifiers --delay 15 'bottom'
 xdotool key --clearmodifiers alt+Up alt+shift+Down ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == $'bottom\nbottom\ntop' ]]
+wait_for_clipboard $'bottom\nbottom\ntop'
 xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == $'bottom bottom\ntop' ]]
+wait_for_clipboard $'bottom bottom\ntop'
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+k ctrl+a ctrl+c
 wait_for_clipboard 'top'
 xdotool key --clearmodifiers ctrl+a BackSpace parenleft Return a ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == $'(\n\ta\n)' ]]
+wait_for_clipboard $'(\n\ta\n)'
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+backslash shift+Right ctrl+c
 wait_for_clipboard ')'
 xdotool key --clearmodifiers ctrl+a
@@ -569,8 +565,7 @@ import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻'
 PY
 xdotool key --clearmodifiers ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == $'edited through X11\nПривет 👩‍💻' ]]
+wait_for_clipboard $'edited through X11\nПривет 👩‍💻'
 xdotool key --clearmodifiers ctrl+End
 xdotool type --clearmodifiers --delay 10 '!'
 xdotool key --clearmodifiers ctrl+s
