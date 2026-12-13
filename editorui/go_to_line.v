@@ -354,7 +354,13 @@ fn (editor &Editor) gdb_breakpoint_address(text &string, number_end int) ?string
 // function or source path on spaces.
 fn (editor &Editor) gdb_breakpoint_row(text &string) ?string {
 	mut end := debugger_number_end(text, 0) or { return none }
-	for column in 0 .. 3 {
+	// N.M rows omit Type and Disp. A disabled parent changes y to y-.
+	child := end < text.len && (*text)[end] == `.`
+	if child {
+		end = debugger_number_end(text, end + 1) or { return none }
+	}
+	first_column := if child { 2 } else { 0 }
+	for column in first_column .. 3 {
 		start := end
 		for end < text.len && (*text)[end] in [` `, `\t`] { end++ }
 		if end == start { return none }
@@ -362,7 +368,7 @@ fn (editor &Editor) gdb_breakpoint_row(text &string) ?string {
 		for end < text.len && (*text)[end] !in [` `, `\t`] { end++ }
 		value := (*text)[word..end]
 		if (column == 0 && value != 'breakpoint') || (column == 1 && value !in ['keep', 'del', 'dis'])
-			|| (column == 2 && value !in ['y', 'n']) { return none }
+			|| (column == 2 && value !in ['y', 'n'] && !(child && value == 'y-')) { return none }
 	}
 	for end < text.len && (*text)[end] in [` `, `\t`] { end++ }
 	address_end := debugger_address_end(text, end) or { return none }
@@ -464,7 +470,7 @@ fn (editor &Editor) stack_frame_address(text &string) ?string {
 	for prefix in ['#', 'frame #', '* frame #'] {
 		if text.starts_with(prefix) { return editor.numbered_frame_address(text, prefix) }
 	}
-	if text.len > 0 && (*text)[0].is_digit() && text.contains('breakpoint') {
+	if text.len > 0 && (*text)[0].is_digit() && text.contains(' in ') {
 		if address := editor.gdb_breakpoint_row(text) { return address }
 	}
 	if text.contains(': where = ') {
