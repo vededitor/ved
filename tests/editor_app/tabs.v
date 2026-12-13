@@ -1491,11 +1491,13 @@ fn check_recently_closed_tab_picker(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'unsaved again'
 	send(mut editor, `t`, control | platform.mod_shift, '')
 	assert editor.status.contains('No closed file tabs')
-	check_closed_picker_alias_retry(&project)!
+	for live in [false, true] {
+		check_closed_picker_alias_retry(&project, live)!
+	}
 	println('editor integration: Recently Closed Tabs filters by path, restores selections, and preserves history on failed open')
 }
 
-fn check_closed_picker_alias_retry(project &string) ! {
+fn check_closed_picker_alias_retry(project &string, live bool) ! {
 	source := os.join_path(*project, 'picker-source.txt')
 	target := os.join_path(*project, 'picker-target.txt')
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
@@ -1508,6 +1510,13 @@ fn check_closed_picker_alias_retry(project &string) ! {
 		if name == 'target' { send(mut editor, `a`, control, '') }
 		send(mut editor, `w`, control, '')
 	}
+	if live {
+		editor.open_path(target.clone())!
+		send(mut editor, 0, 0, 'edited')
+		send(mut editor, platform.key_home, platform.mod_shift, '')
+		next_tab(mut editor)
+		assert editor.document().path.len == 0
+	}
 	os.rm(source)!
 	open_command_palette(mut editor, 'Recently Closed Tabs')
 	send(mut editor, platform.key_enter, 0, '')
@@ -1517,8 +1526,17 @@ fn check_closed_picker_alias_retry(project &string) ! {
 
 	// Retry the same match after the missing path becomes a link.
 	os.symlink(target, source)!
+	defer { os.rm(source) or {} }
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.prompt == .none && editor.document().selected_text() == 'target'
+	assert editor.prompt == .none && editor.document().path == os.real_path(target)
+	if live {
+		assert editor.document().selected_text() == 'edited' && editor.document().is_dirty()
+		assert editor.document().cursor < editor.document().anchor
+		send(mut editor, `z`, control, '')
+		assert editor.document().text() == 'target' && !editor.document().is_dirty()
+	} else {
+		assert editor.document().selected_text() == 'target'
+	}
 	for expected in ['newer', 'older'] {
 		send(mut editor, `t`, control | platform.mod_shift, '')
 		assert editor.document().text() == expected
