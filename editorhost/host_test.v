@@ -16,6 +16,22 @@ fn test_tick_worker_stops_once_and_cannot_restart_after_cleanup() {
 	assert ticks.worker == none
 }
 
+fn test_late_tick_cannot_consume_another_windows_callback() {
+	mut previous := HostTicks{}
+	current := HostTicks{}
+	previous.queued.store(true)
+	previous.stop()
+	assert !previous.queued.load()
+	assert !previous.take_tick(voidptr(&previous))
+	current.queued.store(true)
+	assert !current.take_tick(voidptr(&previous))
+	assert current.queued.load()
+	assert current.take_tick(voidptr(&current))
+	assert !current.take_tick(voidptr(&current))
+	current.queued.store(true)
+	assert current.take_tick(unsafe { nil })
+}
+
 fn test_keys_keep_previous_host_identities() {
 	assert editor_key(65) == u64(`a`)
 	assert editor_key(90) == u64(`z`)

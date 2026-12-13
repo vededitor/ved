@@ -128,8 +128,8 @@ fn window_cleanup() {
 
 fn (mut ticks HostTicks) start(dispatcher ui.UiDispatcher) {
 	if ticks.worker != none || ticks.stopping.load() { return }
-	ticks.worker = spawn tick_loop(dispatcher, ticks.stopping.clone(), ticks.queued.clone(),
-		ticks.dragging.clone())
+	ticks.worker = spawn tick_loop(dispatcher, voidptr(ticks), ticks.stopping.clone(),
+		ticks.queued.clone(), ticks.dragging.clone())
 }
 
 fn (mut ticks HostTicks) stop() {
@@ -138,6 +138,14 @@ fn (mut ticks HostTicks) stop() {
 		worker.wait()
 		ticks.worker = none
 	}
+	ticks.queued.store(false)
+}
+
+// AppKit's main queue outlives the window. Compare the opaque timer address
+// without dereferencing it. UI2 cancels its own callbacks on window close.
+fn (ticks &HostTicks) take_tick(context voidptr) bool {
+	if !isnil(context) && context != voidptr(ticks) { return false }
+	return !ticks.stopping.load() && ticks.queued.swap(false)
 }
 
 // UI2 builds a frame before its render pass: hand over the latest raster.
@@ -236,7 +244,7 @@ fn (mut host Host) sync_window() ! {
 
 // The previous hosts polled every 30 ms. Ticks run on the UI thread outside
 // UI2's frame: from the main run loop on macOS, before the next frame elsewhere.
-fn tick_loop(dispatcher ui.UiDispatcher, stop arc.Atomic[bool], queued arc.Atomic[bool],
+fn tick_loop(dispatcher ui.UiDispatcher, context voidptr, stop arc.Atomic[bool], queued arc.Atomic[bool],
 	dragging arc.Atomic[bool]) {
 	for !stop.load() {
 		time.sleep((if dragging.load() { 16 } else { 30 }) * time.millisecond)
@@ -251,17 +259,19 @@ fn tick_loop(dispatcher ui.UiDispatcher, stop arc.Atomic[bool], queued arc.Atomi
 			continue
 		}
 		$if macos {
-			editorplatform.main_async(run_tick, unsafe { nil })
+			editorplatform.main_async(run_tick, context)
 		} $else {
-			if !dispatcher.post(fn () { run_tick(unsafe { nil }) }) { return }
+			if !dispatcher.post(fn () { run_tick(unsafe { nil }) }) {
+				queued.store(false)
+				return
+			}
 		}
 	}
 }
 
-fn run_tick(_ voidptr) {
+fn run_tick(context voidptr) {
 	mut host := g_host
-	if isnil(host) { return }
-	host.ticks.queued.store(false)
+	if isnil(host) || !host.ticks.take_tick(context) { return }
 	pump()
 }
 
