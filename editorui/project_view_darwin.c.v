@@ -298,7 +298,7 @@ fn (mut editor Editor) page_search_results(direction int) {
 			for i in row.first .. row.end { offsets[i] = y }
 		} else if row.kind == .line {
 			for i in row.first .. row.end {
-				if int(editor.project_search.matches[i].location.line) == row.row + 1 { offsets[i] = y }
+				if int(editor.project_search.matches[i].location.line) + editor.project_search.matches[i].line_breaks == row.row + 1 { offsets[i] = y }
 			}
 		}
 		y += editor.search_row_height(row)
@@ -379,7 +379,7 @@ fn (editor &Editor) search_row_selected(row SearchViewRow) bool {
 		return selected >= row.first && selected < row.end && found.path in editor.project_search.folded
 	}
 	if row.kind != .line { return false }
-	return found.path == editor.project_search.matches[row.first].path && int(found.location.line) - 1 == row.row
+	return found.path == editor.project_search.matches[row.first].path && int(found.location.line) + found.line_breaks - 1 == row.row
 }
 
 fn (editor &Editor) search_row_height(row SearchViewRow) f64 {
@@ -429,7 +429,7 @@ fn (search &ProjectTextSearch) excerpt_range(first int, index int, last int) (in
 	found := &search.matches[index]
 	line := int(found.location.line) - 1
 	mut start := line - search_view_context
-	mut stop := line + search_view_context
+	mut stop := line + found.line_breaks + search_view_context
 	if i := search.expansion_index(&found.path, index - first) {
 		start -= search.expansions[i].above
 		stop += search.expansions[i].below
@@ -742,13 +742,16 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 			editor.project_search.buffers[buffer].document.position(start)
 		}
 		mut replacement := ?string(none)
+		mut line_breaks := editor.project_search.matches[index].line_breaks
 		if index - first < texts.len {
 			replacement = texts[index - first].clone()
+			line_breaks = texts[index - first].count('\n')
 		} else if previous := editor.project_search.matches[index].replacement {
 			replacement = previous.clone()
 		}
 		editor.project_search.matches[index] = editorapp.ProjectTextMatch{
 			replacement: replacement
+			line_breaks: line_breaks
 			path: editor.project_search.matches[index].path.clone()
 			excerpt: editor.project_search.matches[index].excerpt.clone()
 			range: editorapp.SelectionRange{ start: start, end: end }
@@ -1327,10 +1330,11 @@ fn (mut editor Editor) select_search_line_match(row SearchViewRow, x f64) !bool 
 	mut distance := 0.0
 	for index in row.first .. row.end {
 		found := &editor.project_search.matches[index]
-		if int(found.location.line) != row.row + 1 { continue }
-		start := found.range.start - line.line_start
-		end := found.range.end - line.line_start
-		if start < 0 || end > line.text.len { continue }
+		first := int(found.location.line) - 1
+		if row.row < first || row.row > first + found.line_breaks { continue }
+		start := if row.row == first { found.range.start - line.line_start } else { 0 }
+		end := if row.row == first + found.line_breaks { found.range.end - line.line_start } else { line.text.len }
+		if start < 0 || end < start || end > line.text.len { continue }
 		a := editor.window.caret_x(&line.text, editor.font_size, start)!
 		b := editor.window.caret_x(&line.text, editor.font_size, end)!
 		gap := fmax(0, fmax(fmin(a, b) - x, x - fmax(a, b)))
@@ -1451,6 +1455,13 @@ fn (editor &Editor) search_view_position_label() string {
 	defer { drop_owned(text) }
 	count := text.runes().len
 	// The selection's head is its end.
+	if found.line_breaks > 0 {
+		tail := text.all_after_last('\n')
+		column := tail.runes().len + 1
+		lines := found.line_breaks + if column > 1 { 1 } else { 0 }
+		prefix := if lines > 1 { '${lines} lines, ' } else { '' }
+		return '${int(found.location.line) + found.line_breaks}:${column} (${prefix}${count} ${if count == 1 { 'character' } else { 'characters' }})'
+	}
 	label := '${found.location.line}:${int(found.location.column) + count}'
 	if count == 0 { return label }
 	return '${label} (${count} ${if count == 1 { 'character' } else { 'characters' }})'

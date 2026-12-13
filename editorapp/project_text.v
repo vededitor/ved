@@ -18,6 +18,8 @@ pub:
 	range    SelectionRange
 	// Project search keeps replaced results, including empty deletions.
 	replacement ?string
+	// Regex replacements can span several rows in the results editor.
+	line_breaks int
 }
 
 // Check the opened descriptor so a file replaced during the search cannot

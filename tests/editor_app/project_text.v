@@ -267,6 +267,36 @@ fn check_project_search_context(root &string) ! {
 	}
 }
 
+fn check_project_search_multiline_replacement(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'multiline project replacement')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'notes.txt'), 'a cat!\n2\n3\n4\n5\n6\ncat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 740)!, 760, 740)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+		settle_project_search(mut editor)
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, r'x\ny\nz\nπ')
+		send(mut editor, platform.key_enter, 0, '')
+		editor.frame()!
+		assert editor.search_tab_lines() == [1, 2, 3, 4, 5, 6, 0, 8, 9, 10]
+		assert editor.cursor_position_label() == '10:4 (3 characters)'
+		x, y := editor.search_tab_line_point(0)!
+		middle := y + editor.row_height()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: middle })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: middle })!
+		assert editor.cursor_position_label() == '4:2 (4 lines, 7 characters)'
+		last := y + 3 * editor.row_height()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: x, y: last })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: last })!
+		assert editor.prompt == .none
+		assert editor.document().selected_text() == 'x\ny\nz\nπ'
+		assert editor.cursor_position_label() == '4:2 (4 lines, 7 characters)'
+	}
+}
+
 fn check_project_search_click(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search result clicks')
@@ -525,6 +555,7 @@ fn check_project_search_tab(root &string) ! {
 		check_project_search_pages(root)!
 		check_project_search_click(root)!
 		check_project_search_context(root)!
+		check_project_search_multiline_replacement(root)!
 		check_project_search_sticky_header(root)!
 		check_project_search_filters(root)!
 		check_project_search_regex(root)!
