@@ -15,6 +15,7 @@ fn check_search_bar() ! {
 	check_search_field_multi_click()!
 	check_search_field_keys()!
 	check_search_field_column()!
+	check_search_field_pages()!
 	check_search_field_boundaries()!
 	check_search_field_deletion()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
@@ -139,6 +140,31 @@ fn check_search_field_boundaries() ! {
 	send(mut editor, 0, 0, '!')
 	send(mut editor, platform.key_enter, cmd, '')
 	assert editor.document().text() == 'one\ntwo\nthree!'
+}
+
+fn check_search_field_pages() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('hit')!, platform.headless(760, 520)!, 760, 520)!
+	send(mut editor, `f`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'abcdEF\nx\ntwo\nthree\nfour\nabcd')
+	editor.frame()!
+	// Page up to the short second row, then recover the column on the first.
+	send(mut editor, platform.key_page_up, 0, '')
+	editor.frame()!
+	send(mut editor, platform.key_page_up, 0, '')
+	send(mut editor, 0, 0, '!')
+	assert editor.search_text() == 'abcd!EF\nx\ntwo\nthree\nfour\nabcd'
+	send(mut editor, platform.key_page_down, platform.mod_shift, '')
+	send(mut editor, 0, 0, '-')
+	assert editor.search_text() == 'abcd!-\nabcd'
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'hit')
+	send(mut editor, `h`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'abcdEF\nx\ntwo\nthree\nfour\nabcd')
+	editor.frame()!
+	send(mut editor, platform.key_page_up, platform.mod_shift, '')
+	send(mut editor, 0, 0, '!')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	assert editor.document().text() == 'abcdEF\nx!'
 }
 
 fn check_search_field_column() ! {

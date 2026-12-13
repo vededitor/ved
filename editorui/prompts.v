@@ -344,6 +344,16 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.move_prompt_cursor(key, shift, false)!
 				return
 			}
+			if motion == 0 && key in [editorplatform.key_page_up, editorplatform.key_page_down] {
+				editor.refresh_search_query_rows()
+				query := if project_input { editor.project_search.field == 0 } else { !editor.search_in_replace }
+				page := if query { editor.search_query_rows } else { editor.search_replacement_rows }
+				if page > 1 {
+					editor.move_search_query_row(if key == editorplatform.key_page_up { -page } else { page },
+						shift, preferred_x)!
+					return
+				}
+			}
 			if motion in [0, editorplatform.mod_super] && key in [editorplatform.key_up, editorplatform.key_down] {
 				up := key == editorplatform.key_up
 				if motion == editorplatform.mod_super {

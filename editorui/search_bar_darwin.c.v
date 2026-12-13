@@ -529,8 +529,8 @@ fn (mut editor Editor) move_search_query_row(step int, extend bool, preferred_x 
 	rows := editor.search_query_row_list(&text, width)!
 	defer { drop_owned(rows) }
 	current := query_row_of(&rows, editor.prompt_cursor)
-	target := current + step
-	if target < 0 || target >= rows.len {
+	target := imax(0, imin(rows.len - 1, current + step))
+	if target == current {
 		if extend { editor.select_prompt_range(anchor, if step < 0 { 0 } else { text.len }) }
 		return
 	}

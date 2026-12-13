@@ -353,8 +353,9 @@ to extend the selection by whole words or lines.
 **Shift+click** extends the selection within that field. Hold **Shift** while pressing the arrow
 keys to extend the selection from the keyboard. Repeated **Up** or **Down**
 moves return to the original horizontal position after crossing shorter rows.
-**Option+Left/Right** moves
-by word and **Command+Left/Right** moves to the start or end of the line.
+**Page Up** and **Page Down** move by up to four displayed rows in multiline
+fields. **Option+Left/Right** moves by word and **Command+Left/Right** moves
+to the start or end of the line.
 **Command+Up/Down** moves to the start or end of the entire field.
 Add **Shift** to any of these shortcuts to select the text you move across.
 With **Backspace** or **Delete**, hold **Option** to delete by word or
