@@ -331,12 +331,40 @@ fn (editor &Editor) numbered_frame_address(text &string, prefix_len int) ?string
 			}
 		}
 	}
-	// GDB prints the argument list before the source location. LLDB can
-	// omit it. Arguments may themselves contain the word "at".
-	separator := frame.last_index(' at ') or { return none }
+	separator := debugger_source_separator(&frame) or { return none }
 	if separator == 0 || (!lldb && frame[separator - 1] != `)`) { return none }
 	location := frame[separator + 4..]
 	return editor.stack_location_address(&location)
+}
+
+// The first " at " outside the argument list starts the full source path.
+// Both argument values and filenames can contain the same delimiter.
+fn debugger_source_separator(frame &string) ?int {
+	mut depth := 0
+	mut quote := u8(0)
+	mut escaped := false
+	for i, ch in *frame {
+		if quote != 0 {
+			if escaped {
+				escaped = false
+			} else if ch == `\\` {
+				escaped = true
+			} else if ch == quote {
+				quote = 0
+			}
+			continue
+		}
+		if ch == `(` {
+			depth++
+		} else if ch == `)` && depth > 0 {
+			depth--
+		} else if depth > 0 && ch in [`"`, `'`] {
+			quote = ch
+		} else if depth == 0 && ch == ` ` && i + 4 <= frame.len && (*frame)[i..i + 4] == ' at ' {
+			return i
+		}
+	}
+	return none
 }
 
 fn (editor &Editor) stack_frame_address(text &string) ?string {

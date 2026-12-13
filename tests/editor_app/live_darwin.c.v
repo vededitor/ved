@@ -443,7 +443,7 @@ fn check_live_project_paste(directory &string) ! {
 }
 
 fn check_live_copy_paths(directory &string) ! {
-	project := os.join_path(*directory, 'AppKit path clipboard project')
+	project := os.join_path(*directory, 'AppKit path at clipboard project')
 	os.mkdir(project)!
 	root := os.real_path(project)
 	source := os.join_path(root, 'src')
@@ -507,6 +507,9 @@ fn check_live_copy_paths(directory &string) ! {
 		['#12  0x123 in run (s=" at ") at ./notes.txt:7:2', '7:2'],
 		['* frame #0: 0x123 app`main at notes.txt:12:3', '12:3'],
 		['  frame #1: app`run() at ${active}:7', '7'],
+		['frame #0: run(s=") at ", f(2)) at ${active}:8:3', '8:3'],
+		['frame #0: run at other at notes.txt:7', 'frame #0: run at other at notes.txt:7'],
+		['#1 run () at other() at notes.txt:2', '#1 run () at other() at notes.txt:2'],
 		['#1 run () at other.txt:2', '#1 run () at other.txt:2'],
 		['#1 message at notes.txt:2', '#1 message at notes.txt:2'],
 		['frame #x: run at notes.txt:2', 'frame #x: run at notes.txt:2'],
