@@ -2075,6 +2075,37 @@ for drag_mode in move copy; do
     check_drag_source_close "$drag_mode" clean empty_file
 done
 printf 'X11 application: closing a drag source preserves the next tab and reopening restores selection and disk contents\n'
+# Keep a known selection in the previous closed tab. A failed reopen
+# should consume only the missing source, even if it reappears later.
+missing_source="$test_directory/drag-missing.txt"
+printf '%s' "$drag_original" > "$missing_source"
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab drag-break.txt
+    xdotool key --clearmodifiers ctrl+Home Down Down shift+End ctrl+w
+    wait_for_tab text-drag.txt
+    xdotool key --clearmodifiers ctrl+Home shift+End ctrl+o
+    xdotool type --clearmodifiers --delay 15 "$missing_source"
+    xdotool key --clearmodifiers Return
+    wait_for_tab drag-missing.txt
+    request_close_during_drag "$drag_mode"
+    wait_for_tab text-drag.txt
+    xdotool mouseup 1
+    if [[ "$drag_mode" == copy ]]; then xdotool keyup Control_L; fi
+    mv "$missing_source" "$missing_source.away"
+    xdotool key --clearmodifiers ctrl+shift+t ctrl+c
+    wait_for_clipboard_bytes 'café move'
+    wait_for_tab text-drag.txt
+    [[ ! -e "$missing_source" ]]
+    mv "$missing_source.away" "$missing_source"
+    xdotool key --clearmodifiers ctrl+shift+t
+    wait_for_tab drag-break.txt
+    xdotool key --clearmodifiers ctrl+c
+    wait_for_clipboard_bytes 'last'
+    xdotool key --clearmodifiers ctrl+w
+    wait_for_tab text-drag.txt
+done
+printf 'X11 application: a missing drag source leaves the active selection and previous closed tab intact\n'
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
