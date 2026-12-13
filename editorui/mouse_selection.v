@@ -58,7 +58,7 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 			return
 		}
 	}
-	editor.tabs[active].document.set_select_next_state(editorapp.SelectNextState{})
+	// The document snapshots and clears Select Next on the first selection change.
 	editor.vertical_goal = none
 	$if macos {
 		// Zed's multi-cursor modifier is Alt: Alt+click adds a caret.

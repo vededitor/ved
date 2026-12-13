@@ -351,7 +351,37 @@ fn check_multi_movement_history() ! {
 	assert lines.document().selections() == ends
 }
 
+fn check_mouse_occurrence_history() ! {
+	line := 'one one alone one'
+	for modifiers in [u32(0), platform.mod_alt] {
+		mut editor := editorui.new_editor(editorapp.new_document(line.clone())!, platform.headless(480, 359)!, 480, 359)!
+		send(mut editor, `d`, platform.mod_super, '')
+		send(mut editor, `d`, platform.mod_super, '')
+		pair := editor.document().selections()
+		editor.frame()!
+		start := pointer_x(mut editor, &line, 7, 8)!
+		end := if modifiers == 0 { pointer_x(mut editor, &line, 9, 10)! } else { start }
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, modifiers: modifiers, x: start, y: 116 })!
+		if modifiers == 0 {
+			editor.handle_event(&platform.Event{ kind: .mouse_move, x: end, y: 116 })!
+		}
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, modifiers: modifiers, x: end, y: 116 })!
+		if modifiers == 0 {
+			assert editor.document().selected_text() == 'al'
+		} else {
+			assert editor.document().selections().map(it.cursor) == [3, 7, 8]
+		}
+		open_command_palette(mut editor, 'Undo Selection')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selections() == pair
+		// Continue whole-word matching past the suffix in "alone".
+		send(mut editor, `d`, platform.mod_super, '')
+		assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	}
+}
+
 fn check_select_next_occurrence() ! {
+	check_mouse_occurrence_history()!
 	check_multi_movement_history()!
 	check_cancel_selection_history()!
 	check_occurrence_history()!
