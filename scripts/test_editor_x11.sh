@@ -1888,6 +1888,29 @@ done
 printf 'X11 application: moving or copying the final line break preserves selection history and CRLF encoding\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab text-drag.txt
+# Drop a four-byte character between two- and three-byte characters.
+# Extending by one character distinguishes the copy from its source.
+drag_file="$test_directory/drag-utf8.txt"
+drag_original=$'🙂x\né界\n'
+drag_selection='🙂'
+printf '%s' "$drag_original" > "$drag_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$drag_file"
+xdotool key --clearmodifiers Return
+wait_for_tab drag-utf8.txt
+for drag_mode in move copy; do
+    xdotool key --clearmodifiers ctrl+Home shift+Right
+    drag_selected_text "$drag_mode" 300 118 314 146
+    if [[ "$drag_mode" == copy ]]; then
+        dropped_bytes=$'🙂x\né🙂界\n'
+    else
+        dropped_bytes=$'x\né🙂界\n'
+    fi
+    check_drag_history "$dropped_bytes" shift+Right '🙂界' '🙂x'
+done
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab text-drag.txt
+printf 'X11 application: single-character moves and copies preserve UTF-8 boundaries and selection history\n'
 drag_scroll_file="$test_directory/drag-scroll.txt"
 for row in $(seq 1 60); do printf 'row %02d\n' "$row"; done > "$drag_scroll_file"
 xdotool key --clearmodifiers ctrl+o
