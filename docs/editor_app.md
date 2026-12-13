@@ -1338,7 +1338,9 @@ with the intended moved-value diagnostic. No rejection fixture is executed.
 
 The editor tests fail on duplicate frees and sanitizer errors even when the
 process exits successfully. Run `bash scripts/test_editor_log.sh` to check
-log handling alone. The X11 suite checks startup without a display, headless
+log handling alone. Concurrent test runs check their own output before
+publishing the most recently completed log for each executable.
+The X11 suite checks startup without a display, headless
 rendering, and the live editor through shutdown. If the live editor fails,
 its output is saved in `build/editor-ui/x11-failure.log`.
 

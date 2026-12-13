@@ -23,9 +23,24 @@ printf 'AddressSanitizer initialized\n' >clean.log
 expect_status 0 bash scripts/check_editor_log.sh clean.log
 expect_status 2 bash scripts/check_editor_log.sh clean.log missing.log
 expect_status 0 bash scripts/run_editor_test.sh bash -c 'echo ok'
-expect_status 7 bash scripts/run_editor_test.sh bash -c 'exit 7'
+expect_status 7 bash scripts/run_editor_test.sh bash -c 'echo "double string.free() detected"; exit 7'
 expect_status 1 bash scripts/run_editor_test.sh bash -c 'echo "double string.free() detected"'
 expect_status 1 bash scripts/run_editor_test.sh bash -c 'echo "example.c:4:2: runtime error: signed integer overflow" >&2'
+# Start a second command with the same name after the first warning reaches
+# tee. The clean inner run must not erase the outer run's diagnostic.
+expect_status 1 bash scripts/run_editor_test.sh bash -c '
+    echo "double string.free() detected"
+    for attempt in {1..100}; do
+        if grep -Fq "double string.free()" result.log; then
+            bash scripts/run_editor_test.sh bash -c "echo clean" >inner.log 2>&1 || exit 8
+            exit 0
+        fi
+        sleep 0.02
+    done
+    exit 9
+'
+grep -Fxq clean inner.log
+grep -Fxq 'double string.free() detected' build/editor-ui/bash.log
 for message in 'ERROR: AddressSanitizer: heap-use-after-free' 'AddressSanitizer:DEADLYSIGNAL' 'SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior'; do
     printf 'output\0bytes\n%s\n' "$message" >bad.log
     expect_status 1 bash scripts/check_editor_log.sh clean.log bad.log
