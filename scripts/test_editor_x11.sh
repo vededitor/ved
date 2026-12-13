@@ -357,9 +357,20 @@ wait_for_tab peer.txt
 printf 'found by automatic refresh\n' > "$project_directory/src/a-added.txt"
 for attempt in $(seq 1 30); do
     xdotool mousemove --window "$window_id" 52 103 click 1
-    title="$(xdotool getwindowname "$window_id")"
+    # The first click can open the old first row before the sidebar refreshes.
+    # Resolve and close that tab before another click can hide it.
+    for ((poll = 0; poll < 100; poll++)); do
+        title="$(xdotool getwindowname "$window_id")"
+        if [[ "$title" != *'peer.txt'* ]]; then break; fi
+        sleep 0.05
+    done
     if [[ "$title" == *'a-added.txt'* ]]; then break; fi
-    if [[ "$title" == *'nested.txt'* ]]; then xdotool key --clearmodifiers ctrl+w; fi
+    if [[ "$title" != *'nested.txt'* ]]; then
+        printf 'Unexpected tab during sidebar refresh: %s\n' "$title" >&2
+        exit 1
+    fi
+    xdotool key --clearmodifiers ctrl+w
+    wait_for_tab peer.txt
     sleep 0.05
 done
 wait_for_tab a-added.txt
