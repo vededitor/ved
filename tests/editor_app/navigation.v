@@ -1667,6 +1667,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
+	check_cancel_picker_viewport(root)!
 	check_focus_and_resize_preserve_viewport()!
 	check_navigation_restores_viewport()!
 	check_navigation_records_view_only_jumps()!
@@ -1728,6 +1729,42 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
 	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_cancel_picker_viewport(root &string) ! {
+	project := os.join_path(*root, 'picker-viewport')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'rust.txt')
+	width := 640
+	height := 359
+	for picker in [editorui.PromptKind.open, .file_picker, .language_selector] {
+		if picker == .language_selector {
+			$if !macos { continue }
+		}
+		mut editor := navigation_view_editor(width, height)!
+		if picker == .file_picker {
+			os.write_file(path, editor.document().text())!
+			editor.open_path(path.clone())!
+		}
+		send(mut editor, platform.key_right, platform.mod_shift, '')
+		origin := navigation_view_checksum(mut editor, width, height)!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 480, y: 224, wheel_x: 4, wheel_y: 8 })!
+		scrolled := navigation_view_checksum(mut editor, width, height)!
+		assert scrolled != origin
+		if picker == .language_selector {
+			open_command_palette(mut editor, 'Toggle Language Selector')
+			send(mut editor, platform.key_enter, 0, '')
+		} else {
+			send(mut editor, `p`, platform.mod_control, '')
+		}
+		assert editor.prompt == picker
+		send(mut editor, 0, 0, 'rust')
+		editor.frame()!
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.prompt == .none && editor.document().selected_text() == 'r'
+		assert navigation_view_checksum(mut editor, width, height)! == scrolled
+	}
+	println('editor integration: canceling pickers preserves manual scrolling and selection')
 }
 
 fn check_focus_and_resize_preserve_viewport() ! {

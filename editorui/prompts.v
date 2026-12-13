@@ -57,10 +57,8 @@ fn (mut editor Editor) cancel_prompt() {
 		editor.save_search_bar_fields()
 		editor.clear_search_selection()
 	}
-	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [
-		.save_as, .confirm_discard, .confirm_overwrite, .confirm_reload, .confirm_clear_navigation_history,
-		.go_to_line, .project_search, .bookmark_picker, .bookmark_label, .file_symbol_picker,
-		.line_ending, .command_palette, .tab_switcher, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
+	// Only buffer search can change the selection while editing the query.
+	follow_match := editor.prompt in [.find, .replace_query, .replace_value]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
@@ -73,7 +71,7 @@ fn (mut editor Editor) cancel_prompt() {
 	editor.pending = .none
 	editor.pending_save_path = ''
 	editor.status = message
-	if preserve_scroll { editor.needs_redraw = true } else { editor.changed() }
+	if follow_match { editor.changed() } else { editor.needs_redraw = true }
 }
 
 fn (mut editor Editor) dismiss_prompt() {
