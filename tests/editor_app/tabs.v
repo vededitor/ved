@@ -1491,7 +1491,40 @@ fn check_recently_closed_tab_picker(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'unsaved again'
 	send(mut editor, `t`, control | platform.mod_shift, '')
 	assert editor.status.contains('No closed file tabs')
+	check_closed_picker_alias_retry(&project)!
 	println('editor integration: Recently Closed Tabs filters by path, restores selections, and preserves history on failed open')
+}
+
+fn check_closed_picker_alias_retry(project &string) ! {
+	source := os.join_path(*project, 'picker-source.txt')
+	target := os.join_path(*project, 'picker-target.txt')
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
+	control := platform.mod_control
+	// The filtered source precedes the target in history, with another tab between them.
+	for name in ['older', 'source', 'newer', 'target'] {
+		path := os.join_path(*project, 'picker-${name}.txt')
+		os.write_file(path, name.clone())!
+		editor.open_path(path.clone())!
+		if name == 'target' { send(mut editor, `a`, control, '') }
+		send(mut editor, `w`, control, '')
+	}
+	os.rm(source)!
+	open_command_palette(mut editor, 'Recently Closed Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'picker-source')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .closed_tab_picker && editor.status.contains('picker-source.txt')
+
+	// Retry the same match after the missing path becomes a link.
+	os.symlink(target, source)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'target'
+	for expected in ['newer', 'older'] {
+		send(mut editor, `t`, control | platform.mod_shift, '')
+		assert editor.document().text() == expected
+	}
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.status.contains('No closed file tabs')
 }
 
 fn check_recently_opened_files(root &string) ! {
