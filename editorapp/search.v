@@ -116,15 +116,54 @@ pub fn (mut d Document) replace_next(query &string, replacement &string, options
 	validate_document_text(query)!
 	validate_document_text(replacement)!
 	if query.len == 0 { return false }
-	if !range_matches_query(&d.buffer.snapshot_value.visible_text, d.selection_range(), query, options) {
-		if !d.find_next(query, false, options) { return false }
+	mut target := d.selection_range()
+	if !range_matches_query(&d.buffer.snapshot_value.visible_text, target, query, options) {
+		target = d.adjacent_match_range(query, false, options) or { return false }
 	}
-	text := d.replacement_for(d.selection_range(), query, replacement, options)
-	d.break_undo_group()
-	d.insert(text)!
-	d.break_undo_group()
-	d.find_next(query, false, options)
+	mut highlights := SearchHighlights{}
+	d.replace_match(target, query, replacement, options, mut highlights)!
 	return true
+}
+
+// Replace the highlighted match without selecting it first. Undo restores the
+// original selections and redo restores the match found in the updated text.
+pub fn (mut d Document) replace_match(target SelectionRange, query &string, replacement &string, options SearchOptions, mut highlights SearchHighlights) ! {
+	if d.read_only { return error('The document is read-only.') }
+	d.validate_edit_range(target.start, target.end)!
+	validate_document_text(replacement)!
+	expanded := d.replacement_for(target, query, replacement, options)
+	text := tb.normalize_text(&expanded)
+	length := text.len
+	cursor := target.start + length
+	mut transaction := ?tb.Lamport(none)
+	if d.buffer.snapshot_value.visible_text[target.start..target.end] == text {
+		drop_owned(text)
+		d.select_range(cursor, cursor)
+	} else {
+		edits := [tb.TextEdit{ range: tb.Range[int]{ start: target.start, end: target.end }, text: text }]
+		caret := SelectionState{ cursor: cursor, anchor: cursor, id: d.newest_id }
+		d.break_undo_group()
+		if d.has_other_selections() {
+			transaction = d.apply_multi_edits(edits, &[caret], true)
+		} else {
+			transaction = d.apply_edits(edits, caret, true)
+		}
+		d.break_undo_group()
+	}
+	if highlights.within.len > 0 {
+		highlights.shift_within(&[target], &[length])
+		highlights.prepare(&d, query, options)
+		index := highlights.active_index(cursor)
+		if index >= 0 {
+			next := highlights.range(index)
+			d.select_range(next.start, next.end)
+		}
+	} else {
+		d.find_next(query, false, options)
+	}
+	if id := transaction {
+		d.transaction_history[id.key()].after = SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
+	}
 }
 
 // replacement_for is what replaces a match: the replacement as it is, or

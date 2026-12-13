@@ -223,32 +223,27 @@ fn (mut editor Editor) replace_search_match(all bool) {
 	}
 	options := editor.tabs[active].search_options
 	revision := editor.document().revision()
-	if editor.tabs[active].search_within_on && editor.tabs[active].search_highlights.within().len > 0 {
-		editor.replace_search_matches_within(all, &query, &replacement)
-	} else if all {
-		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
-	} else {
+	if !all {
 		index := editor.search_bar_active_index()
 		if index < 0 { return }
-		// Opening the bar left multiple carets in place. Replace the highlighted match.
-		if editor.document().has_other_selections() { editor.select_search_match(index) }
-		editor.tabs[active].document.replace_next(&query, &replacement, options) or { editor.report(err.msg()) }
+		target := editor.tabs[active].search_highlights.range(index)
+		editor.tabs[active].document.replace_match(target, &query, &replacement, options,
+			mut editor.tabs[active].search_highlights) or { editor.report(err.msg()) }
+		editor.tabs[active].preferred_x = -1
+		editor.tabs[active].caret_at_wrap_end = false
+	} else if editor.tabs[active].search_within_on && editor.tabs[active].search_highlights.within().len > 0 {
+		editor.replace_search_matches_within(&query, &replacement)
+	} else {
+		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
 	}
 	if editor.document().revision() != revision { editor.changed() }
 }
 
-// replace_search_matches_within replaces the active match, or every match,
-// inside the ranges Toggle Search Selection searches, which then cover
-// the replacements.
-fn (mut editor Editor) replace_search_matches_within(all bool, query &string, replacement &string) {
-	index := editor.search_bar_active_index()
-	if index < 0 { return }
+// Replace all matches inside the ranges captured by Toggle Search Selection.
+fn (mut editor Editor) replace_search_matches_within(query &string, replacement &string) {
+	if editor.search_bar_active_index() < 0 { return }
 	active := editor.active_tab
-	mut ranges := if all {
-		editor.tabs[active].search_highlights.all()
-	} else {
-		[editor.tabs[active].search_highlights.range(index)]
-	}
+	ranges := editor.tabs[active].search_highlights.all()
 	defer { drop_owned(ranges) }
 	options := editor.tabs[active].search_options
 	mut texts := []string{}
@@ -267,12 +262,6 @@ fn (mut editor Editor) replace_search_matches_within(all bool, query &string, re
 		return
 	}
 	editor.tabs[active].search_highlights.shift_within(&ranges, &lengths)
-	if !all {
-		// The next match after the replacement becomes active.
-		after := ranges[0].start + lengths[0]
-		editor.tabs[active].document.select_range(after, after)
-		editor.select_closest_search_match()
-	}
 }
 
 // prepare_search_bar_matches finds the matches of the bar's query.

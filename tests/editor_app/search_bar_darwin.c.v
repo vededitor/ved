@@ -80,7 +80,37 @@ fn check_search_bar() ! {
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
 }
 
+fn check_replace_next_history() ! {
+	cmd := platform.mod_super
+	for within in [false, true] {
+		mut editor := editorui.new_editor(editorapp.new_document('one one alone one')!, platform.headless(760, 359)!, 760, 359)!
+		send(mut editor, `d`, cmd, '')
+		send(mut editor, `d`, cmd, '')
+		before := editor.document().selections()
+		send(mut editor, `f`, cmd, '')
+		if within { send(mut editor, `l`, cmd | platform.mod_alt, '') }
+		send(mut editor, `h`, platform.mod_control, '')
+		send(mut editor, 0, 0, 'four')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.document().text() == 'one four alone one'
+		after := editor.document().selections()
+		assert after.len == 1 && editor.document().selected_text() == 'one'
+		assert editor.document().anchor == if within { 0 } else { 11 }
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'one one alone one'
+		assert editor.document().selections() == before
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'one four alone one'
+		assert editor.document().selections() == after
+		send(mut editor, `z`, cmd, '')
+		send(mut editor, `d`, cmd, '')
+		assert editor.document().selections().map(it.cursor) == [3, 7, 17]
+	}
+}
+
 fn check_search_bar_selections() ! {
+	check_replace_next_history()!
 	cmd := platform.mod_super
 	mut editor := editorui.new_editor(editorapp.new_document('one one alone one')!, platform.headless(760, 359)!, 760, 359)!
 	send(mut editor, `d`, cmd, '')

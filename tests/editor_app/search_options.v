@@ -57,7 +57,31 @@ fn check_replace_all_selections() ! {
 	assert adjacent.redo() && adjacent.len() == 0 && adjacent.selection_count() == 1
 }
 
+fn check_replace_next_selections() ! {
+	mut doc := editorapp.new_document('cat dog cat')!
+	before := [
+		editorapp.SelectionState{ anchor: 3, cursor: 0, id: 1 },
+		editorapp.SelectionState{ anchor: 5, cursor: 5, id: 2 },
+	]
+	doc.set_selections(&before)
+	query := 'cat'
+	replacement := '茶'
+	assert doc.replace_next(&query, &replacement)!
+	assert doc.text() == 'cat dog 茶' && doc.selected_text() == 'cat'
+	after := doc.selections()
+	assert after.len == 1 && doc.anchor == 0
+	// A no-op replacement advances without adding a text transaction.
+	assert doc.replace_next(&query, &query)!
+	assert doc.undo() && doc.text() == 'cat dog cat' && doc.selections() == before
+	assert doc.redo() && doc.text() == 'cat dog 茶' && doc.selections() == after
+	assert doc.replace_next(&query, &replacement)!
+	assert doc.text() == '茶 dog 茶' && doc.cursor == 3 && !doc.has_selection()
+	assert doc.undo() && doc.selections() == after
+	assert doc.redo() && doc.cursor == 3 && !doc.has_selection()
+}
+
 fn check_search_options() ! {
+	check_replace_next_selections()!
 	check_replace_all_selections()!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := 'cat scatter cat_cat cat'
