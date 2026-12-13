@@ -790,7 +790,50 @@ fn check_project_refresh_indentation(root &string) ! {
 	assert editor.document().selected_text() == 'needle'
 }
 
+fn check_project_search_newlines(root &string) ! {
+	project := os.join_path(*root, 'newline regex')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'notes.txt')
+	os.write_file(path, 'π\r\nCat\r\ndog\r\ncat\\ndog\r\ncat\r\ndog')!
+	query := r'(cat)\n(dog)'
+	options := editorapp.SearchOptions{ regex: true, ignore_case: true }
+	relative := 'notes.txt'
+	mut results := []editorapp.ProjectTextMatch{}
+	editorapp.search_project_file(&path, &relative, &query, 10, mut results, options)
+	assert results.len == 2
+	assert results[0].location.line == 2 && results[0].line_breaks == 1
+	assert results[1].location.line == 5 && results[1].line_breaks == 1
+	mut document := editorapp.open_document(path.clone())!
+	for result in results {
+		assert document.project_match_is_current(&result, &query, options)
+	}
+	literal := r'cat\\ndog'
+	assert document.matches(&literal, options).len == 1
+	newline := r'\n'
+	mut breaks := []editorapp.ProjectTextMatch{}
+	editorapp.search_project_file(&path, &relative, &newline, 1, mut breaks, editorapp.SearchOptions{ regex: true })
+	assert breaks.len == 1 && breaks[0].location.line == 1 && breaks[0].location.column == 2
+	first_break := breaks[0].clone()
+	assert document.project_match_is_current(&first_break, &newline, options)
+	replacement := r'$2 $1'
+	assert document.replace_all(&query, &replacement, options)! == 2
+	assert document.text() == 'π\ndog Cat\ncat\\ndog\ndog cat'
+	$if macos {
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 610)!, 760, 610)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, query.clone())
+		send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+		settle_project_search(mut editor)
+		editor.frame()!
+		assert editor.project_match_paths().len == 2
+		assert editor.cursor_position_label() == '3:4 (2 lines, 7 characters)'
+		open_project_match(mut editor)
+		assert editor.document().selected_text() == 'Cat\ndog'
+	}
+}
+
 fn check_project_text_search(root &string) ! {
+	check_project_search_newlines(root)!
 	check_project_refresh_indentation(root)!
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_selection(root)!

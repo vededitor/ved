@@ -2,6 +2,7 @@
 module editorapp
 
 import os
+import textbuffer as tb
 
 $if !windows {
 	#include <sys/stat.h>
@@ -18,7 +19,7 @@ pub:
 	range    SelectionRange
 	// Project search keeps replaced results, including empty deletions.
 	replacement ?string
-	// Regex replacements can span several rows in the results editor.
+	// Regex matches and replacements can span several rows in the results editor.
 	line_breaks int
 }
 
@@ -55,6 +56,13 @@ pub fn search_project_file(path &string, relative &string, query &string, limit 
 	start := if raw.starts_with(utf8_bom) { utf8_bom.len } else { 0 }
 	text := &raw[start..]
 	validate_document_text(text) or { return }
+	// Match against the same offsets and line endings as the opened document.
+	if text.contains('\r') {
+		normalized := tb.normalize_text(text)
+		defer { drop_owned(normalized) }
+		append_project_matches(&normalized, relative, query, limit, mut results, options)
+		return
+	}
 	append_project_matches(text, relative, query, limit, mut results, options)
 }
 
@@ -85,19 +93,15 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	mut line_start := 0
-	mut line_end := project_line_end(text, 0)
-	mut removed_crs := 0
+	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
 	mut column := u32(1)
 	mut column_at := 0
 	for found in matches {
-		for found.start >= line_end && line_end < text.len {
+		// A match beginning on the newline belongs to the preceding line.
+		for found.start > line_end {
 			line_start = line_end + 1
-			if (*text)[line_end] == `\r` && line_start < text.len && (*text)[line_start] == `\n` {
-				line_start++
-				removed_crs++
-			}
-			line_end = project_line_end(text, line_start)
+			line_end = text.index_after('\n', line_start) or { text.len }
 			line++
 			column = 1
 			column_at = line_start
@@ -110,17 +114,10 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 			path: path.clone()
 			excerpt: project_match_excerpt(text, line_start, line_end, found.start)
 			location: FileLocation{ line: line, column: column }
-			range: SelectionRange{ start: found.start - removed_crs, end: found.end - removed_crs }
+			range: found
+			line_breaks: if found.end > line_end { (*text)[found.start..found.end].count('\n') } else { 0 }
 		}
 	}
-}
-
-fn project_line_end(text &string, start int) int {
-	for offset in start .. text.len {
-		byte := (*text)[offset]
-		if byte == `\n` || byte == `\r` { return offset }
-	}
-	return text.len
 }
 
 fn project_match_excerpt(text &string, start int, end int, offset int) string {

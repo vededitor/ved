@@ -15,15 +15,16 @@ fn regex_search_ranges(text &string, pattern &string, options SearchOptions, lim
 	// Ownership frees these parameter-derived locals itself.
 	parse_error := regex_parse_error(pattern)
 	if parse_error.len > 0 { return matches }
-	source := if options.ignore_case { lowercase_regex_literals(pattern) } else { pattern.clone() }
+	source := regex_source(pattern, options.ignore_case)
 	mut re := regex.regex_opt(source) or { return matches }
 	lowered := if options.ignore_case { text.to_lower() } else { ''.to_owned() }
 	// Lowercasing that changes lengths would misplace matches; search the text
 	// as it is then.
 	haystack := if options.ignore_case && lowered.len == text.len { &lowered } else { text }
+	multiline := source.contains('\n')
 	mut line_start := 0
 	for line_start <= haystack.len && matches.len < limit {
-		mut line_end := haystack.index_after('\n', line_start) or { haystack.len }
+		mut line_end := if multiline { haystack.len } else { haystack.index_after('\n', line_start) or { haystack.len } }
 		line := (*haystack)[line_start..line_end]
 		found := re.find_all(line)
 		for index := 0; index + 1 < found.len; index += 2 {
@@ -59,15 +60,22 @@ fn regex_range_matches(text &string, range SelectionRange, pattern &string, opti
 	return false
 }
 
-// lowercase_regex_literals lowercases a pattern's letters, but not the ones
+// V regex expects an actual newline for \n. Consume escapes in pairs so
+// \\n still matches a literal backslash and n. Case folding skips letters
 // that name an escape such as \W or \D, a Unicode property in \p{...}, or
 // a group in (?P<name>...).
-fn lowercase_regex_literals(pattern &string) string {
+fn regex_source(pattern &string, ignore_case bool) string {
+	if !ignore_case && !pattern.contains(r'\n') { return pattern.clone() }
 	mut out := []u8{cap: pattern.len}
 	mut at := 0
 	for at < pattern.len {
 		ch := (*pattern)[at]
 		if ch == `\\` && at + 1 < pattern.len {
+			if (*pattern)[at + 1] == `n` {
+				out << `\n`
+				at += 2
+				continue
+			}
 			out << ch
 			out << (*pattern)[at + 1]
 			at += 2
@@ -88,7 +96,7 @@ fn lowercase_regex_literals(pattern &string) string {
 			}
 			continue
 		}
-		out << if ch >= `A` && ch <= `Z` { ch + 32 } else { ch }
+		out << if ignore_case && ch >= `A` && ch <= `Z` { ch + 32 } else { ch }
 		at++
 	}
 	return out.bytestr()
@@ -426,7 +434,7 @@ fn regex_unknown_flag(re &string, start int, end int) IError {
 fn regex_replacement(text &string, range SelectionRange, pattern &string, options SearchOptions, template &string) string {
 	prepared := regex_template_escapes(template)
 	if !prepared.contains('$') { return prepared }
-	source := if options.ignore_case { lowercase_regex_literals(pattern) } else { pattern.clone() }
+	source := regex_source(pattern, options.ignore_case)
 	mut re := regex.regex_opt(source) or { return prepared }
 	hit := (*text)[range.start..range.end]
 	lowered := if options.ignore_case { hit.to_lower() } else { ''.to_owned() }

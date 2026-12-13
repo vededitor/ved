@@ -1128,8 +1128,11 @@ in that direction. Click the two-way arrow on a divider to reveal up to two
 lines from each side of the gap. Excerpts merge when they meet. Folding a file preserves
 the extra lines until you refresh or run another search.
 
-When a regex replacement spans multiple lines, the excerpt shows the full
-replacement. Click any of its lines to select it.
+In regex mode, use `\n` to match a line break, including in CRLF files.
+For example, `cat\ndog` matches two consecutive lines, while `cat\\ndog`
+matches a literal backslash and n between the words. On macOS, excerpts
+show the entire multiline match or replacement. Click any of its lines to
+select it.
 
 On lines with several matches, a click selects the nearest one. Double-click
 a result to open its file with that match selected. While scrolling, click the
