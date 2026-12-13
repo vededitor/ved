@@ -44,21 +44,38 @@ fn C.zp_test_finish_alerts(&char, &char, int, int) int
 fn C.zp_test_restore_trashed_fixture(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
-	pump_appkit_until(mut editor, kind, 0)
+	pump_appkit_until(mut editor, kind, 0, 0)
 }
 
-// Dispatch intervening input, but only finish a shortcut check when its
-// Command key combination has reached the editor.
-fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, command_key u64) {
+// Post an ASCII shortcut using the AppKit test bridge's modifier bits.
+// AppKit maps Return and Backspace to the platform key identities.
+fn appkit_shortcut(mut editor editorui.Editor, characters string, virtual_key u32, modifiers u32) {
+	assert characters.len == 1
+	mut flags := 0
+	if modifiers & platform.mod_super != 0 { flags |= 1 }
+	if modifiers & platform.mod_shift != 0 { flags |= 2 }
+	if modifiers & platform.mod_alt != 0 { flags |= 4 }
+	if modifiers & platform.mod_control != 0 { flags |= 8 }
+	key := match characters {
+		'\x7f' { platform.key_backspace }
+		'\r' { platform.key_enter }
+		else { u64(characters[0]) }
+	}
+	assert C.zp_test_post_key(characters.str, virtual_key, flags) != 0
+	pump_appkit_until(mut editor, .key_down, key, modifiers)
+}
+
+// Dispatch intervening events, including other shortcuts on the same key.
+fn pump_appkit_until(mut editor editorui.Editor, kind platform.EventKind, key u64, modifiers u32) {
 	deadline := time.sys_mono_now() + 5_000_000_000
 	for time.sys_mono_now() < deadline {
 		event := editor.window.poll(10) or { panic(err) }
 		editor.handle_event(&event) or { panic(err) }
 		if editor.running { editor.frame() or { panic(err) } }
-		if event.kind == kind && (command_key == 0
-			|| (event.key == command_key && event.modifiers == platform.mod_super)) { return }
+		if event.kind == kind && (key == 0
+			|| (event.key == key && event.modifiers == modifiers)) { return }
 	}
-	if command_key != 0 { panic('Missing AppKit Command+${rune(command_key)}') }
+	if key != 0 { panic('Missing AppKit key ${key} with modifiers ${modifiers}') }
 	panic('Missing AppKit event: ${kind}')
 }
 
@@ -289,14 +306,12 @@ fn check_live_project_cut_paste(directory &string) ! {
 	editor.frame()!
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
-	assert C.zp_test_post_key(c'x', 7, 1) != 0
-	pump_appkit_until(mut editor, .key_down, `x`)
+	appkit_shortcut(mut editor, 'x', 7, platform.mod_super)
 	canonical := os.real_path(original.clone())
 	assert os.exists(original), editor.status
 	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
-	assert C.zp_test_post_key(c'v', 9, 1) != 0
-	pump_appkit_until(mut editor, .key_down, `v`)
+	appkit_shortcut(mut editor, 'v', 9, platform.mod_super)
 	moved := os.join_path(folder, 'notes.txt')
 	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
 	assert editor.document().text() == 'notes draft' && !os.exists(original)
@@ -306,42 +321,34 @@ fn check_live_project_cut_paste(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	revised := os.join_path(folder, revised_stem + '.txt')
 	assert editor.document().path == os.real_path(revised) && editor.document().is_dirty()
-	assert C.zp_test_post_key(c's', 1, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 's', 1, platform.mod_super)
 	assert os.read_file(revised.clone())! == 'notes draft'
 	reveal_active_project_file(mut editor)
 	for path in [&moved, &original] {
-		assert C.zp_test_post_key(c'z', 6, 1) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 		assert editor.document().path == os.real_path((*path).clone()), editor.status
 		assert os.read_file((*path).clone())! == 'notes draft'
 	}
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' saved again')
-	assert C.zp_test_post_key(c's', 1, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 's', 1, platform.mod_super)
 	reveal_active_project_file(mut editor)
 	for path in [&moved, &revised] {
-		assert C.zp_test_post_key(c'Z', 6, 3) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 		assert editor.document().path == os.real_path((*path).clone()), editor.status
 		assert os.read_file((*path).clone())! == 'notes draft saved again'
 	}
-	assert C.zp_test_post_key(c'\x7f', 51, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, '\x7f', 51, platform.mod_super)
 	assert !os.exists(revised)
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(revised), editor.status
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert !os.exists(revised) && os.read_file(moved)! == 'notes draft saved again'
 	send(mut editor, platform.key_f2, 0, '')
 	send(mut editor, 0, 0, 'kept')
 	send(mut editor, platform.key_enter, 0, '')
-	assert C.zp_test_post_key(c'Z', 6, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert editor.status == 'No project action to redo.'
 	assert editor.document().path == os.real_path(os.join_path(folder, 'kept.txt'))
 	println('editor integration: AppKit Undo and Redo interleave Cut and Paste, Rename, Save, and Trash without losing edits')
@@ -368,31 +375,25 @@ fn check_live_project_trash(directory &string) ! {
 	reveal_active_project_file(mut editor)
 	editor.frame()!
 	C.zp_test_answer_alerts(0, 0)
-	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, '\x7f', 51, 0)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert os.exists(file)
-	assert C.zp_test_post_key(c'\x7f', 51, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, '\x7f', 51, platform.mod_super)
 	assert !os.exists(file) && editor.document().disk_status() == .missing
 	os.write_file(file, 'new occupant')!
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert editor.status.contains('Cannot restore'), editor.status
 	assert os.read_file(file.clone())! == 'new occupant'
 	os.rm(file)!
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(file), editor.status
 	assert os.read_file(file.clone())! == 'file'
 	assert editor.document().disk_status() == .current
 	C.zp_test_answer_alerts(0, 0)
-	assert C.zp_test_post_key(c'Z', 6, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && os.exists(file)
 	C.zp_test_answer_alerts(1, 0)
-	assert C.zp_test_post_key(c'Z', 6, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && !os.exists(file)
 
 	editor.open_path(nested.clone())!
@@ -411,14 +412,12 @@ fn check_live_project_trash(directory &string) ! {
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert !os.exists(folder) && editor.document().disk_status() == .missing
 	assert editor.document().is_dirty() && editor.document().text() == 'folder draft'
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(nested), editor.status
 	assert os.read_file(nested.clone())! == 'folder'
 	assert editor.document().disk_status() == .current && editor.document().text() == 'folder draft'
 	assert !os.exists(file)
-	assert C.zp_test_post_key(c'z', 6, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'z', 6, platform.mod_super)
 	assert os.read_file(file.clone())! == 'file'
 	println('editor integration: AppKit Trash, Undo, and Redo preserve open edits and refuse to overwrite existing files')
 }
@@ -440,14 +439,12 @@ fn check_live_project_paste(directory &string) ! {
 	defer { C.zp_test_release_private_clipboard() }
 	// Queue End first. It selects notes.txt, the last entry, and must
 	// not satisfy the wait for Copy.
-	assert C.zp_test_post_key(c'\xef\x9c\xab', 119, 0) != 0
-	assert C.zp_test_post_key(c'c', 8, 1) != 0
-	pump_appkit_until(mut editor, .key_down, `c`)
+	assert C.zp_test_post_key(c'\uf72b', 119, 0) != 0
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super)
 	canonical := os.real_path(original)
 	assert C.zp_test_clipboard_matches(canonical.str) != 0, 'expected ${canonical}, got ${live_clipboard()} (${editor.status})'
 	send(mut editor, platform.key_home, 0, '')
-	assert C.zp_test_post_key(c'v', 9, 1) != 0
-	pump_appkit_until(mut editor, .key_down, `v`)
+	appkit_shortcut(mut editor, 'v', 9, platform.mod_super)
 	assert editor.project_duplicate_pending()
 	wait_for_project_duplicate(mut editor)!
 	assert os.read_file(os.join_path(destination, 'notes.txt'))! == 'saved notes'
@@ -668,18 +665,17 @@ fn check_live_copy_paths(directory &string) ! {
 	assert editor.project_focused()
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.project_focused()
-	assert C.zp_test_post_key(c'c', 8, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
 	assert C.zp_test_clipboard_matches(source.str) != 0, live_clipboard()
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	// A queued absolute copy must not satisfy the relative copy's wait.
+	assert C.zp_test_post_key(c'c', 8, 5) != 0
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src') != 0, live_clipboard()
 
 	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 85) != 0
 	pump_appkit(mut editor, .mouse_down)
 	send(mut editor, platform.key_escape, 0, '')
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料') != 0, live_clipboard()
 
 	// The report's tab, between the untitled one and the active notes, below
@@ -693,8 +689,7 @@ fn check_live_copy_paths(directory &string) ! {
 		// Panel and Open in Terminal after the two Copy entries.
 		send(mut editor, platform.key_end, 0, '')
 		for _ in 0 .. item + 3 { send(mut editor, platform.key_up, 0, '') }
-		assert C.zp_test_post_key(c'\r', 36, 0) != 0
-		pump_appkit(mut editor, .key_down)
+		appkit_shortcut(mut editor, '\r', 36, 0)
 		expected := if item == 1 { c'src/資料/report #50%.txt' } else { &char(file.str) }
 		assert C.zp_test_clipboard_matches(expected) != 0, live_clipboard()
 		assert editor.document().path == active && editor.document().text() == 'notes draft'
@@ -702,20 +697,15 @@ fn check_live_copy_paths(directory &string) ! {
 	}
 	println('editor integration: macOS copy shortcuts and inactive tab menus put the selected paths on the pasteboard without switching tabs')
 
-	assert C.zp_test_post_key(c'p', 35, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'p', 35, platform.mod_super)
 	assert editor.prompt == .file_picker
 	send(mut editor, 0, 0, 'report:1:2')
-	assert C.zp_test_post_key(c'c', 8, 5) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt)
 	assert C.zp_test_clipboard_matches(file.str) != 0
-	assert C.zp_test_post_key(c'c', 8, 7) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_alt | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt') != 0
-	assert C.zp_test_post_key(c'a', 0, 1) != 0
-	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'c', 8, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'a', 0, platform.mod_super)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super)
 	assert C.zp_test_clipboard_matches(c'report:1:2') != 0
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_escape, 0, '')
@@ -729,25 +719,21 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_tab, platform.mod_shift, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, platform.key_up, platform.mod_alt, '')
-	assert C.zp_test_post_key(c'c', 8, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'c', 8, platform.mod_super | platform.mod_shift)
 	expected := '${file}\n${active}'
 	assert C.zp_test_clipboard_matches(expected.str) != 0, live_clipboard()
-	assert C.zp_test_post_key(c'r', 15, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, `a`, platform.mod_super, '')
 	send(mut editor, 0, 0, './src/')
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	send(mut editor, platform.key_tab, platform.mod_shift, '')
-	assert C.zp_test_post_key(c'r', 15, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'r', 15, platform.mod_super | platform.mod_shift)
 	assert editor.status.contains('outside the Find File search folder') && editor.status.contains('notes.txt')
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
 	println('editor integration: AppKit copies relative marks and preserves the clipboard outside the current scope')
-	assert C.zp_test_post_key(c'l', 37, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'l', 37, platform.mod_super | platform.mod_shift)
 	locations := '資料/report #50%.txt:1:2\n${active}:1-3'
 	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
 	println('editor integration: AppKit copies marked columns and ranges across search folders')
@@ -774,8 +760,7 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, platform.key_home, 0, '')
 	println('editor integration: AppKit pastes marked locations and preserves the batch on an invalid line')
-	assert C.zp_test_post_key(c'u', 32, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'u', 32, platform.mod_super | platform.mod_shift)
 	links := live_clipboard()
 	assert links.starts_with('file://') && links.contains('/report%20%2350%25.txt#L1C2\nfile://'), links
 	assert links.ends_with('/notes.txt#L1-L3'), links
@@ -838,11 +823,9 @@ fn check_live_copy_paths(directory &string) ! {
 	assert line_links.contains('/caret%20%231.txt#L1\nfile://') && line_links.ends_with('/caret%20%231.txt#L2')
 	assert editor.document().selections() == before
 	println('editor integration: AppKit copies file locations and links for every selected line')
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 'w', 13, platform.mod_super)
 	assert editor.document().path != caret_file
-	assert C.zp_test_post_key(c't', 17, 3) != 0
-	pump_appkit(mut editor, .key_down)
+	appkit_shortcut(mut editor, 't', 17, platform.mod_super | platform.mod_shift)
 	assert editor.document().path == caret_file && editor.document().selections() == before
 	println('editor integration: AppKit Cmd+W and Cmd+Shift+T preserve all carets')
 }
