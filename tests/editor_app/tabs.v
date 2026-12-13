@@ -320,7 +320,49 @@ fn check_close_tabs_to_left(root &string) ! {
 	println('editor integration: Close Tabs to the Left preserves edits on cancel, restores closed tabs, and selects a surviving tab')
 }
 
+fn check_cancel_close_viewport() ! {
+	mut editor := navigation_view_editor(480, 359)!
+	control := platform.mod_control
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 8, wheel_x: 4 })!
+	scrolled := navigation_view_checksum(mut editor, 480, 359)!
+	for window_close in [false, true] {
+		if window_close {
+			editor.handle_event(&platform.Event{ kind: .close })!
+		} else {
+			send(mut editor, `w`, control, '')
+		}
+		assert editor.prompt == .confirm_discard
+		editor.frame()!
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.running && editor.prompt == .none && editor.document().is_dirty()
+		assert editor.document().selected_text() == 'r'
+		assert navigation_view_checksum(mut editor, 480, 359)! == scrolled
+	}
+
+	// Close All visits the second dirty tab after Discard on the first.
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'second tab\n'.repeat(60))
+	send(mut editor, platform.key_home, control, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 6 })!
+	second := navigation_view_checksum(mut editor, 480, 359)!
+	open_command_palette(mut editor, 'Close All Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().selected_text() == 'r'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text().starts_with('second tab')
+	send(mut editor, `c`, 0, '')
+	assert editor.running && editor.prompt == .none && editor.status == 'Close All Tabs canceled.'
+	assert navigation_view_checksum(mut editor, 480, 359)! == second
+	next_tab(mut editor)
+	assert editor.document().is_dirty() && editor.document().selected_text() == 'r'
+	println('editor integration: canceling tab, window and batch closes preserves manual scrolling')
+}
+
 fn check_close_all_tabs(root &string) ! {
+	check_cancel_close_viewport()!
 	first := os.join_path(*root, 'close-all-first.txt')
 	second := os.join_path(*root, 'close-all-second.txt')
 	scratch := os.join_path(*root, 'close-all-scratch.txt')
