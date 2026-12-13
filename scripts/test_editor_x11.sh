@@ -2097,6 +2097,11 @@ check_drag_reopen_history() {
     mv "$source_file" "$source_file.original"
     case "$replacement" in
         missing) ;;
+        dangling|loop)
+            local link_target=missing-drag-target.txt
+            if [[ "$replacement" == loop ]]; then link_target=drag-reopen.txt; fi
+            ln -s "$link_target" "$source_file"
+            ;;
         directory)
             mkdir "$source_file"
             printf 'keep' > "$source_file/marker"
@@ -2120,6 +2125,11 @@ check_drag_reopen_history() {
     wait_for_tab text-drag.txt
     case "$replacement" in
         missing) [[ ! -e "$source_file" ]] ;;
+        dangling|loop)
+            [[ "$(readlink "$source_file")" == "$link_target" ]]
+            [[ ! -e "$source_file" ]]
+            unlink "$source_file"
+            ;;
         directory)
             wait_for_file_bytes "$source_file/marker" 'keep'
             rm "$source_file/marker"
@@ -2159,6 +2169,8 @@ printf 'before\xffafter' > "$test_directory/invalid-utf8"
 printf 'before\0after' > "$test_directory/embedded-nul"
 for drag_mode in move copy; do
     check_drag_reopen_history "$drag_mode" missing
+    check_drag_reopen_history "$drag_mode" dangling
+    check_drag_reopen_history "$drag_mode" loop
     check_drag_reopen_history "$drag_mode" directory
     check_drag_reopen_history "$drag_mode" fifo
     check_drag_reopen_history "$drag_mode" symlink
