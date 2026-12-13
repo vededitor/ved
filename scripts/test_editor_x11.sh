@@ -2101,9 +2101,13 @@ check_drag_reopen_history() {
             ;;
         # A blocking read would stall the editor because there is no writer.
         fifo) mkfifo "$source_file" ;;
-        symlink)
+        symlink|hardlink)
+            if [[ "$replacement" == symlink ]]; then
+                ln -s text-drag.txt "$source_file"
+            else
+                ln "$test_directory/text-drag.txt" "$source_file"
+            fi
             # Switch away from the dirty target so a failed reopen cannot pass.
-            ln -s text-drag.txt "$source_file"
             xdotool key --clearmodifiers ctrl+End x ctrl+Home shift+End ctrl+n
             wait_for_tab Untitled
             ;;
@@ -2120,8 +2124,13 @@ check_drag_reopen_history() {
             rmdir "$source_file"
             ;;
         fifo) [[ -p "$source_file" ]] ;;
-        symlink)
-            [[ "$(readlink "$source_file")" == text-drag.txt ]]
+        symlink|hardlink)
+            [[ "$source_file" -ef "$test_directory/text-drag.txt" ]]
+            if [[ "$replacement" == symlink ]]; then
+                [[ "$(readlink "$source_file")" == text-drag.txt ]]
+            else
+                [[ ! -L "$source_file" ]]
+            fi
             wait_for_tab 'text-drag.txt *'
             xdotool key --clearmodifiers ctrl+a ctrl+c
             wait_for_clipboard_bytes $'café move\nsecond\nx'
@@ -2151,6 +2160,7 @@ for drag_mode in move copy; do
     check_drag_reopen_history "$drag_mode" directory
     check_drag_reopen_history "$drag_mode" fifo
     check_drag_reopen_history "$drag_mode" symlink
+    check_drag_reopen_history "$drag_mode" hardlink
     check_drag_reopen_history "$drag_mode" "$test_directory/invalid-utf8"
     check_drag_reopen_history "$drag_mode" "$test_directory/embedded-nul"
 done
