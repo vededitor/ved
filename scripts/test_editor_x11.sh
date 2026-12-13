@@ -1891,7 +1891,8 @@ wait_for_tab text-drag.txt
 # One Shift+Right must select the entire grapheme. Drop it between two-
 # and three-byte characters and verify the exact bytes through Undo/Redo.
 check_grapheme_drag() {
-    local drag_file="$test_directory/$1" drag_selection="$2" drag_original drag_mode dropped_bytes
+    local drag_file="$test_directory/$1" grapheme="$2" drag_original drag_mode dropped_bytes
+    local drag_selection="$grapheme"
     printf -v drag_original '%sx\né界\n' "$drag_selection"
     printf '%s' "$drag_original" > "$drag_file"
     xdotool key --clearmodifiers ctrl+o
@@ -1907,6 +1908,19 @@ check_grapheme_drag() {
             printf -v dropped_bytes 'x\né%s界\n' "$drag_selection"
         fi
         check_drag_history "$dropped_bytes" shift+Right "${drag_selection}界" "${drag_selection}x"
+    done
+    # Reverse the drag. Extending the dropped selection should include
+    # the entire adjacent grapheme in one step, even after Redo.
+    drag_selection='é'
+    for drag_mode in move copy; do
+        xdotool key --clearmodifiers ctrl+Home Down shift+Right
+        drag_selected_text "$drag_mode" 300 146 300 118
+        if [[ "$drag_mode" == copy ]]; then
+            printf -v dropped_bytes 'é%sx\né界\n' "$grapheme"
+        else
+            printf -v dropped_bytes 'é%sx\n界\n' "$grapheme"
+        fi
+        check_drag_history "$dropped_bytes" shift+Right "é$grapheme" 'é界'
     done
     xdotool key --clearmodifiers ctrl+w
     wait_for_tab text-drag.txt
