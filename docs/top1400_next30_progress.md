@@ -52,3 +52,15 @@ The Mermaid color math uses the existing gpuicolor module. The list subheader re
 | 1350 | 2bf7658eeb9036c0b1d08d2af446c0aba788d402 | migrator/settings_2025_06_25.v |
 
 The hang monitor worker owns the detector and callback; OS thread, channel and one-shot endpoints still need a native host. The glyph cache uses shared strings, borrowed lookups and a borrowed glyph return; the existing webtextsystem has a separate partial cache, not yet wired to this port. Progress bars render in V UI (shadow approximation). The two tree-sitter migrations use the existing migrator types and a retained node snapshot adapter; the native query dispatcher must be connected. Ownership/compiler checks are pending.
+
+## Fifth batch — draft ports
+
+| Rank | Source blob | V module |
+|---|---|---|
+| 1351 | 4659c7e16b5d6e95385b68b376eef2c9d091dbe1 | uilist |
+| 1354 | fce8fc8c27aa4ab1fa6547f77cdf34c221f0ed4f | migrator/settings_2026_02_04.v |
+| 1363 | 5121c41b61357815f4ccb3174e0df3ca2910b0fd | windowsvsync |
+| 1364 | 611544cec5810b2f05808bdfa708e11f63c5e666 | patchmetrics/patch.v |
+| 1365 | 1c522be43cfbe131b0524b2d572d1fbe3df92 | githostingproviders |
+
+The list transfers owned V UI child elements, with explicit geometry instead of GPUI flex. The tool-permission migration uses the existing JSON arena and translates the sibling settings traversal, preserving existing configured permissions. The VSync port requires a native DWM host and preserves the original QPC conversion, including its division-by-zero failure. The patch metrics parser had a supporting fragment in adapters.v; this primary port replaces it and adds the full header/range logic. It retains the sibling patch types and their int-width limitation. Git hosting registration requires concrete sibling provider factories and a repository/registry host; synchronous host remote lookup stands in for the Rust async operation. Compiler validation remains pending.

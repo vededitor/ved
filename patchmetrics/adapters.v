@@ -3,47 +3,10 @@ module patchmetrics
 
 import encoding.utf8
 import reorderpatch
-import strconv
 
-// Typed implementation of the missing metrics::patch sibling. It uses the
-// already translated owning Patch/Hunk payloads while preserving this parser's
-// distinct header detection and discard behavior.
+// Metrics now uses the primary port of its patch parser.
 fn parse_metrics_patch(diff &string) reorderpatch.Patch {
-	mut hunks := []reorderpatch.Hunk{}
-	mut hunk := reorderpatch.Hunk{}
-	mut current_file := ''.to_owned()
-	mut in_header := true
-	for line in reorderpatch.source_lines(diff) {
-		if line.starts_with('--- ') || line.starts_with('+++') || line.starts_with('@@') {
-			in_header = false
-		}
-		if in_header { continue }
-		if line.starts_with('@@') {
-			if hunk.lines.len > 0 { hunks << hunk.clone() }
-			mut header := line.clone()
-			for header.starts_with('@@') { header = header[2..] }
-			parts := reorderpatch.rust_fields(&header)
-			mut old_start := 0
-			mut new_start := 0
-			if parts.len >= 2 {
-				old_text := parts[0].trim_left('-').all_before(',')
-				new_text := parts[1].trim_left('+').all_before(',')
-				old_start = int(strconv.parse_uint(old_text, 10, 64) or { 0 })
-				new_start = int(strconv.parse_uint(new_text, 10, 64) or { 0 })
-			}
-			hunk = reorderpatch.Hunk{ old_start: old_start, new_start: new_start, filename: current_file.clone() }
-		} else if line.starts_with('--- ') || line.starts_with('+++ ') {
-			path := line[4..]
-			trimmed := reorderpatch.rust_trim(&path)
-			prefix := if line.starts_with('--- ') { 'a/' } else { 'b/' }
-			name := if trimmed.starts_with(prefix) { trimmed[2..] } else { path.clone() }
-			if name != '/dev/null' { current_file = name }
-		} else {
-			hunk.lines << reorderpatch.parse_patch_line(&line)
-		}
-	}
-	if hunk.lines.len > 0 { hunks << hunk.clone() }
-	return reorderpatch.Patch{ hunks: hunks }
+	return parse_unified_diff(diff)
 }
 
 enum CharClass {
