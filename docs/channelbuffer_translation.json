@@ -1,0 +1,220 @@
+{
+  "module": "channelbuffer",
+  "rank": 1005,
+  "source_path": "crates/channel/src/channel_buffer.rs",
+  "source_blob": "98875609ecc43b77705a22549c9cbfd6d5272553",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      294
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 17,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "new",
+      "source_line": 47,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "release",
+      "source_line": 102,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "release",
+        "finish"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "connected",
+      "source_line": 115,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "connected"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "set_rejoining",
+      "source_line": 127,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "set_rejoining"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "remote_id",
+      "source_line": 131,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "remote_id"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "user_store",
+      "source_line": 135,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "user_store"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "replace_collaborators",
+      "source_line": 139,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "replace_collaborators"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "handle_update_channel_buffer",
+      "source_line": 163,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "handle_update_channel_buffer"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "handle_update_channel_buffer_collaborators",
+      "source_line": 184,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "handle_update_channel_buffer_collaborators"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "on_buffer_update",
+      "source_line": 195,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "on_buffer_update"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "acknowledge_buffer_version",
+      "source_line": 230,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "acknowledge_buffer_version",
+        "poll",
+        "due"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "epoch",
+      "source_line": 252,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "epoch"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "buffer",
+      "source_line": 256,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "buffer"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "collaborators",
+      "source_line": 260,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "collaborators"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "channel",
+      "source_line": 264,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "channel"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "disconnect",
+      "source_line": 271,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "disconnect"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "channel_changed",
+      "source_line": 282,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "channel_changed"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "is_connected",
+      "source_line": 287,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "is_connected"
+      ]
+    },
+    {
+      "rust_owner": "impl ChannelBuffer",
+      "rust": "replica_id",
+      "source_line": 291,
+      "file": "channelbuffer/channel_buffer.v",
+      "symbols": [
+        "replica_id"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "Host supplies the channel store, RPC subscriptions, editor entity, capability and event delivery. The fixture exercises those boundaries without a live collaboration service.",
+    "The host provides decoded dbbuffers collaborators and operations, filtering malformed collaborator records before delivery. Empty selection state is carried separately from opaque selection payloads.",
+    "Call poll with monotonic milliseconds and release when the entity closes. The host schedules detached acknowledgements for the remainder of the 250 ms delay."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 d2a07f9",
+    "compiler_revision": "d2a07f923da0f1dc7aca61ba249c44864254adc9",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "test_flags": "-enable-globals",
+    "tests": [
+      "channelbuffer/channel_buffer_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled",
+    "ownership_positive": "channelbuffer/ownership_fixtures/positive_buffer.v.txt",
+    "ownership_rejection": "channelbuffer/ownership_fixtures/reject_moved_buffer.v.txt"
+  }
+}
