@@ -2063,7 +2063,8 @@ fn check_project_replacement_history(root &string) ! {
 			'same size before retry', 'restored before open', 'restored before refresh',
 			'recreated after disappearance', 'unreadable before open', 'unreadable before refresh',
 			'unreadable then changed', 'missing during refresh', 'unreadable during refresh',
-			'recreated during refresh', 'unreadable folder during refresh'] {
+			'recreated during refresh', 'unreadable folder during refresh', 'directory during refresh',
+			'symlink during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
 			folder := if route.ends_with(' during refresh') { os.join_path(project, 'src') } else { project.clone() }
@@ -2226,6 +2227,12 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 			os.chmod(path.clone(), 0o200)!
 		} else {
 			os.rename(path.clone(), moved)!
+			if route == 'directory during refresh' {
+				os.mkdir(path.clone())!
+			} else if route == 'symlink during refresh' {
+				// The link resolves to the original file, with identical bytes.
+				os.symlink(moved, path.clone())!
+			}
 		}
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
@@ -2239,6 +2246,12 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		} else if route == 'recreated during refresh' {
 			os.write_file(*path, 'dog dog')!
 		} else {
+			if route == 'directory during refresh' {
+				os.rmdir(path.clone())!
+			} else if route == 'symlink during refresh' {
+				assert os.is_link(*path)
+				os.rm(path.clone())!
+			}
 			os.rename(moved, path.clone())!
 		}
 		send(mut editor, platform.key_f5, 0, '')
@@ -2248,7 +2261,9 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		assert editor.document().path == os.real_path(path.clone())
 		assert editor.document().disk_status() == .current && !editor.document().is_dirty()
 		send(mut editor, `z`, platform.mod_super, '')
-		if route == 'recreated during refresh' {
+		// A known change of file type invalidates history even if the original
+		// file returns. Temporary lookup failures preserve it.
+		if route in ['recreated during refresh', 'directory during refresh', 'symlink during refresh'] {
 			assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 		} else {
 			assert editor.document().text() == 'dog cat' && editor.document().is_dirty(), route
