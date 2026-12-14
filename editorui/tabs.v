@@ -393,8 +393,9 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 	$if macos {
 		origin := &editor.tabs[index].saved_search
 		document := &editor.tabs[index].document
-		if origin.tab_id == 0 || origin.path != document.path
-			|| origin.revision != document.revision() || document.is_dirty() { return false }
+		if origin.tab_id == 0 || origin.path != document.path || document.is_dirty() { return false }
+		transaction := document.history_tip_id() or { return false }
+		if transaction != origin.transaction { return false }
 		search := editor.search_view_tab() or { return false }
 		if editor.tabs[search].navigation_id != origin.tab_id
 			|| editor.search_buffer_index(&origin.path) != none { return false }

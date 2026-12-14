@@ -88,10 +88,11 @@ fn (editor &Editor) search_view_tab() ?int {
 
 fn (editor &Editor) saved_search_origin(document &editorapp.Document) SavedSearchOrigin {
 	search := editor.search_view_tab() or { return SavedSearchOrigin{} }
+	transaction := document.history_tip_id() or { return SavedSearchOrigin{} }
 	return SavedSearchOrigin{
 		tab_id: editor.tabs[search].navigation_id
 		path: document.path.clone()
-		revision: document.revision()
+		transaction: transaction
 	}
 }
 

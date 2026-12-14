@@ -2069,7 +2069,7 @@ fn check_project_replacement_history(root &string) ! {
 		for route in ['path', 'result', 'preview', 'saved preview', 'closed preview',
 			'closed middle preview', 'missing during preview', 'kept preview', 'reopened result',
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
-			'open tab', 'open tab replace all',
+			'open tab', 'open tab replace all', 'open tab redo',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
@@ -2096,6 +2096,10 @@ fn check_project_replacement_history(root &string) ! {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if route.starts_with('open tab') { editor.open_path(path.clone())! }
+			if route == 'open tab redo' {
+				send(mut editor, 0, 0, 'draft ')
+				assert editor.document().text() == 'draft cat cat'
+			}
 			find_project_text(mut editor, 'cat')
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
@@ -2104,6 +2108,23 @@ fn check_project_replacement_history(root &string) ! {
 			} else {
 				send(mut editor, platform.key_enter, 0, '')
 				send(mut editor, platform.key_enter, 0, '')
+			}
+			if route == 'open tab redo' {
+				send(mut editor, `s`, cmd, '')
+				assert os.read_file(path)! == 'draft dog dog'
+				editor.open_path(path.clone())!
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'draft dog cat'
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert editor.document().text() == 'draft dog dog' && !editor.document().is_dirty()
+				send(mut editor, `w`, cmd, '')
+				send(mut editor, `t`, cmd | platform.mod_shift, '')
+				for expected in ['draft dog cat', 'draft cat cat', 'cat cat'] {
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == expected, expected
+				}
+				assert os.read_file(path)! == 'draft dog dog'
+				continue
 			}
 			if route in ['open tab', 'open tab replace all', 'save in tab', 'save in tab via alias'] {
 				if route.starts_with('open tab') {
