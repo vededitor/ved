@@ -1,12 +1,13 @@
 // vtest vflags: -ownership
 module headlessappcontext
 
+import os
 import sync.arc
 
-struct Host { events arc.Atomic[int] expected_seed u64 }
+struct Host { events arc.Atomic[int] expected_seed u64 expected_assets string = 'assets' }
 fn (host &Host) new_app(seed u64,text &TextSystem,assets &AssetSource,factory RendererFactory,status int,test_mode bool) !u64 {
  assert seed==host.expected_seed
- assert text.name=='real_text' && assets.name=='assets'
+ assert text.name=='real_text' && assets.name==host.expected_assets
  assert factory()!.renderer==none
  assert status==404 && test_mode
  host.events.add(1)
@@ -108,4 +109,44 @@ fn test_seed_matches_rust_unsigned_decimal_parsing() {
   assert context.background_executor().dispatcher.get().seed == case.expected
  }
  assert events.load() == cases.len * 1000001
+}
+
+fn check_dispatchers(app HeadlessAppContext, expected u64) {
+ assert app.background_executor().dispatcher.get().seed == expected
+ assert app.foreground_executor().dispatcher.get().seed == expected
+}
+
+fn test_environment_seed_is_read_for_each_context() {
+ previous := os.getenv_opt('SEED')
+ defer {
+  if value := previous {
+   os.setenv('SEED',value,true)
+  } else {
+   os.unsetenv('SEED')
+  }
+ }
+ events := arc.new_atomic(0)
+ os.unsetenv('SEED')
+ check_dispatchers(new_from_env(arc.new(TextSystem{name:'real_text'}),
+  Host{events:events.clone(),expected_assets:''})!,0)
+ os.setenv('SEED','+42',true)
+ check_dispatchers(with_asset_source_from_env(arc.new(TextSystem{name:'real_text'}),
+  arc.new(AssetSource{name:'assets'}),Host{events:events.clone(),expected_seed:42})!,42)
+ os.setenv('SEED','invalid',true)
+ check_dispatchers(with_platform_from_env(arc.new(TextSystem{name:'real_text'}),
+  arc.new(AssetSource{name:'assets'}),no_renderer,Host{events:events.clone()})!,0)
+ assert events.load() == 3000003
+}
+
+fn test_explicit_renderer_failure_propagates_before_app_start() {
+ events := arc.new_atomic(0)
+ factory := fn () !RendererResult { return error('renderer initialization failed') }
+ seed := '7'
+ with_platform(arc.new(TextSystem{name:'real_text'}),arc.new(AssetSource{name:'assets'}),
+  factory,Host{events:events.clone(),expected_seed:7},&seed) or {
+  assert err.msg() == 'renderer initialization failed'
+  assert events.load() == 0
+  return
+ }
+ assert false
 }

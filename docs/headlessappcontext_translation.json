@@ -14,34 +14,37 @@
     {
       "rust": "new",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 50,
+      "source_line": 51,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
-        "new"
+        "new",
+        "new_from_env"
       ]
     },
     {
       "rust": "with_asset_source",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 55,
+      "source_line": 56,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
-        "with_asset_source"
+        "with_asset_source",
+        "with_asset_source_from_env"
       ]
     },
     {
       "rust": "with_platform",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 63,
+      "source_line": 65,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
-        "with_platform"
+        "with_platform",
+        "with_platform_from_env"
       ]
     },
     {
       "rust": "open_window",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 103,
+      "source_line": 104,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.open_window"
@@ -50,7 +53,7 @@
     {
       "rust": "run_until_parked",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 128,
+      "source_line": 129,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.run_until_parked"
@@ -59,7 +62,7 @@
     {
       "rust": "simulate_window_scale_factor_change",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 133,
+      "source_line": 134,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.simulate_window_scale_factor_change"
@@ -68,7 +71,7 @@
     {
       "rust": "advance_clock",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 142,
+      "source_line": 143,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.advance_clock"
@@ -77,7 +80,7 @@
     {
       "rust": "allow_parking",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 147,
+      "source_line": 148,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.allow_parking"
@@ -86,7 +89,7 @@
     {
       "rust": "forbid_parking",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 152,
+      "source_line": 153,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.forbid_parking"
@@ -95,7 +98,7 @@
     {
       "rust": "update",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 157,
+      "source_line": 158,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.update"
@@ -104,7 +107,7 @@
     {
       "rust": "update_window",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 163,
+      "source_line": 164,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "update_window"
@@ -113,7 +116,7 @@
     {
       "rust": "capture_screenshot",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 173,
+      "source_line": 177,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.capture_screenshot"
@@ -122,7 +125,7 @@
     {
       "rust": "text_system",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 182,
+      "source_line": 183,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.text_system"
@@ -131,7 +134,7 @@
     {
       "rust": "background_executor",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 187,
+      "source_line": 188,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.background_executor"
@@ -140,7 +143,7 @@
     {
       "rust": "foreground_executor",
       "rust_owner": "impl HeadlessAppContext",
-      "source_line": 192,
+      "source_line": 193,
       "file": "headlessappcontext/headless_app_context.v",
       "symbols": [
         "HeadlessAppContext.foreground_executor"
@@ -501,5 +504,28 @@
       "text": "// released before the LeakDetector runs.",
       "file": "headlessappcontext/source_comments.v"
     }
-  ]
+  ],
+  "dependency_adapters": "docs/headlessappcontext_adapters.md",
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "headlessappcontext/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Behavior tests, positive ownership fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, 27 function mappings and 49 comments.",
+    "ownership_fixtures": [
+      "headlessappcontext/ownership_fixtures/escaped_text.v.txt",
+      "headlessappcontext/ownership_fixtures/positive.v.txt",
+      "headlessappcontext/ownership_fixtures/reuse_reservation.v.txt"
+    ],
+    "expected_move_rejections": 1,
+    "expected_lifetime_rejections": 1,
+    "limitations": "Tests use an injected host. Native text shaping and GPU capture remain external. The environment test isolates context destruction in a consuming helper due to upstream V scope cleanup issues."
+  }
 }

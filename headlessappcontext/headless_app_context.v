@@ -2,6 +2,7 @@
 // Source: crates/gpui/src/app/headless_app_context.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module headlessappcontext
 
+import os
 import sync.arc
 import strconv
 
@@ -66,6 +67,18 @@ mut:
  assets arc.Arc[AssetSource]
  closed bool
 }
+// Read SEED at construction time, including when a test changes it between apps.
+pub fn new_from_env(text arc.Arc[TextSystem], host Ui2HeadlessHost) !HeadlessAppContext {
+ return with_asset_source_from_env(text,arc.new(AssetSource{}),host)
+}
+pub fn with_asset_source_from_env(text arc.Arc[TextSystem], assets arc.Arc[AssetSource], host Ui2HeadlessHost) !HeadlessAppContext {
+ return with_platform_from_env(text,assets,no_renderer,host)
+}
+pub fn with_platform_from_env(text arc.Arc[TextSystem], assets arc.Arc[AssetSource], renderer_factory RendererFactory, host Ui2HeadlessHost) !HeadlessAppContext {
+ seed_value := os.getenv('SEED')
+ return with_platform(text,assets,renderer_factory,host,&seed_value)
+}
+
 pub fn new(text arc.Arc[TextSystem], host Ui2HeadlessHost, seed_value &string) !HeadlessAppContext {
  return with_platform(text,arc.new(AssetSource{}),no_renderer,host,seed_value)
 }
