@@ -1025,6 +1025,32 @@ fn check_project_refresh_trailing_whitespace(root &string) ! {
 	}
 }
 
+fn check_project_refresh_whitespace_twins(root &string) ! {
+	$if macos {
+		for reindent in [false, true] {
+			project := os.join_path(*root, 'refresh whitespace twins ${reindent}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			first := 'needle first\n'
+			// Only one end of the line changes. The other still distinguishes
+			// the selected occurrence from its otherwise identical neighbor.
+			before := if reindent { 'needle  \nneedle\n' } else { '  needle \nneedle \n' }
+			after := if reindent { '\tneedle\n\tneedle  \n' } else { 'needle\n  needle\n' }
+			os.write_file(path, first + before)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			editor.select_project_match(1)
+			os.write_file(path, first + after)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().selected_text() == 'needle'
+			assert editor.document().position(editor.document().anchor).row == 2, project
+		}
+	}
+}
+
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
 		for route in ['partial', 'complete', 'rename', 'undo'] {
@@ -1319,6 +1345,7 @@ fn check_project_text_search(root &string) ! {
 		check_project_refresh_multiline_match(root, reindent)!
 	}
 	check_project_refresh_trailing_whitespace(root)!
+	check_project_refresh_whitespace_twins(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!

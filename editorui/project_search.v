@@ -1106,6 +1106,7 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 	mut found := -1
 	mut candidates := 0
 	mut same_line := -1
+	mut best_preserved := -1
 	for index, result in search.matches {
 		if result.path != *path { continue }
 		if original := indent {
@@ -1121,9 +1122,16 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 		} else {
 			result.line_hash == search.refresh_line_hash
 		}
-		if same_context {
-			if same_line >= 0 { return -1 }
+		if !same_context { continue }
+		// When trimming makes two lines identical, prefer the one
+		// that kept more of the original whitespace. The column tracks
+		// indentation and the line hash includes trailing whitespace.
+		preserved := int(result.location.column == column) + int(result.line_hash == search.refresh_line_hash)
+		if preserved > best_preserved {
+			best_preserved = preserved
 			same_line = index
+		} else if preserved == best_preserved {
+			same_line = -1
 		}
 	}
 	// Only break ties. An edit outside a unique preview can change its hash.
