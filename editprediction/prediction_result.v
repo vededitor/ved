@@ -2,6 +2,22 @@
 module editprediction
 
 import bufferdiff as text
+import json2
+
+pub enum PredictionInputVersion {
+	v2
+	v3
+}
+
+// The prompt adapter supplies the fields of the Zeta input. Keep the
+// version tag outside the payload, as in serde's adjacently tagged enum.
+pub fn prediction_inputs_json(version PredictionInputVersion, input map[string]json2.Any) string {
+	tag := match version {
+		.v2 { 'V2' }
+		.v3 { 'V3' }
+	}
+	return object([field('version', quote(tag)), field('input', json2.encode(input))])
+}
 
 // The existing prediction store uses an owned edit slice and serialized prompt
 // inputs. The prompt encoder supplies the Rust version/input tagged JSON.
@@ -112,7 +128,7 @@ pub fn new_prediction_result(input PredictionBuildInput, edited_buffer &Buffer, 
 	preview_buffer := api.native.read_buffer(edited_buffer.entity_id)!
 	preview := api.preview_edits(&preview_buffer, &interpolated.values)!
 	return PredictionResult{
-		prediction: prediction_with_edits(&draft, interpolated.values.clone(), &current.text, preview)
+		prediction: prediction_with_edits(&draft, interpolated.values, &current.text, preview)
 		e2e_latency: latency
 	}
 }
