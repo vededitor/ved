@@ -654,9 +654,9 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 }
 
 fn (mut editor Editor) restore_project_match() {
+	partial := editor.project_search.may_resume_file(&editor.project_search.refresh_path)
 	defer {
-		if editor.project_search.chosen
-			|| !editor.project_search.may_resume_file(&editor.project_search.refresh_path) {
+		if editor.project_search.chosen || !partial {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
 		}
@@ -682,8 +682,9 @@ fn (mut editor Editor) restore_project_match() {
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected
-	// Keep this occurrence selected if later batches reorder the results.
-	editor.project_search.chosen = true
+	// A partial file can still reveal a better match than the old offset,
+	// or a duplicate of an excerpt that currently looks unique.
+	editor.project_search.chosen = !partial
 	$if macos { editor.reveal_search_view_match() }
 }
 

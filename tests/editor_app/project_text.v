@@ -3277,6 +3277,7 @@ fn check_project_search_replace(root &string) ! {
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
 	check_refreshed_project_selection_after_unignore(root)!
 	check_capped_refresh_state(root)!
+	check_partial_refresh_selection(root)!
 	check_resumed_project_deletions(root)!
 	check_project_search_ignore_limit(root)!
 	check_project_search_ignore_changes(root)!
@@ -3352,6 +3353,38 @@ fn check_capped_refresh_state(root &string) ! {
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(selected)
 		assert editor.document().anchor == 'cat then '.len
+	}
+}
+
+fn check_partial_refresh_selection(root &string) ! {
+	$if macos {
+		for navigate in [false, true] {
+			project := os.join_path(*root, 'partial refresh selection ${navigate}')
+			os.mkdir_all(project.clone())!
+			if !init_project_test_repository(&project)! { return }
+			first := os.join_path(project, 'a.txt')
+			selected := os.join_path(project, 'b.txt')
+			os.write_file(selected, 'cat original')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			editor.select_project_match(0)
+			// The new match occupies the old offset. The original is match 101.
+			inserted := 'cat inserted\n'
+			os.write_file(first, 'cat\n'.repeat(99))!
+			os.write_file(selected, inserted + 'cat original')!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 100
+			assert editor.project_match_paths().last() == 'b.txt'
+			if navigate { editor.select_project_match(99) }
+			os.write_file(os.join_path(project, '.gitignore'), 'a.txt\n')!
+			wait_for_search_ignore_state(mut editor, &first, true)!
+			assert editor.project_match_paths() == ['b.txt', 'b.txt']
+			open_project_match(mut editor)
+			assert editor.document().path == os.real_path(selected)
+			assert editor.document().anchor == if navigate { 0 } else { inserted.len }
+		}
 	}
 }
 
