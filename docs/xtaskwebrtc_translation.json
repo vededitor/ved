@@ -1,0 +1,146 @@
+{
+  "module": "xtaskwebrtc",
+  "rank": 1051,
+  "source_path": "tooling/xtask/src/tasks/setup_webrtc.rs",
+  "source_blob": "5dbf5bcaa96abc7090ff16a496b0ad9288c0638a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      265
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "run_setup_webrtc",
+      "source_line": 36,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "run_setup_webrtc"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "read_webrtc_sys_rev",
+      "source_line": 90,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "read_webrtc_sys_rev"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "fetch_webrtc_tag",
+      "source_line": 115,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "fetch_webrtc_tag"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "host_webrtc_triple",
+      "source_line": 129,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "host_webrtc_triple"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "download_and_extract",
+      "source_line": 144,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "download_and_extract"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "curl_text",
+      "source_line": 181,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "curl_text"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "ensure_gitignore_entry",
+      "source_line": 196,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "ensure_gitignore_entry"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "update_cargo_config",
+      "source_line": 217,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "update_cargo_config"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "clean_webrtc_path",
+      "source_line": 257,
+      "file": "xtaskwebrtc/setup.v",
+      "symbols": [
+        "clean_webrtc_path"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Re-download even if the target directory already exists.",
+      "file": "xtaskwebrtc/setup.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Override the host triple component used for the release artifact",
+      "file": "xtaskwebrtc/setup.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// (e.g. `mac-arm64-release`). Defaults to the current host.",
+      "file": "xtaskwebrtc/setup.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Skip writing to `~/.cargo/config.toml`. Useful when you only want the",
+      "file": "xtaskwebrtc/setup.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// archive on disk and intend to set `LK_CUSTOM_WEBRTC` yourself.",
+      "file": "xtaskwebrtc/setup.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Cargo locate-project supplies the workspace root. An embedded Python 3.11+ tomllib adapter handles Cargo TOML because the current upstream V TOML parser fails ownership compilation at toml/parser/parser.v line 549. Forced installs stage the archive before replacing an existing directory."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ea0ce81",
+    "compiler_revision": "ea0ce81ca8d9dd7f4d35cf35ed0e6a9958603258",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "xtaskwebrtc/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "integration": [
+      "scripts/test_setup_webrtc.py"
+    ],
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Clang -O3 CLI exercised Cargo and unzip with isolated workspace, home and local archive via fixture curl. No release archive was downloaded.",
+    "ownership_positive": "xtaskwebrtc/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "xtaskwebrtc/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
