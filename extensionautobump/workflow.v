@@ -13,7 +13,7 @@ pub:
 	fetch_depth int = 2
 	step_id string = 'detect'
 	script string
-	output string = '${{ steps.detect.outputs.changed_extensions }}'
+	output string = r'${{ steps.detect.outputs.changed_extensions }}'
 }
 pub struct BumpJob {
 pub:
@@ -27,7 +27,7 @@ pub:
 	max_parallel int = 1
 	matrix_expression string
 	uses_local string = '.github/workflows/extension_bump.yml'
-	working_directory string = '${{ matrix.extension }}'
+	working_directory string = r'${{ matrix.extension }}'
 	force_bump bool
 	with_app_secrets bool = true
 }
@@ -43,8 +43,8 @@ pub:
 // The sibling generator supplies its shared changed-extensions script,
 // named job IDs, runner label and concurrency expression.
 pub fn detect_changed_extensions(name string,runner string,detect_script &string) DetectJob {
-	preamble := 'COMPARE_REV="$(git rev-parse HEAD~1)"\nCHANGED_FILES="$(git diff --name-only "$COMPARE_REV" "$GITHUB_SHA")"\n'
-	filter_newly_added := '# Filter out newly added extensions\nFILTERED="[]"\nfor ext in $(echo "$EXTENSIONS_JSON" | jq -r \'.[]\'); do\n    if git show HEAD~1:"$ext/extension.toml" >/dev/null 2>&1; then\n        FILTERED=$(echo "$FILTERED" | jq -c --arg e "$ext" \'. + [$e]\')\n    fi\ndone\necho "changed_extensions=$FILTERED" >> "$GITHUB_OUTPUT"\n'
+	preamble := 'COMPARE_REV="\$(git rev-parse HEAD~1)"\nCHANGED_FILES="\$(git diff --name-only "\$COMPARE_REV" "\$GITHUB_SHA")"\n'
+	filter_newly_added := '# Filter out newly added extensions\nFILTERED="[]"\nfor ext in \$(echo "\$EXTENSIONS_JSON" | jq -r \'.[]\'); do\n    if git show HEAD~1:"\$ext/extension.toml" >/dev/null 2>&1; then\n        FILTERED=\$(echo "\$FILTERED" | jq -c --arg e "\$ext" \'. + [\$e]\')\n    fi\ndone\necho "changed_extensions=\$FILTERED" >> "\$GITHUB_OUTPUT"\n'
 	return DetectJob{name:name,runner:runner,script:preamble+*detect_script+filter_newly_added}
 }
 pub fn bump_extension_versions(name string,detect &DetectJob) BumpJob {

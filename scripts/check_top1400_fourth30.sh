@@ -67,7 +67,7 @@ done
 printf 'module\tstatus\n' > "$out/tests.tsv"
 for module in "${test_modules[@]}"; do
     echo "Running $module behavior tests with -ownership"
-    if "$compiler" "${flags[@]}" -gc none test "$module" > "$out/$module-tests.log" 2>&1; then
+    if "$compiler" "${flags[@]}" -gc none "$module/behavior_test.v" > "$out/$module-tests.log" 2>&1; then
         printf '%s\tpass\n' "$module" >> "$out/tests.tsv"
     else
         printf '%s\tfail\n' "$module" >> "$out/tests.tsv"

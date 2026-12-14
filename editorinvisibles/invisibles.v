@@ -7,7 +7,7 @@
 // We also highlight the handful of blank non-space characters:
 //   U+2800 BRAILLE PATTERN BLANK - Category: So
 //   U+115F HANGUL CHOSEONG FILLER - Category: Lo
-//   U+1160 HANGUL JUNGSEONG FILLER - Category: Lo
+//   U+1160 HANGUL CHOSEONG FILLER - Category: Lo
 //   U+3164 HANGUL FILLER - Category: Lo
 //   U+FFA0 HALFWIDTH HANGUL FILLER - Category: Lo
 //   U+FFFC OBJECT REPLACEMENT CHARACTER - Category: So

@@ -38,6 +38,7 @@ pub:
 	diagram      DiagramType
 	accent_count int
 pub mut:
+	class_diagram ClassDiagramAccents
 	mindmap  MindmapAccents
 	tracker  NodeTracker
 	stack    []AccentStackEntry
@@ -48,7 +49,7 @@ pub type ProcessEvent = fn (mut HandlerState, Event) !Event
 
 pub struct HandlerAdapters {
 pub:
-	class_diagram ProcessEvent = missing_class_diagram
+	class_diagram ProcessEvent = process_class_diagram
 	mindmap       ProcessEvent = process_mindmap
 	sequence      ProcessEvent = missing_sequence
 }

@@ -10,6 +10,7 @@ pub enum Kind {
 // Identifies a remote host for project and workspace matching.
 // The sibling transport provides identity-only options. Non-identity
 // connection options (passwords, proxy settings, etc.) are not retained.
+@[heap]
 pub struct ConnectionOptions implements IClone {
 pub:
 	kind Kind

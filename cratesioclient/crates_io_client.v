@@ -1,7 +1,7 @@
 // Port of tooling/crates_io_client/src/crates_io_client.rs (rank 1352).
 module cratesioclient
 
-import json
+import json2
 
 // Sibling types/real and simulated clients are separate translation units.
 // Preserve their API boundary with owned DTOs pending the types port.
@@ -97,7 +97,7 @@ struct ErrorDetail {
 
 pub fn from_response(status int, body &string) CratesIoError {
 	mut message := body.clone()
-	if response := json.decode(ErrorResponse, *body) {
+	if response := json2.decode[ErrorResponse](body.clone()) {
 		mut details := []string{cap: response.errors.len}
 		for item in response.errors { details << item.detail.clone() }
 		message = details.join('; ')

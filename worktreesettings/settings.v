@@ -21,8 +21,7 @@ fn matches_ancestor(matcher &utilpaths.PathMatcher,path &string) bool {
 	for {
 		if utilpaths.matcher_is_match(matcher,&current) {return true}
 		if current=='' {return false}
-		current=current.all_before_last('/')
-		if !path.contains('/') || current==*path {current=''}
+		if i := current.last_index('/') { current=current[..i] } else { current='' }
 	}
 	return false
 }

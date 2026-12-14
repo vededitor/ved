@@ -1,5 +1,6 @@
 // Zed crates/mermaid_render/src/postprocess/accent_colors/class_diagram.rs.
 module mermaidaccentcolors
+struct LabelAccent { index ?int }
 pub struct ClassDiagramAccents {
 mut:
 	accent_count int
@@ -7,7 +8,7 @@ mut:
 	node_counter int
 	nodes NodeTracker
 	current_text_accent ?int
-	label_accents map[string]?int
+	label_accents map[string]LabelAccent
 	label_definition_depth ?int
 }
 pub fn new_class_diagram(accent_count int) ClassDiagramAccents {return ClassDiagramAccents{accent_count:accent_count}}
@@ -19,7 +20,7 @@ pub fn (mut s ClassDiagramAccents) process_event(event Event) !Event {
 		if id.present {
 			key:=normalize_attribute(&id.raw)!
 			if key in s.label_accents {
-				idx:=s.label_accents[key]
+				idx:=s.label_accents[key].index
 				s.label_accents.delete(key)
 				if value:=idx {s.accent_g_stack << accent(value,false)} else {s.accent_g_stack << no_accent()}
 				s.label_definition_depth=s.accent_g_stack.len
@@ -56,7 +57,7 @@ pub fn (mut s ClassDiagramAccents) process_event(event Event) !Event {
 			href:=event.element.attribute('href')!
 			if href.present {
 				value:=normalize_attribute(&href.raw)!
-				if value.starts_with('#') {s.label_accents[value[1..]]=current_stack_accent(&s.accent_g_stack)}
+				if value.starts_with('#') {s.label_accents[value[1..]]=LabelAccent{index:current_stack_accent(&s.accent_g_stack)}}
 			}
 		} else if *name in ['rect','path','circle','polygon','ellipse'] {
 			if *name=='path' {s.nodes.update_half_height(&event.element)}

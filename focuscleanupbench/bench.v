@@ -48,7 +48,8 @@ fn prepare(count int,windows &[]u64,mut host BenchHost) ![]u64 {
 			for handle in handles {host.release_focus(handle)}
 			return err
 		}
-		assert host.focused((*windows)[i]) == handles[i]
+		focused := host.focused((*windows)[i]) or { panic('missing focus') }
+		assert focused == handles[i]
 	}
 	return handles
 }
@@ -95,7 +96,8 @@ pub fn measure(handle_count int,final_drops bool,window_count int,mut host Bench
 		batch.verify(mut host)
 		for handle in handles {
 			weak:=host.downgrade(handle)
-			assert host.weak_upgrade(weak)==handle
+			upgraded := host.weak_upgrade(weak) or { panic('missing live focus') }
+		assert upgraded==handle
 			host.release_weak(weak)
 			host.release_focus(handle)
 		}

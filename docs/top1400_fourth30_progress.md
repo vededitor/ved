@@ -90,3 +90,7 @@ The module gate is a focused type/ownership check (-check -shared), not a full c
 ## Previous batch compiler follow-up
 
 The third-batch run [49285133078](https://github.com/vededitor/ved/actions/runs/49285133078) reported 28 of 30 modules passing the focused ownership check on V 0.5.3 d2a07f9 (d2a07f923da0f1dc7aca61ba249c44864254adc9), V UI 924c23da38834a944132fadf5ccad148161fa190. The failures were a moved prefix string in invaliditemview and the removed json module in appsessionstore. Commit 77c4b2ea6d0ec9bb5b74b19c32f29e83393d2d40 addresses these diagnostics. Revalidation [49294958096](https://github.com/vededitor/ved/actions/runs/49294958096) completed successfully: all 30 focused ownership checks passed on unmodified V 0.5.3 b75fac3 (b75fac38d470a18b932ee6c0ebe6656209db4ae2). This is a focused compiler check, not full runtime or integration validation.
+
+## Fourth-batch CI follow-up
+
+Run [49296927563](https://github.com/vededitor/ved/actions/runs/49296927563) on V 0.5.3 b75fac3 reported 27/29 module checks passing; remoteidentity and focuscleanupbench failed. The upstream `v test` tool itself failed to compile in ownership mode, so none of the four behavior suites executed. The fifth-batch follow-up adds heap eligibility for the borrowed connection options and unwraps optional focus IDs; the checker invokes individual `_test.v` files directly instead of building `vtest`. These changes need fresh validation. No compiler patches were applied.

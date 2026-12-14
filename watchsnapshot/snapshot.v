@@ -27,10 +27,11 @@ mut:
 pub struct Snapshot[T] {owner arc.Arc[Versioned[T]]}
 pub fn (s &Snapshot[T]) clone() Snapshot[T] {return Snapshot[T]{owner:s.owner.clone()}}
 pub fn (s &'a Snapshot[T]) value['a]() &'a T {return &s.owner.get().value}
-pub struct Sender[T] {
-pub mut:
-	host StateHost[T]
+pub struct Sender[T] implements Owned {
+mut:
+	active bool = true
 }
+pub fn new_sender[T]() Sender[T] { return Sender[T]{} }
 // Publishes values to all receivers without waiting for snapshots to be released.
 // Creates a channel whose initial value is already considered seen.
 // Use Receiver.snapshot to read the initial value. Each send counts as a
@@ -41,20 +42,21 @@ pub fn channel[T](value T,mut host StateHost[T]) Receiver[T] {
 	return subscribe[T](0,mut host)
 }
 // Creates a receiver with the current version already considered seen.
-pub fn (mut s Sender[T]) receiver() Receiver[T] {
-	current:=s.host.latest()
-	return subscribe[T](current.get().version,mut s.host)
+pub fn (s &Sender[T]) receiver(mut host StateHost[T]) Receiver[T] {
+	current:=host.latest()
+	return subscribe[T](current.get().version,mut host)
 }
 // Replaces the latest value and wakes receivers.
 //
 // Returns NoReceiverError if no receivers remain. The value is still
 // stored and can be read by a subsequently created receiver.
-pub fn (mut s Sender[T]) send(value T) ! {
-	current:=s.host.latest()
-	s.host.publish(arc.new(Versioned[T]{value:value,version:current.get().version+1}))
-	if !s.host.wake_receivers() {return error('NoReceiverError')}
+pub fn (mut s Sender[T]) send(value T,mut host StateHost[T]) ! {
+	if !s.active { return error('NoSenderError') }
+	current:=host.latest()
+	host.publish(arc.new(Versioned[T]{value:value,version:current.get().version+1}))
+	if !host.wake_receivers() {return error('NoReceiverError')}
 }
-pub fn (mut s Sender[T]) close() {s.host.close();_=s.host.wake_receivers()}
+pub fn (mut s Sender[T]) close(mut host StateHost[T]) {if s.active {s.active=false;host.close();_=host.wake_receivers()}}
 // Observes publications independently of other receivers.
 //
 // Cloning copies the last-seen version but creates an independent wake
