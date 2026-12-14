@@ -186,6 +186,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			}
 			spacing_hash = project_spacing_hash(&(*text)[content_start..content_end], trimmed_line_hash)
 		}
+		mut spaced_context := spacing_hash
 		mut context_hash := line_hash
 		mut trimmed_hash := trimmed_line_hash
 		if found.end > line_end {
@@ -197,7 +198,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 				text.index_after('\n', found.end) or { text.len }
 			}
 			continuation := (*text)[line_end..last_end]
-			trimmed_hash = continuation_hash(&continuation, trimmed_line_hash)
+			trimmed_hash = project_context_hash(&continuation, trimmed_line_hash, false)
+			spaced_context = project_context_hash(&continuation, spacing_hash, true)
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
 		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
@@ -207,8 +209,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			excerpt: excerpt
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
-			spacing: if found.end <= line_end && (*text)[found.start..found.end].trim_left(' \t').len > 0 {
-				ProjectMatchSpacing{ line_hash: spacing_hash, column: spacing_column }
+			spacing: if (*text)[found.start..found.end].trim_left(' \t').len > 0 {
+				ProjectMatchSpacing{ line_hash: spaced_context, column: spacing_column }
 			} else { ProjectMatchSpacing{} }
 			indent: indent
 			location: FileLocation{ line: line, column: column }
@@ -222,34 +224,29 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 // ordinary single spaces and normalize other lines once per matched line.
 fn project_spacing_hash(content &string, trimmed_hash u64) u64 {
 	if !content.contains('\t') && !content.contains('  ') { return trimmed_hash }
-	mut normalized := []u8{cap: content.len}
-	mut space := false
-	for ch in *content {
-		if ch in [` `, `\t`] {
-			if !space { normalized << u8(` `) }
-			space = true
-		} else {
-			normalized << ch
-			space = false
-		}
-	}
-	return hash.sum64(normalized, 0)
+	return project_context_hash(content, 0, true)
 }
 
-// The continuation begins at the first newline. Preserve line breaks
-// and whitespace within each line when comparing reindented matches.
-fn continuation_hash(text &string, seed u64) u64 {
+// Keep line breaks in both comparisons. Trim each line for reindentation,
+// and collapse internal spaces and tabs only for the spacing fallback.
+fn project_context_hash(text &string, seed u64, collapse bool) u64 {
 	mut content := []u8{cap: text.len}
-	mut leading := false
+	mut line_start := 0
 	for ch in *text {
-		if leading && ch in [` `, `\t`] { continue }
+		if ch in [` `, `\t`] {
+			if content.len == line_start { continue }
+			if collapse {
+				if content.last() != ` ` { content << u8(` `) }
+				continue
+			}
+		}
 		if ch == `\n` {
-			for content.len > 0 && content.last() in [` `, `\t`] { content.delete_last() }
+			for content.len > line_start && content.last() in [` `, `\t`] { content.delete_last() }
+			line_start = content.len + 1
 		}
 		content << ch
-		leading = ch == `\n`
 	}
-	for content.len > 0 && content.last() in [` `, `\t`] { content.delete_last() }
+	for content.len > line_start && content.last() in [` `, `\t`] { content.delete_last() }
 	return hash.sum64(content, seed)
 }
 
