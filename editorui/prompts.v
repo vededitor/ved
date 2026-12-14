@@ -880,10 +880,13 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 		editor.begin_prompt(.confirm_overwrite, ''.to_owned())
 		return false
 	}
+	source := editor.tabs[active].document.path.clone()
+	defer { drop_owned(source) }
 	editor.save_as_target(active, target) or {
 		editor.report(err.msg())
 		return false
 	}
+	editor.refresh_search_after_save_as(&source, &editor.tabs[active].document.path)
 	editor.remember_recent_file(active)
 	editor.reveal_activated_project_file()
 	editor.prompt = .none

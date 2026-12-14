@@ -135,9 +135,26 @@ fn (mut editor Editor) rescan_project_paths(root string) {
 
 fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 	if editor.project_search.searched.len == 0 { return }
-	relative := editor.project_search_relative(destination) or { return }
+	if editor.invalidate_search_path(destination, folder) {
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
+	}
+}
+
+fn (mut editor Editor) refresh_search_after_save_as(source &string, destination &string) {
+	if editor.project_search.searched.len == 0 || *source == *destination { return }
+	// The old path now reads from disk. The new path uses the saved tab.
+	// Either can be outside a folder search.
+	old_in_search := editor.invalidate_search_path(source, false)
+	new_in_search := editor.invalidate_search_path(destination, false)
+	if old_in_search || new_in_search {
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
+	}
+}
+
+fn (mut editor Editor) invalidate_search_path(destination &string, folder bool) bool {
+	relative := editor.project_search_relative(destination) or { return false }
 	defer { drop_owned(relative) }
-	// A deleted entry may have occupied the copy's name in the last scan.
+	// Discard cached excerpts and clean previews for the previous contents.
 	prefix := relative + '/'
 	defer { drop_owned(prefix) }
 	mut stale := map[string]bool{}
@@ -158,7 +175,7 @@ fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 			editor.project_search.buffers.delete(i)
 		}
 	}
-	editor.rescan_project_paths(editor.project_search.files.root.clone())
+	return true
 }
 
 fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, destination &string) {
