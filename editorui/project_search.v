@@ -39,6 +39,7 @@ mut:
 	// F5 can change the order of files and the number of matches.
 	refresh_path string
 	refresh_start int
+	refresh_ordinal int
 	refresh_excerpt string
 	refresh_column u32
 	refresh_ignore_indent bool
@@ -423,6 +424,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	result := &search.matches[selected]
 	search.refresh_path = result.path.clone()
 	search.refresh_start = result.range.start
+	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
 	// Replacements retain old excerpts, and an unfinished file can hide
 	// duplicates. Neither provides a unique context for tracking a move.
@@ -839,8 +841,13 @@ fn (mut editor Editor) restore_project_match() {
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path
 				|| result.range.start != editor.project_search.refresh_start { continue }
-			selected = index
-			break
+			// Adjacent deletions can share an offset with the next match.
+			// Keep the first offset match if the old ordinal is gone.
+			if selected < 0 { selected = index }
+			if result.ordinal == editor.project_search.refresh_ordinal {
+				selected = index
+				break
+			}
 		}
 	}
 	if selected < 0 { return }

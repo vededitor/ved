@@ -1963,6 +1963,41 @@ fn check_capped_search_pending_replacement(root &string, replacement_index int) 
 	}
 }
 
+fn check_capped_adjacent_replacements(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'capped adjacent replacements')
+		os.mkdir_all(project.clone())!
+		path := os.join_path(project, 'source.txt')
+		other := os.join_path(project, 'other.txt')
+		os.write_file(path, 'original cat')!
+		os.link(path, os.join_path(project, 'alias.txt'))!
+		os.write_file(other, 'catcatcat\n' + 'cat\n'.repeat(96))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(path.clone())!
+		send(mut editor, 0, 0, 'draft ')
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		// Two deletions and a replacement containing the query all start at byte zero.
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, 0, 0, 'catcat')
+		send(mut editor, platform.key_enter, 0, '')
+		select_project_match_in(mut editor, 'other.txt', 2)
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, 0, 0, 'cat cat ')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().filter(it == 'other.txt').len == 97
+		send(mut editor, `3`, cmd, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(other)
+		assert editor.document().selected_text() == 'catcat'
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(other)! == 'catcat\n' + 'cat\n'.repeat(96)
+	}
+}
+
 fn check_search_alias_history(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search alias history')
@@ -3661,6 +3696,7 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_search_alias_edits(root)!
 	check_capped_search_pending_replacement(root, 1)!
 	check_capped_search_pending_replacement(root, 97)!
+	check_capped_adjacent_replacements(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
