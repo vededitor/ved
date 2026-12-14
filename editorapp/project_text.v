@@ -28,6 +28,7 @@ pub:
 	ordinal  int
 	excerpt  string
 	line_hash u64
+	unindented_hash u64
 	indent   ProjectMatchIndent
 	location FileLocation
 	range    SelectionRange
@@ -159,6 +160,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			line_hash = hash.sum64_string((*text)[content_start..line_end], 0)
 		}
 		mut context_hash := line_hash
+		mut unindented_hash := line_hash
 		if found.end > line_end {
 			// Include the final line's suffix, but never the next line
 			// when the match itself ends with a newline.
@@ -167,7 +169,9 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			} else {
 				text.index_after('\n', found.end) or { text.len }
 			}
-			context_hash = hash.sum64_string((*text)[line_end..last_end], line_hash)
+			continuation := (*text)[line_end..last_end]
+			unindented_hash = continuation_hash(&continuation, line_hash)
+			context_hash = hash.sum64_string(continuation, line_hash)
 		}
 		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
 		results << ProjectTextMatch{
@@ -175,12 +179,26 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			path: path.clone()
 			excerpt: excerpt
 			line_hash: context_hash
+			unindented_hash: unindented_hash
 			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found
 			line_breaks: if found.end > line_end { (*text)[found.start..found.end].count('\n') } else { 0 }
 		}
 	}
+}
+
+// The continuation begins at the first newline. Preserve line breaks
+// and whitespace within each line when comparing reindented matches.
+fn continuation_hash(text &string, seed u64) u64 {
+	mut content := []u8{cap: text.len}
+	mut leading := false
+	for ch in *text {
+		if leading && ch in [` `, `\t`] { continue }
+		content << ch
+		leading = ch == `\n`
+	}
+	return hash.sum64(content, seed)
 }
 
 fn project_match_excerpt(text &string, start int, content_start int, end int, offset int) (string, ProjectMatchIndent) {

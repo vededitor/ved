@@ -48,6 +48,7 @@ mut:
 	refresh_ordinal int
 	refresh_excerpt string
 	refresh_line_hash u64
+	refresh_unindented_hash u64
 	refresh_partial bool
 	refresh_column u32
 	refresh_indent ?editorapp.ProjectMatchIndent
@@ -635,6 +636,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
 	search.refresh_line_hash = result.line_hash
+	search.refresh_unindented_hash = result.unindented_hash
 	// Replacements update ranges and columns but leave the original excerpt
 	// on every match sharing the edited line. Use the updated offset there.
 	edited_line := search.matches.any(it.path == result.path && it.replacement != none
@@ -1114,7 +1116,12 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 		} else if result.location.column != column || result.excerpt != *excerpt { continue }
 		found = index
 		candidates++
-		if result.line_hash == search.refresh_line_hash {
+		same_context := if indent != none {
+			result.unindented_hash == search.refresh_unindented_hash
+		} else {
+			result.line_hash == search.refresh_line_hash
+		}
+		if same_context {
 			if same_line >= 0 { return -1 }
 			same_line = index
 		}
@@ -1131,7 +1138,7 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if search.refresh_indent != none && (index < 0 || search.matches[index].line_hash != search.refresh_line_hash) {
 		candidate := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt,
 			search.refresh_column, search.refresh_indent)
-		if candidate >= 0 && (index < 0 || search.matches[candidate].line_hash == search.refresh_line_hash) {
+		if candidate >= 0 && (index < 0 || search.matches[candidate].unindented_hash == search.refresh_unindented_hash) {
 			index = candidate
 		}
 	}
