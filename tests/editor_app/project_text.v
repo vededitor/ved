@@ -1091,6 +1091,37 @@ fn check_project_refresh_case_ellipsis(root &string) ! {
 	}
 }
 
+fn check_project_refresh_clipped_case(root &string) ! {
+	for mode in ['right', 'left', 'extra matches'] {
+		left := mode == 'left'
+		extra := mode == 'extra matches'
+		project := os.join_path(*root, 'refresh clipped case ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		prefix := if left { 'A' + 'π'.repeat(40) } else { '' }
+		suffix := if left { '\n' } else { 'π'.repeat(90) + 'A\n' }
+		before := if extra { 'ß s then s' } else { 'Straße then Straße' }
+		after := if extra { 'SS S then ' } else { 'STRASSE then ' }
+		word := if extra { 'S' } else { 'STRASSE' }
+		line := prefix + before + suffix
+		os.write_file(path, line)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, word.to_lower())
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		// The old preview survives on a different line. Only the hidden
+		// label distinguishes the lines after Unicode case folding.
+		other := line.replace('A', 'B')
+		os.write_file(path, other + prefix + after + word + suffix)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().anchor == other.len + prefix.len + after.len, project
+		assert editor.document().selected_text() == word
+	}
+}
+
 fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 	for left in [false, true] {
 		project := os.join_path(*root, 'clipped search lines ${left} ${reindent}')
@@ -1716,6 +1747,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_duplicate_variants(root)!
 	check_project_refresh_case_change(root)!
 	check_project_refresh_case_ellipsis(root)!
+	check_project_refresh_clipped_case(root)!
 	for reindent in [false, true] {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!

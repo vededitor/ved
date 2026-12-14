@@ -858,6 +858,7 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 			excerpt_clipped: editor.project_search.matches[index].excerpt_clipped
 			line_hash: editor.project_search.matches[index].line_hash
 			trimmed_hash: editor.project_search.matches[index].trimmed_hash
+			case_context: editor.project_search.matches[index].case_context
 			spacing: editor.project_search.matches[index].spacing
 			indent: editor.project_search.matches[index].indent
 			range: editorapp.SelectionRange{ start: start, end: end }

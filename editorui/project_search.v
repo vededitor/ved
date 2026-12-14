@@ -54,6 +54,7 @@ mut:
 	refresh_copy_index int
 	refresh_variant_count int
 	refresh_variant_index int
+	refresh_case_context editorapp.ProjectMatchCase
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_indent_hash u64
 	refresh_line_hash u64
@@ -681,7 +682,15 @@ fn (mut editor Editor) remember_project_match(selected int) {
 		search.refresh_variant_index = variants.index(selected)
 	}
 	search.refresh_folded = ''
+	search.refresh_case_context = editorapp.ProjectMatchCase{}
 	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
+		if !search.refresh_partial && result.case_context.byte_column > 0
+			&& search.unique_case_context(result.case_context) == selected {
+			search.refresh_case_context = editorapp.ProjectMatchCase{
+				line_hash: result.case_context.line_hash
+				byte_column: result.case_context.byte_column
+			}
+		}
 		key := result.folded_excerpt()
 		if key.len > 0 {
 			exact, spaced := search.folded_excerpt_matches(&key)
@@ -1221,6 +1230,16 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
+fn (search &ProjectTextSearch) unique_case_context(key editorapp.ProjectMatchCase) int {
+	mut found := -1
+	for index, result in search.matches {
+		if result.path != search.refresh_path || result.replacement != none || result.case_context != key { continue }
+		if found >= 0 { return -1 }
+		found = index
+	}
+	return found
+}
+
 // Fold each preview once. The occurrence marker stays in its word when
 // comparing fields, so repeated words remain distinct across formatting.
 fn (search &ProjectTextSearch) folded_excerpt_matches(key &string) (int, int) {
@@ -1253,6 +1272,14 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		if variants.len == search.refresh_variant_count {
 			index = variants[search.refresh_variant_index]
 		}
+	}
+	// An unchanged preview can belong to a different line when the
+	// distinguishing text is clipped. Prefer a unique full line match.
+	if !partial && search.refresh_case_context.byte_column > 0
+		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
+		&& search.matches[index].spacing != search.refresh_spacing)) {
+		candidate := search.unique_case_context(search.refresh_case_context)
+		if candidate >= 0 { index = candidate }
 	}
 	if index < 0 && search.refresh_folded.len > 0 {
 		exact, spaced := search.folded_excerpt_matches(&search.refresh_folded)

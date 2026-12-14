@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import encoding.utf8
 import hash
 import os
 import textbuffer as tb
+import unicode as unicode_props
 
 $if !windows {
 	#include <sys/stat.h>
@@ -29,6 +31,13 @@ pub:
 	column u32 // One-based non-whitespace column, or zero for ineligible matches.
 }
 
+// Unicode folding can change the source column of a later occurrence.
+pub struct ProjectMatchCase {
+pub:
+	line_hash u64
+	byte_column int // One-based in the folded line, or zero when unavailable.
+}
+
 pub struct ProjectTextMatch implements IClone {
 pub mut:
 	path     string
@@ -39,6 +48,7 @@ pub:
 	excerpt_clipped bool
 	line_hash u64
 	trimmed_hash u64
+	case_context ProjectMatchCase
 	spacing  ProjectMatchSpacing
 	indent   ProjectMatchIndent
 	location FileLocation
@@ -166,6 +176,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	mut line_hash := u64(0)
 	mut spacing_hash := u64(0)
 	mut spacing_column := u32(1)
+	mut folded_line_hash := u64(0)
+	mut folded_column := 1
 	mut trimmed_line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
@@ -181,14 +193,30 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			line++
 			spacing_column = 1
 			column = 1
+			folded_column = 1
 			column_at = line_start
 		}
 		for column_at < found.start {
 			if (*text)[column_at] !in [` `, `\t`] { spacing_column++ }
-			column_at = next_scalar(text, column_at)
+			// Folding can also change the number of earlier matches (ß vs SS).
+			if options.ignore_case && (*text)[column_at] >= 0x80 {
+				ch, size := utf8.decode_rune_at(*text, column_at)
+				folded := unicode_props.fold_full(ch)
+				defer { drop_owned(folded) }
+				folded_column += folded.len
+				column_at += size
+			} else {
+				folded_column++
+				column_at = next_scalar(text, column_at)
+			}
 			column++
 		}
 		if content_start < 0 {
+			if options.ignore_case {
+				folded := fold_case(&(*text)[line_start..line_end])
+				defer { drop_owned(folded) }
+				folded_line_hash = hash.sum64_string(folded, 0)
+			}
 			content_start = line_start
 			for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
 			// The preview renders tabs as spaces. Keep the original prefix
@@ -230,6 +258,9 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			excerpt_clipped: clipped
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
+			case_context: if options.ignore_case && found.end <= line_end {
+				ProjectMatchCase{ line_hash: folded_line_hash, byte_column: folded_column }
+			} else { ProjectMatchCase{} }
 			spacing: if (*text)[found.start..found.end].trim_left(' \t').len > 0 {
 				ProjectMatchSpacing{ line_hash: spaced_context, column: spacing_column }
 			} else { ProjectMatchSpacing{} }
