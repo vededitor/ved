@@ -137,7 +137,10 @@ pub fn parse_{fn}(source &string) ParseResult[{name}] {{
  mut value := {name}{{}}
 ''')
     if name=='PrettierSettingsContent': codec.append(' mut options := map[string]JsonValue{}\n')
-    codec.append(' for member in &members {\n raw := &normalized[member.value.start..member.value.end]\n child_path := if path.len == 0 { member.name.clone() } else { *path + \'.\' + member.name }\n match member.name {\n')
+    codec.append(' for member in &members {\n raw := &normalized[member.value.start..member.value.end]\n')
+    if name != 'ModifiersContent':
+        codec.append(' child_path := if path.len == 0 { member.name.clone() } else { *path + \'.\' + member.name }\n')
+    codec.append(' match member.name {\n')
     for field,typ in ordinary:
         if typ.startswith('Option<'):
             codec.append(f" '{field}' {{\n if *raw == 'null' {{ continue }}\n decoded := {decode(typ[7:-1])} or {{\n message := child_path + ': ' + err.msg()\n if !context.recover {{ return error(message) }}\n context.issues << message\n continue\n }}\n value.{field} = decoded\n }}\n")

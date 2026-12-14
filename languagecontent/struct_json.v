@@ -30,7 +30,6 @@ fn decode_modifiers_content(source &string, path &string, mut context ParseConte
  mut value := ModifiersContent{}
  for member in &members {
  raw := &normalized[member.value.start..member.value.end]
- child_path := if path.len == 0 { member.name.clone() } else { *path + '.' + member.name }
  match member.name {
  'control' { value.control = bool_json(raw)! }
  'alt' { value.alt = bool_json(raw)! }
