@@ -213,8 +213,23 @@ fn (d &Document) matches_cached_file(stamp DiskStamp) bool {
 		&& stamp.size == previous.size && is_canonical_path(&d.path)
 }
 
-// A search refresh can keep history during a temporary outage. This does
-// not authorize opening the cached text. Opening always checks the bytes.
+// A missing leaf can hide a redirected ancestor, including a dangling link.
+// Check each component without following its final link. An inaccessible
+// component alone gives no evidence that the stored path changed type.
+fn (d &Document) has_replaced_ancestor() bool {
+	mut parent := os.dir(d.path.clone())
+	for {
+		stamp := disk_stamp(&parent)
+		if stamp.mode != 0 && !stamp.is_directory() { return true }
+		next := os.dir(parent.clone())
+		if next == parent { return false }
+		parent = next
+	}
+	return false
+}
+
+// A search refresh can keep history during a temporary outage. Opening
+// the cached document still requires verifying its saved contents.
 pub fn (mut d Document) retain_saved_history() bool {
 	stamp := disk_stamp(&d.path)
 	// ENOTDIR confirms a path component changed type. A missing folder
@@ -223,6 +238,7 @@ pub fn (mut d Document) retain_saved_history() bool {
 	// A failed lookup leaves mode unset. A directory or symlink also
 	// reports unavailable, but its mode identifies a different file type.
 	if stamp.status == .missing || (stamp.status == .unavailable && stamp.mode == 0) {
+		if d.has_replaced_ancestor() { return false }
 		d.disk_status_value = stamp.status
 		return true
 	}
