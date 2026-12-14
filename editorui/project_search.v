@@ -1359,6 +1359,9 @@ fn (mut editor Editor) open_project_match() {
 			// A reload can move the selected occurrence without changing
 			// the count. Only the exact tab supplies results for this path.
 			if exact_tab >= 0 {
+				// Follow the default first result on retry unless F5 is
+				// already restoring a previous selection.
+				if editor.project_search.refresh_path.len == 0 { editor.project_search.chosen = true }
 				editor.queue_stale_search_match(&result.path)
 			} else {
 				editor.report(project_match_changed_message)

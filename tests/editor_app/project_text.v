@@ -700,6 +700,29 @@ fn check_project_search_refresh(root &string) ! {
 	assert editor.document().is_dirty() && editor.document().disk_status() == .changed
 }
 
+fn check_open_project_match_retry_selection(root &string) ! {
+	for added in [false, true] {
+		project := os.join_path(*root, 'open retry selection ${added}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'source.txt')
+		os.write_file(path, 'cat original\ncat other\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		editor.open_path(path.clone())!
+		find_project_text(mut editor, 'cat')
+		// Open the default result without moving the selection. The disk
+		// edit moves its unique line behind a new first match.
+		tail := if added { 'cat other\n' } else { '' }
+		os.write_file(path, 'new cat\ncat original\n' + tail)!
+		open_project_match(mut editor)
+		assert editor.prompt == .project_search && editor.status.contains('match changed'), editor.status
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().selected_text() == 'cat'
+		assert editor.document().position(editor.document().anchor).row == 1
+	}
+}
+
 fn check_open_project_match_disk_changes(root &string) ! {
 	project := os.join_path(*root, 'open changed result')
 	os.mkdir_all(project)!
@@ -1188,6 +1211,7 @@ fn check_project_text_search(root &string) ! {
 		check_project_refresh_rename_save(root, route)!
 	}
 	check_open_project_match_disk_changes(root)!
+	check_open_project_match_retry_selection(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
 	project := os.join_path(*root, 'text-search')
