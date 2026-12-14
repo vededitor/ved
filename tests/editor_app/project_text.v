@@ -2334,6 +2334,40 @@ fn check_filtered_folder_rename(root &string) ! {
 	}
 }
 
+fn check_search_folder_duplicate(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search folder duplicate')
+		source := os.join_path(project, 'src')
+		copy := os.join_path(project, 'src copy')
+		os.mkdir_all(source.clone())!
+		os.mkdir_all(copy.clone())!
+		os.write_file(os.join_path(source, 'note.txt'), 'cat then cat')!
+		os.write_file(os.join_path(copy, 'note.txt'), 'none')!
+		os.write_file(os.join_path(copy, 'old.txt'), 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths() == ['src/note.txt', 'src/note.txt', 'src copy/old.txt']
+		select_project_match_in(mut editor, 'src/note.txt', 1)
+		send(mut editor, `1`, platform.mod_super, '')
+		send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+		send(mut editor, platform.key_home, 0, '')
+		// Reuse a destination whose previously scanned files have changed.
+		os.rmdir_all(copy.clone())!
+		send(mut editor, `d`, platform.mod_super, '')
+		wait_for_project_duplicate(mut editor)!
+		assert editor.prompt == .rename_project_entry, editor.status
+		send(mut editor, platform.key_escape, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['src/note.txt', 'src/note.txt', 'src copy/note.txt', 'src copy/note.txt']
+		editor.focus_document()
+		send(mut editor, `2`, platform.mod_super, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(os.join_path(source, 'note.txt'))
+		assert editor.document().anchor == 'cat then '.len
+	}
+}
+
 fn check_move_into_search_folder(root &string) ! {
 	$if macos {
 		for state in ['disk', 'folder', 'search root', 'unsaved', 'unsaved removal', 'search edit'] {
@@ -3271,6 +3305,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_recovery(root)!
 	check_move_out_of_search_folder(root)!
 	check_filtered_folder_rename(root)!
+	check_search_folder_duplicate(root)!
 	check_move_into_search_folder(root)!
 	check_search_move_destination(root)!
 	check_closed_search_folds(root)!

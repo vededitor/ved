@@ -144,6 +144,7 @@ fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
 	} else {
 		false
 	}
+	if in_project { editor.search_project_copy(&target.path, folder) }
 	if !show_copy || !in_project || (!folder && editor.tab_for_path(&target.path) != none) {
 		if editor.prompt == .none && !editor.project_duplicate_pending() {
 			editor.report('Created copy ' + target.path)

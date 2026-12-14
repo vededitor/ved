@@ -122,6 +122,45 @@ fn (mut search ProjectTextSearch) forget_scanned_path(relative &string, folder b
 	for path in stale { search.seen.delete(path.clone()) }
 }
 
+// Revisit live documents before disk candidates, retaining existing excerpts.
+fn (mut editor Editor) rescan_project_paths(root string) {
+	editor.project_search.retry_overflow()
+	editor.project_search.next_tab = 0
+	editor.queue_search_edits(false)
+	if files := editorapp.project_files(root) {
+		editor.project_search.files = files
+		editor.project_search.next_file = 0
+	}
+}
+
+fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
+	if editor.project_search.searched.len == 0 { return }
+	relative := editor.project_search_relative(destination) or { return }
+	defer { drop_owned(relative) }
+	// A deleted entry may have occupied the copy's name in the last scan.
+	prefix := relative + '/'
+	defer { drop_owned(prefix) }
+	mut stale := map[string]bool{}
+	defer { drop_owned(stale) }
+	for result in editor.project_search.matches {
+		if result.path == relative || (folder && result.path.starts_with(prefix)) {
+			stale[result.path.clone()] = true
+		}
+	}
+	editor.project_search.remove_search_results(&stale)
+	editor.project_search.forget_scanned_path(&relative, folder)
+	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
+		buffer := &editor.project_search.buffers[i]
+		if buffer.document.is_dirty() { continue }
+		path := editor.project_search_relative(&buffer.absolute_path) or { continue }
+		defer { drop_owned(path) }
+		if path == relative || (folder && path.starts_with(prefix)) {
+			editor.project_search.buffers.delete(i)
+		}
+	}
+	editor.rescan_project_paths(editor.project_search.files.root.clone())
+}
+
 fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, destination &string) {
 	// A replacement can live in the search tab even after a new query.
 	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
@@ -195,20 +234,9 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 	if editor.project_search.overflow_path in renamed {
 		editor.project_search.overflow_path = renamed[editor.project_search.overflow_path].clone()
 	}
-	editor.project_search.retry_overflow()
-	// A moved tab or search buffer may have entered the search folder.
-	// Revisit live documents before scanning their on-disk counterparts.
-	editor.project_search.next_tab = 0
-	editor.queue_search_edits(false)
-	// Refresh the file list without discarding replaced excerpts. A folder
-	// search can move along with its root, keeping all paths relative to it.
-	root := moved_root or {
-		editor.project_search.files.root.clone()
-	}
-	if files := editorapp.project_files(root) {
-		editor.project_search.files = files
-		editor.project_search.next_file = 0
-	}
+	// A folder search can move along with its root.
+	root := moved_root or { editor.project_search.files.root.clone() }
+	editor.rescan_project_paths(root)
 	if renamed.len == 0 { return }
 	for i in 0 .. editor.project_search.matches.len {
 		if editor.project_search.matches[i].path in renamed {
