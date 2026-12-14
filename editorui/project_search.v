@@ -258,6 +258,18 @@ fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 	}
 }
 
+// An edit invalidates the old match for a search-only save. Keep the
+// path until the next scan batch so Save All still checks the whole group.
+fn (mut editor Editor) exclude_pending_search_draft(path &string) {
+	if editor.project_search.pending_save_paths.len == 0 { return }
+	if relative := editor.project_search_relative(path) {
+		defer { drop_owned(relative) }
+		if relative in editor.project_search.pending_save_paths {
+			editor.project_search.pending_save_paths[relative.clone()] = false
+		}
+	}
+}
+
 // After opening, reloading or saving a file during a refresh, Project Search
 // needs a fresh match before it can save subsequent edits.
 fn (mut editor Editor) forget_pending_search_save(path &string) {

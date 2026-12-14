@@ -1676,10 +1676,10 @@ fn check_edit_after_replace(root &string, open_only bool, replacement string) ! 
 	}
 }
 
-fn check_search_draft_save_before_rescan(root &string) ! {
+fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 	$if macos {
 		cmd := platform.mod_super
-		project := os.join_path(*root, 'draft before search rescan')
+		project := os.join_path(*root, 'draft before search rescan ${refresh_first}')
 		os.mkdir_all(project)!
 		source := os.join_path(project, 'source.txt')
 		preview := os.join_path(project, 'preview.txt')
@@ -1692,14 +1692,24 @@ fn check_search_draft_save_before_rescan(root &string) ! {
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'changed')
 		send(mut editor, platform.key_enter, cmd, '')
+		if refresh_first { send(mut editor, platform.key_f5, 0, '') }
 		send(mut editor, `2`, cmd, '')
 		assert editor.document().text() == 'changed'
 		send(mut editor, `a`, cmd, '')
 		send(mut editor, 0, 0, 'unrelated draft')
 		send(mut editor, `3`, cmd, '')
-		send(mut editor, platform.key_f5, 0, '')
+		if !refresh_first { send(mut editor, platform.key_f5, 0, '') }
 		// Before the first batch, Save All must check both files together.
 		os.write_file(preview, 'external')!
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
+		// Replaying the draft before the scan resumes must keep the same conflict group.
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'changed'
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'unrelated draft'
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
@@ -4751,7 +4761,8 @@ fn check_project_search_replace(root &string) ! {
 		check_edit_after_replace(root, open_only, 'unrelated')!
 		check_edit_after_replace(root, open_only, '')!
 	}
-	check_search_draft_save_before_rescan(root)!
+	check_search_draft_save_before_rescan(root, false)!
+	check_search_draft_save_before_rescan(root, true)!
 	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
