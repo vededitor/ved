@@ -26,6 +26,8 @@ mut:
 	resolve_error bool
 	read_error bool
 	now u64
+	receive_overhead u64
+	receive_timeouts []u64
 	sleeps []u64
 	connect_timeouts []u64
 	read_timeouts []u64
@@ -47,8 +49,9 @@ fn (mut host TestHost) spawn(task CallbackTask) { host.tasks << task }
 fn (mut host TestHost) now_ms() u64 { return host.now }
 fn (mut host TestHost) sender_is_cancelled(_ u64) bool { return host.cancelled }
 fn (mut host TestHost) recv_timeout(_ u64, timeout u64) !ReceivedRequest {
+	host.receive_timeouts << timeout
 	if host.receive_error { return error('read failed') }
-	if host.requests.len == 0 { host.now += timeout; return ReceivedRequest{} }
+	if host.requests.len == 0 { host.now += timeout + host.receive_overhead; return ReceivedRequest{} }
 	url := host.requests.pop_left()
 	return ReceivedRequest{requests: [Request{handle: handle(4), url: url}]}
 }
@@ -122,7 +125,7 @@ fn test_start_and_success_handoff_release_unique_resources() {
 	assert host.responses.len == 1 && host.responses[0].status == 200
 	assert host.responses[0].headers[1].value == 'timeout=0,max=0'
 	assert host.completions.len == 1
-	params := host.completions[0].params or { panic('missing params') }
+	params := (host.completions[0].params or { panic('missing params') }).clone()
 	assert params.code == 'auth' && params.state == 'nonce'
 	assert C.oauth_handle_count(1) == 1 && C.oauth_handle_count(2) == 1, 'listener=${C.oauth_handle_count(1)} sender=${C.oauth_handle_count(2)}'
 	assert C.oauth_handle_count(4) == 1 && C.oauth_handle_count(3) == 0, 'request=${C.oauth_handle_count(4)} receiver=${C.oauth_handle_count(3)}'
@@ -216,4 +219,27 @@ fn test_non_bind_error_with_matching_numeric_code_does_not_cancel_or_retry() {
 	assert host.bind_ports == [u16(1455)]
 	assert host.sleeps.len == 0 && host.connect_timeouts.len == 0
 	assert host.writes.len == 0 && host.warnings.len == 0
+}
+
+fn test_callback_timeout_across_clock_rollover() {
+	C.oauth_handle_reset()
+	mut host := TestHost{ now: max_u64 - 250 }
+	_ := start_oauth_callback_server(mut host) or { panic(err) }
+	task := host.tasks.pop()
+	task.run(mut host)
+	assert host.receive_timeouts.len == 240
+	assert host.now == callback_timeout_ms - 251
+	assert host.completions.len == 0 && host.responses.len == 0
+	assert C.oauth_handle_count(1) == 1 && C.oauth_handle_count(2) == 1
+}
+
+fn test_callback_wait_is_limited_to_remaining_time() {
+	mut host := TestHost{ now: 123, receive_overhead: 1 }
+	_ := start_oauth_callback_server(mut host) or { panic(err) }
+	task := host.tasks.pop()
+	task.run(mut host)
+	assert host.receive_timeouts.len == 240
+	assert host.receive_timeouts[0] == 500
+	assert host.receive_timeouts.last() == 261
+	assert host.now == 123 + callback_timeout_ms + 1
 }

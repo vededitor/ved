@@ -22,12 +22,13 @@ pub fn start_oauth_callback_server_with_config(config &OAuthCallbackServerConfig
 // including receiver cancellation, timeout, I/O errors and response failures.
 pub fn (task CallbackTask) run(mut host Host) {
 	defer { drop_owned(task) }
-	deadline := host.now_ms() + callback_timeout_ms
+	started_at := host.now_ms()
 	for {
 		if host.sender_is_cancelled(task.sender.id) { return }
-		now := host.now_ms()
-		if now >= deadline { return }
-		remaining := deadline - now
+		// Unsigned elapsed time stays valid across a clock counter rollover.
+		elapsed := host.now_ms() - started_at
+		if elapsed >= callback_timeout_ms { return }
+		remaining := callback_timeout_ms - elapsed
 		timeout := if remaining < 500 { remaining } else { u64(500) }
 		mut received := host.recv_timeout(task.server.handle.id, timeout) or {
 			host.send_completion(task.sender.id, CallbackCompletion{failure: 'OAuth callback server I/O error'})

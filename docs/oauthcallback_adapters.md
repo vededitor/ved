@@ -38,6 +38,12 @@ verify exactly-once release rather than relying on compilation alone. Error text
 is constructed outside option-binding return scopes to avoid duplicate generated
 cleanup; the compiler itself is unchanged.
 
+The two-minute timeout uses unsigned elapsed milliseconds so a wrapping clock
+counter cannot cause immediate expiry. Each receive waits at most 500 ms and
+the final wait accounts for time spent outside the receive call. The success
+test clones the optional parameters after unwrapping them so the host and the
+test each release independent strings under V 0.5.3 revision 1f98332c.
+
 The test native host is deterministic and opens no network socket. It verifies
 response data, retry/cancel order and timeouts, and counts native release calls.
 Actual native HTTP execution remains dependent on an implementation of `Host`.

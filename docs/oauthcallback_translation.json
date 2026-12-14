@@ -6,7 +6,7 @@
   "source_lines": 493,
   "source_blob": "44ea22947347efb6274a07c31347f1bcc02c456a",
   "production_lines": 493,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/oauthcallback_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -309,5 +309,25 @@
       "source_line": 482,
       "text": "// about the body; errors here are harmless."
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "1f98332cfe7ab9f533fe2fa7a5141c0911aa3cc1",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -b c -cc clang -gc none -no-parallel -W -no-skip-unused",
+    "tests": [
+      "oauthcallback/behavior_test.v"
+    ],
+    "test_functions": 11,
+    "execution": "Shared library compiled. Behavior tests and imported positive fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "scripts/audit_top800_after400_batch11.py verified the pinned blob, 10 production functions and 50 comments.",
+    "ownership_fixtures": [
+      "oauthcallback/ownership_fixtures/moved_handle.v.txt",
+      "oauthcallback/ownership_fixtures/moved_params.v.txt",
+      "oauthcallback/ownership_fixtures/ownership_positive.v.txt"
+    ],
+    "expected_move_rejections": 2,
+    "limitations": "Direct checks with the managed V compiler and a fixture host. No live listener or combined batch example was run."
+  }
 }
