@@ -18,13 +18,7 @@ pub fn color_scale_set_from_static(value StaticColorScaleSet) !ColorScaleSet {
 	light_alpha_scale := to_color_scale(value.light_alpha)!
 	dark_scale := to_color_scale(value.dark)!
 	dark_alpha_scale := to_color_scale(value.dark_alpha)!
-	return ColorScaleSet{
-		name_value:        value.scale
-		light_value:       light_scale
-		light_alpha_value: light_alpha_scale
-		dark_value:        dark_scale
-		dark_alpha_value:  dark_alpha_scale
-	}
+	return new_color_scale_set(value.scale, light_scale, light_alpha_scale, dark_scale, dark_alpha_scale)
 }
 
 // Rust's nested to_color_scale function is promoted to module scope in V.
@@ -34,7 +28,7 @@ pub fn to_color_scale(scale [12]string) !ColorScale {
 		rgba := parse_rgba(&color)!
 		colors << rgba.to_hsla()
 	}
-	return ColorScale{ colors: colors }
+	return from_iter(colors)
 }
 
 // Color scales used to build the default themes.

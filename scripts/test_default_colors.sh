@@ -8,6 +8,11 @@ flags=(-ownership -W -gc none -no-parallel -cc gcc -path "$PWD|@vlib|@vmodules")
 "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o build/defaultcolors/module.so defaultcolors
 "$V_COMPILER" "${flags[@]}" -o build/defaultcolors/behavior defaultcolors/behavior_test.v
 build/defaultcolors/behavior
+"$V_COMPILER" "${flags[@]}" -o build/defaultcolors/scale defaultcolors/scale_test.v
+build/defaultcolors/scale
+cp defaultcolors/ownership_fixtures/positive_borrow.v.txt build/defaultcolors/scale_borrow.v
+"$V_COMPILER" "${flags[@]}" -o build/defaultcolors/scale_borrow build/defaultcolors/scale_borrow.v
+build/defaultcolors/scale_borrow
 V_COMPILER="$V_COMPILER" python3 scripts/check_default_colors.py "${1:?Pass a pinned Zed source checkout}"
 cat > build/defaultcolors/move_rejected.v <<'V'
 import defaultcolors
@@ -30,7 +35,8 @@ fn main() {
     println(escape().step_1())
 }
 V
-for kind in move escape; do
+cp defaultcolors/ownership_fixtures/reject_move.v.txt build/defaultcolors/iteration_rejected.v
+for kind in move escape iteration; do
     if "$V_COMPILER" "${flags[@]}" -o "build/defaultcolors/${kind}_rejected" "build/defaultcolors/${kind}_rejected.v" > "build/defaultcolors/${kind}_rejected.log" 2>&1; then
         printf 'Expected ownership rejection for %s\n' "$kind" >&2
         exit 1

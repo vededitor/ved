@@ -32,10 +32,12 @@ the Rust `&'static ColorScaleSet` are retained.
 
 ## External module boundary
 
-`types.v` and `adapters.v` provide the narrow `gpui::{Hsla,Rgba}`, `SystemColors`,
-`ThemeColors`, `ColorScale`, `ColorScaleSet`, and `ColorScales` APIs required by this
-source. The GPUI RGBA parser, f32 HSL conversion, alpha replacement and opacity
-multiplication are implemented; none silently returns a placeholder color.
+`types.v` and `adapters.v` supply the color types, RGBA parser, f32 HSL conversion,
+alpha replacement and opacity multiplication. The rank 1047 port in `scale.v`
+uses the same palette types. `ColorScale.at` accepts a typed one-based step,
+while `ColorScale.step` keeps integer indexing for existing callers.
+`ColorScaleSet.step` reads the active theme from `themecore.App`.
+`ColorScales.into_iter` transfers the 33 sets into an array in source order.
 The full theme refinement/serialization and live GPUI application integrations
 remain responsibilities of their other modules.
 
