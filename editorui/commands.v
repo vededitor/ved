@@ -441,6 +441,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.needs_redraw = true
 				return
 			}
+			if editor.tabs[active].saved_search.tab_id != 0 {
+				editor.tabs[active].saved_search.checkpoint.record_history_move(&editor.tabs[active].document,
+					command == .redo)
+			}
 			if anchor := top {
 				offset := editor.tabs[active].document.offset_for_anchor(&anchor)
 				editor.tabs[active].restore_reloaded_view(offset)

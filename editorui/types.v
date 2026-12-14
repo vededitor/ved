@@ -5,7 +5,6 @@ module editorui
 
 import editorapp
 import editorplatform
-import textbuffer as tb
 import time
 
 pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
@@ -89,7 +88,8 @@ enum PasteMode {
 struct SavedSearchOrigin implements Owned {
 	tab_id      u64
 	path        string
-	transaction tb.Lamport
+mut:
+	checkpoint editorapp.HistoryCheckpoint
 }
 
 struct Tab implements Owned {

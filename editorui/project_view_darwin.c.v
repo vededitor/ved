@@ -88,11 +88,11 @@ fn (editor &Editor) search_view_tab() ?int {
 
 fn (editor &Editor) saved_search_origin(document &editorapp.Document) SavedSearchOrigin {
 	search := editor.search_view_tab() or { return SavedSearchOrigin{} }
-	transaction := document.history_tip_id() or { return SavedSearchOrigin{} }
+	checkpoint := document.history_checkpoint() or { return SavedSearchOrigin{} }
 	return SavedSearchOrigin{
 		tab_id: editor.tabs[search].navigation_id
 		path: document.path.clone()
-		transaction: transaction
+		checkpoint: checkpoint
 	}
 }
 
@@ -160,6 +160,9 @@ fn (mut editor Editor) park_search_view_focus() {
 }
 
 fn (mut editor Editor) close_search_view() {
+	for mut tab in editor.tabs {
+		if tab.saved_search.tab_id != 0 { tab.saved_search = SavedSearchOrigin{} }
+	}
 	editor.project_search = ProjectTextSearch{}
 	if editor.prompt == .project_search { editor.prompt = .none }
 }

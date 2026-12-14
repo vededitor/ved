@@ -120,11 +120,38 @@ pub fn (mut d Document) toggle_read_only() bool {
 	return d.read_only
 }
 
-// Undo and Redo advance the revision even when they restore the same
-// transaction. Only report the tip when no later edit remains redoable.
-pub fn (d &Document) history_tip_id() ?tb.Lamport {
+// Keep only entries crossed by Undo. A later edit can clear the normal
+// redo stack without losing the route back to the saved transaction.
+pub struct HistoryCheckpoint implements Owned {
+pub:
+	transaction tb.Lamport
+	depth       int
+mut:
+	undone []tb.HistoryEntry
+}
+
+pub fn (d &Document) history_checkpoint() ?HistoryCheckpoint {
 	if d.buffer.history.redo_stack.len != 0 { return none }
-	return d.last_applied_transaction_id()
+	return HistoryCheckpoint{
+		transaction: d.last_applied_transaction_id()?
+		depth: d.undo_depth()
+	}
+}
+
+pub fn (mut checkpoint HistoryCheckpoint) record_history_move(d &Document, redo bool) {
+	shared := checkpoint.depth - checkpoint.undone.len
+	if redo {
+		if checkpoint.undone.len == 0 || d.undo_depth() != shared + 1 { return }
+		transaction := d.last_applied_transaction_id() or { return }
+		if transaction == checkpoint.undone.last().transaction_id() {
+			checkpoint.undone.pop()
+		}
+		return
+	}
+	// Ignore edits made after leaving the saved branch.
+	if d.undo_depth() + 1 != shared { return }
+	if d.buffer.history.redo_stack.len == 0 { return }
+	checkpoint.undone << d.buffer.history.redo_stack.last().clone()
 }
 
 pub fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
@@ -132,24 +159,21 @@ pub fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
 	return d.buffer.history.undo_stack.last().transaction_id()
 }
 
-// Only for a document being discarded. The saved transaction can be on
-// either stack, or absent if a new edit replaced the redo branch.
-pub fn (mut d Document) restore_discarded_transaction(id tb.Lamport) bool {
-	for i := d.buffer.history.undo_stack.len - 1; i >= 0; i-- {
-		if d.buffer.history.undo_stack[i].transaction_id() != id { continue }
-		for d.buffer.history.undo_stack.len > i + 1 {
-			if !d.undo() { return false }
-		}
-		return !d.is_dirty()
+// Only for a document being discarded. Undo edits back to the common
+// history, then replay the saved branch in its original order.
+pub fn (mut d Document) restore_discarded_transaction(checkpoint &HistoryCheckpoint) bool {
+	shared := checkpoint.depth - checkpoint.undone.len
+	if d.undo_depth() < shared { return false }
+	for d.undo_depth() > shared {
+		if !d.undo() { return false }
 	}
-	for i := d.buffer.history.redo_stack.len - 1; i >= 0; i-- {
-		if d.buffer.history.redo_stack[i].transaction_id() != id { continue }
-		for d.buffer.history.redo_stack.len > i {
-			if !d.redo() { return false }
-		}
-		return !d.is_dirty()
+	d.discard_redo()
+	for i := checkpoint.undone.len - 1; i >= 0; i-- {
+		d.buffer.history.redo_stack << checkpoint.undone[i].clone()
+		if !d.redo() { return false }
 	}
-	return false
+	transaction := d.last_applied_transaction_id() or { return false }
+	return transaction == checkpoint.transaction && !d.is_dirty()
 }
 
 pub fn (mut d Document) discard_redo() {

@@ -2069,7 +2069,7 @@ fn check_project_replacement_history(root &string) ! {
 		for route in ['path', 'result', 'preview', 'saved preview', 'closed preview',
 			'closed middle preview', 'missing during preview', 'kept preview', 'reopened result',
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
-			'open tab', 'open tab replace all', 'open tab redo', 'undone edit', 'discard edit', 'discard undo',
+			'open tab', 'open tab replace all', 'open tab redo', 'undone edit', 'discard edit', 'discard undo', 'discard branch',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
@@ -2210,7 +2210,7 @@ fn check_project_replacement_history(root &string) ! {
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
 				} else if route in ['kept preview', 'reopened result', 'saved preview', 'closed preview',
-					'closed middle preview', 'edited result', 'undone edit', 'discard edit', 'discard undo',
+					'closed middle preview', 'edited result', 'undone edit', 'discard edit', 'discard undo', 'discard branch',
 					'missing during preview', 'saved result', 'refreshed result', 'permissions before open',
 					'permissions before refresh', 'restored before open', 'restored before refresh',
 					'unreadable before open', 'unreadable before refresh'] {
@@ -2222,7 +2222,7 @@ fn check_project_replacement_history(root &string) ! {
 						assert editor.project_match_paths() == ['note.txt', 'note.txt']
 					}
 					if route in ['kept preview', 'reopened result', 'edited result', 'undone edit',
-						'discard edit', 'discard undo'] {
+						'discard edit', 'discard undo', 'discard branch'] {
 						if route == 'kept preview' {
 							send(mut editor, `1`, cmd, '')
 							open_picker(mut editor, 'note.txt')
@@ -2237,6 +2237,18 @@ fn check_project_replacement_history(root &string) ! {
 							send(mut editor, `a`, cmd, '')
 							send(mut editor, 0, 0, 'later edit')
 							assert editor.document().text() == 'later edit'
+						}
+						if route == 'discard branch' {
+							// Editing after Undo clears Redo. Neither discarded branch
+							// should replace the two saved search transactions.
+							for expected in ['dog cat', 'cat cat'] {
+								send(mut editor, `z`, cmd, '')
+								assert editor.document().text() == expected
+								send(mut editor, `a`, cmd, '')
+								send(mut editor, 0, 0, 'discard me')
+								if expected == 'dog cat' { send(mut editor, `z`, cmd, '') }
+							}
+							assert editor.document().text() == 'discard me'
 						}
 						if route in ['undone edit', 'discard undo'] {
 							send(mut editor, `z`, cmd, '')
@@ -2257,7 +2269,7 @@ fn check_project_replacement_history(root &string) ! {
 						}
 						assert editor.document().text() != 'dog dog'
 						send(mut editor, `t`, cmd | platform.mod_shift, '')
-						if route in ['undone edit', 'discard edit', 'discard undo'] {
+						if route in ['undone edit', 'discard edit', 'discard undo', 'discard branch'] {
 							assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 							send(mut editor, `z`, cmd | platform.mod_shift, '')
 							assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()

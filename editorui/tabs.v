@@ -398,10 +398,10 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 		if editor.tabs[search].navigation_id != origin.tab_id
 			|| editor.search_buffer_index(&origin.path) != none { return false }
 		if document.is_dirty() {
-			if !editor.tabs[index].document.restore_discarded_transaction(origin.transaction) { return false }
+			if !editor.tabs[index].document.restore_discarded_transaction(&origin.checkpoint) { return false }
 		} else {
 			transaction := document.last_applied_transaction_id() or { return false }
-			if transaction != origin.transaction { return false }
+			if transaction != origin.checkpoint.transaction { return false }
 		}
 		return editor.tabs[index].document.retain_saved_history()
 	}
