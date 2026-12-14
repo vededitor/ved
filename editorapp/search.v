@@ -20,16 +20,19 @@ pub mut:
 fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int, resume_at int) []SelectionRange {
 	mut matches := []SelectionRange{}
 	if query.len == 0 || query.len > text.len { return matches }
-	mut offset := 0
+	mut offset := if spans.len == 0 { resume_at } else { 0 }
 	for matches.len < limit {
 		found := next_literal_match(text, query, offset) or { break }
 		// A rejected substring can overlap a valid match.
 		offset = next_scalar(text, found.start)
 		start := unfolded_search_offset(found.start, spans) or { continue }
+		// A match crossing the last replacement must not consume the
+		// beginning of the next match. Compare in original byte offsets.
+		if start < resume_at { continue }
 		end := unfolded_search_offset(found.end, spans) or { continue }
 		range := SelectionRange{ start: start, end: end }
 		if whole_word && !is_whole_word_match(original, range) { continue }
-		if start >= resume_at { matches << range }
+		matches << range
 		offset = found.end
 	}
 	return matches

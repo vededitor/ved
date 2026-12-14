@@ -22,7 +22,9 @@ fn regex_search_ranges(text &string, pattern &string, options SearchOptions, lim
 	// as it is then.
 	haystack := if options.ignore_case && lowered.len == text.len { &lowered } else { text }
 	multiline := source.contains('\n')
-	mut line_start := 0
+	// An unanchored match before the resume point can overlap the next
+	// result. A leading ^ still needs the original start of the line.
+	mut line_start := if (re.flag & regex.f_ms) != 0 { 0 } else { resume_at }
 	for line_start <= haystack.len && matches.len < limit {
 		mut line_end := if multiline { haystack.len } else { haystack.index_after('\n', line_start) or { haystack.len } }
 		line := (*haystack)[line_start..line_end]
@@ -52,12 +54,9 @@ fn regex_range_matches(text &string, range SelectionRange, pattern &string, opti
 	mut end := range.end
 	for end < text.len && (*text)[end] != `\n` { end++ }
 	line := (*text)[start..end]
-	found := regex_search_ranges(&line, pattern, options, line.len + 1, 0)
+	found := regex_search_ranges(&line, pattern, options, 1, range.start - start)
 	defer { drop_owned(found) }
-	for candidate in found {
-		if candidate.start + start == range.start && candidate.end + start == range.end { return true }
-	}
-	return false
+	return found.len == 1 && found[0].start + start == range.start && found[0].end + start == range.end
 }
 
 // V regex expects an actual newline for \n. Consume escapes in pairs so

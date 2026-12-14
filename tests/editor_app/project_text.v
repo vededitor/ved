@@ -951,6 +951,39 @@ fn check_project_multiline_query(root &string) ! {
 	}
 }
 
+fn check_resumed_match(query string, replacement string, suffix string, expected bool, options editorapp.SearchOptions) ! {
+	path := 'note.txt'
+	document := editorapp.new_document(replacement + suffix)!
+	resume_at := replacement.len
+	mut results := [editorapp.ProjectTextMatch{
+		path: path.clone()
+		range: editorapp.SelectionRange{ start: 0, end: resume_at }
+		replacement: replacement
+	}]
+	document.search_project_buffer(&path, &query, 2, mut results, options)
+	if !expected {
+		assert results.len == 1, query
+		return
+	}
+	assert results.len == 2, query
+	resumed := results[1].clone()
+	assert resumed.range == editorapp.SelectionRange{ start: resume_at, end: document.len() }
+	assert document.project_match_is_current(&resumed, &query, options)
+}
+
+fn check_project_search_resume_boundary() ! {
+	// Replacing the first aa in aaaa with a leaves the next match at byte 1.
+	check_resumed_match('aa', 'a', 'aa', true)!
+	check_resumed_match('(a)a', 'a', 'aa', true, regex: true)!
+	check_resumed_match('aa$', 'a', 'aa', true, regex: true)!
+	// The Kelvin sign folds to a single ASCII byte.
+	check_resumed_match('KK', 'K', 'kk', true, ignore_case: true)!
+	// The preceding replacement remains part of the line and word.
+	check_resumed_match('^aa', 'a', 'aa', false, regex: true)!
+	check_resumed_match('aa', 'a', 'aa', false, whole_word: true)!
+	check_resumed_match('aa', 'a', 'aa', false, regex: true, whole_word: true)!
+}
+
 fn check_project_search_newlines(root &string) ! {
 	project := os.join_path(*root, 'newline regex')
 	os.mkdir_all(project)!
@@ -997,6 +1030,7 @@ fn check_project_search_newlines(root &string) ! {
 }
 
 fn check_project_text_search(root &string) ! {
+	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
 	check_project_refresh_indentation(root)!
