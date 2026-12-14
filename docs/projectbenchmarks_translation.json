@@ -1,0 +1,112 @@
+{
+  "module": "projectbenchmarks",
+  "rank": 1043,
+  "source_path": "crates/project_benchmarks/src/main.rs",
+  "source_blob": "60afe8065900788eeae512399fd22a5912d47f16",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      237
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl RemoteClientDelegate for BenchmarkRemoteClient",
+      "rust": "ask_password",
+      "source_line": 48,
+      "file": "projectbenchmarks/benchmark.v",
+      "symbols": [
+        "ask_password"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteClientDelegate for BenchmarkRemoteClient",
+      "rust": "get_download_url",
+      "source_line": 69,
+      "file": "projectbenchmarks/benchmark.v",
+      "symbols": [
+        "get_download_url"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteClientDelegate for BenchmarkRemoteClient",
+      "rust": "download_server_binary_locally",
+      "source_line": 79,
+      "file": "projectbenchmarks/benchmark.v",
+      "symbols": [
+        "download_server_binary_locally"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteClientDelegate for BenchmarkRemoteClient",
+      "rust": "set_status",
+      "source_line": 89,
+      "file": "projectbenchmarks/benchmark.v",
+      "symbols": [
+        "set_status"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 95,
+      "file": "projectbenchmarks/benchmark.v",
+      "symbols": [
+        "main_benchmark"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// List of worktrees to run the search against.",
+      "file": "projectbenchmarks/benchmark.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// Askpass socket for SSH authentication",
+      "file": "projectbenchmarks/benchmark.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Treat query as a regex.",
+      "file": "projectbenchmarks/benchmark.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Matches have to be standalone words.",
+      "file": "projectbenchmarks/benchmark.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Make matching case-sensitive.",
+      "file": "projectbenchmarks/benchmark.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// Include gitignored files in the search.",
+      "file": "projectbenchmarks/benchmark.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The standalone command in cmd/project_benchmarks uses rg for worktree discovery and projectsearchquery for sequential UTF-8 searches. Native GPUI services, remote setup and encrypted prompt delivery are host interfaces. The upstream unimplemented server download methods return explicit errors."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "projectbenchmarks/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. CLI exercised against local worktrees and a temporary Git fixture. Remote worktree timing and askpass routing used a fixture. No live SSH or native GPUI execution.",
+    "ownership_positive": "projectbenchmarks/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "projectbenchmarks/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
