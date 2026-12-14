@@ -2150,7 +2150,8 @@ fn check_project_replacement_history(root &string) ! {
 		for route in ['path', 'result', 'preview', 'saved preview', 'closed preview',
 			'closed middle preview', 'missing during preview', 'kept preview', 'reopened result',
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
-			'open tab', 'open tab replace all', 'open tab redo', 'undone edit', 'retyped result',
+			'open tab', 'open tab replace all', 'open tab redo',
+			'rename saved', 'rename unsaved', 'rename open', 'rename folder', 'undone edit', 'retyped result',
 			'manual restore', 'saved after undo', 'same length save', 'clear closed history',
 			'discard edit', 'discard undo', 'discard branch', 'discard read-only branch',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
@@ -2165,7 +2166,9 @@ fn check_project_replacement_history(root &string) ! {
 			'nested linked parent during refresh', 'nested missing parent during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
-			folder := if route.starts_with('nested ') {
+			folder := if route == 'rename folder' {
+				os.join_path(project, 'src')
+			} else if route.starts_with('nested ') {
 				os.join_path(project, 'src', 'lib', 'inner')
 			} else if route.ends_with(' during refresh') {
 				os.join_path(project, 'src')
@@ -2194,6 +2197,44 @@ fn check_project_replacement_history(root &string) ! {
 			} else {
 				send(mut editor, platform.key_enter, 0, '')
 				send(mut editor, platform.key_enter, 0, '')
+			}
+			if route.starts_with('rename ') {
+				if route != 'rename unsaved' { send(mut editor, `s`, cmd, '') }
+				if route == 'rename open' {
+					editor.open_path(path.clone())!
+				} else {
+					send(mut editor, `1`, cmd, '')
+				}
+				send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+				send(mut editor, platform.key_home, 0, '')
+				send(mut editor, platform.key_f2, 0, '')
+				assert editor.prompt == .rename_project_entry
+				send(mut editor, 0, 0, 'moved')
+				send(mut editor, platform.key_enter, 0, '')
+				relative := if route == 'rename folder' { 'moved/note.txt' } else { 'moved.txt' }
+				moved := os.join_path(project, relative)
+				assert os.exists(moved) && !os.exists(path), editor.status
+				assert editor.project_match_paths() == [relative, relative]
+				editor.focus_document()
+				if route == 'rename open' {
+					assert editor.document().path == os.real_path(moved)
+					send(mut editor, `w`, cmd, '')
+				}
+				if route == 'rename unsaved' {
+					send(mut editor, `2`, cmd, '')
+					assert editor.search_tab_unsaved()
+					send(mut editor, `s`, cmd, '')
+					assert !editor.search_tab_unsaved(), editor.status
+				}
+				if route == 'rename folder' {
+					find_project_text(mut editor, 'dog')
+					assert editor.project_match_paths() == [relative, relative]
+					open_project_match(mut editor)
+				} else {
+					editor.open_path(moved.clone())!
+				}
+				check_saved_replacement_undo(mut editor, &moved)!
+				continue
 			}
 			if route == 'open tab redo' {
 				send(mut editor, `s`, cmd, '')

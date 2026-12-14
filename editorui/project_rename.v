@@ -98,6 +98,13 @@ fn (mut editor Editor) apply_project_entry_move(index int, move &editorapp.Proje
 				return error('An open tab already uses the destination.')
 			}
 		}
+		for i in 0 .. editor.project_search.buffers.len {
+			buffer := &editor.project_search.buffers[i]
+			if buffer.document.is_dirty() && move.destination_contains(&buffer.absolute_path, &destination) {
+				drop_owned(destination)
+				return error('Unsaved Project Search edits already use the destination.')
+			}
+		}
 	}
 	move.apply() or {
 		drop_owned(destination)
@@ -118,9 +125,13 @@ fn (mut editor Editor) apply_project_entry_move(index int, move &editorapp.Proje
 	editor.rebuild_project_rows()
 	for row in 0 .. editor.tabs.len {
 		if path := move.retarget(&editor.tabs[row].document.path, &destination) {
+			if editor.tabs[row].saved_search.path == editor.tabs[row].document.path {
+				editor.tabs[row].saved_search.path = path.clone()
+			}
 			editor.tabs[row].document.path = path
 		}
 	}
+	editor.move_search_paths(move, &destination)
 	for row in 0 .. editor.closed_tabs.len {
 		if path := move.retarget(&editor.closed_tabs[row].path, &destination) {
 			editor.closed_tabs[row].path = path

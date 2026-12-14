@@ -12,8 +12,9 @@ $if !windows {
 const project_text_max_bytes = 4 * 1024 * 1024
 
 pub struct ProjectTextMatch implements IClone {
-pub:
+pub mut:
 	path     string
+pub:
 	excerpt  string
 	location FileLocation
 	range    SelectionRange

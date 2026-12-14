@@ -14,9 +14,9 @@ const project_search_row_height = 42
 
 // Match order within a file stays stable when later batches reorder files.
 struct SearchExpansion implements Owned {
-	path string
 	ordinal int
 mut:
+	path string
 	above int
 	below int
 }
@@ -85,6 +85,60 @@ mut:
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	saved_replacement bool
+}
+
+fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, destination &string) {
+	// A replacement can live in the search tab even after a new query.
+	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
+		if path := move.retarget(&editor.project_search.buffers[i].absolute_path, destination) {
+			editor.project_search.buffers[i].document.path = path.clone()
+			editor.project_search.buffers[i].absolute_path = path
+		} else if move.destination_contains(&editor.project_search.buffers[i].absolute_path, destination) {
+			// The previous destination's clean cache belongs to a different file.
+			editor.project_search.buffers.delete(i)
+		}
+	}
+	for i in 0 .. editor.project_search.pending_paths.len {
+		if path := move.retarget(&editor.project_search.pending_paths[i], destination) {
+			editor.project_search.pending_paths[i] = path
+		}
+	}
+	if editor.project_search.files.root.len == 0 { return }
+	// Refresh the file list without discarding replaced excerpts. A folder
+	// search can move along with its root, keeping all paths relative to it.
+	root := move.retarget(&editor.project_search.files.root, destination) or {
+		editor.project_search.files.root.clone()
+	}
+	if files := editorapp.project_files(root) {
+		editor.project_search.files = files
+		editor.project_search.next_file = 0
+	}
+	mut renamed := map[string]string{}
+	for i in 0 .. editor.project_search.matches.len {
+		absolute := os.join_path(editor.project_search.files.root, editor.project_search.matches[i].path)
+		defer { drop_owned(absolute) }
+		path := move.retarget(&absolute, destination) or { continue }
+		defer { drop_owned(path) }
+		relative := editor.project_search_relative(&path) or {
+			editor.restart_project_search(true)
+			return
+		}
+		renamed[editor.project_search.matches[i].path.clone()] = relative.clone()
+		editor.project_search.seen[relative.clone()] = true
+		editor.project_search.matches[i].path = relative
+	}
+	if renamed.len == 0 { return }
+	for i in 0 .. editor.project_search.folded.len {
+		if editor.project_search.folded[i] in renamed {
+			editor.project_search.folded[i] = renamed[editor.project_search.folded[i]].clone()
+		}
+	}
+	for i in 0 .. editor.project_search.expansions.len {
+		if editor.project_search.expansions[i].path in renamed {
+			editor.project_search.expansions[i].path = renamed[editor.project_search.expansions[i].path].clone()
+		}
+	}
+	$if macos { editor.sort_project_matches() }
 }
 
 fn (mut editor Editor) begin_project_search(root string, folder_label string) {
