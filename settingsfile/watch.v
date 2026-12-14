@@ -150,8 +150,7 @@ fn (mut task WatchTask) finish() bool {
 }
 
 fn (task &WatchTask) stream_id() ?u64 {
-	if stream := task.stream { return stream.id }
-	return none
+	return task.stream?.id
 }
 
 fn (mut task WatchTask) send_loaded(path &string, mut host Ui2SettingsHost) bool {
