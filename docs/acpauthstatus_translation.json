@@ -1,0 +1,123 @@
+{
+  "module": "acpauthstatus",
+  "rank": 1020,
+  "source_path": "crates/agent_servers/src/acp/auth_status.rs",
+  "source_blob": "33325bdb54e8c6a588ba9dffd947002388639f55",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      105
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl ConnectionAuthStatus",
+      "rust": "new",
+      "source_line": 16,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectionAuthStatus",
+      "rust": "receiver",
+      "source_line": 24,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "receiver"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectionAuthStatus",
+      "rust": "query",
+      "source_line": 28,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "query"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectionAuthStatus",
+      "rust": "publish",
+      "source_line": 48,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "publish"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectionAuthStatus",
+      "rust": "disconnect",
+      "source_line": 55,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "disconnect"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "from_v1",
+      "source_line": 61,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "from_v1"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "update_v1",
+      "source_line": 86,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "update_v1"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "update_v2",
+      "source_line": 96,
+      "file": "acpauthstatus/status.v",
+      "symbols": [
+        "update_v2"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 40,
+      "text": "// An optional probe failing isn't a failed login or a connection error.",
+      "file": "acpauthstatus/status.v"
+    },
+    {
+      "source_line": 49,
+      "text": "// Even an identical notification is a newer observation than an outstanding query.",
+      "file": "acpauthstatus/status.v"
+    },
+    {
+      "source_line": 51,
+      "text": "// The latest value is retained even when no view is watching.",
+      "file": "acpauthstatus/status.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "A foreground caller starts a query and completes its weak ticket when the optional probe resolves. Replacement and disconnect invalidate tickets. The caller owns scheduling and cancellation of external work.",
+    "ClientContext carries the weak status reference. Typed v1 and v2 updates share account fields. The port uses watchchannel for delivery. Live ACP stdio negotiation and GPUI executor integration are outside this module."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "acpauthstatus/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, Clang -O3 with assertions, and ASan/UBSan runs on macOS. Sanitizer leak detection disabled.",
+    "ownership_positive": "acpauthstatus/ownership_fixtures/positive_query.v.txt",
+    "ownership_rejection": "acpauthstatus/ownership_fixtures/reject_move.v.txt"
+  }
+}
