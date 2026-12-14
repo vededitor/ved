@@ -1204,9 +1204,20 @@ fn (mut editor Editor) restore_project_match() {
 	// Another occurrence can move onto the old offset.
 	mut selected := editor.project_search.refreshed_excerpt_index()
 	if selected < 0 {
+		mut same_occurrence := -1
 		for index, result in editor.project_search.matches {
-			if result.path != editor.project_search.refresh_path
-				|| result.range.start != editor.project_search.refresh_start { continue }
+			if result.path != editor.project_search.refresh_path { continue }
+			// A resumed scan can reveal identical copies of a previously
+			// unique line. Keep its occurrence if the old offset is gone.
+			if result.ordinal == editor.project_search.refresh_ordinal
+				&& editor.project_search.refresh_excerpt.len > 0
+				&& result.location.column == editor.project_search.refresh_column
+				&& result.indent.source_hash == editor.project_search.refresh_indent_hash
+				&& result.line_hash == editor.project_search.refresh_line_hash
+				&& result.excerpt == editor.project_search.refresh_excerpt {
+				same_occurrence = index
+			}
+			if result.range.start != editor.project_search.refresh_start { continue }
 			// Adjacent deletions can share an offset with the next match.
 			// Keep the first offset match if the old ordinal is gone.
 			if selected < 0 { selected = index }
@@ -1215,6 +1226,7 @@ fn (mut editor Editor) restore_project_match() {
 				break
 			}
 		}
+		if selected < 0 { selected = same_occurrence }
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected

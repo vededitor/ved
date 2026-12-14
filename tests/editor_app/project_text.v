@@ -5795,6 +5795,7 @@ fn check_project_search_replace(root &string) ! {
 	check_refreshed_project_selection_after_unignore(root)!
 	check_capped_refresh_state(root)!
 	check_partial_refresh_selection(root)!
+	check_resumed_duplicate_selection(root)!
 	check_resumed_project_deletions(root)!
 	check_project_search_ignore_limit(root)!
 	check_project_search_ignore_changes(root)!
@@ -5939,6 +5940,36 @@ fn check_partial_refresh_selection(root &string) ! {
 			assert editor.document().path == os.real_path(selected)
 			assert editor.document().anchor == expected, action
 		}
+	}
+}
+
+fn check_resumed_duplicate_selection(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'resume duplicate selection')
+		os.mkdir_all(project)!
+		if !init_project_test_repository(&project)! { return }
+		first := os.join_path(project, 'a.txt')
+		selected := os.join_path(project, 'b.txt')
+		prefix := 'cat first\n'
+		line := 'cat original\n'
+		os.write_file(selected, prefix + line)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		editor.select_project_match(1)
+		// The heading moves the original off its old offset. Its duplicate
+		// is match 101 and only appears once a.txt is ignored.
+		heading := 'heading\n'
+		os.write_file(first, 'cat\n'.repeat(98))!
+		os.write_file(selected, heading + prefix + line + line)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 100
+		os.write_file(os.join_path(project, '.gitignore'), 'a.txt\n')!
+		wait_for_search_ignore_state(mut editor, &first, true)!
+		assert editor.project_match_paths() == ['b.txt', 'b.txt', 'b.txt']
+		open_project_match(mut editor)
+		assert editor.document().anchor == heading.len + prefix.len
 	}
 }
 
