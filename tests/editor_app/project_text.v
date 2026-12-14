@@ -4991,30 +4991,51 @@ fn check_project_replace_limit_paste(root &string, separate bool, close_after_sa
 	}
 }
 
-fn check_project_replace_limit_discard(root &string) ! {
+fn check_project_replace_limit_restore(root &string, route string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for disk_count in [101, 99] {
-			project := os.join_path(*root, 'replace limit discard ${disk_count}')
+			// A truncated search already blocks the command before it polls disk.
+			if route == 'replace' && disk_count == 99 { continue }
+			external := route in ['auto reload', 'replace']
+			project := os.join_path(*root, 'replace limit ${route} ${disk_count}')
 			os.mkdir_all(project)!
 			source := os.join_path(project, 'source.txt')
 			saved := 'cat\n'.repeat(disk_count)
-			os.write_file(source, saved.clone())!
+			initial_count := if disk_count == 101 { 99 } else { 101 }
+			initial := 'cat\n'.repeat(initial_count)
+			os.write_file(source, if external { initial.clone() } else { saved.clone() })!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			editor.open_path(source.clone())!
-			send(mut editor, `a`, cmd, '')
-			draft_count := if disk_count == 101 { 99 } else { 101 }
-			send(mut editor, 0, 0, 'cat\n'.repeat(draft_count))
+			if !external {
+				send(mut editor, `a`, cmd, '')
+				send(mut editor, 0, 0, initial.clone())
+			}
 			find_project_text(mut editor, 'cat')
 			assert editor.project_match_paths().len == if disk_count == 101 { 99 } else { 100 }
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
-			send(mut editor, `2`, cmd, '')
-			send(mut editor, `w`, cmd, '')
-			assert editor.prompt == .confirm_discard
-			send(mut editor, `d`, 0, '')
-			// Replace All must wait for the disk results after discard.
+			if route != 'replace' { send(mut editor, `2`, cmd, '') }
+			if route == 'replace' {
+				os.write_file(source, saved.clone())!
+			} else if route == 'discard' {
+				send(mut editor, `w`, cmd, '')
+				assert editor.prompt == .confirm_discard
+				send(mut editor, `d`, 0, '')
+			} else {
+				if route == 'auto reload' {
+					os.write_file(source, saved.clone())!
+					editor.check_disk_changes()
+				} else {
+					send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+					assert editor.prompt == .confirm_reload
+					send(mut editor, `r`, 0, '')
+				}
+				assert editor.document().text() == saved && !editor.document().is_dirty()
+				send(mut editor, `3`, cmd, '')
+			}
+			// Replace All must wait for the updated disk results.
 			send(mut editor, platform.key_enter, cmd, '')
 			assert !editor.search_tab_unsaved()
 			settle_project_search(mut editor)
@@ -5072,7 +5093,9 @@ fn check_project_replace_limit(root &string) ! {
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
-	check_project_replace_limit_discard(root)!
+	for route in ['discard', 'reload', 'auto reload', 'replace'] {
+		check_project_replace_limit_restore(root, route)!
+	}
 	for separate in [false, true] {
 		check_project_replace_limit_paste(root, separate, false, 99)!
 		check_project_replace_limit_paste(root, separate, true, 99)!

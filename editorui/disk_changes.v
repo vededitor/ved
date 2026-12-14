@@ -26,8 +26,7 @@ pub fn (mut editor Editor) check_disk_changes() {
 // the viewport anchored without replacing the search prompt's status.
 fn (mut editor Editor) check_tab_disk(index int) bool {
 	if !editor.reload_changed_tab(index) { return false }
-	editor.recheck_search_tab(index)
-	editor.forget_pending_search_save(&editor.tabs[index].document.path)
+	editor.recheck_reloaded_search_tab(index)
 	return true
 }
 

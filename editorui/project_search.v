@@ -266,9 +266,26 @@ fn (mut editor Editor) recheck_search_history(index int) {
 	}
 }
 
+fn (mut editor Editor) recheck_reloaded_search_tab(index int) {
+	editor.recheck_search_tab(index)
+	// A reload can add matches after the scan has finished. During a
+	// search command, leave validation of individual ranges to the
+	// command so an unrelated excerpt change does not block replacement.
+	if !editor.project_search_pending() && editor.search_matches_changed(index,
+		count_only: editor.prompt == .project_search) {
+		editor.refresh_search_link(&editor.tabs[index].document.path, index)
+	}
+	editor.forget_pending_search_save(&editor.tabs[index].document.path)
+}
+
+@[params]
+struct SearchMatchCheck {
+	count_only bool
+}
+
 // An edit can add matches without invalidating any existing range.
 // Probe one extra row and keep unchanged results immediately usable.
-fn (editor &Editor) search_matches_changed(index int) bool {
+fn (editor &Editor) search_matches_changed(index int, check SearchMatchCheck) bool {
 	search := &editor.project_search
 	if search.searched.len == 0 { return false }
 	document := &editor.tabs[index].document
@@ -289,6 +306,7 @@ fn (editor &Editor) search_matches_changed(index int) bool {
 	document.search_project_buffer(&relative, &search.searched, count + 1, mut current, editor.project_search_options)
 	expected := if relative == search.overflow_path { count + 1 } else { count }
 	if current.len == expected {
+		if check.count_only { return false }
 		mut matched := 0
 		for result in search.matches {
 			if result.path != relative { continue }

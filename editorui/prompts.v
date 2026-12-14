@@ -156,8 +156,7 @@ fn (mut editor Editor) reload_document() {
 		return
 	}
 	editor.tabs[active].restore_reloaded_view(adjusted)
-	editor.recheck_search_tab(active)
-	editor.forget_pending_search_save(&editor.tabs[active].document.path)
+	editor.recheck_reloaded_search_tab(active)
 	editor.refresh_discarded_search_link(&editor.tabs[active].document.path)
 	editor.redraw_with_caret()
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
