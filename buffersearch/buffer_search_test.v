@@ -329,3 +329,13 @@ fn drain_effects(mut bar BufferSearchBar) {
 	effects := take_effects(mut bar)
 	_ = effects.len
 }
+
+fn test_option_button_focuses_and_toggles_its_bar() {
+	mut bar := fixture_bar()
+	set_active_pane_item(mut bar, [fixture_item(10, true)])
+	control := option_button(&bar, .regex, focus_handle(&bar))
+	assert control.id == 'Use Regular Expressions:1'
+	assert activate_element(mut bar, &control)
+	assert bar.focused_handle == control.focus_handle
+	assert has_search_option(&bar, .regex) != control.toggled
+}

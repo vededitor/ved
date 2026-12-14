@@ -285,9 +285,10 @@ pub fn apply_reused_chunk(mut task StreamTask, mut cx SearchContext) ! {
 	for index in task.prepared_index .. end {
 		prepared := task.prepared[index].clone()
 		path := prepared.buffer.path.clone()
-		in_order := if last := reused.last_seen_path { last.order < path.order } else { true }
+		in_order := !reused.has_seen_path || reused.last_seen_order < path.order
 		if in_order {
-			reused.last_seen_path = path.clone()
+			reused.has_seen_path = true
+			reused.last_seen_order = path.order.clone()
 			batch_changed = reused.prune_stale_paths_before(path.clone(), mut model, mut cx) || batch_changed
 		} else if !reused.reported_out_of_order {
 			reused.reported_out_of_order = true

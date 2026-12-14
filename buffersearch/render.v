@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module buffersearch
 
+import search as controls
+
 pub enum ElementKind {
 	horizontal
 	vertical
@@ -70,21 +72,22 @@ fn button(bar &BufferSearchBar, id string, action Action, icon string, tooltip s
 }
 
 fn option_button(bar &BufferSearchBar, option SearchOptions, focus u64) Element {
-	mut action := Action.toggle_case_sensitive
-	mut label := 'Match Case Sensitivity'
-	mut icon := 'case_sensitive'
-	if option == .whole_word {
-		action = .toggle_whole_word
-		label = 'Match Whole Words'
-		icon = 'whole_word'
+	kind := if option == .whole_word {
+		controls.SearchOption.whole_word
+	} else if option == .regex {
+		controls.SearchOption.regex
+	} else {
+		controls.SearchOption.case_sensitive
 	}
-	if option == .regex {
-		action = .toggle_regex
-		label = 'Use Regular Expressions'
-		icon = 'regex'
+	control := kind.as_button(u8(bar.search_options), .buffer_search_bar, focus)
+	action := match control.action {
+		.toggle_whole_word { Action.toggle_whole_word }
+		.toggle_regex { Action.toggle_regex }
+		else { Action.toggle_case_sensitive }
 	}
-	mut result := button(bar, 'buffer-search-option-${u32(option)}', action, icon, label, focus, false, bar.search_options.has(option))
+	mut result := button(bar, control.id(), action, control.icon.clone(), control.label.clone(), control.focus, false, control.toggled)
 	result.select_option = option
+	result.styles = ['square', 'key_binding.in_focus']
 	return result
 }
 
@@ -304,7 +307,12 @@ pub fn activate_element(mut bar BufferSearchBar, element &Element) bool {
 	weak := element.target[0].clone()
 	if weak.id != bar.identity.id || !weak.is_alive() { return false }
 	action := element.action or { return false }
-	dispatch_action(mut bar, action, &Deploy{})
+	if option := element.select_option {
+		focus(mut bar, element.focus_handle)
+		toggle_search_option(mut bar, option)
+	} else {
+		dispatch_action(mut bar, action, &Deploy{})
+	}
 	return true
 }
 

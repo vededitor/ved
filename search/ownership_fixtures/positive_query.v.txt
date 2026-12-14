@@ -1,0 +1,11 @@
+module main
+import search
+import projectsearchquery
+fn main() {
+ query := search.no_options().build_query('needle'.to_owned(), projectsearchquery.PathMatcher{}, projectsearchquery.PathMatcher{}, false, none) or { panic(err) }
+ view := query.as_str()
+ content := 'needle and needle'.to_owned()
+ assert query.search_str(&content).len == 2
+ assert *view == 'needle'
+ assert content == 'needle and needle'
+}

@@ -309,7 +309,7 @@ pub fn (view ProjectSearchView) search_with_signature(mode SearchMode, signature
 		state.pending_replace_next = false
 		state.pending_replace_all = false
 	}
-	state.last_search_signature = signature
+	state.last_search_signature = signature.clone()
 	model_id := state.model_id
 	cx.views[view.id] = state
 	ProjectSearch{ id: model_id }.search(query, mode, same_inputs, mut cx)

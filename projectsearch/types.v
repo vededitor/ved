@@ -12,10 +12,10 @@ pub const exclude_placeholder = 'Exclude: e.g. vendor/*, *.lock'
 
 @[flag]
 pub enum SearchOptions {
-	case_sensitive
 	whole_word
-	regex
+	case_sensitive
 	include_ignored
+	regex
 }
 
 pub enum SearchMode {
@@ -512,7 +512,8 @@ pub mut:
 	previous_ranges       []AnchorRange
 	suffix_start          int
 	confirmed_ranges      []AnchorRange
-	last_seen_path        ?PathKey
+	has_seen_path         bool
+	last_seen_order       string
 	reported_out_of_order bool
 }
 

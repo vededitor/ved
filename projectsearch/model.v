@@ -172,7 +172,7 @@ pub fn (model ProjectSearch) search(query SearchQuery, mode SearchMode, retains_
 		model_id:    model.id
 		project_id:  state.project_id
 		search_id:   state.search_id
-		query:       query
+		query:       query.clone()
 		retained:    request_retained
 	})
 	cx.models[model.id] = state

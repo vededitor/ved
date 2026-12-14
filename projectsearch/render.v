@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module projectsearch
 
+import search as controls
+
 pub fn render_landing_action_button(id string, label string, icon string, action Action, focus_id u64, view ProjectSearchView) Element {
 	return Element{
 		id:       id
@@ -100,25 +102,25 @@ fn local_button(bar ProjectSearchBar, id string, icon string, label string, acti
 }
 
 fn option_button(bar ProjectSearchBar, option SearchOptions, options SearchOptions, focus_id u64) Element {
-	action := if option == .case_sensitive {
-		Action.toggle_case_sensitive
-	} else if option == .whole_word {
-		Action.toggle_whole_word
+	kind := if option == .whole_word {
+		controls.SearchOption.whole_word
 	} else if option == .regex {
-		Action.toggle_regex
+		controls.SearchOption.regex
+	} else if option == .include_ignored {
+		controls.SearchOption.include_ignored
 	} else {
-		Action.toggle_include_ignored
+		controls.SearchOption.case_sensitive
 	}
-	label := if option == .case_sensitive {
-		'Match Case'
-	} else if option == .whole_word {
-		'Match Whole Word'
-	} else if option == .regex {
-		'Use Regular Expression'
-	} else {
-		'Include Ignored Files'
+	control := kind.as_button(u8(options), .project, focus_id)
+	action := match control.action {
+		.toggle_whole_word { Action.toggle_whole_word }
+		.toggle_regex { Action.toggle_regex }
+		.toggle_include_ignored { Action.toggle_include_ignored }
+		else { Action.toggle_case_sensitive }
 	}
-	return local_button(bar, 'search-option-' + action.str(), option.str(), label, action, focus_id, false, options.has(option))
+	mut result := local_button(bar, control.id(), control.icon.clone(), control.label.clone(), action, control.focus, false, control.toggled)
+	result.callback = bar_callback(bar, action, 0)
+	return result
 }
 
 fn input_node(editor_id u64, color string, cx &SearchContext) Element {

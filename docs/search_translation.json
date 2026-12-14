@@ -1,0 +1,229 @@
+{
+  "module": "search",
+  "rank": 1013,
+  "source_path": "crates/search/src/search.rs",
+  "source_blob": "7f834ee178e0634a41c9879bc87e326702df55d7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      256
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 26,
+      "file": "searchinit/init.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchSource<'_, '_>",
+      "rust": "discriminant",
+      "source_line": 96,
+      "file": "search/options.v",
+      "symbols": [
+        "discriminant"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOption",
+      "rust": "as_options",
+      "source_line": 106,
+      "file": "search/options.v",
+      "symbols": [
+        "as_options"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOption",
+      "rust": "label",
+      "source_line": 110,
+      "file": "search/options.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOption",
+      "rust": "icon",
+      "source_line": 121,
+      "file": "search/options.v",
+      "symbols": [
+        "icon"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOption",
+      "rust": "to_toggle_action",
+      "source_line": 131,
+      "file": "search/options.v",
+      "symbols": [
+        "to_toggle_action"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOption",
+      "rust": "as_button",
+      "source_line": 141,
+      "file": "search/options.v",
+      "symbols": [
+        "as_button"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOptions",
+      "rust": "none",
+      "source_line": 181,
+      "file": "search/search.v",
+      "symbols": [
+        "no_options"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOptions",
+      "rust": "from_query",
+      "source_line": 185,
+      "file": "search/search.v",
+      "symbols": [
+        "from_query"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOptions",
+      "rust": "from_settings",
+      "source_line": 194,
+      "file": "search/search.v",
+      "symbols": [
+        "from_settings"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchOptions",
+      "rust": "build_query",
+      "source_line": 203,
+      "file": "search/search.v",
+      "symbols": [
+        "build_query"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "show_no_more_matches",
+      "source_line": 241,
+      "file": "search/search.v",
+      "symbols": [
+        "show_no_more_matches"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 36,
+      "text": "/// Toggles whole word matching.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// Toggles regular expression mode.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Toggles the replace interface.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// Toggles searching within selection only.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Selects all search matches.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Navigates to the next query in search history.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Navigates to the previous query in search history.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Replaces all matches.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Replaces the next match.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// If set, reverse direction when finding the active match",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Dispatches the toggle action from the button's focus handle. Only use this when the",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 88,
+      "text": "/// action handlers are on that focus handle's dispatch path, as workspace-level handlers",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 89,
+      "text": "/// resolve the active pane before a click in another pane has activated it.",
+      "file": "search/options.v"
+    },
+    {
+      "source_line": 203,
+      "text": "/// Build a [`SearchQuery`] from these options, selecting the regex or text",
+      "file": "search/search.v"
+    },
+    {
+      "source_line": 204,
+      "text": "/// constructor based on [`SearchOptions::REGEX`]. Inverse of",
+      "file": "search/search.v"
+    },
+    {
+      "source_line": 205,
+      "text": "/// [`SearchOptions::from_query`].",
+      "file": "search/search.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "searchinit initializes the menu, buffer and project registries and Text Finder without creating a module dependency cycle.",
+    "Button and deferred notification callbacks use host interfaces. Native GPUI rendering was not exercised.",
+    "Query construction uses projectsearchquery and its PCRE2 backend."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "search/behavior_test.v",
+      "searchinit/init_test.v",
+      "buffersearch/buffer_search_test.v",
+      "projectsearch/project_search_test.v",
+      "searchtextfinder/finder_test.v"
+    ],
+    "test_functions": 50,
+    "execution": "Shared search passed normal, optimized and ASan/UBSan runs with leak detection disabled on macOS. Integration suites ran with Clang and ownership checking. The shared library build uses ./search to avoid the V package manager command.",
+    "ownership_positive": "search/ownership_fixtures/positive_query.v.txt",
+    "ownership_rejection": "search/ownership_fixtures/reject_moved_query.v.txt"
+  }
+}

@@ -22,13 +22,14 @@ fn host() arc.Arc[Host] {return arc.new(Host{picker_parts:parts,hook_ongoing:ong
 fn test_focused_selection_priority_active_fallback_and_escaping() {
  items:=WorkspaceItems{focused:ItemQuery{id:3,selection:'a.b[0]'},active:ItemQuery{id:4,selection:'center'}}
  seed:=active_item_query(&items) or {panic('seed')}
- assert seed.into_query(SearchOptions{bits:4})=='a\\.b\\[0\\]'
+ assert QuerySeed{kind:.text,text:'a.b[0]'}.into_query(SearchOptions{bits:4})=='a.b[0]'
+ assert seed.into_query(SearchOptions{bits:8})=='a\\.b\\[0\\]'
  fallback:=WorkspaceItems{focused:ItemQuery{id:3},active:ItemQuery{id:4,selection:'center'}}
  assert (active_item_query(&fallback) or {panic('seed')}).text=='center'
  same:=WorkspaceItems{focused:ItemQuery{id:3},active:ItemQuery{id:3,selection:'stale'}}
  assert active_item_query(&same)==none
  query:=item_query(&ItemQuery{project_search_query:'a.*',selection:'other'}) or {panic('query')}
- assert query.into_query(SearchOptions{bits:4})=='a.*'
+ assert query.into_query(SearchOptions{bits:8})=='a.*'
 }
 fn test_persistence_workspace_mask_empty_and_seed_filters() {
  api:=arc.new(Host{
@@ -39,21 +40,21 @@ fn test_persistence_workspace_mask_empty_and_seed_filters() {
  assert load_last_search(none,&api)==none
  assert load_last_search(1,&api)==none
  stored:=load_last_search(42,&api) or {panic('stored')}
- assert (stored.options or {panic('options')}).bits==15
+ assert (stored.options or {panic('options')}).bits==63
  workspace:=entity(9)
  seed:=seed_query(&workspace,&api) or {panic('seed')}
  assert seed.query.text=='selected'
- assert (seed.options or {panic('options')}).bits==15
+ assert (seed.options or {panic('options')}).bits==63
 }
 fn test_constructor_restores_options_before_query_and_dismiss_uses_saved_id() {
  workspace:=entity(9)
  api:=arc.new(Host{
   picker_parts:parts,hook_ongoing:ongoing,bind_picker:bind,select_query:select_query,subscribe_dismiss:subscribe,load_regex:load_language,adjust_regex:adjust,schedule_regex:regex_schedule,schedule_write:write_schedule
-  set_query:fn (_ &arc.Arc[Entity],query &string,options SearchOptions) ! {assert *query=='a\\.b';assert options.bits==4}
-  write_search:fn (value StoredSearch) ! {assert value.workspace_id==42 && value.query=='edited' && value.search_options==4}
+  set_query:fn (_ &arc.Arc[Entity],query &string,options SearchOptions) ! {assert *query=='a\\.b';assert options.bits==8}
+  write_search:fn (value StoredSearch) ! {assert value.workspace_id==42 && value.query=='edited' && value.search_options==8}
   workspace_id:fn (_ &arc.Arc[Entity]) ?i64 {panic('dismiss must not read workspace')}
  })
- finder:=new_finder(delegate(&workspace),SearchSeed{query:QuerySeed{kind:.text,text:'a.b'},options:SearchOptions{bits:4}},42,api) or {panic(err)}
+ finder:=new_finder(delegate(&workspace),SearchSeed{query:QuerySeed{kind:.text,text:'a.b'},options:SearchOptions{bits:8}},42,api) or {panic(err)}
  assert finder.focus_handle().get().id==5
  finder.picker.get().set_query_text('edited')
  assert finder.on_before_dismiss()

@@ -829,3 +829,18 @@ fn anchor_less(a &Anchor, b &Anchor) bool {
 	if a.excerpt_id != b.excerpt_id { return a.excerpt_id < b.excerpt_id }
 	return a.offset < b.offset
 }
+
+fn test_option_button_preserves_query_focus() {
+	mut cx := fixture_context()
+	_, _, _, view, bar := fixture_setup(mut cx)
+	view.focus_query_editor(mut cx)
+	initial := cx.focused_id
+	state := cx.view(view.id) or { panic('view') }
+	control := option_button(bar, .include_ignored, state.search_options, view.id)
+	assert control.id == 'Also search files ignored by configuration:2'
+	assert cx.activate_element(&control)
+	assert cx.focused_id == initial
+	cx.advance(0)
+	assert cx.focused_id == initial
+	assert (cx.view(view.id) or { panic('view') }).search_options.has(.include_ignored) != control.toggled
+}

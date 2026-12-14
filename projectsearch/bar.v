@@ -183,7 +183,7 @@ fn (bar ProjectSearchBar) navigate_history(previous bool, mut cx SearchContext) 
 		mut next_cursor := result.cursor.clone()
 		mut query := result.text
 		if !previous && query == none {
-			query = next_cursor.draft
+			if draft := next_cursor.draft { query = draft.clone() }
 			next_cursor.draft = none
 		}
 		model_handle.cursor_mut(kind, next_cursor, mut cx)

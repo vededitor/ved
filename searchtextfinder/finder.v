@@ -2,6 +2,8 @@
 // Translation of crates/search/src/text_finder.rs.
 module searchtextfinder
 
+import search as controls
+
 import sync.arc
 
 pub const database_domain = 'TextFinderDb'
@@ -20,7 +22,7 @@ pub struct SearchOptions {
 pub:
  bits u8
 }
-pub fn options_from_bits(value i64) SearchOptions {return SearchOptions{bits:u8(value)&15}}
+pub fn options_from_bits(value i64) SearchOptions {return SearchOptions{bits:u8(value) & controls.all_bits}}
 pub enum QueryKind { query text }
 pub struct QuerySeed implements Owned,IClone {
 pub:
@@ -28,7 +30,7 @@ pub:
  text string
 }
 pub fn (seed QuerySeed) into_query(options SearchOptions) string {
- if seed.kind==.query || options.bits&4==0{return seed.text}
+ if seed.kind==.query || options.bits & controls.SearchOption.regex.as_options() == 0{return seed.text}
  mut result:=''
  for ch in seed.text.runes(){
   if ch in [`\\`,`.`,`+`,`*`,`?`,`(`,`)`,`|`,`[`,`]`,`{`,`}`,`^`,`$`,`#`,`&`,`-`,`~`]{result+='\\'}
@@ -102,11 +104,13 @@ pub fn active_item_query(items &WorkspaceItems) ?QuerySeed {
 }
 pub fn seed_query(workspace &arc.Arc[Entity],host &arc.Arc[Host]) ?SearchSeed {
  stored:=load_last_search(host.get().workspace_id(workspace),host)
- mut options:=?SearchOptions(none)
- fallback:=if value:=stored{options=value.options;?SearchSeed(value)}else{?SearchSeed(none)}
- items:=host.get().workspace_items(workspace) or {host.get().log_error(err.msg());return fallback}
- if query:=active_item_query(&items){return SearchSeed{query:query,options:options}}
- return fallback
+ items:=host.get().workspace_items(workspace) or {host.get().log_error(err.msg());return stored}
+ if query:=active_item_query(&items){
+  mut options:=?SearchOptions(none)
+  if value:=stored {options=value.options}
+  return SearchSeed{query:query,options:options}
+ }
+ return stored
 }
 pub struct Anchor {
 pub:
