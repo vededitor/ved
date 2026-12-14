@@ -1,0 +1,319 @@
+{
+  "module": "uiinput",
+  "rank": 1016,
+  "source_path": "crates/ui_input/src/input_field.rs",
+  "source_blob": "6e0f0d020d98be794da33d0deede3bfd58ac1a12",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      267
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Focusable for InputField",
+      "rust": "focus_handle",
+      "source_line": 50,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "new",
+      "source_line": 56,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "start_icon",
+      "source_line": 77,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "start_icon"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "label",
+      "source_line": 82,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "label_size",
+      "source_line": 87,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "label_size"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "tab_index",
+      "source_line": 92,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "tab_index"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "tab_stop",
+      "source_line": 97,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "tab_stop"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "masked",
+      "source_line": 102,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "masked"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "set_error",
+      "source_line": 108,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "set_error"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "is_empty",
+      "source_line": 116,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "editor",
+      "source_line": 120,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "editor"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "text",
+      "source_line": 124,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "text"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "clear",
+      "source_line": 128,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "set_text",
+      "source_line": 132,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "set_text"
+      ]
+    },
+    {
+      "rust_owner": "impl InputField",
+      "rust": "set_masked",
+      "source_line": 136,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "set_masked"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for InputField",
+      "rust": "render",
+      "source_line": 142,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for InputField",
+      "rust": "scope",
+      "source_line": 233,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for InputField",
+      "rust": "description",
+      "source_line": 237,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for InputField",
+      "rust": "preview",
+      "source_line": 243,
+      "file": "uiinput/input_field.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 17,
+      "text": "/// An Input Field component that can be used to create text fields like search inputs, form fields, etc.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "///",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// It wraps a single line [`Editor`] and allows for common field properties like labels, placeholders, icons, etc.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// An optional label for the text field.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "///",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Its position is determined by the [`FieldLabelLayout`].",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// The size of the label text.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// The placeholder text for the text field.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// An optional icon that is displayed at the start of the text field.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "///",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// For example, a magnifying glass icon in a search field.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// The minimum width of for the input",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// The tab index for keyboard navigation order.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Whether this field is a tab stop (can be focused via Tab key).",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// Whether the field content is masked (for sensitive fields like passwords or API keys).",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// An optional validation error. When set, the field's border turns red",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// and the message is shown as hint subtext below the field.",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// Sets this field as a masked/sensitive input (e.g., for passwords or API keys).",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Sets a validation error message, turning the field's border red and",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// showing the message as hint subtext below the field. Pass `None` to",
+      "file": "uiinput/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// clear the error.",
+      "file": "uiinput/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The host supplies single-line editor leases, focus lookup, native rendering, notifications and click binding. ToggleMasked checks the receiving editor identity before updating the field.",
+    "The buttonlike node tree carries layout, theme, focus and tab metadata. Tests use a fixture host and the shared event dispatcher. Native GPUI rendering remains unverified."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "uiinput/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration_tests": [
+      "buttonlike/button_test.v",
+      "uitoggle/toggle_test.v"
+    ],
+    "execution": "Normal, production and ASan/UBSan runs on macOS with sanitizer leak detection disabled. Button and toggle regression suites passed with Clang and ownership checking.",
+    "ownership_positive": "uiinput/ownership_fixtures/positive_editor.v.txt",
+    "ownership_rejections": [
+      "uiinput/ownership_fixtures/reject_move.v.txt",
+      "uiinput/ownership_fixtures/reject_escape.v.txt"
+    ]
+  }
+}

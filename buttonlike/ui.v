@@ -137,7 +137,7 @@ pub fn px(value f32) Length { return Length{value:value,unit:.pixels} }
 pub fn rem(value f32) Length { return Length{value:value,unit:.rems} }
 pub fn relative(value f32) Length { return Length{value:value,unit:.relative} }
 pub enum Direction { none row column }
-pub enum RoundingKind { none small xsmall full }
+pub enum RoundingKind { none small xsmall full medium }
 pub enum Alignment { none start center end between }
 pub enum Cursor { default_ pointing_hand not_allowed text crosshair }
 pub enum Role { none button switch_ combobox custom }
@@ -162,6 +162,11 @@ pub mut:
  margin ?Length
  padding ?Length
  padding_x ?Length
+ padding_y ?Length
+ min_width ?Length
+ min_height ?Length
+ flex_grow f32
+ text_color ?Hsla
  max_width ?Length
  justify Alignment
  align Alignment
