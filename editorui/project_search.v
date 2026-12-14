@@ -199,10 +199,17 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 	editor.forget_pending_search_save(&tab.document.path)
 }
 
+// After the last batch, a retained draft can still hide a disk match.
+// Revisit its path when undo, reload or discard restores the saved text.
+fn (editor &Editor) retained_search_draft(path &string) bool {
+	if editor.project_search.pending_save_paths.len == 0 { return false }
+	relative := editor.project_search_relative(path) or { return false }
+	defer { drop_owned(relative) }
+	return relative in editor.project_search.pending_save_paths
+}
+
 fn (mut editor Editor) refresh_discarded_search_tab(path &string) {
-	// The scan may have skipped the disk entry in favor of this draft,
-	// even if a subsequent edit already cleared the draft's results.
-	if editor.project_search_pending() {
+	if editor.project_search_pending() || editor.retained_search_draft(path) {
 		if relative := editor.project_search_relative(path) {
 			drop_owned(relative)
 			editor.refresh_search_link(path, none)
@@ -219,9 +226,11 @@ fn (mut editor Editor) refresh_discarded_search_link(path &string) {
 fn (mut editor Editor) recheck_search_tab(index int) {
 	// Open-file searches follow changes to their buffers after the last batch.
 	// A project-wide scan may also have read the disk copy before the tab opened.
+	document := &editor.tabs[index].document
 	if editor.project_search.only_open_files() || (editor.project_search_pending()
-		&& (index < editor.project_search.next_tab || editor.project_search.has_pending_files())) {
-		editor.refresh_search_link(&editor.tabs[index].document.path, index)
+		&& (index < editor.project_search.next_tab || editor.project_search.has_pending_files()))
+		|| (editor.retained_search_draft(&document.path) && !document.is_dirty()) {
+		editor.refresh_search_link(&document.path, index)
 	}
 }
 

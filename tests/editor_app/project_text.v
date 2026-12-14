@@ -2127,7 +2127,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
 			'partial disk', 'partial disk matching', 'partial auto reload', 'partial reload',
 			'partial matching auto reload', 'partial disk changed', 'partial disk added match',
-			'partial disk preview', 'linked', 'linked matching'] {
+			'partial disk preview', 'linked', 'linked matching', 'settled undo', 'settled discard'] {
 			linked := route.starts_with('linked')
 			open_later := route == 'open' || route.starts_with('partial disk')
 			reopen := route.starts_with('reopen')
@@ -2284,6 +2284,22 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
 				editor.open_path(source.clone())!
 				assert editor.document().text() == draft && editor.document().is_dirty()
+				if route in ['settled undo', 'settled discard'] {
+					// The previous scan saw only the draft. Restoring the saved
+					// text should bring back the match without another F5.
+					if route == 'settled undo' {
+						send(mut editor, `z`, cmd, '')
+						assert !editor.document().is_dirty() && editor.document().text() == saved
+					} else {
+						send(mut editor, `w`, cmd, '')
+						assert editor.prompt == .confirm_discard
+						send(mut editor, `d`, 0, '')
+					}
+					settle_project_search(mut editor)
+					assert editor.project_match_paths() == ['source.txt'], route
+					assert !editor.search_tab_unsaved() && os.read_file(source)! == saved
+					continue
+				}
 				find_project_text(mut editor, 'draft')
 			}
 			assert editor.project_match_paths() == ['source.txt'] && editor.search_tab_unsaved()
