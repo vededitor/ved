@@ -34,8 +34,8 @@ mut:
 	edited_links map[string]bool
 	next_tab     int
 	pending_paths []string
-	// Saves must still check the entire search group while a refresh
-	// temporarily removes a matching tab's rows.
+	// Save All checks every pending path during refresh. The value records
+	// whether saving from the search tab also included that path.
 	pending_save_paths map[string]bool
 	next_file    int
 	selected     int
@@ -414,12 +414,12 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 	// the pending save that just moved into its place.
 	if editor.project_search.pending_save_paths.len > 0 && (renamed.len > 0 || stale.len > 0) {
 		mut pending := map[string]bool{}
-		for old, _ in editor.project_search.pending_save_paths {
+		for old, included in editor.project_search.pending_save_paths {
 			if old in stale { continue }
 			if old in renamed {
-				pending[renamed[old].clone()] = true
+				pending[renamed[old].clone()] = included
 			} else {
-				pending[old.clone()] = true
+				pending[old.clone()] = included
 			}
 		}
 		editor.project_search.pending_save_paths = pending
@@ -571,18 +571,26 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.chosen = false
 	editor.project_search.fold_pending = false
 	editor.queue_search_edits(true)
-	editor.project_search.reset_scan(refresh_files)
+	editor.reset_search_scan(refresh_files)
 	editor.status = ''
 }
 
-fn (mut search ProjectTextSearch) reset_scan(refresh bool) {
+fn (mut editor Editor) reset_search_scan(refresh bool) {
 	if refresh {
-		for result in search.matches {
-			if result.path !in search.pending_save_paths { search.pending_save_paths[result.path.clone()] = true }
+		for result in editor.project_search.matches {
+			if result.path in editor.project_search.pending_save_paths { continue }
+			// Check the old rows before clearing them. A later draft may no
+			// longer qualify for a search save even with a retained excerpt.
+			path := os.join_path(editor.project_search.files.root, result.path)
+			defer { drop_owned(path) }
+			index := editor.tab_for_exact_path(&path) or { continue }
+			included := editor.search_saves_tab(index)
+			editor.project_search.pending_save_paths[result.path.clone()] = included
 		}
 	} else {
-		search.pending_save_paths = map[string]bool{}
+		editor.project_search.pending_save_paths = map[string]bool{}
 	}
+	mut search := &editor.project_search
 	search.matches = []editorapp.ProjectTextMatch{}
 	search.expansions = []SearchExpansion{}
 	search.overflow_path = ''
@@ -634,7 +642,9 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	if editor.project_search.matches.len == 0 && editor.project_search.pending_save_paths.len == 0 { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
-	if relative in editor.project_search.pending_save_paths { return true }
+	if included := editor.project_search.pending_save_paths[relative] {
+		return included || editor.pending == .save_all
+	}
 	// Save All checks the entire group for conflicts. A search-only save
 	// must not use stale replacement rows to include a later manual draft.
 	document := &editor.tabs[index].document
@@ -1066,7 +1076,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 			}
 			editor.project_search.chosen = false
 			editor.queue_search_edits(false)
-			editor.project_search.reset_scan(true)
+			editor.reset_search_scan(true)
 			editor.project_search.matches = retained
 			return false
 		}

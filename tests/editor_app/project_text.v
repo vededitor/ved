@@ -1676,6 +1676,44 @@ fn check_edit_after_replace(root &string, open_only bool, replacement string) ! 
 	}
 }
 
+fn check_search_draft_save_before_rescan(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'draft before search rescan')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		preview := os.join_path(project, 'preview.txt')
+		os.write_file(source, 'needle')!
+		os.write_file(preview, 'needle')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		find_project_text(mut editor, 'needle')
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'changed')
+		send(mut editor, platform.key_enter, cmd, '')
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().text() == 'changed'
+		send(mut editor, `a`, cmd, '')
+		send(mut editor, 0, 0, 'unrelated draft')
+		send(mut editor, `3`, cmd, '')
+		send(mut editor, platform.key_f5, 0, '')
+		// Before the first batch, Save All must check both files together.
+		os.write_file(preview, 'external')!
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
+		// Retrying from Search saves just the remaining replacement.
+		os.write_file(preview, 'needle')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status == 'Saved 1 file.', editor.status
+		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'changed'
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
+	}
+}
+
 fn check_search_edit_after_undo(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4713,6 +4751,7 @@ fn check_project_search_replace(root &string) ! {
 		check_edit_after_replace(root, open_only, 'unrelated')!
 		check_edit_after_replace(root, open_only, '')!
 	}
+	check_search_draft_save_before_rescan(root)!
 	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
