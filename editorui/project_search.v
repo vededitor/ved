@@ -650,7 +650,8 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	// to an earlier replacement from the same search tab.
 	origin := &editor.tabs[index].saved_search
 	document := &editor.tabs[index].document
-	if origin.tab_id != 0 && origin.path == document.path {
+	same_origin := origin.tab_id != 0 && origin.path == document.path
+	if same_origin {
 		if editor.pending == .save_all {
 			if document.has_pending_project_replacement(origin.tab_id) { return true }
 		} else if document.at_project_replacement(origin.tab_id) { return true }
@@ -661,26 +662,28 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	if included := editor.project_search.pending_save_paths[relative] {
 		return included || editor.pending == .save_all
 	}
-	// Save All checks the entire group for conflicts. A search-only save
-	// must not use stale replacement rows to include a later manual draft.
-	check_draft := editor.pending != .save_all && origin.tab_id != 0 && origin.path == document.path
-		&& document.has_manual_edit_after(&origin.checkpoint)
+	// A file reopened from disk can share a path with a replacement
+	// without sharing its history. Only trust that row for Save All or
+	// while the original document has no later manual edit.
 	mut matched := false
-	mut replaced := false
 	for result in editor.project_search.matches {
 		if result.path != relative { continue }
-		if !check_draft { return true }
-		matched = true
-		if result.replacement != none {
-			// A later draft can repeat the replacement at the same offset.
-			// The transaction check above already covers the replacement itself.
-			replaced = true
+		if editor.pending == .save_all { return true }
+		if result.replacement == none {
+			matched = true
 			continue
 		}
-		if document.project_match_is_current(&result, &editor.project_search.searched,
-			editor.project_search_options) { return true }
+		if same_origin && !document.has_manual_edit_after(&origin.checkpoint) { return true }
+		// A draft can repeat the replacement at the same offset. Only
+		// an ordinary match that still exists can qualify it for saving.
+		for candidate in editor.project_search.matches {
+			if candidate.path != relative || candidate.replacement != none { continue }
+			if document.project_match_is_current(&candidate, &editor.project_search.searched,
+				editor.project_search_options) { return true }
+		}
+		return false
 	}
-	return matched && !replaced
+	return matched
 }
 
 // tab_dirty reports whether a tab has unsaved changes; the search tab's are

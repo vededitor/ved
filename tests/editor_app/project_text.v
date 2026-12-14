@@ -1813,6 +1813,19 @@ fn check_search_replacement_after_format(root &string, refresh bool) ! {
 		assert editor.document().is_dirty() && editor.document().text().contains('more')
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert os.read_file(source)!.contains('more') && !editor.document().is_dirty()
+		// Reopening from disk loses the original replacement history.
+		saved_again := os.read_file(source)!
+		send(mut editor, `w`, cmd, '')
+		editor.open_path(source.clone())!
+		assert editor.document().undo_depth() == 0
+		send(mut editor, 0, 0, 'reopened')
+		send(mut editor, `2`, cmd, '')
+		assert editor.prompt == .project_search
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == saved_again
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `3`, cmd, '')
+		assert editor.document().is_dirty() && editor.document().text().contains('reopened')
 	}
 }
 
