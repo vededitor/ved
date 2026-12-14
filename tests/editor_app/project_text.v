@@ -2065,10 +2065,17 @@ fn check_project_replacement_history(root &string) ! {
 			'unreadable then changed', 'missing during refresh', 'unreadable during refresh',
 			'recreated during refresh', 'unreadable folder during refresh', 'directory during refresh',
 			'symlink during refresh', 'missing parent during refresh', 'file as parent during refresh',
-			'linked parent during refresh', 'dangling parent during refresh'] {
+			'linked parent during refresh', 'dangling parent during refresh',
+			'nested linked parent during refresh', 'nested missing parent during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
-			folder := if route.ends_with(' during refresh') { os.join_path(project, 'src') } else { project.clone() }
+			folder := if route.starts_with('nested ') {
+				os.join_path(project, 'src', 'lib', 'inner')
+			} else if route.ends_with(' during refresh') {
+				os.join_path(project, 'src')
+			} else {
+				project.clone()
+			}
 			os.mkdir_all(folder.clone())!
 			path := os.join_path(folder, 'note.txt')
 			os.write_file(path, 'cat cat')!
@@ -2084,7 +2091,7 @@ fn check_project_replacement_history(root &string) ! {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
 				if route.ends_with(' during refresh') {
-					check_unavailable_search_refresh(mut editor, &path, route)!
+					check_unavailable_search_refresh(mut editor, &project, &path, route)!
 					continue
 				}
 				if route.starts_with('unreadable ') {
@@ -2219,20 +2226,27 @@ fn check_project_replacement_history(root &string) ! {
 	}
 }
 
-fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, route string) ! {
+fn check_unavailable_search_refresh(mut editor editorui.Editor, project &string, path &string, route string) ! {
 	$if macos {
 		moved := path.clone() + '.moved'
-		parent := os.dir(path.clone())
+		nested := route.starts_with('nested ')
+		relative := if nested { 'src/lib/inner/note.txt' } else { 'src/note.txt' }
+		parent := os.join_path(*project, 'src')
 		moved_parent := parent + '.moved'
-		linked_parent := route in ['linked parent during refresh', 'dangling parent during refresh']
+		linked_parent := route in ['linked parent during refresh', 'dangling parent during refresh',
+			'nested linked parent during refresh']
 		if route.ends_with('parent during refresh') {
 			os.rename(parent.clone(), moved_parent.clone())!
 			if route == 'file as parent during refresh' {
 				os.write_file(parent.clone(), 'temporary file')!
 			} else if linked_parent {
-				// Both destinations make note.txt appear missing to a file lookup.
 				target := parent + '.target'
-				if route == 'linked parent during refresh' { os.mkdir(target.clone())! }
+				if nested {
+					// The immediate parent is a real directory under the redirected src.
+					os.mkdir_all(os.join_path(target.clone(), 'lib', 'inner'))!
+				} else if route == 'linked parent during refresh' {
+					os.mkdir(target.clone())!
+				}
 				os.symlink(target, parent.clone())!
 			}
 		} else if route == 'unreadable folder during refresh' {
@@ -2252,7 +2266,7 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		settle_project_search(mut editor)
 		assert !editor.search_tab_unsaved()
 		find_project_text(mut editor, 'dog')
-		assert 'src/note.txt' !in editor.project_match_paths()
+		assert relative !in editor.project_match_paths()
 		if route.ends_with('parent during refresh') {
 			if route == 'file as parent during refresh' {
 				assert os.read_file(parent.clone())! == 'temporary file'
@@ -2279,7 +2293,7 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		}
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
-		select_project_match_in(mut editor, 'src/note.txt', 0)
+		select_project_match_in(mut editor, relative, 0)
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(path.clone())
 		assert editor.document().disk_status() == .current && !editor.document().is_dirty()

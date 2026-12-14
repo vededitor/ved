@@ -217,13 +217,12 @@ fn (d &Document) matches_cached_file(stamp DiskStamp) bool {
 // Check each component without following its final link. An inaccessible
 // component alone gives no evidence that the stored path changed type.
 fn (d &Document) has_replaced_ancestor() bool {
-	mut parent := os.dir(d.path.clone())
-	for {
+	for i := d.path.len - 1; i > 0; i-- {
+		if d.path[i] != os.path_separator[0] { continue }
+		parent := d.path[..i]
 		stamp := disk_stamp(&parent)
+		drop_owned(parent)
 		if stamp.mode != 0 && !stamp.is_directory() { return true }
-		next := os.dir(parent.clone())
-		if next == parent { return false }
-		parent = next
 	}
 	return false
 }
