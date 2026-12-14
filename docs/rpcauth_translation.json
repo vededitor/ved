@@ -1,0 +1,221 @@
+{
+  "module": "rpcauth",
+  "rank": 1048,
+  "source_path": "crates/rpc/src/auth.rs",
+  "source_blob": "3829f3d36b7cbddd00678f815d08053c864c2010",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      139
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "oaep_sha256_padding",
+      "source_line": 10,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "oaep_sha256_padding"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "keypair",
+      "source_line": 32,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "keypair"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "random_token",
+      "source_line": 41,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "random_token"
+      ]
+    },
+    {
+      "rust_owner": "impl PublicKey",
+      "rust": "encrypt_string",
+      "source_line": 52,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "encrypt_string"
+      ]
+    },
+    {
+      "rust_owner": "impl PrivateKey",
+      "rust": "decrypt_string",
+      "source_line": 68,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "decrypt_string"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<PublicKey> for String",
+      "rust": "try_from",
+      "source_line": 89,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "into_string"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<String> for PublicKey",
+      "rust": "try_from",
+      "source_line": 101,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "parse_public_key"
+      ]
+    },
+    {
+      "rust_owner": "impl RsaRngCompat",
+      "rust": "new",
+      "source_line": 114,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "new_rng"
+      ]
+    },
+    {
+      "rust_owner": "impl rsa::signature::rand_core::RngCore for RsaRngCompat",
+      "rust": "next_u32",
+      "source_line": 120,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "next_u32"
+      ]
+    },
+    {
+      "rust_owner": "impl rsa::signature::rand_core::RngCore for RsaRngCompat",
+      "rust": "next_u64",
+      "source_line": 124,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "next_u64"
+      ]
+    },
+    {
+      "rust_owner": "impl rsa::signature::rand_core::RngCore for RsaRngCompat",
+      "rust": "fill_bytes",
+      "source_line": 128,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "fill_bytes"
+      ]
+    },
+    {
+      "rust_owner": "impl rsa::signature::rand_core::RngCore for RsaRngCompat",
+      "rust": "try_fill_bytes",
+      "source_line": 132,
+      "file": "rpcauth/auth.v",
+      "symbols": [
+        "try_fill_bytes"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// The original encryption format.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 17,
+      "text": "///",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// This is using [`Pkcs1v15Encrypt`], which is vulnerable to side-channel attacks.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// As such, we're in the process of phasing it out.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 20,
+      "text": "///",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// See [here](https://people.redhat.com/~hkario/marvin/) for more details.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// The new encryption key format using Optimal Asymmetric Encryption Padding (OAEP) with a SHA-256 digest.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Generate a public and private key for asymmetric encryption.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Generate a random 64-character base64 string.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Convert a string to a base64-encoded string that can only be decoded with the corresponding",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// private key.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Decrypt a base64-encoded string that was encrypted by the corresponding public key.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// If we failed to decrypt using the new format, try decrypting with the old",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 78,
+      "text": "// one to handle mismatches between the client and server.",
+      "file": "rpcauth/auth.v"
+    },
+    {
+      "source_line": 110,
+      "text": "// TODO: remove once we rsa v0.10 is released.",
+      "file": "rpcauth/auth.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "OpenSSL EVP supplies RSA operations and RSA randomness. Build with libcrypto from OpenSSL 3 or later via pkg-config. der.h keeps the PKCS#1 encoder and decoder cursors local. Token generation uses crypto.rand.",
+    "The V port requires full-width ciphertext and preserves the provider default handling of invalid legacy padding."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "rpcauth/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan with leak detection disabled on macOS arm64 using OpenSSL 4.1.1. A separate Go 1.27.4 interoperability check exchanged PKCS#1 public keys and synthetic UTF-8 messages in both directions with V0 and V1. No live RPC service was used.",
+    "ownership_positive": "rpcauth/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "rpcauth/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

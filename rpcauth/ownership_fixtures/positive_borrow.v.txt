@@ -1,0 +1,10 @@
+module main
+import rpcauth
+fn main() {
+	public, private := rpcauth.keypair()!
+	text := 'round trip'
+	for _ in 0 .. 2 {
+		cipher := public.encrypt_string(&text, .v1)!
+		assert private.decrypt_string(&cipher)! == text
+	}
+}
