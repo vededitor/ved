@@ -1,0 +1,157 @@
+{
+  "module": "collabeventsapi",
+  "rank": 1061,
+  "source_path": "crates/collab/src/api/events.rs",
+  "source_blob": "bfcb8a3ad51d3627b086b0d5535bd200950acb31",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      238
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "router",
+      "source_line": 20,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "router"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ZedChecksumHeader",
+      "rust": "name",
+      "source_line": 31,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ZedChecksumHeader",
+      "rust": "decode",
+      "source_line": 36,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "decode"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ZedChecksumHeader",
+      "rust": "encode",
+      "source_line": 51,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "encode"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "post_panic",
+      "source_line": 56,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "post_panic"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "post_events",
+      "source_line": 62,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "post_events"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "calculate_json_checksum",
+      "source_line": 121,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "calculate_json_checksum"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "for_snowflake",
+      "source_line": 131,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "for_snowflake"
+      ]
+    },
+    {
+      "rust_owner": "impl SnowflakeRow",
+      "rust": "new",
+      "source_line": 202,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl SnowflakeRow",
+      "rust": "write",
+      "source_line": 220,
+      "file": "collabeventsapi/events.v",
+      "symbols": [
+        "write"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 57,
+      "text": "// as of v0.201.x crash/panic reporting is now done via Sentry.",
+      "file": "collabeventsapi/events.v"
+    },
+    {
+      "source_line": 58,
+      "text": "// The endpoint returns OK to avoid spurious errors for old clients.",
+      "file": "collabeventsapi/events.v"
+    },
+    {
+      "source_line": 169,
+      "text": "// NOTE: most amplitude user properties are read out of our event_properties",
+      "file": "collabeventsapi/events.v"
+    },
+    {
+      "source_line": 170,
+      "text": "// dictionary. See https://app.amplitude.com/data/zed/Zed/sources/detail/production/falcon%3A159998",
+      "file": "collabeventsapi/events.v"
+    },
+    {
+      "source_line": 171,
+      "text": "// for how that is configured.",
+      "file": "collabeventsapi/events.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Route descriptors and typed handler arguments represent the Axum boundary. The receive-only header returns an error on encode.",
+    "clienttelemetry/request.v validates the batch and reuses the client event decoder. Timestamps use UTC milliseconds and UUIDs are represented as strings.",
+    "Host supplies Kinesis and logging operations using collabserver resources. Tests use a recording host without a live HTTP server or AWS connection."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "collabeventsapi/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "clienttelemetry/telemetry_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. The existing client telemetry suite also passed with ownership checking.",
+    "ownership_positive": "collabeventsapi/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "collabeventsapi/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
