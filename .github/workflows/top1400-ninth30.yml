@@ -1,0 +1,71 @@
+name: Top1400 ninth 30 ownership
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'modules/agent/createthreadtool/**'
+      - 'modules/editor/activeindentguides/**'
+      - 'modules/agent/agentoutline/**'
+      - 'modules/ui/tabularrendertable/**'
+      - 'tooling/deriveaction/**'
+      - 'modules/agent/symbollocator/**'
+      - 'modules/application/githubreleaseapi/**'
+      - 'modules/agent/contextserverconfiguration/**'
+      - 'modules/ui/inspectorpanel/**'
+      - 'modules/gpui/windowprompts/**'
+      - 'modules/settings/settingsfacade/**'
+      - 'modules/remote/remoteglobalskills/**'
+      - 'tooling/benchmarks/editorsearchbench/**'
+      - 'modules/gpui/profileractions/**'
+      - 'modules/llm/providers/anthropicbatches/**'
+      - 'modules/project/lspemmetext/**'
+      - 'modules/llm/providers/opencodeapi/**'
+      - 'modules/vim/vimrewrap/**'
+      - 'modules/application/quickactionpreview/**'
+      - 'modules/application/installclibinary/**'
+      - 'modules/agent/websearchtool/**'
+      - 'modules/application/componentpreviewexample/**'
+      - 'modules/debugger/debugsession/**'
+      - 'modules/llm/providers/providerheaders/**'
+      - 'modules/agent/edit_prediction/predictionollama/**'
+      - 'modules/settings/featureflagpage/**'
+      - 'modules/agent/applycodeactiontool/**'
+      - 'tooling/benchmarks/keptratebench/**'
+      - 'modules/vim/whichkeymodal/**'
+      - 'modules/agent/renametool/**'
+      - 'scripts/check_top1400_ninth30.sh'
+      - 'scripts/update_v.sh'
+      - 'scripts/install_ui.sh'
+      - '.github/workflows/top1400-ninth30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top1400-ninth30-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V UI native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libcairo2-dev libpango1.0-dev
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Install upstream V UI
+        run: bash scripts/install_ui.sh
+      - name: Check 30 modules and run six focused test files with ownership mode
+        run: bash scripts/check_top1400_ninth30.sh
+      - name: Retain actual compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top1400-ninth30-ownership
+          path: build/top1400_ninth30/
