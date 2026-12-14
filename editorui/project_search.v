@@ -196,8 +196,26 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 		}
 	} else if tab.document.is_dirty() {
 		editor.refresh_discarded_search_tab(&tab.document.path)
+	} else {
+		editor.recheck_saved_search_tab(index)
 	}
 	editor.forget_pending_search_save(&tab.document.path)
+}
+
+// A tab closed before the next idle event can no longer supply its
+// matches. Queue the saved file instead, even if the disk scan finished.
+fn (mut editor Editor) recheck_saved_search_tab(index int) {
+	tab := &editor.tabs[index]
+	if tab.navigation_id in editor.project_search.edited_tabs && editor.search_matches_changed(index) {
+		editor.invalidate_document_matches(&tab.document.path, &tab.document.path)
+	} else if !editor.project_search_pending() || index < editor.project_search.next_tab {
+		return
+	}
+	relative := editor.project_search_relative(&tab.document.path) or { return }
+	defer { drop_owned(relative) }
+	if relative !in editor.project_search.seen && tab.document.path !in editor.project_search.pending_paths {
+		editor.project_search.pending_paths << tab.document.path.clone()
+	}
 }
 
 // After the last batch, a retained draft can still hide a disk match.
