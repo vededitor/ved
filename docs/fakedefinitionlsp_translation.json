@@ -6,7 +6,7 @@
   "source_lines": 508,
   "source_blob": "837d08315b6648e06f1b3e315c785be29143d950",
   "production_lines": 508,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/fakedefinitionlsp_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -20,7 +20,7 @@
     {
       "rust": "register_fake_definition_server",
       "rust_owner": "free",
-      "source_line": 12,
+      "source_line": 15,
       "file": "fakedefinitionlsp/index.v",
       "symbols": [
         "register_fake_definition_server",
@@ -126,7 +126,7 @@
     {
       "rust": "extract_type_annotations",
       "rust_owner": "free",
-      "source_line": 343,
+      "source_line": 346,
       "file": "fakedefinitionlsp/index.v",
       "symbols": [
         "extract_type_annotations"
@@ -135,7 +135,7 @@
     {
       "rust": "extract_base_type_name",
       "rust_owner": "free",
-      "source_line": 386,
+      "source_line": 389,
       "file": "fakedefinitionlsp/index.v",
       "symbols": [
         "extract_base_type_name"
@@ -235,5 +235,24 @@
       "source_line": 388,
       "text": "/// `Arc<Person>` → `\"Person\"`, `Box<dyn Trait>` → `\"Trait\"`."
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "fakedefinitionlsp/behavior_test.v"
+    ],
+    "test_functions": 9,
+    "execution": "Direct behavior tests and positive ownership fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, Rust declarations, V targets and original comments.",
+    "ownership_fixtures": [
+      "fakedefinitionlsp/ownership_fixtures/moved_index.v.txt",
+      "fakedefinitionlsp/ownership_fixtures/moved_word.v.txt"
+    ],
+    "expected_move_rejections": 2,
+    "limitations": "Parser, registry and filesystem use fixture adapters. File URIs target POSIX paths. See docs/fakedefinitionlsp_adapters.md."
+  }
 }

@@ -195,13 +195,45 @@ pub fn (index &DefinitionIndex) get_type_definitions(uri &string, position Posit
 	return none
 }
 
+// Rust str::trim and split_whitespace use the Unicode White_Space property.
+fn trim_whitespace(text &string) string {
+	mut start := 0
+	mut end := 0
+	mut offset := 0
+	for ch in text.runes_iterator() {
+		offset += ch.length_in_bytes()
+		if !unicode.is_space(ch) {
+			end = offset
+		} else if end == 0 {
+			start = offset
+		}
+	}
+	if end == 0 { return ''.to_owned() }
+	return (*text)[start..end]
+}
+
+fn split_whitespace(text &string) []string {
+	mut fields := []string{}
+	mut start := 0
+	mut offset := 0
+	for ch in text.runes_iterator() {
+		if unicode.is_space(ch) {
+			if start < offset { fields << (*text)[start..offset] }
+			start = offset + ch.length_in_bytes()
+		}
+		offset += ch.length_in_bytes()
+	}
+	if start < offset { fields << (*text)[start..] }
+	return fields
+}
+
 pub fn extract_extra_definition_locations(content &string) []ExtraDefinition {
 	mut result := []ExtraDefinition{}
 	for line in content.split_into_lines() {
-		trimmed := line.trim_space()
+		trimmed := trim_whitespace(&line)
 		prefix := '// fake-definition-lsp-extra '
 		if !trimmed.starts_with(prefix) { continue }
-		parts := trimmed[prefix.len..].fields()
+		parts := split_whitespace(trimmed[prefix.len..])
 		if parts.len < 6 { continue }
 		uri := uri_from_path(&parts[1]) or { continue }
 		start_row := parse_u32(&parts[2]) or { continue }
@@ -214,26 +246,27 @@ pub fn extract_extra_definition_locations(content &string) []ExtraDefinition {
 }
 
 fn parse_u32(value &string) ?u32 {
-	number := strconv.parse_uint(*value, 10, 32) or { return none }
+	// Rust accepts one optional leading plus on unsigned decimals.
+	start := if value.starts_with('+') { 1 } else { 0 }
+	number := strconv.parse_uint((*value)[start..], 10, 32) or { return none }
 	return u32(number)
 }
 
 pub fn extract_type_annotations(content &string) []Annotation {
 	mut annotations := []Annotation{}
 	for line in content.split_into_lines() {
-		trimmed := line.trim_space()
+		trimmed := trim_whitespace(&line)
 		if trimmed.starts_with('//') || trimmed.starts_with('use ') || trimmed.starts_with('pub use ') {
 			continue
 		}
 		colon := trimmed.index(':') or { continue }
-		left := trimmed[..colon].trim_space()
-		parts := left.fields()
+		parts := split_whitespace(trimmed[..colon])
 		if parts.len == 0 { continue }
 		name := parts.last()
 		if name.len == 0 || !valid_identifier(&name) || unicode.is_upper(name.runes()[0]) {
 			continue
 		}
-		right := trimmed[colon + 1..].trim_space()
+		right := trimmed[colon + 1..]
 		type_name := extract_base_type_name(&right)
 		if type_name.len > 0 && unicode.is_upper(type_name.runes()[0]) {
 			annotations << Annotation{ name: name.clone(), type_name: type_name }
@@ -253,16 +286,16 @@ pub fn extract_base_type_name(type_str &string) string {
 	mut trimmed := type_str.clone()
 	wrappers := ['Arc', 'Box', 'Rc', 'Option', 'Vec', 'Cow']
 	for {
-		trimmed = trimmed.trim_space().clone()
+		trimmed = trim_whitespace(&trimmed)
 		for trimmed.starts_with('&') { trimmed = trimmed[1..] }
 		for trimmed.starts_with('mut ') { trimmed = trimmed[4..] }
 		for trimmed.ends_with(',') { trimmed = trimmed[..trimmed.len - 1] }
 		for trimmed.ends_with('{') { trimmed = trimmed[..trimmed.len - 1] }
 		for trimmed.ends_with(')') { trimmed = trimmed[..trimmed.len - 1] }
-		trimmed = trimmed.trim_space().clone()
+		trimmed = trim_whitespace(&trimmed)
 		for trimmed.starts_with('dyn ') { trimmed = trimmed[4..] }
 		for trimmed.starts_with('impl ') { trimmed = trimmed[5..] }
-		trimmed = trimmed.trim_space().clone()
+		trimmed = trim_whitespace(&trimmed)
 		if angle := trimmed.index('<') {
 			outer := trimmed[..angle]
 			if outer in wrappers {
@@ -275,9 +308,9 @@ pub fn extract_base_type_name(type_str &string) string {
 		if call := trimmed.index('::') {
 			outer := trimmed[..call]
 			if outer in wrappers {
-				rest := trimmed[call + 2..].trim_left(' \t\n\r')
+				rest := trimmed[call + 2..]
 				if paren := rest.index('(') {
-					inner := rest[paren + 1..].trim_space()
+					inner := trim_whitespace(rest[paren + 1..])
 					if inner.len > 0 {
 						trimmed = inner.clone()
 						continue
@@ -516,9 +549,8 @@ pub fn (server &FakeDefinitionServer) did_change_watched_files(changes &[]FileEv
 }
 
 pub fn (server &FakeDefinitionServer) did_change(uri string, changes []string) {
-	mut pending := changes
-	if pending.len == 0 { return }
-	content := pending.pop()
+	if changes.len == 0 { return }
+	content := changes.last()
 	mut state := unsafe { server.state.get() }
 	state.guard.mutex.lock()
 	defer { state.guard.mutex.unlock() }

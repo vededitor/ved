@@ -153,3 +153,26 @@ fn test_missing_grammar_drops_stale_entry_and_parser_errors_do_not_fake_success(
 	mut unbound := new_index(arc.new(Language{ name: 'unbound', grammar_available: true, outline_available: true }))
 	assert !unbound.index_file_inner(uri.clone(), &content, false)
 }
+
+fn test_extra_locations_unicode_whitespace_and_u32_limits() {
+	text := '\u3000// fake-definition-lsp-extra Person\u00a0\t/root/a.rs\u2003+2 3 4 4294967295\r\n'
+		+ '// fake-definition-lsp-extra Overflow /root/b.rs 4294967296 0 0 1\n'
+		+ '// fake-definition-lsp-extra Invalid /root/c.rs + 0 0 1\n'
+		+ '// fake-definition-lsp-extra Double /root/d.rs ++1 0 0 1\n'
+		+ '// fake-definition-lsp-extra Separated /root/e.rs 1_0 0 0 1'
+	extras := extract_extra_definition_locations(&text)
+	assert extras.len == 1
+	assert extras[0].name == 'Person'
+	assert extras[0].location.range.start.line == 2
+	assert extras[0].location.range.end.character == max_u32
+}
+
+fn test_annotations_use_unicode_whitespace_without_changing_identifiers() {
+	text := 'pub\u2003owner\u00a0:\u3000Option<\u2009Arc<Person>\u2009>,\n'
+		+ '\u3000// skipped: Wrong\n'
+		+ 'pub\u000célève: Box<dyn Étudiant>'
+	annotations := extract_type_annotations(&text)
+	assert annotations.len == 2
+	assert annotations[0].name == 'owner' && annotations[0].type_name == 'Person'
+	assert annotations[1].name == 'élève' && annotations[1].type_name == 'Étudiant'
+}
