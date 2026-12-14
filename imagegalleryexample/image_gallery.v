@@ -73,6 +73,19 @@ fn resource_hash(resource &string) u64 {
  for byte in resource.bytes() { result = (result ^ u64(byte)) * u64(1099511628211) }
  return result
 }
+// Eviction targets the requesting window. Releasing the cache drops ready
+// images across all windows before their request leases are released.
+fn (mut state LruState) remove_item(key u64, window_id ?u64) {
+ assert key in state.cache, 'cache and usages must be in sync'
+ mut item := state.cache[key].clone()
+ defer { item.drop() }
+ state.cache.delete(key)
+ status := state.host.get_image(item.get())
+ if status.state == .ready {
+  if image := status.image { state.host.drop_image(image.get(), window_id) }
+ }
+}
+
 pub fn (mut cache SimpleLruCache) load(resource &string, window_id u64) ImageStatus {
  // No state clone escapes the cache. This mutable borrow is the UI2 entity's
  // exclusive update lease, matching Rust's &mut self.
@@ -95,13 +108,7 @@ pub fn (mut cache SimpleLruCache) load(resource &string, window_id u64) ImageSta
   // The original unwrap also rejects a zero-capacity cache on its first load.
   assert state.usages.len > 0, 'cannot load into a zero-capacity image cache'
   oldest := state.usages.pop()
-  mut item := state.cache[oldest].clone()
-  defer {item.drop()}
-  state.cache.delete(oldest)
-  status := state.host.get_image(item.get())
-  if status.state == .ready {
-   if image := status.image { state.host.drop_image(image.get(), window_id) }
-  }
+  state.remove_item(oldest, window_id)
  }
  mut item := arc.new(state.host.create_item(resource))
  defer {item.drop()}
@@ -115,13 +122,7 @@ pub fn (mut cache SimpleLruCache) release() {
  if state.released { return }
  state.released = true
  for key in state.cache.keys() {
-  mut item:=state.cache[key].clone()
-  state.cache.delete(key)
-  status := state.host.get_image(item.get())
-  if status.state == .ready {
-   if image := status.image { state.host.drop_image(image.get(), none) }
-  }
-  item.drop()
+  state.remove_item(key, none)
  }
  state.cache.clear()
  state.usages.clear()
@@ -201,6 +202,14 @@ pub:
  cache string
  cache_capacity int
 }
+// Resolve automatic cache nodes in the current window's element state.
+// The manual panel keeps its separate gallery-owned cache across renders.
+pub fn (node &Ui2Node) provide_cache(mut host Ui2ElementStateHost) ?arc.Arc[CacheEntity] {
+ if node.cache != 'lru-cache' { return none }
+ provider := simple_lru_cache(node.cache.clone(), node.cache_capacity)
+ return provider.provide(mut host)
+}
+
 fn images(url &string, count int) Ui2Node {
  mut nodes := []Ui2Node{cap:count}
  for i in 0 .. count { nodes << Ui2Node{kind:'image',image_url:'${*url}-${i}',image_size:20} }
@@ -223,7 +232,14 @@ pub fn (gallery &ImageGallery) render() Ui2Node {
   ]},
  ]}
 }
-pub struct WindowOptions { pub: title string = 'Image Gallery' width int = 1100 height int = 860 transparent_titlebar bool }
+pub struct WindowOptions {
+pub:
+ title string = 'Image Gallery'
+ width int = 1100
+ height int = 860
+ centered bool = true
+ transparent_titlebar bool
+}
 pub interface Ui2ExampleHost {
 mut:
  install_http_client(web bool, user_agent &string) !

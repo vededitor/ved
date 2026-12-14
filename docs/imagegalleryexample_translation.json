@@ -26,7 +26,8 @@
       "source_line": 42,
       "file": "imagegalleryexample/image_gallery.v",
       "symbols": [
-        "ImageGallery.render"
+        "ImageGallery.render",
+        "Ui2Node.provide_cache"
       ]
     },
     {
@@ -53,7 +54,9 @@
       "source_line": 176,
       "file": "imagegalleryexample/image_gallery.v",
       "symbols": [
-        "new_cache"
+        "new_cache",
+        "SimpleLruCache.release",
+        "LruState.remove_item"
       ]
     },
     {
@@ -93,5 +96,25 @@
       ]
     }
   ],
-  "comments": []
+  "comments": [],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "imagegalleryexample/behavior_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Direct behavior tests, both positive ownership fixtures and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, nine Rust declarations and V targets.",
+    "ownership_fixtures": [
+      "imagegalleryexample/ownership_fixtures/reuse_cache.v.txt",
+      "imagegalleryexample/ownership_fixtures/reuse_item.v.txt"
+    ],
+    "expected_move_rejections": 2,
+    "limitations": "Fixture hosts exercised native and web startup, cache ownership and image cleanup. No actual UI2 window, GPU or network was exercised."
+  }
 }

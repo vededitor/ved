@@ -3,7 +3,15 @@ module imagegalleryexample
 
 import sync.arc
 
-struct ImageHost { loads arc.Atomic[int] drops arc.Atomic[int] pending bool failed bool item_releases arc.Atomic[int] = arc.new_atomic(0) lifetime ?arc.Arc[HostLifetime] }
+struct ImageHost {
+ loads arc.Atomic[int]
+ drops arc.Atomic[int]
+ pending bool
+ failed bool
+ item_releases arc.Atomic[int] = arc.new_atomic(0)
+ last_drop_window arc.Atomic[u64] = arc.new_atomic(u64(0))
+ lifetime ?arc.Arc[HostLifetime]
+}
 struct HostLifetime implements Drop { releases arc.Atomic[int] }
 fn (mut host HostLifetime) drop() {host.releases.add(1);host.releases.drop()}
 fn (mut host ImageHost) create_item(resource &string) ImageCacheItem {
@@ -17,23 +25,29 @@ fn (mut host ImageHost) get_image(item &ImageCacheItem) ImageStatus {
  if host.failed { return ImageStatus{state:.failed,message:'fetch failed'} }
  return ImageStatus{state:.ready,image:arc.new(RenderImage{id:item.token})}
 }
-fn (mut host ImageHost) drop_image(_ &RenderImage,_ ?u64) { host.drops.add(1) }
+fn (mut host ImageHost) drop_image(_ &RenderImage, window ?u64) {
+ host.last_drop_window.swap(window or { max_u64 })
+ host.drops.add(1)
+}
 fn test_lru_hits_promote_and_evict_oldest() {
  loads := arc.new_atomic(0)
  drops := arc.new_atomic(0)
- mut cache := new_cache(2,ImageHost{loads:loads.clone(),drops:drops.clone()})
+ window := arc.new_atomic(u64(0))
+ mut cache := new_cache(2,ImageHost{loads:loads.clone(),drops:drops.clone(),last_drop_window:window.clone()})
  a := 'alpha'; b := 'beta'; c := 'gamma'
  first := cache.load(&a,10)
  assert first.state == .ready
  cache.load(&b,10)
  cache.load(&a,10)
  assert cache.usage_order() == [resource_hash(&a),resource_hash(&b)]
- cache.load(&c,10)
+ cache.load(&c,42)
+ assert window.load() == 42
  assert loads.load() == 3 && drops.load() == 1 && cache.len() == 2
  assert cache.usage_order() == [resource_hash(&c),resource_hash(&a)]
  cache.release()
  cache.release()
  assert drops.load() == 3
+ assert window.load() == max_u64
  // A returned Arc remains alive after its cache has been released.
  assert first.image?.get().id == resource_hash(&a)
 }
@@ -137,12 +151,21 @@ fn test_ready_items_release_separately_from_gpu_eviction() {
  assert drops.load()==2
 }
 
-struct ExampleHost { mut: events []string }
+struct ExampleHost {
+ fonts_missing bool
+mut:
+ events []string
+}
 fn (mut host ExampleHost) install_http_client(web bool,user_agent &string) ! { assert *user_agent == 'gpui example';host.events << if web {'web_http'}else{'http'} }
-fn (mut host ExampleHost) load_fonts() bool { host.events << 'fonts'; return true }
+fn (mut host ExampleHost) load_fonts() bool { host.events << 'fonts'; return !host.fonts_missing }
 fn (mut host ExampleHost) activate(ignore bool) { assert ignore;host.events << 'activate' }
 fn (mut host ExampleHost) install_quit_action(key &string,menu &string) { assert *key == 'cmd-q' && *menu == 'Image Gallery'; host.events << 'quit' }
-fn (mut host ExampleHost) open_window(options WindowOptions,gallery ImageGallery) ! { assert options.width==1100 && options.height==860 && !options.transparent_titlebar; assert gallery.items_count==30;host.events << 'open' }
+fn (mut host ExampleHost) open_window(options WindowOptions, gallery ImageGallery) ! {
+ assert options.centered && options.width == 1100 && options.height == 860
+ assert options.title == 'Image Gallery' && !options.transparent_titlebar
+ assert gallery.items_count == 30 && gallery.total_count == 0 && gallery.image_key == ''
+ host.events << 'open'
+}
 fn (mut host ExampleHost) init_logger() { host.events << 'logger' }
 fn (mut host ExampleHost) web_init() { host.events << 'web' }
 fn test_ui2_web_bootstrap() {
@@ -163,4 +186,38 @@ fn test_cache_destroys_host_after_gpu_release() {
  }
  assert drops.load()==1
  assert releases.load()==1
+}
+
+fn test_native_startup_and_missing_fonts() {
+ mut host := ExampleHost{}
+ main_example(mut host)!
+ assert host.events == ['logger', 'http', 'fonts', 'activate', 'quit', 'open']
+ mut missing := ExampleHost{fonts_missing: true}
+ main_example(mut missing)!
+ assert missing.events == ['logger', 'http', 'fonts']
+}
+
+fn test_rendered_cache_reused_across_photo_refresh() {
+ releases := arc.new_atomic(0)
+ mut host := ProviderHost{releases: releases.clone()}
+ mut gallery := new_gallery()
+ mut events := GalleryHost{}
+ {
+  initial := gallery.render()
+  assert initial.children[1].provide_cache(mut host) == none
+  assert host.next_id == 0
+  first := initial.children[3].provide_cache(mut host)?
+  assert first.get().max_items == images_in_gallery
+  assert host.id == 'lru-cache'
+  gallery.on_next_image(mut events)!
+  refreshed := gallery.render()
+  second := refreshed.children[3].provide_cache(mut host)?
+  assert arc.ptr_eq(&first, &second)
+  assert host.next_id == 1
+  assert initial.children[3].children[0].children[0].children[0].image_url.ends_with('?t=-0')
+  assert refreshed.children[3].children[0].children[0].children[0].image_url.ends_with('?t=1234-0')
+ }
+ assert releases.load() == 0
+ host.entities.clear()
+ assert releases.load() == 1
 }
