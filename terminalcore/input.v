@@ -113,8 +113,8 @@ pub fn (mut t Terminal) set_size(bounds TerminalBounds) {
 // Translated terminal.rs:L2184:C140
 // (This is a no-op for display-only terminals.)
 pub fn (t &Terminal) write_to_pty(input []u8) {
-	if sender := t.pty_sender {
-		t.host.effect(NativeRequest{ op: .pty_write, id: sender.id, bytes: input })
+	if t.pty_sender != none {
+		t.host.effect(NativeRequest{ op: .pty_write, id: t.pty_sender.id, bytes: input })
 	}
 }
 

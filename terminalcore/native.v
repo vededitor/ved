@@ -318,7 +318,7 @@ fn clone_optional[T](value ?T) ?T {
 }
 
 fn (t &Terminal) output_parser_id() ?u64 {
-	if parser := t.output_parser { return parser.id }
+	if t.output_parser != none { return t.output_parser.id }
 	return none
 }
 
@@ -331,19 +331,19 @@ pub fn adopt_formatter(id u64, host Host) NativeHandle {
 }
 
 fn (event &BackendEvent) formatter_handle_id() u64 {
-	if formatter := event.formatter { return formatter.id }
+	if event.formatter != none { return event.formatter.id }
 	panic('missing terminalcore formatter dependency')
 }
 
 // Optional owners are read through immutable receivers, then cloned explicitly.
 // This prevents a mutable-field option binding from consuming persistent state.
 fn (t &Terminal) process_info_owner() ?NativeHandle {
-	if value := t.process_info { return value.clone() }
+	if t.process_info != none { return t.process_info.clone() }
 	return none
 }
 
 fn (t &Terminal) receiver_owner() ?NativeHandle {
-	if value := t.events_receiver { return value.clone() }
+	if t.events_receiver != none { return t.events_receiver.clone() }
 	return none
 }
 
@@ -357,44 +357,44 @@ fn (t &Terminal) send_completion(status ?ExitStatus) {
 }
 
 fn (t &Terminal) kill_subprocess_child() {
-	if value := t.subprocess { value.kill() }
+	if t.subprocess != none { t.subprocess.kill() }
 }
 
 fn (work &BackgroundTask) token_owner() ?NativeHandle {
-	if value := work.token { return value.clone() }
+	if work.token != none { return work.token.clone() }
 	return none
 }
 
 fn (work &BackgroundTask) events_owner() ?NativeHandle {
-	if value := work.events { return value.clone() }
+	if work.events != none { return work.events.clone() }
 	return none
 }
 
 fn (work &BackgroundTask) term_owner() ?NativeHandle {
-	if value := work.term { return value.clone() }
+	if work.term != none { return work.term.clone() }
 	return none
 }
 
 fn (work &BackgroundTask) pipe_owner(stdout bool) ?NativeHandle {
 	if stdout {
-		if value := work.stdout { return value.clone() }
+		if work.stdout != none { return work.stdout.clone() }
 	} else {
-		if value := work.stderr { return value.clone() }
+		if work.stderr != none { return work.stderr.clone() }
 	}
 	return none
 }
 
 fn (work &BackgroundTask) parser_owner(stdout bool) ?NativeHandle {
 	if stdout {
-		if value := work.stdout_parser { return value.clone() }
+		if work.stdout_parser != none { return work.stdout_parser.clone() }
 	} else {
-		if value := work.stderr_parser { return value.clone() }
+		if work.stderr_parser != none { return work.stderr_parser.clone() }
 	}
 	return none
 }
 
 fn (t &Terminal) pty_sender_owner() ?NativeHandle {
-	if value := t.pty_sender { return value.clone() }
+	if t.pty_sender != none { return t.pty_sender.clone() }
 	return none
 }
 
