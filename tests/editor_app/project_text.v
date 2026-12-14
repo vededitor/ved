@@ -1623,8 +1623,10 @@ fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
-			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching'] {
-			new_tab := route in ['open', 'reopen']
+			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
+			'partial disk', 'partial disk matching'] {
+			open_later := route == 'open' || route.starts_with('partial disk')
+			new_tab := open_later || route == 'reopen'
 			save := route.starts_with('save')
 			batch := route in ['save all', 'save search']
 			project := os.join_path(*root, 'search refresh draft ${route}')
@@ -1635,7 +1637,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			os.write_file(source, 'cat')!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
-			if route != 'open' { editor.open_path(source.clone())! }
+			if !open_later { editor.open_path(source.clone())! }
 			if save || route in ['undo', 'redo', 'dirty'] { send(mut editor, 0, 0, 'edited ') }
 			if route == 'redo' {
 				send(mut editor, `s`, cmd, '')
@@ -1648,14 +1650,17 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, if route == 'replacement' { cmd } else { 0 }, '')
 			if route.starts_with('partial') {
-				// Keep the disk scan running after the open tab has been searched.
+				// Keep the disk scan running after source.txt is found in a tab or on disk.
 				for n in 0 .. 64 {
-					os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+					os.write_file(os.join_path(project, 'zzz-${n}.txt'), 'other')!
 				}
 			}
 			send(mut editor, platform.key_f5, 0, '')
 			if route.starts_with('partial') {
-				editor.handle_event(&platform.Event{ kind: .none })!
+				for _ in 0 .. 10 {
+					editor.handle_event(&platform.Event{ kind: .none })!
+					if editor.project_match_paths().len > 0 { break }
+				}
 				assert editor.project_match_paths() == ['source.txt']
 			}
 			if route == 'reopen' {
@@ -1690,17 +1695,17 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert editor.document().text() == before
 			assert editor.document().is_dirty() == (route in ['dirty', 'replacement'])
 			send(mut editor, `a`, cmd, '')
-			draft := if route == 'partial matching' { 'draft cat' } else { 'unrelated draft' }
+			draft := if route.ends_with('matching') { 'draft cat' } else { 'unrelated draft' }
 			send(mut editor, 0, 0, draft.clone())
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
-			assert editor.prompt == .project_search && editor.project_match_paths().len == 0
+			assert editor.prompt == .project_search && editor.project_match_paths().len == 0, route
 			send(mut editor, `s`, cmd, '')
 			expected := if batch { 'Saved 0 files.' } else { 'Saved 1 file.' }
 			assert editor.status == expected, '${route} ${editor.status}'
 			assert os.read_file(preview)! == 'dog'
 			assert os.read_file(source)! == saved
 			settle_project_search(mut editor)
-			if route != 'partial matching' {
+			if !route.ends_with('matching') {
 				assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
 				editor.open_path(source.clone())!
 				assert editor.document().text() == draft && editor.document().is_dirty()

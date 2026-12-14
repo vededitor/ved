@@ -805,12 +805,14 @@ fn (mut search ProjectTextSearch) retry_overflow() {
 	search.overflow_path = ''
 }
 
+fn (search &ProjectTextSearch) has_pending_files() bool {
+	return search.pending_paths.len > 0 || search.files.scanning() || search.next_file < search.files.len()
+}
+
 fn (editor &Editor) project_search_pending() bool {
 	return editor.project_search.searched.len > 0
 		&& !editor.project_search.truncated()
-		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.pending_paths.len > 0
-		|| editor.project_search.files.scanning()
-		|| editor.project_search.next_file < editor.project_search.files.len())
+		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.has_pending_files())
 }
 
 fn (mut editor Editor) advance_project_search() {
