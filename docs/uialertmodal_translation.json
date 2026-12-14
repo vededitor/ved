@@ -1,0 +1,179 @@
+{
+  "module": "uialertmodal",
+  "rank": 1009,
+  "source_path": "crates/ui/src/components/notification/alert_modal.rs",
+  "source_blob": "0a82a309aca5bdc12a305929440244dbe08ddbf5",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      250
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "new",
+      "source_line": 29,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "title",
+      "source_line": 45,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "title"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "header",
+      "source_line": 50,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "header"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "footer",
+      "source_line": 55,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "footer"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "primary_action",
+      "source_line": 60,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "primary_action"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "dismiss_label",
+      "source_line": 65,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "dismiss_label"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "width",
+      "source_line": 70,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "width"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "key_context",
+      "source_line": 75,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "key_context"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "on_action",
+      "source_line": 80,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "on_action"
+      ]
+    },
+    {
+      "rust_owner": "impl AlertModal",
+      "rust": "track_focus",
+      "source_line": 89,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "track_focus"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for AlertModal",
+      "rust": "render",
+      "source_line": 96,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl ParentElement for AlertModal",
+      "rust": "extend",
+      "source_line": 163,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "extend"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for AlertModal",
+      "rust": "scope",
+      "source_line": 169,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for AlertModal",
+      "rust": "status",
+      "source_line": 173,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "status"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for AlertModal",
+      "rust": "description",
+      "source_line": 177,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for AlertModal",
+      "rust": "preview",
+      "source_line": 181,
+      "file": "uialertmodal/alert_modal.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "component() supplies the componentpreview inventory entry. RenderedAlert carries the ordered componentpreview.Node tree and exact geometry.DefiniteLength. Theme colors and spacing tokens are resolved by the host.",
+    "The root retains focus and listener leases through uimodal.NativeLease. ActionHost invokes matching listeners in registration order using the native payload handle."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "uialertmodal/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, production and ASan/UBSan with leak detection disabled on macOS. Checked both previews through the component registry and action dispatch using a test host. Native window rendering was not exercised.",
+    "ownership_positive": "uialertmodal/ownership_fixtures/positive_modal.v.txt",
+    "ownership_rejection": "uialertmodal/ownership_fixtures/reject_render_twice.v.txt"
+  }
+}

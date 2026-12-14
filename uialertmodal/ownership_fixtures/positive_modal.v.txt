@@ -1,0 +1,9 @@
+module main
+
+import uialertmodal
+
+fn main() {
+	modal := uialertmodal.new('dialog'.to_owned())
+	view := modal.title('Hello'.to_owned()).render()
+	assert view.root.children[0].children[0].text == 'Hello'
+}
