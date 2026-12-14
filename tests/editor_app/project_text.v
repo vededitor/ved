@@ -1880,6 +1880,36 @@ fn check_project_replace_scope(root &string) ! {
 	}
 }
 
+fn check_search_alias_history(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search alias history')
+		os.mkdir_all(project.clone())!
+		path := os.join_path(project, 'source.txt')
+		os.write_file(path, 'first cat\nsecond cat')!
+		os.link(path, os.join_path(project, 'alias.txt'))!
+		os.write_file(os.join_path(project, 'other.txt'), 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(path.clone())!
+		send(mut editor, 0, 0, 'cat ')
+		find_project_text(mut editor, 'cat')
+		dirty := editor.project_match_paths()
+		assert dirty == ['other.txt', 'source.txt', 'source.txt', 'source.txt']
+		select_project_match_in(mut editor, 'source.txt', 2)
+		send(mut editor, `2`, platform.mod_super, '')
+		send(mut editor, `z`, platform.mod_super, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['alias.txt', 'alias.txt', 'other.txt', 'source.txt', 'source.txt']
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == dirty
+		send(mut editor, `3`, platform.mod_super, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(path)
+		assert editor.document().anchor == 'cat first cat\nsecond '.len
+	}
+}
+
 fn check_discarded_search_alias(root &string) ! {
 	$if macos {
 		for action in ['close', 'reload'] {
@@ -3519,6 +3549,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_alias(root)!
 	check_saved_search_replacement_alias(root)!
 	check_discarded_search_alias(root)!
+	check_search_alias_history(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!

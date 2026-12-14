@@ -142,8 +142,40 @@ fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 	}
 }
 
+fn (mut editor Editor) refresh_search_link_history(path &string, dirty bool) {
+	if editor.project_search.searched.len == 0 || path.len == 0 { return }
+	key := project_hard_link_key(path) or { return }
+	defer { drop_owned(key) }
+	if !editorapp.is_canonical_path(path) { return }
+	if dirty {
+		// A rescan keeps existing rows. Drop disk aliases first, but leave
+		// independent tab edits and search replacements under their own names.
+		mut stale := map[string]bool{}
+		defer { drop_owned(stale) }
+		mut previous := ''
+		for result in editor.project_search.matches {
+			if result.path == previous { continue }
+			previous = result.path.clone()
+			target := os.join_path(editor.project_search.files.root, result.path)
+			defer { drop_owned(target) }
+			if editor.tab_for_exact_path(&target) != none || editor.unsaved_search_buffer(&target) != none { continue }
+			alias := project_hard_link_key(&target) or { continue }
+			defer { drop_owned(alias) }
+			if alias == key {
+				stale[result.path.clone()] = true
+				editor.project_search.seen.delete(result.path.clone())
+			}
+		}
+		editor.project_search.remove_search_results(&stale)
+	}
+	editor.refresh_search_link(path)
+}
+
 fn (mut editor Editor) refresh_discarded_search_link(path &string) {
-	if !editor.project_search.has_edited_link(path) { return }
+	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path) }
+}
+
+fn (mut editor Editor) refresh_search_link(path &string) {
 	// Replacement rows keep the search tab connected to undo and redo.
 	// Revisit suppressed aliases without dropping those rows.
 	if relative := editor.project_search_relative(path) {
@@ -154,8 +186,10 @@ fn (mut editor Editor) refresh_discarded_search_link(path &string) {
 				return
 			}
 		}
+		editor.refresh_search_after_document_change(path, path)
+	} else {
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
-	editor.refresh_search_after_document_change(path, path)
 }
 
 // Discard and reload revisit one path. Save As also revisits the new path.
