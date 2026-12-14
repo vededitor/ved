@@ -2,11 +2,33 @@
 // Translated from git_panel.rs:6613-6805.
 module gitpanel
 
+import gitnotifications
 import json2
+import protoerror
 
 pub fn (p &GitPanel) show_error_toast(action string, message string, mut cx PanelContext) {
+	failure := protoerror.untyped(message, [])
+	p.show_git_error(action, &failure, mut cx)
+}
+
+pub fn (p &GitPanel) show_git_error(action string, failure &protoerror.AnyError, mut cx PanelContext) {
 	if !p.workspace.alive || !cx.workspace_alive { return }
-	cx.emit(HostEffect{ kind: 'notifications.show_error_toast', workspace_id: p.workspace.id, message: action, detail: message })
+	toast := gitnotifications.show_error_toast(action, failure) or { return }
+	cx.emit(HostEffect{
+		kind: 'workspace.defer_toast'
+		workspace_id: p.workspace.id
+		message: toast.title.clone()
+		flag: true
+		metadata: {
+			'icon': 'x_circle'
+			'icon_size': 'small'
+			'icon_color': 'error'
+			'label': 'View Log'
+			'action': 'remote_output.open_log'
+			'operation': toast.operation.clone()
+			'output': toast.message.clone()
+		}
+	})
 }
 
 pub fn (mut p GitPanel) show_git_job_queue(mut cx PanelContext) {
@@ -110,9 +132,19 @@ pub fn (p &GitPanel) open_remote_output_pull_request(fallback_url string, mut cx
 }
 
 pub fn (p &GitPanel) open_remote_output_log(operation string, output string, mut cx PanelContext) {
-	if p.workspace.alive {
-		cx.emit(HostEffect{ kind: 'notifications.open_output', workspace_id: p.workspace.id, message: operation, text: output })
-	}
+	if !p.workspace.alive || !cx.workspace_alive { return }
+	log := gitnotifications.open_output(&operation, &output)
+	cx.emit(HostEffect{
+		kind: 'workspace.open_generated_buffer'
+		workspace_id: p.workspace.id
+		message: log.title.clone()
+		text: log.text.clone()
+		metadata: {
+			'capability': 'read_only'
+			'read_only': 'true'
+			'pane': 'center'
+		}
+	})
 }
 
 pub fn (p &GitPanel) can_commit() bool {

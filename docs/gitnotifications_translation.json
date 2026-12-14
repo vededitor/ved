@@ -1,0 +1,104 @@
+{
+  "module": "gitnotifications",
+  "rank": 1062,
+  "source_path": "crates/git_ui_core/src/notifications.rs",
+  "source_blob": "fc86d512be6ea92837ea8a92e4a0b222e5bd98da",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      105
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "open_output",
+      "source_line": 9,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "open_output"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_non_fast_forward_error",
+      "source_line": 36,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "is_non_fast_forward_error"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "git_error_toast_title",
+      "source_line": 44,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "git_error_toast_title"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "show_error_toast",
+      "source_line": 52,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "show_error_toast"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rpc_error_raw_message_from_chain",
+      "source_line": 92,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "rpc_error_raw_message_from_chain"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "format_git_error_toast_message",
+      "source_line": 98,
+      "file": "gitnotifications/notifications.v",
+      "symbols": [
+        "format_git_error_toast_message"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 64,
+      "text": "// Hide the cancelled by user message",
+      "file": "gitnotifications/notifications.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Git panel host effects represent deferred status toasts and centered read-only editors. The View Log action checks workspace liveness before opening the output.",
+    "protoerror.AnyError retains the RPC cause across context wrappers. Plain string failures use the untyped fallback. terminalcore strips ANSI sequences."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W -enable-globals",
+    "tests": [
+      "gitnotifications/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "gitpanel/notifications_test.v",
+      "protoerror/behavior_test.v",
+      "gitpanel/model_test.v",
+      "gitpanel/ui_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan for Git notifications and the panel notification test with leak detection disabled on macOS. Other focused integration tests used ownership checking.",
+    "limitations": "Git panel generation_test.v failed at line 46 and operations_test.v exited zero with 26 double string.free() diagnostics. Both results reproduced on unmodified b842e8e2.",
+    "ownership_positive": "gitnotifications/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "gitnotifications/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

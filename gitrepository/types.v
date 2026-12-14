@@ -14,7 +14,7 @@ pub const short_sha_length = 7
 pub const sha256_hex_length = 64
 
 // Rust char::is_whitespace / str::trim use the Unicode White_Space property.
-const rust_whitespace = ' \t\n\v\f\r\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+pub const rust_whitespace = ' \t\n\v\f\r\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
 
 // Explicit option carriers keep absence distinct from an empty string/blob.
 pub struct Text implements IClone {

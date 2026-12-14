@@ -130,6 +130,12 @@ pub fn (e &AnyError) msg() string {
 	return e.detail.clone()
 }
 
+// Context labels change the display text but preserve the underlying RPC cause.
+pub fn (e &AnyError) raw_rpc_message() ?string {
+	if rpc := e.rpc { return rpc.raw_message().clone() }
+	return none
+}
+
 pub fn (e &AnyError) code() int { return int(e.error_code()) }
 
 pub fn (e &AnyError) error_code() ErrorCode {
