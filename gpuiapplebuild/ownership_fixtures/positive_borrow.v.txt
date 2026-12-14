@@ -1,0 +1,8 @@
+module main
+import gpuiapplebuild
+fn inspect(args &gpuiapplebuild.Build) { assert args.out.len > 0 }
+fn main() {
+	args := gpuiapplebuild.Build{out: "generated".to_owned()}
+	inspect(&args)
+	inspect(&args)
+}

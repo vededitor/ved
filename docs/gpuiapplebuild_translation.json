@@ -1,0 +1,193 @@
+{
+  "module": "gpuiapplebuild",
+  "rank": 1054,
+  "source_path": "crates/gpui_apple/build.rs",
+  "source_blob": "47c0e41fb25f3064bd3f5cdd6567c0ec31f30eec",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      222
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 3,
+      "file": "cmd/gpui_apple_build/main.v",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run",
+      "source_line": 19,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "generate_shader_bindings",
+      "source_line": 28,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "generate_shader_bindings"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "find_gpui_crate_dir",
+      "source_line": 101,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "find_gpui_crate_dir"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "emit_stitched_shaders",
+      "source_line": 111,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "emit_stitched_shaders"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "stitch_header",
+      "source_line": 112,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "stitch_header"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "compile_metal_shaders",
+      "source_line": 128,
+      "file": "gpuiapplebuild/build.v",
+      "symbols": [
+        "compile_metal_shaders"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 75,
+      "text": "// Source files from gpui that define types used in shaders",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 84,
+      "text": "// Source files from this crate",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Locate the gpui crate directory relative to this crate. Resolved at",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// build-script runtime against this crate's manifest dir, so no checkout",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// path is baked into a compiled artifact (which corgi rejects).",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// To enable runtime compilation, we need to \"stitch\" the shaders file with the generated header",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// so that it is self-contained.",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 134,
+      "text": "// Build scripts run on the host, so the target platform must come from",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 135,
+      "text": "// Cargo's environment rather than `cfg!`. The target environment, not the",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 136,
+      "text": "// target name, identifies simulators: `x86_64-apple-ios` has no `-sim` suffix.",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// The metal compiler records the resolved absolute path of its input",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 166,
+      "text": "// unconditionally. Compile a copy staged in OUT_DIR so the recorded",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 167,
+      "text": "// location is the build's canonical output directory, never the",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 168,
+      "text": "// checkout (corgi rejects artifacts that embed the build path).",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 172,
+      "text": "// When targeting macOS 12+, both `metal` and `metallib` also record",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 173,
+      "text": "// their working directory in the metallib. Run them from OUT_DIR so",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 174,
+      "text": "// that path isn't the checkout either.",
+      "file": "gpuiapplebuild/build.v"
+    },
+    {
+      "source_line": 219,
+      "text": "// Nothing reads the .air intermediate after this point.",
+      "file": "gpuiapplebuild/build.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The cbindgen 0.28.0 CLI reads a temporary Rust module root referencing all six inputs. CARGO_FEATURE_RUNTIME_SHADERS selects runtime stitching."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "gpuiapplebuild/behavior_test.v"
+    ],
+    "test_functions": 2,
+    "integration": [
+      "scripts/test_gpui_apple_build.py"
+    ],
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Compared scene.h and stitched_shaders.metal byte for byte against the pinned Rust build script. Used real cbindgen and a fixture xcrun for SDK, arguments, failures and cleanup. Native Metal compiler unavailable.",
+    "ownership_positive": "gpuiapplebuild/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "gpuiapplebuild/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
