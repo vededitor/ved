@@ -394,7 +394,7 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 		origin := &editor.tabs[index].saved_search
 		document := &editor.tabs[index].document
 		if origin.tab_id == 0 || origin.path != document.path || document.is_dirty() { return false }
-		transaction := document.history_tip_id() or { return false }
+		transaction := document.last_applied_transaction_id() or { return false }
 		if transaction != origin.transaction { return false }
 		search := editor.search_view_tab() or { return false }
 		if editor.tabs[search].navigation_id != origin.tab_id
@@ -406,6 +406,8 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 
 fn (mut editor Editor) return_last_tab_to_search() {
 	mut previous := editor.tabs.pop()
+	// Later edits undone in the closing tab do not belong to Project Search.
+	previous.document.discard_redo()
 	editor.project_search.buffers << SearchViewBuffer{
 		absolute_path: previous.document.path.clone()
 		document: previous.document

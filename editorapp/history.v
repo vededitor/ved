@@ -123,8 +123,17 @@ pub fn (mut d Document) toggle_read_only() bool {
 // Undo and Redo advance the revision even when they restore the same
 // transaction. Only report the tip when no later edit remains redoable.
 pub fn (d &Document) history_tip_id() ?tb.Lamport {
-	if d.buffer.history.undo_stack.len == 0 || d.buffer.history.redo_stack.len != 0 { return none }
+	if d.buffer.history.redo_stack.len != 0 { return none }
+	return d.last_applied_transaction_id()
+}
+
+pub fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
+	if d.buffer.history.undo_stack.len == 0 { return none }
 	return d.buffer.history.undo_stack.last().transaction_id()
+}
+
+pub fn (mut d Document) discard_redo() {
+	d.buffer.history.redo_stack.clear()
 }
 
 // Reloads and line-ending changes have no edit location to reveal.
