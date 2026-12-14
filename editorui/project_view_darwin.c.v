@@ -639,7 +639,11 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
 		editor.check_tab_disk(tab)
 	} else {
-		if editor.project_search.buffers[buffer].document.read_only {
+		// Refresh can replace the preview with a fresh disk copy. Honor
+		// the same path-specific mode that reopening the file restores.
+		closed := editor.closed_tab_for_path(path) or { -1 }
+		if editor.project_search.buffers[buffer].document.read_only
+			|| (closed >= 0 && editor.closed_tabs[closed].read_only) {
 			return error('The document is read-only.')
 		}
 		if !editor.project_search.buffers[buffer].document.has_saved_file() {

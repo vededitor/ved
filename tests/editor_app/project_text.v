@@ -1254,7 +1254,8 @@ fn check_stale_project_replacements(root &string) ! {
 
 fn check_project_replace_disk_changes(root &string) ! {
 	$if macos {
-		for mode in ['preview', 'tab', 'read-only'] {
+		cmd := platform.mod_super
+		for mode in ['preview', 'tab', 'read-only', 'closed read-only'] {
 			project := os.join_path(*root, 'project replace ' + mode)
 			os.mkdir_all(project)!
 			first := os.join_path(project, 'a.txt')
@@ -1264,22 +1265,42 @@ fn check_project_replace_disk_changes(root &string) ! {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if mode != 'preview' { editor.open_path(last.clone())! }
-			if mode == 'read-only' {
+			if mode.ends_with('read-only') {
 				open_command_palette(mut editor, 'Toggle Read-Only Mode')
 				send(mut editor, platform.key_enter, 0, '')
 				assert editor.document().read_only
 			}
+			if mode == 'closed read-only' { send(mut editor, `w`, cmd, '') }
 			find_project_text(mut editor, 'cat')
 			assert editor.project_match_paths() == ['a.txt', 'b.txt']
 			editor.frame()!
-			cmd := platform.mod_super
+			if mode == 'closed read-only' {
+				os.write_file(last, 'cat with tail')!
+				send(mut editor, platform.key_f5, 0, '')
+				settle_project_search(mut editor)
+				assert editor.project_match_paths() == ['a.txt', 'b.txt']
+			}
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
-			if mode != 'read-only' { os.write_file(last, 'new cat')! }
+			if !mode.ends_with('read-only') { os.write_file(last, 'new cat')! }
 			send(mut editor, platform.key_enter, cmd, '')
 			assert !editor.search_tab_unsaved(), mode
-			if mode == 'read-only' {
-				assert editor.status.contains('read-only')
+			if mode.ends_with('read-only') {
+				assert editor.status.contains('read-only'), editor.status
+				if mode == 'closed read-only' {
+					editor.open_path(last.clone())!
+					assert editor.document().read_only && editor.document().text() == 'cat with tail'
+					open_command_palette(mut editor, 'Toggle Read-Only Mode')
+					send(mut editor, platform.key_enter, 0, '')
+					assert !editor.document().read_only
+					find_project_text(mut editor, 'cat')
+					send(mut editor, platform.key_tab, 0, '')
+					send(mut editor, platform.key_enter, cmd, '')
+					assert editor.search_tab_unsaved(), editor.status
+					send(mut editor, `s`, cmd, '')
+					assert os.read_file(first)! == 'dog'
+					assert os.read_file(last)! == 'dog with tail'
+				}
 				continue
 			}
 			assert editor.status.contains('match changed')
