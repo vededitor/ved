@@ -167,7 +167,11 @@ fn monitor_power_mode(sender &Resource, host &Host) ! {
 }
 
 fn (job &Job) run_dialog() !Reply {
-	mut identifier := job.host.call(Call{ op: .await_window_identifier, subjects: job.subjects.clone() })!
+	mut identifier := if job.subjects.len == 0 {
+		Reply{ status: .absent }
+	} else {
+		job.host.call(Call{ op: .await_window_identifier, subjects: job.subjects.clone() })!
+	}
 	defer { identifier.drop() }
 	if job.kind == .save_path {
 		assert !job.path.bytes.contains(u8(0)), 'pathbuf should not be nul terminated'

@@ -3,19 +3,6 @@ module linuxplatform
 
 import sync.arc
 
-pub struct Connection implements Owned, IClone, Drop {
-pub:
-	backend  Backend
-	resource Resource
-}
-
-pub fn (connection &Connection) clone() Connection {
-	return Connection{ backend: connection.backend, resource: connection.resource.clone() }
-}
-
-@[markused]
-pub fn (mut connection Connection) drop() { connection.resource.drop() }
-
 struct PlatformCell implements Owned, Drop {
 mut:
 	gate                Gate
@@ -161,15 +148,6 @@ fn (platform &LinuxPlatform) connection_clone() Connection {
 	return cell.connection.clone()
 }
 
-fn select_backend(host &Host, modes WindowingModes, environment &GraphicalEnvironment, features Features) !Backend {
-	mut result := host.call(Call{ op: .select_backend, modes: modes, environment: environment.clone(), features: features })!
-	defer { result.drop() }
-	if result.status == .absent { return .headless }
-	if result.number == u64(Backend.wayland) { return .wayland }
-	if result.number == u64(Backend.x11) { return .x11 }
-	return error('linuxplatform: backend selector returned an invalid display backend')
-}
-
 pub fn (platform &LinuxPlatform) connect(backend Backend, environment &GraphicalEnvironment, startup StartupEnvironment) !Connection {
 	mut inherited := startup
 	defer { inherited.drop() }
@@ -241,7 +219,7 @@ pub fn (platform &LinuxPlatform) connect_initially() ! {
 	backend := if request.headless {
 		Backend.headless
 	} else {
-		select_backend(&cell.host, cell.allowed_modes, &request.environment, cell.features)!
+		select_backend(cell.allowed_modes, &request.environment, cell.features)
 	}
 	if backend == .headless {
 		assert cell.allowed_modes.headless, '${cell.allowed_modes} does not allow starting headless, and no allowed display server was given'
@@ -252,7 +230,7 @@ pub fn (platform &LinuxPlatform) connect_initially() ! {
 }
 
 fn (platform &LinuxPlatform) perform_pending(mode &WindowingRequest) ! {
-	if platform.connection_bool(Call{ op: .has_windows })! {
+	if platform.has_windows()! {
 		return error('a window was opened while switching display modes')
 	}
 	if mode.headless {
@@ -260,7 +238,7 @@ fn (platform &LinuxPlatform) perform_pending(mode &WindowingRequest) ! {
 		return
 	}
 	cell := platform.inner.get()
-	backend := select_backend(&cell.host, cell.allowed_modes, &mode.environment, cell.features)!
+	backend := select_backend(cell.allowed_modes, &mode.environment, cell.features)
 	if backend == .headless {
 		return error('the environment names no allowed Wayland or X11 display server')
 	}
@@ -305,7 +283,7 @@ fn (platform &LinuxPlatform) request_mode_checked(mode WindowingRequest) !Task {
 	mut cell := unsafe { platform.inner.get() }
 	cell.gate.mutex.lock()
 	pending := cell.pending_mode.len != 0
-	headless := cell.connection.backend == .headless
+	headless := cell.connection.is_headless()
 	cell.gate.mutex.unlock()
 	if pending { return failed_task('a display mode transition is already in progress') }
 	if request.headless {
@@ -317,7 +295,7 @@ fn (platform &LinuxPlatform) request_mode_checked(mode WindowingRequest) !Task {
 		if !headless {
 			return failed_task('already windowed (${platform.compositor_name()!}); switch to headless mode first')
 		}
-		if select_backend(&cell.host, cell.allowed_modes, &request.environment, cell.features)! == .headless {
+		if select_backend(cell.allowed_modes, &request.environment, cell.features) == .headless {
 			return failed_task('the environment names no display server that ${cell.allowed_modes} allows')
 		}
 	}
@@ -378,15 +356,6 @@ pub fn (platform &LinuxPlatform) quit() ! {
 	defer { common.drop() }
 	data := common.inner.get()
 	data.host.call_void(Call{ op: .loop_stop, subjects: [data.signal.clone()] })!
-}
-
-fn (platform &LinuxPlatform) connection_call(call Call) !Reply {
-	mut request := call
-	mut connection := platform.connection_clone()
-	defer { connection.drop() }
-	request.subjects << connection.resource.clone()
-	request.backend = connection.backend
-	return platform.inner.get().host.call(request)
 }
 
 fn (platform &LinuxPlatform) connection_void(call Call) ! {

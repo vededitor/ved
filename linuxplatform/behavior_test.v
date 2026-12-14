@@ -354,15 +354,6 @@ fn fixture_invoke(native &NativeResource, call &Call) !Reply {
 		.take_activation_token { Reply{ strings: f.startup_tokens.clone() } }
 		.take_wayland_socket { take_fixture_sockets(mut f) }
 		.detect_environment { Reply{ environments: [f.detected.clone()] } }
-		.select_backend {
-			if call.modes.wayland && call.features.wayland && 'WAYLAND_DISPLAY' in call.environment.values {
-				Reply{ number: u64(Backend.wayland) }
-			} else if call.modes.x11 && call.features.x11 && 'DISPLAY' in call.environment.values {
-				Reply{ number: u64(Backend.x11) }
-			} else {
-				Reply{ status: .absent }
-			}
-		}
 		.priority_queue_new, .power_channel_new { Reply{ resources: [lease(10), lease(10)] } }
 		.has_windows { Reply{ flag: f.has_windows, resources: [lease(11)] } }
 		.compositor_name { Reply{ text: 'fixture-compositor', resources: [lease(11)] } }
@@ -663,10 +654,11 @@ fn test_open_file_dialog_filters_invalid_uris_and_preserves_empty_success() {
 		strings: ['https://example.test/a', 'file:///tmp/one', 'malformed', 'file:///tmp/two']
 	})
 	mut task := platform.prompt_for_paths(PathPromptOptions{ directories: true, multiple: true, prompts: ['Choose'] }) or { panic(err) }
-	assert count(&host, .window_identifier) == 1 && count(&host, .portal_choose_open_file) == 0
+	assert count(&host, .window_identifier) == 0 && count(&host, .portal_choose_open_file) == 0
 	mut result := task.poll() or { panic(err) }
 	assert result.status == .success && result.paths.len == 2 && result.paths[0].bytes == '/tmp/one'.bytes()
 	request := last_trace(&host, .portal_choose_open_file)
+	assert count(&host, .await_window_identifier) == 0 && request.subjects.len == 0
 	assert request.flag && request.other_flag && request.third_flag && request.text == 'Open Folder' && request.strings == ['Choose']
 	result.drop()
 	task.drop()
@@ -1145,6 +1137,130 @@ fn test_failed_connection_preserves_headless_and_invalid_uri_drops_capture() {
 	invalid := 'not a URI'
 	open_uri_internal(&host, lease(81), &invalid, [], GraphicalEnvironment{}) or { panic(err) }
 	assert C.lp_open_count(81) == C.lp_close_count(81)
+	platform.drop()
+	finish_host(mut host)
+}
+
+fn test_display_selection_checks_features_modes_and_nonempty_os_strings() {
+	modes := WindowingModes{ wayland: true, x11: true }
+	features := Features{ wayland: true, x11: true }
+	mut both := GraphicalEnvironment{ values: {
+		'WAYLAND_DISPLAY': OsString{ bytes: [u8(255)] }
+		'DISPLAY': os_text(':1')
+	} }
+	assert select_backend(modes, &both, features) == .wayland
+	assert select_backend(WindowingModes{ x11: true }, &both, features) == .x11
+	assert select_backend(modes, &both, Features{ x11: true }) == .x11
+	assert select_backend(modes, &both, Features{}) == .headless
+	assert select_backend(WindowingModes{ headless: true }, &both, features) == .headless
+	both.drop()
+	mut empty := GraphicalEnvironment{ values: { 'DISPLAY': os_text('') } }
+	assert select_backend(modes, &empty, features) == .headless
+	empty.drop()
+}
+
+fn test_headless_dispatch_consumes_items_and_keeps_window_services() ! {
+	mut host := fixture_host()
+	mut platform := new_platform(host.clone(), Features{ screen_capture: true }, WindowingModes{ headless: true })!
+	assert platform.compositor_name()! == 'headless'
+	assert platform.graphical_environment()!.len == 0
+	assert platform.active_window()!.len == 0
+	mut stack := platform.window_stack()!
+	assert !stack.present
+	stack.drop()
+	platform.set_cursor_style(.drag_copy)!
+	platform.hide_cursor_until_mouse_moves()!
+	assert platform.is_cursor_visible()!
+	uri := 'https://example.test'
+	platform.open_url(&uri)!
+	mut path := os_text('/tmp/example')
+	platform.reveal_path(&path)!
+	path.drop()
+	platform.write_to_primary(ClipboardItem{ native: lease(91), text: 'primary'.clone() })!
+	platform.write_to_clipboard(ClipboardItem{ native: lease(92), text: 'clipboard'.clone() })!
+	assert C.lp_open_count(91) == C.lp_close_count(91)
+	assert C.lp_open_count(92) == C.lp_close_count(92)
+	assert platform.read_from_primary()!.len == 0
+	assert platform.read_from_clipboard()!.len == 0
+	assert !platform.is_screen_capture_supported()!
+	mut task := platform.screen_capture_sources()!
+	if value := task.poll() {
+		mut reply := value
+		reply.drop()
+		assert false
+	} else {
+		assert err.msg() == 'Headless mode does not support screen capture.'
+	}
+	task.drop()
+	for op in [Operation.compositor_name, .graphical_environment, .active_window, .window_stack,
+		.set_cursor_style, .hide_cursor_until_mouse_moves, .is_cursor_visible, .open_uri,
+		.reveal_path, .write_primary, .write_clipboard, .read_primary, .read_clipboard,
+		.is_screen_capture_supported, .screen_capture_sources] {
+		assert count(&host, op) == 0
+	}
+	mut layouts := platform.keyboard_layout()!
+	assert layouts.len == 1 && last_trace(&host, .keyboard_layout).text == 'unknown'
+	layouts.clear()
+	unsafe { layouts.free() }
+	mut window := platform.open_window(lease(93), WindowParams{ native: lease(94) })!
+	assert last_trace(&host, .open_window).backend == .headless
+	window.drop()
+	for op in [Operation.displays, .primary_display, .has_windows] {
+		mut reply := platform.connection_call(Call{ op: op })!
+		assert last_trace(&host, op).backend == .headless
+		reply.drop()
+	}
+	platform.drop()
+	finish_host(mut host)
+}
+
+fn test_windowed_dispatch_selects_x11_for_empty_wayland_and_forwards_identifiers() ! {
+	mut host := fixture_host()
+	mut platform := platform_fixture(&host)
+	platform.set_initial_windowing(WindowingRequest{ environment: GraphicalEnvironment{ values: {
+		'WAYLAND_DISPLAY': os_text('')
+		'DISPLAY': os_text(':0')
+	} } })
+	platform.connect_initially()!
+	assert count(&host, .select_backend) == 0
+	assert count(&host, .connect_x11) == 1 && count(&host, .connect_wayland) == 0
+	platform.write_to_primary(ClipboardItem{ native: lease(95), text: 'hello' })!
+	assert last_trace(&host, .write_primary).text == 'hello'
+	assert last_trace(&host, .write_primary).backend == .x11
+	mut task := platform.prompt_for_paths(PathPromptOptions{})!
+	assert last_trace(&host, .window_identifier).backend == .x11
+	drop_task_result(mut task)!
+	assert count(&host, .await_window_identifier) == 1
+	assert last_trace(&host, .portal_choose_open_file).subjects.len == 1
+	platform.drop()
+	finish_host(mut host)
+}
+
+fn test_wayland_forwards_display_operations_and_capture_task() ! {
+	mut host := fixture_host()
+	mut platform := new_platform(host.clone(), Features{ wayland: true, x11: true, screen_capture: true },
+		WindowingModes{ wayland: true, x11: true })!
+	platform.set_initial_windowing(WindowingRequest{ environment: GraphicalEnvironment{ values: {
+		'WAYLAND_DISPLAY': os_text('wayland-0')
+		'DISPLAY': os_text(':1')
+	} } })
+	platform.connect_initially()!
+	assert count(&host, .connect_wayland) == 1 && count(&host, .connect_x11) == 0
+	mut connection := platform.connection_clone()
+	assert !connection.is_headless()
+	for op in [Operation.keyboard_layout, .active_window, .window_stack, .read_primary,
+		.read_clipboard, .displays, .primary_display, .is_cursor_visible, .hide_cursor_until_mouse_moves] {
+		mut reply := platform.connection_call(Call{ op: op })!
+		trace := last_trace(&host, op)
+		assert trace.backend == .wayland && trace.subjects == [connection.resource.get().id]
+		reply.drop()
+	}
+	assert platform.is_screen_capture_supported()!
+	mut capture := platform.screen_capture_sources()!
+	assert last_trace(&host, .screen_capture_sources).backend == .wayland
+	assert !capture.native.is_empty()
+	capture.drop()
+	connection.drop()
 	platform.drop()
 	finish_host(mut host)
 }

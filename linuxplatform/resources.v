@@ -67,12 +67,6 @@ pub fn (mut value OsString) drop() {
 	unsafe { value.bytes.free() }
 }
 
-pub enum Backend {
-	headless
-	wayland
-	x11
-}
-
 pub struct Features implements Copy {
 pub:
 	wayland        bool

@@ -140,7 +140,12 @@ pub fn (platform &LinuxPlatform) screen_capture_sources() !Task {
 	if !platform.inner.get().features.screen_capture {
 		return failed_task('gpui was compiled without the screen-capture feature')
 	}
-	mut reply := platform.connection_call(Call{ op: .screen_capture_sources })!
+	mut connection := platform.connection_clone()
+	defer { connection.drop() }
+	if connection.is_headless() {
+		return failed_task('Headless mode does not support screen capture.')
+	}
+	mut reply := connection.dispatch(&platform.inner.get().host, Call{ op: .screen_capture_sources })!
 	defer { reply.drop() }
 	return Task{ host: platform.host_clone(), native: reply.resource_clone(0)! }
 }
@@ -157,7 +162,7 @@ pub fn (platform &LinuxPlatform) open_url(url &string) ! {
 
 pub fn (platform &LinuxPlatform) prompt_for_paths(options PathPromptOptions) !Task {
 	if !platform.inner.get().features.graphical() { return ready_task(Reply{ status: .absent }) }
-	mut identifier := platform.connection_call(Call{ op: .window_identifier })!
+	mut identifier := platform.window_identifier()!
 	defer { identifier.drop() }
 	return platform.inner.get().host.spawn_job(Job{ kind: .open_paths, host: platform.host_clone(), executor: platform.foreground_executor(), subjects: identifier.resources.clone(), options: options })
 }
@@ -165,7 +170,7 @@ pub fn (platform &LinuxPlatform) prompt_for_paths(options PathPromptOptions) !Ta
 pub fn (platform &LinuxPlatform) prompt_for_new_path(directory &OsString, suggested_names &[]string) !Task {
 	assert suggested_names.len <= 1
 	if !platform.inner.get().features.graphical() { return ready_task(Reply{ status: .absent }) }
-	mut identifier := platform.connection_call(Call{ op: .window_identifier })!
+	mut identifier := platform.window_identifier()!
 	defer { identifier.drop() }
 	return platform.inner.get().host.spawn_job(Job{ kind: .save_path, host: platform.host_clone(), executor: platform.foreground_executor(), subjects: identifier.resources.clone(), path: directory.clone(), strings: suggested_names.clone() })
 }

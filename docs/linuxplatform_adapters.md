@@ -67,6 +67,20 @@ GPUI trait defaults. The Linux titlebar fallback keeps three optional button
 slots on each side, with minimize, maximize, and close on the right, in order.
 Power modes retain Unknown, LowPower, Balanced, and HighPower.
 
+## Display connections
+
+The rank 1050 translation in `display_connection.v` selects Wayland first,
+then X11. Each backend needs its feature, an allowed mode and a nonempty
+display variable. Selection reads the original OS bytes. The host no longer
+receives `select_backend` calls.
+
+Windowed calls carry the backend and a retained connection as their last
+resource. Headless connections still delegate display enumeration, primary
+display lookup, window creation and window counts. The keyboard layout
+adapter constructs the headless layout from the supplied name `unknown`.
+Headless dialogs have no window identifier to await. With screen capture
+enabled, a headless source request returns a task that fails when polled.
+
 ## Preserved local decisions
 
 Power events invoke callbacks outside the common-state lock. Repeated reports
