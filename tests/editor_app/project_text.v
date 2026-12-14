@@ -994,7 +994,7 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 }
 
 fn check_project_refresh_duplicate_variants(root &string) ! {
-	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'distinct removed'] {
+	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'merge', 'distinct removed'] {
 		project := os.join_path(*root, 'refresh duplicate variants ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -1002,7 +1002,7 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 		variant := 'needle\trepeated\n'
 		before := match mode {
 			'before' { variant + line + line }
-			'distinct', 'distinct removed' { variant + line + 'needle   repeated\n' }
+			'distinct', 'merge', 'distinct removed' { variant + line + 'needle   repeated\n' }
 			'indent' { line + '\t' + line + '    ' + line }
 			else { line + line + variant }
 		}
@@ -1015,7 +1015,7 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 		selected := if mode == 'before' { 2 } else { 1 }
 		for _ in 0 .. selected { send(mut editor, platform.key_down, 0, '') }
 		prefix := 'needle added\n'
-		formatted := 'needle  repeated\n'
+		formatted := if mode == 'merge' { line.clone() } else { 'needle  repeated\n' }
 		count := if mode.ends_with('removed') { 2 } else { 3 }
 		os.write_file(path, prefix + formatted.repeat(count))!
 		send(mut editor, platform.key_f5, 0, '')
@@ -1024,6 +1024,32 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 		// If a copy disappeared, retain the file ordinal as the fallback.
 		index := if count == 2 { 0 } else { selected }
 		assert editor.document().anchor == prefix.len + index * formatted.len, project
+	}
+}
+
+fn check_project_refresh_case_change(root &string) ! {
+	for reverse in [false, true] {
+		project := os.join_path(*root, 'refresh case ${reverse}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		first := 'strasse first\n'
+		before := if reverse { 'STRASSE' } else { 'Straße' }
+		after := if reverse { 'Straße' } else { 'STRASSE' }
+		os.write_file(path, first + before + ' then ' + before + '\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'strasse')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		send(mut editor, platform.key_down, 0, '')
+		// Unicode case folding changes the second match's source column.
+		inserted := 'strasse plus strasse\n'
+		os.write_file(path, first + inserted + after + ' then ' + after + '\n')!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().anchor == first.len + inserted.len + after.len + ' then '.len
+		assert editor.document().selected_text() == after
 	}
 }
 
@@ -1648,6 +1674,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_existing_duplicates(root)!
 	check_project_refresh_duplicate_order(root)!
 	check_project_refresh_duplicate_variants(root)!
+	check_project_refresh_case_change(root)!
 	for reindent in [false, true] {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!
