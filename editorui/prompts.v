@@ -892,12 +892,22 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 }
 
 fn (mut editor Editor) save_as_target(active int, target string) ! {
-	// Only a write back to the original file continues its project history.
 	if target == editor.tabs[active].document.path && editor.tabs[active].document.has_saved_file() {
 		editor.project.save_tracked_document(mut editor.tabs[active].document)!
-	} else {
-		editor.tabs[active].document.save_as(target)!
+		return
 	}
+	$if macos {
+		// An overwrite continues the destination's history. The source file
+		// keeps its own identity even though the tab changes paths.
+		if editor.project.changes.len > 0 {
+			before := editorapp.disk_stamp(&target).identity()
+			editor.tabs[active].document.save_as(target)!
+			document := &editor.tabs[active].document
+			editor.project.track_saved_entry(&document.path, before, document.saved_file_identity())
+			return
+		}
+	}
+	editor.tabs[active].document.save_as(target)!
 }
 
 // prompt_regex_query reports whether the keyboard is in a regex query,

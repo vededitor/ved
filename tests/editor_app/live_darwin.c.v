@@ -704,6 +704,25 @@ fn check_live_project_paste(directory &string) ! {
 	assert os.read_file(original)! == 'saved notes'
 	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 	assert os.read_file(pasted)! == 'saved notes edited again'
+	// Overwriting the copy from a different tab must keep Undo on the destination.
+	editor.focus_document()
+	send(mut editor, `w`, platform.mod_super, '')
+	editor.open_path(original.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' replacement')
+	C.zp_test_select_save_paths(pasted.str, unsafe { nil }, 1)
+	appkit_key(mut editor, 's', 1, platform.mod_super | platform.mod_shift)
+	root := os.real_path(project)
+	assert C.zp_test_finish_save_selection(root.str, c'notes.txt', 1) != 0
+	assert os.read_file(pasted)! == 'saved notes replacement'
+	reveal_active_project_file(mut editor)
+	C.zp_test_answer_alerts(1, 0)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
+	assert !os.exists(pasted), editor.status
+	assert os.read_file(original)! == 'saved notes'
+	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+	assert os.read_file(pasted)! == 'saved notes replacement'
 	println('editor integration: native AppKit project Copy and Paste copy a file into the selected folder')
 }
 

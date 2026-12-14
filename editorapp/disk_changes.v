@@ -32,7 +32,7 @@ pub struct FileIdentity implements Copy {
 	inode  u64
 }
 
-fn (stamp DiskStamp) identity() FileIdentity {
+pub fn (stamp DiskStamp) identity() FileIdentity {
 	return FileIdentity{ device: stamp.device, inode: stamp.inode }
 }
 
