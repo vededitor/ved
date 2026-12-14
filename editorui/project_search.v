@@ -1233,9 +1233,9 @@ fn (search &ProjectTextSearch) refresh_copies(ignore_spacing bool) []int {
 	return copies
 }
 
-// When the number of spacing variants changes, the old file ordinal can
-// identify a reformatted copy. It cannot distinguish two copies that
-// kept their spacing and merely shifted after an unrelated insertion.
+// When the number of variants changes, the old file ordinal can identify
+// a reformatted copy. It cannot distinguish copies that merely shifted
+// after an unrelated insertion.
 fn (search &ProjectTextSearch) prefer_reformatted_copy(candidate int, copies &[]int, variants &[]int) int {
 	for variant in *variants {
 		result := &search.matches[variant]
@@ -1324,6 +1324,19 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		variants := search.refresh_copies(true)
 		if variants.len == search.refresh_variant_count {
 			index = variants[search.refresh_variant_index]
+		}
+	}
+	// A new exact copy can take the selected line's place in both the
+	// exact and spacing groups when only its capitalization changed.
+	if !partial && index >= 0 && search.refresh_copy_count > 1
+		&& search.refresh_case_context.byte_column > 0
+		&& search.matches[index].ordinal != search.refresh_ordinal {
+		spaced := search.refresh_case_context.spacing.column > 0
+		expected := if spaced { search.refresh_case_spacing_order.count } else { search.refresh_case_order.count }
+		variants := search.case_context_copies(spaced)
+		if variants.len != expected {
+			copies := search.refresh_copies(spaced)
+			index = search.prefer_reformatted_copy(index, &copies, &variants)
 		}
 	}
 	// An unchanged preview can belong to a different line when the

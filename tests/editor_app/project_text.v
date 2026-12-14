@@ -924,7 +924,8 @@ fn check_project_refresh_moved_match(root &string) ! {
 
 fn check_project_refresh_existing_duplicates(root &string) ! {
 	for mode in ['unchanged', 'changed', 'indent', 'spacing', 'collision', 'indent collision',
-		'case split', 'case extra', 'case extra collision', 'spacing extra', 'spacing extra collision'] {
+		'case split', 'case extra', 'case extra collision', 'spacing extra', 'spacing extra collision',
+		'uppercase extra', 'uppercase extra collision', 'uppercase spacing extra'] {
 		project := os.join_path(*root, 'refresh existing duplicates ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -945,7 +946,9 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 			'x'.repeat(line.len - indent.len - 1) + '\n'
 		} else { 'π\n' }
 		formatted := if mode == 'spacing' { 'needle \t repeated\n' } else { indent + line }
-		last := if mode.starts_with('case ') {
+		last := if mode.starts_with('uppercase extra') {
+			'NEEDLE REPEATED\n'
+		} else if mode.starts_with('case ') || mode == 'uppercase spacing extra' {
 			'NEEDLE  REPEATED\n'
 		} else if mode.starts_with('spacing extra') {
 			'needle  repeated\n'
@@ -954,7 +957,7 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 		// match at the same file ordinal, even if its offset is occupied.
 		extra := if mode.starts_with('case extra') {
 			'Needle Repeated\n'
-		} else if mode.starts_with('spacing extra') { line.clone() } else { '' }
+		} else if mode.contains('extra') { line.clone() } else { '' }
 		os.write_file(path, heading + first + formatted + last + extra)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
