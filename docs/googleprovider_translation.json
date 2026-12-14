@@ -4,7 +4,7 @@
   "source_bytes": 21386,
   "source_lines": 576,
   "source_blob": "7ce51118e539def88356df8e9ad50cb6dda5bec5",
-  "status": "reserved",
+  "status": "completed",
   "production_lines": 453,
   "module": "googleprovider",
   "translation_map": "docs/googleprovider_translation.json",
@@ -333,5 +333,21 @@
     }
   ],
   "ownership": "Actual Arc/Weak shared provider state with an atomic exclusive borrow guard, owned credential and HTTP handles, cancel-on-drop catalog task owners, named state/stream borrows, owned request transfers and stream permits retained until consumer destruction. Retained immutable request fields are deep-cloned at the existing first-400 integration boundary.",
-  "adapters": "docs/googleprovider.md"
+  "adapters": "docs/googleprovider.md",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "googleprovider/provider_test.v"
+    ],
+    "test_functions": 11,
+    "execution": "Behavior tests, positive settings fixture and examples/top800_after400_batch10 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "scripts/audit_top800_after400_batch10.py verified the pinned blob, 27 production functions and 13 comments.",
+    "ownership_fixture": "googleprovider/ownership_fixtures/native_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use a fixture host. Live Google requests and credential storage were not exercised."
+  }
 }

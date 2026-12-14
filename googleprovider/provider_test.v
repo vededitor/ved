@@ -564,3 +564,30 @@ fn test_stream_errors_and_cancellation_release_all_native_owners() {
 	exercise_stream_errors_and_cancel()
 	assert C.zed_google_provider_live() == 0
 }
+
+fn test_mode_rejects_duplicate_known_fields_including_escaped_names() {
+	for wire in [
+		'{"type":"thinking","budget_tokens":"1"}',
+		'{"type":"default","type":"thinking"}',
+		r'{"type":"thinking","ty\u0070e":"thinking"}',
+		'{"type":"thinking","budget_tokens":null,"budget_tokens":2}',
+		r'{"budget_tokens":1,"budget_\u0074okens":2,"type":"thinking"}',
+	] {
+		if _ := decode_model_mode(&wire) { assert false, wire }
+	}
+}
+
+fn test_mode_ignores_unrecognized_and_nested_fields() {
+	wire := r'{"type":"thinking","extra":[{"type":"default","budget_tokens":1}],"extra":"\"type\":","budget_tokens":4294967295}'
+	mode := decode_model_mode(&wire)!
+	assert (mode.budget_tokens or { 0 }) == max_u32
+	ignored := '{"budget_tokens":1,"type":"default","budget_tokens":2}'
+	assert decode_model_mode(&ignored)!.kind == .default_mode
+}
+
+fn test_mode_accepts_escaped_known_fields() {
+	wire := r'{"ty\u0070e":"thinking","budget_\u0074okens":17}'
+	mode := decode_model_mode(&wire)!
+	assert mode.kind == .thinking
+	assert (mode.budget_tokens or { 0 }) == 17
+}

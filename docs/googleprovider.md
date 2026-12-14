@@ -33,7 +33,10 @@ per-model limiter permit spans both request setup and the returned stream.
 The Google event mapping boundary is called directly, as in the source.
 
 The separate provider-local `ModelMode` tagged enum supports `default` and
-`thinking` with optional u32 budgets. The settings-defined model contract uses
+`thinking` with optional u32 budgets. Decoding rejects duplicate top-level `type` fields
+and duplicate `budget_tokens` fields in thinking mode, including escaped key
+spellings. Default mode ignores budgets. Nested keys and unknown fields do
+not participate in these checks. The settings-defined model contract uses
 the existing `googleaiclient.GoogleModelMode`, matching the Rust imported type.
 
 ## Ownership and external adapters
