@@ -1385,8 +1385,10 @@ fn check_project_refresh_spacing(root &string) ! {
 
 fn check_project_refresh_regex_indent(root &string) ! {
 	$if macos {
-		for deepen in [false, true] {
-			project := os.join_path(*root, 'refresh regex indent ${deepen}')
+		for mode in ['indent', 'outdent', 'indent case', 'outdent case'] {
+			deepen := mode.starts_with('indent')
+			word := if mode.ends_with('case') { 'NEEDLE' } else { 'needle' }
+			project := os.join_path(*root, 'refresh regex indent ${mode}')
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'notes.txt')
 			before := if deepen { '' } else { '    ' }
@@ -1401,12 +1403,12 @@ fn check_project_refresh_regex_indent(root &string) ! {
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 3
 			editor.select_project_match(1)
-			os.write_file(path, first + before + 'needle other\n' + after + line)!
+			os.write_file(path, first + before + 'needle other\n' + after + word + ' then needle\n')!
 			send(mut editor, platform.key_f5, 0, '')
 			settle_project_search(mut editor)
 			open_project_match(mut editor)
-			assert editor.document().position(editor.document().anchor).row == 2
-			assert editor.document().selected_text() == after + 'needle'
+			assert editor.document().position(editor.document().anchor).row == 2, project
+			assert editor.document().selected_text() == after + word
 		}
 	}
 }

@@ -117,8 +117,13 @@ pub fn (result &ProjectTextMatch) folded_excerpt() string {
 	if result.line_breaks != 0 || result.replacement != none
 		|| result.excerpt.starts_with('…') || result.excerpt.ends_with('…') { return '' }
 	mut text := result.excerpt.runes()
-	at := int(result.location.column) - 1
+	mut at := int(result.location.column) - 1
 	if at < 0 || at >= text.len { return '' }
+	// Keep the marker attached to the word when a regex consumes leading
+	// whitespace. Whitespace-only matches retain their original position.
+	if result.spacing.column > 0 {
+		for at < text.len && text[at] == ` ` { at++ }
+	}
 	// Document validation excludes NUL from the source.
 	text.insert(at, rune(0))
 	marked := text.string()
