@@ -1675,6 +1675,44 @@ fn check_edit_after_replace(root &string, open_only bool) ! {
 	}
 }
 
+fn check_search_edit_after_undo(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'search edit after undo')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		for undo_count in [1, 2] {
+			os.write_file(source, 'needle')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(source.clone())!
+			send(mut editor, 0, 0, 'before ')
+			find_project_text(mut editor, 'needle')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'changed')
+			send(mut editor, platform.key_enter, 0, '')
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(source)! == 'before changed'
+			send(mut editor, `2`, cmd, '')
+			assert editor.document().undo_depth() == 2
+			for _ in 0 .. undo_count { send(mut editor, `z`, cmd, '') }
+			// Undo itself stays in the search save group. A new branch does not.
+			assert editor.search_tab_unsaved()
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'unrelated draft')
+			assert editor.document().undo_depth() == 3 - undo_count
+			send(mut editor, `3`, cmd, '')
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(source)! == 'before changed'
+			assert !editor.search_tab_unsaved()
+			send(mut editor, `2`, cmd, '')
+			assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
+			send(mut editor, `z`, cmd, '')
+			assert editor.search_tab_unsaved()
+		}
+	}
+}
+
 fn check_capped_open_file_close(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4655,6 +4693,7 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_open_file_close(root)!
 	check_edit_after_replace(root, true)!
 	check_edit_after_replace(root, false)!
+	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

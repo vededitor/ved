@@ -196,10 +196,16 @@ pub fn (d &Document) at_checkpoint_since_save(checkpoint &HistoryCheckpoint) boo
 	return d.baseline_generation == checkpoint.baseline_generation && d.at_history_position(checkpoint)
 }
 
+// After undo, a new edit can be at or below the saved depth. Only the
+// transactions before the undone steps are shared with the saved branch.
+fn (checkpoint &HistoryCheckpoint) common_depth() int {
+	return checkpoint.depth - checkpoint.undone.len
+}
+
 // Undo can return to an earlier search transaction. Redo can also restore
 // a reload or format change, neither of which has an edit location.
 pub fn (d &Document) has_manual_edit_after(checkpoint &HistoryCheckpoint) bool {
-	if d.baseline_generation != checkpoint.baseline_generation || d.undo_depth() <= checkpoint.depth { return false }
+	if d.baseline_generation != checkpoint.baseline_generation || d.undo_depth() <= checkpoint.common_depth() { return false }
 	transaction := d.last_applied_transaction_id() or { return false }
 	key := transaction.key()
 	defer { drop_owned(key) }
@@ -215,7 +221,7 @@ fn (d &Document) at_history_position(checkpoint &HistoryCheckpoint) bool {
 }
 
 pub fn (mut checkpoint HistoryCheckpoint) record_history_move(d &Document, redo bool) {
-	common_depth := checkpoint.depth - checkpoint.undone.len
+	common_depth := checkpoint.common_depth()
 	if redo {
 		if checkpoint.undone.len == 0 || d.undo_depth() != common_depth + 1 { return }
 		transaction := d.last_applied_transaction_id() or { return }
@@ -241,7 +247,7 @@ fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
 // Restoring closed history leaves the tab's read-only setting intact.
 pub fn (mut d Document) restore_saved_checkpoint(checkpoint &HistoryCheckpoint) bool {
 	if checkpoint.text_len != d.saved_text.len { return false }
-	common_depth := checkpoint.depth - checkpoint.undone.len
+	common_depth := checkpoint.common_depth()
 	if d.undo_depth() < common_depth { return false }
 	for d.undo_depth() > common_depth {
 		if !d.undo_transaction() { return false }
