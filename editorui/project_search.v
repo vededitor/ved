@@ -47,6 +47,7 @@ mut:
 	refresh_start int
 	refresh_ordinal int
 	refresh_excerpt string
+	refresh_excerpt_unique bool
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_indent_hash u64
 	refresh_line_hash u64
@@ -646,11 +647,12 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& it.location.line <= result.location.line
 		&& result.location.line - it.location.line <= u32(it.line_breaks))
 	search.refresh_partial = !search.file_scan_complete(&result.path)
-	search.refresh_excerpt = if !edited_line
-		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, none) == selected {
-		result.excerpt.clone()
-	} else { ''.to_owned() }
-	search.refresh_indent = if search.refresh_excerpt.len > 0
+	// A duplicate can confirm the same occurrence, but cannot identify
+	// a reordered match even if only one copy survives the refresh.
+	search.refresh_excerpt = if edited_line { ''.to_owned() } else { result.excerpt.clone() }
+	search.refresh_excerpt_unique = search.refresh_excerpt.len > 0
+		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, none) == selected
+	search.refresh_indent = if search.refresh_excerpt_unique
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
@@ -1163,7 +1165,7 @@ fn (search &ProjectTextSearch) unique_spacing(key editorapp.ProjectMatchSpacing)
 }
 
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
-	if search.refresh_excerpt.len == 0 { return -1 }
+	if !search.refresh_excerpt_unique { return -1 }
 	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, none)
 	// A different line can share the preview at the old column after
 	// the original moves. Prefer its full context across indentation.
@@ -1196,6 +1198,7 @@ fn (mut editor Editor) restore_project_match() {
 		if editor.project_search.chosen || !partial {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
+			editor.project_search.refresh_excerpt_unique = false
 			editor.project_search.refresh_spacing = editorapp.ProjectMatchSpacing{}
 		}
 	}
@@ -1207,8 +1210,7 @@ fn (mut editor Editor) restore_project_match() {
 		mut same_occurrence := -1
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path { continue }
-			// A resumed scan can reveal identical copies of a previously
-			// unique line. Keep its occurrence if the old offset is gone.
+			// Keep the same occurrence of a repeated line if the old offset is gone.
 			if result.ordinal == editor.project_search.refresh_ordinal
 				&& editor.project_search.refresh_excerpt.len > 0
 				&& result.location.column == editor.project_search.refresh_column
