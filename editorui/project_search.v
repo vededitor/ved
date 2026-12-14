@@ -1339,6 +1339,9 @@ fn (mut editor Editor) open_project_match() {
 	// Opening a result confirms the selection even if F5 is still looking
 	// for the previous occurrence. Failed opens leave the refresh intact.
 	editor.project_search.chosen = true
+	// The selected range was validated above, but other matches may
+	// have moved. Remember the selection before refreshing the file.
+	if index < 0 { editor.recheck_opened_file(editor.active_tab) }
 	editor.dismiss_prompt()
 	editor.focus_document()
 	editor.status = ''

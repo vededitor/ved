@@ -203,9 +203,9 @@ fn (mut editor Editor) recheck_opened_file(index int) {
 	if editor.tabs[index].document.is_dirty() { return }
 	if editor.project_search.has_pending_files() {
 		editor.recheck_search_tab(index)
-	} else if editor.search_matches_changed(index, count_only: true) {
-		// A completed scan skips paths it has already seen, even when
-		// the newly opened copy crosses the Replace All limit.
+	} else if editor.search_matches_changed(index) {
+		// A completed scan skips paths it has already seen, even if
+		// matches moved without changing the total.
 		editor.refresh_search_link(&editor.tabs[index].document.path, index)
 	} else {
 		return

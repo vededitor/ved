@@ -4991,6 +4991,39 @@ fn check_project_replace_limit_paste(root &string, separate bool, close_after_sa
 	}
 }
 
+fn check_project_replace_opened_positions(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for from_result in [false, true] {
+			project := os.join_path(*root, 'opened match positions ${from_result}')
+			os.mkdir_all(project)!
+			source := os.join_path(project, 'source.txt')
+			os.write_file(source, 'cat cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths().len == 2
+			// Only the second match moves, keeping the count and first range intact.
+			os.write_file(source, 'cat\n🐾 cat')!
+			if from_result {
+				open_project_match(mut editor)
+				assert editor.document().selected_text() == 'cat'
+			} else {
+				editor.open_path(source.clone())!
+			}
+			send(mut editor, `2`, cmd, '')
+			assert editor.prompt == .project_search
+			settle_project_search(mut editor)
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.search_tab_unsaved(), editor.status
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(source)! == 'dog\n🐾 dog'
+		}
+	}
+}
+
 fn check_project_replace_limit_restore(root &string, route string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -5132,6 +5165,7 @@ fn check_project_replace_limit(root &string) ! {
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	check_project_replace_limit_preview(root)!
+	check_project_replace_opened_positions(root)!
 	for route in ['discard', 'reload', 'auto reload', 'replace', 'open'] {
 		check_project_replace_limit_restore(root, route)!
 	}
