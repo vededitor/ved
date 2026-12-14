@@ -924,7 +924,7 @@ fn check_project_refresh_moved_match(root &string) ! {
 
 fn check_project_refresh_existing_duplicates(root &string) ! {
 	for mode in ['unchanged', 'changed', 'indent', 'spacing', 'collision', 'indent collision',
-		'case split', 'case extra', 'case extra collision'] {
+		'case split', 'case extra', 'case extra collision', 'spacing extra', 'spacing extra collision'] {
 		project := os.join_path(*root, 'refresh existing duplicates ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -947,10 +947,14 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 		formatted := if mode == 'spacing' { 'needle \t repeated\n' } else { indent + line }
 		last := if mode.starts_with('case ') {
 			'NEEDLE  REPEATED\n'
+		} else if mode.starts_with('spacing extra') {
+			'needle  repeated\n'
 		} else if mode == 'changed' { 'needle changed\n' } else { formatted.clone() }
 		// An extra copy changes the group size but leaves the selected
 		// match at the same file ordinal, even if its offset is occupied.
-		extra := if mode.starts_with('case extra') { 'Needle Repeated\n' } else { '' }
+		extra := if mode.starts_with('case extra') {
+			'Needle Repeated\n'
+		} else if mode.starts_with('spacing extra') { line.clone() } else { '' }
 		os.write_file(path, heading + first + formatted + last + extra)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)

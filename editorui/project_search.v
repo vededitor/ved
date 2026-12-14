@@ -1233,6 +1233,20 @@ fn (search &ProjectTextSearch) refresh_copies(ignore_spacing bool) []int {
 	return copies
 }
 
+// When the number of spacing variants changes, the old file ordinal can
+// identify a reformatted copy. It cannot distinguish two copies that
+// kept their spacing and merely shifted after an unrelated insertion.
+fn (search &ProjectTextSearch) prefer_reformatted_copy(candidate int, copies &[]int, variants &[]int) int {
+	for variant in *variants {
+		result := &search.matches[variant]
+		if result.ordinal == search.refresh_ordinal && result.replacement == none
+			&& (candidate < 0 || variant !in *copies) {
+			return variant
+		}
+	}
+	return candidate
+}
+
 fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	// Unrelated matches can change the file ordinal without changing
 	// the selected line's position among identical copies.
@@ -1240,7 +1254,15 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 		if search.refresh_copy_count > 1 && search.refresh_copy_index >= 0
 			&& search.file_scan_complete(&search.refresh_path) {
 			copies := search.refresh_copies(false)
-			if copies.len == search.refresh_copy_count { return copies[search.refresh_copy_index] }
+			if copies.len != search.refresh_copy_count { return -1 }
+			candidate := copies[search.refresh_copy_index]
+			if search.refresh_variant_count > 1 {
+				variants := search.refresh_copies(true)
+				if variants.len != search.refresh_variant_count {
+					return search.prefer_reformatted_copy(candidate, &copies, &variants)
+				}
+			}
+			return candidate
 		}
 		return -1
 	}
@@ -1317,15 +1339,7 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 			if search.refresh_case_spacing_order.count == variants.len {
 				if candidate < 0 { candidate = search.refresh_case_spacing_order.restored_index(&variants) }
 			} else if search.refresh_case_spacing_order.count > 1 {
-				// The old ordinal can identify a reformatted copy, but it
-				// cannot distinguish two copies that kept their spacing.
-				for variant in variants {
-					if search.matches[variant].ordinal == search.refresh_ordinal
-						&& (candidate < 0 || variant !in copies) {
-						candidate = variant
-						break
-					}
-				}
+				candidate = search.prefer_reformatted_copy(candidate, &copies, &variants)
 			}
 		}
 		if candidate >= 0 { index = candidate }
