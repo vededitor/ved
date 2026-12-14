@@ -2,45 +2,60 @@ module themecolors
 
 pub struct StatusColors {
 pub mut:
+	/// Indicates some kind of conflict, like a file changed on disk while it was open, or
+	/// merge conflicts in a Git repository.
 	conflict               Hsla
 	conflict_background    Hsla
 	conflict_border        Hsla
+	/// Indicates something new, like a new file added to a Git repository.
 	created                Hsla
 	created_background     Hsla
 	created_border         Hsla
+	/// Indicates that something no longer exists, like a deleted file.
 	deleted                Hsla
 	deleted_background     Hsla
 	deleted_border         Hsla
+	/// Indicates a system error, a failed operation or a diagnostic error.
 	error                  Hsla
 	error_background       Hsla
 	error_border           Hsla
+	/// Represents a hidden status, such as a file being hidden in a file tree.
 	hidden                 Hsla
 	hidden_background      Hsla
 	hidden_border          Hsla
+	/// Indicates a hint or some kind of additional information.
 	hint                   Hsla
 	hint_background        Hsla
 	hint_border            Hsla
+	/// Indicates that something is deliberately ignored, such as a file or operation ignored by Git.
 	ignored                Hsla
 	ignored_background     Hsla
 	ignored_border         Hsla
+	/// Represents informational status updates or messages.
 	info                   Hsla
 	info_background        Hsla
 	info_border            Hsla
+	/// Indicates a changed or altered status, like a file that has been edited.
 	modified               Hsla
 	modified_background    Hsla
 	modified_border        Hsla
+	/// Indicates something that is predicted, like automatic code completion, or generated code.
 	predictive             Hsla
 	predictive_background  Hsla
 	predictive_border      Hsla
+	/// Represents a renamed status, such as a file that has been renamed.
 	renamed                Hsla
 	renamed_background     Hsla
 	renamed_border         Hsla
+	/// Indicates a successful operation or task completion.
 	success                Hsla
 	success_background     Hsla
 	success_border         Hsla
+	/// Indicates some kind of unreachable status, like a block of code that can never be reached.
 	unreachable            Hsla
 	unreachable_background Hsla
 	unreachable_border     Hsla
+	/// Represents a warning status, like an operation that is about to fail.
 	warning                Hsla
 	warning_background     Hsla
 	warning_border         Hsla
