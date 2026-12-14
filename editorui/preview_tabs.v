@@ -39,6 +39,7 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 		editor.insert_file_tab(preview, editor.tabs.len)
 		return
 	}
+	editor.recheck_closing_search_tab(index)
 	// History may still need the active preview after its buffer is replaced.
 	if origin.tab_id == editor.tabs[index].navigation_id {
 		origin.detach_from_tab(&editor.tabs[index])

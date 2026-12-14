@@ -1619,6 +1619,49 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn check_open_files_during_scan(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'search open files during scan')
+		os.mkdir_all(project)!
+		for name in ['a.txt', 'b.txt', 'closed.txt'] {
+			os.write_file(os.join_path(project, name), 'needle')!
+		}
+		for n in 0 .. 64 {
+			os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+		}
+		for replace_preview in [false, true] {
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			click_project_file(mut editor, 0, 1)!
+			find_project_text(mut editor, 'needle')
+			assert editor.project_match_paths() == ['a.txt', 'b.txt', 'closed.txt']
+			send(mut editor, `j`, cmd | platform.mod_shift, '')
+			editor.frame()!
+			// Only Search Open Files sits one button before Include Ignored.
+			x, y := editor.search_tab_include_ignored_point()
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x - 24, y: y })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x - 24, y: y })!
+			for _ in 0 .. 10 {
+				editor.handle_event(&platform.Event{ kind: .none })!
+				if editor.project_match_paths().len > 0 { break }
+			}
+			assert editor.project_match_paths() == ['a.txt']
+			if replace_preview {
+				send(mut editor, `1`, cmd, '')
+				click_project_file(mut editor, 1, 1)!
+				assert editor.document().path.ends_with('b.txt')
+			} else {
+				send(mut editor, `2`, cmd, '')
+				send(mut editor, `w`, cmd, '')
+			}
+			settle_project_search(mut editor)
+			expected := if replace_preview { ['b.txt'] } else { []string{} }
+			assert editor.project_match_paths() == expected
+		}
+	}
+}
+
 fn check_search_discard_during_scan(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4446,6 +4489,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_drafts_during_refresh(root)!
 	check_search_tab_order_during_scan(root)!
 	check_search_discard_during_scan(root)!
+	check_open_files_during_scan(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

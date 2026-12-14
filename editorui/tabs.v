@@ -455,12 +455,8 @@ fn (mut editor Editor) remove_tab(index int) {
 	$if macos {
 		if editor.tabs[index].project_search { editor.close_search_view() }
 	}
+	editor.recheck_closing_search_tab(index)
 	tab := &editor.tabs[index]
-	if !tab.project_search && tab.document.is_dirty() && tab.document.path.len > 0 {
-		// Queue the rescan before returning any saved undo history to Search.
-		// The next search batch runs after the tab has been removed.
-		editor.refresh_discarded_search_tab(&tab.document.path)
-	}
 	detach_navigation_locations(mut editor.navigation_back, tab)
 	detach_navigation_locations(mut editor.navigation_forward, tab)
 	if editor.can_return_search_document(index) {
