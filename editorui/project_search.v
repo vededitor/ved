@@ -50,6 +50,7 @@ mut:
 	refresh_excerpt_unique bool
 	refresh_copy_count int
 	refresh_copy_index int
+	refresh_copies_allow_spacing bool
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_spacing_unique bool
 	refresh_indent_hash u64
@@ -655,20 +656,23 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_excerpt = if edited_line { ''.to_owned() } else { result.excerpt.clone() }
 	search.refresh_excerpt_unique = search.refresh_excerpt.len > 0
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, none) == selected
+	search.refresh_spacing = editorapp.ProjectMatchSpacing{
+		line_hash: result.spacing.line_hash
+		column: result.spacing.column
+	}
 	search.refresh_copy_count = 0
 	if !search.refresh_partial && !search.refresh_excerpt_unique && search.refresh_excerpt.len > 0 {
-		copies := search.refresh_copies()
+		copies := search.refresh_copies(false)
 		search.refresh_copy_count = copies.len
 		search.refresh_copy_index = copies.index(selected)
+		// Ignoring spacing must not bring other variants into the group.
+		search.refresh_copies_allow_spacing = result.spacing.column > 0
+			&& search.refresh_copies(true).len == copies.len
 	}
 	search.refresh_indent = if search.refresh_excerpt_unique
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
-	search.refresh_spacing = editorapp.ProjectMatchSpacing{
-		line_hash: result.spacing.line_hash
-		column: result.spacing.column
-	}
 	search.refresh_spacing_unique = search.refresh_indent != none && result.spacing.column > 0
 		&& search.unique_spacing(result.spacing) == selected
 }
@@ -1175,12 +1179,14 @@ fn (search &ProjectTextSearch) unique_spacing(key editorapp.ProjectMatchSpacing)
 	return found
 }
 
-fn (search &ProjectTextSearch) refresh_copies() []int {
+fn (search &ProjectTextSearch) refresh_copies(ignore_spacing bool) []int {
 	mut copies := []int{}
 	for index, result in search.matches {
-		if result.path == search.refresh_path && search.same_refresh_line(&result) {
-			copies << index
-		}
+		if result.path != search.refresh_path { continue }
+		if ignore_spacing {
+			if result.spacing != search.refresh_spacing { continue }
+		} else if !search.same_refresh_line(&result) { continue }
+		copies << index
 	}
 	return copies
 }
@@ -1191,8 +1197,12 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if !search.refresh_excerpt_unique {
 		if search.refresh_copy_count > 1 && search.refresh_copy_index >= 0
 			&& search.file_scan_complete(&search.refresh_path) {
-			copies := search.refresh_copies()
+			copies := search.refresh_copies(false)
 			if copies.len == search.refresh_copy_count { return copies[search.refresh_copy_index] }
+			if search.refresh_copies_allow_spacing {
+				formatted := search.refresh_copies(true)
+				if formatted.len == search.refresh_copy_count { return formatted[search.refresh_copy_index] }
+			}
 		}
 		return -1
 	}

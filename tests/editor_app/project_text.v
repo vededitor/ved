@@ -957,7 +957,7 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 }
 
 fn check_project_refresh_duplicate_order(root &string) ! {
-	for mode in ['insert', 'remove', 'extra copy'] {
+	for mode in ['insert', 'remove', 'extra copy', 'indent', 'spacing', 'extra variant', 'exact'] {
 		project := os.join_path(*root, 'refresh duplicate order ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -973,12 +973,22 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 		// An unrelated match changes the file ordinal but leaves the
 		// second copy identifiable. A third copy makes the order ambiguous.
 		prefix := if mode == 'remove' { 'π\n' } else { first + 'needle added\n' }
-		extra := if mode == 'extra copy' { line.clone() } else { '' }
-		os.write_file(path, prefix + line + line + extra)!
+		indent := if mode == 'indent' { '\t' } else { '' }
+		copy := if mode in ['spacing', 'extra variant'] {
+			'needle  repeated\n'
+		} else { indent + line }
+		extra := match mode {
+			'extra copy' { line.clone() }
+			'extra variant', 'exact' { 'needle\trepeated\n' }
+			else { '' }
+		}
+		os.write_file(path, prefix + copy + copy + extra)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
-		expected := if mode == 'extra copy' { prefix.len } else { prefix.len + line.len }
+		expected := if mode in ['extra copy', 'extra variant'] {
+			prefix.len
+		} else { prefix.len + copy.len + indent.len }
 		assert editor.document().anchor == expected, project
 	}
 }
