@@ -16,7 +16,27 @@ fn feature_option_to_env(value &json2.Any) string {
 		for entry in value { entries << feature_option_to_env(&entry) }
 		return entries.join(',')
 	}
-	return value.json_str()
+	return feature_option_json(value)
+}
+
+// Feature option objects retain insertion order in the environment. json2
+// sorts map keys, so encode the members in order and delegate scalar escaping.
+fn feature_option_json(value &json2.Any) string {
+	match value {
+		map[string]json2.Any {
+			mut entries := []string{cap: value.len}
+			for key, child in value {
+				entries << json2.encode(key) + ':' + feature_option_json(&child)
+			}
+			return '{' + entries.join(',') + '}'
+		}
+		[]json2.Any {
+			mut entries := []string{cap: value.len}
+			for child in value { entries << feature_option_json(&child) }
+			return '[' + entries.join(',') + ']'
+		}
+		else { return value.json_str() }
+	}
 }
 
 // The optional default is read through a borrow and the environment string

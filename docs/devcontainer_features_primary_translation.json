@@ -4,7 +4,7 @@
   "source_path": "crates/dev_container/src/features.rs",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "source_blob": "601ebc889179999874eeea81aa90bb25881fd63a",
-  "status": "pending_ownership_validation",
+  "status": "completed",
   "production_ranges": [
     [
       1,
@@ -12,7 +12,7 @@
     ]
   ],
   "baseline": "f22a2aa65ca8bb314ced1687477a9a47cd0e8b5f",
-  "scope": "Extends the existing manifest feature helpers, does not duplicate them. Native file writes retain the existing Host contract, including its synchronous adaptation. The feature metadata mount serialization uses the existing typed projection; integration parity requires further validation.",
+  "scope": "Feature manifest construction, environment and metadata generation, Dockerfile layers and OCI references. File writes use the synchronous Host adapter. Native container startup was outside the focused tests.",
   "functions": [
     {
       "source_line": 60,
@@ -20,7 +20,8 @@
       "rust_owner": "free",
       "file": "devcontainer/features_dependencies.v",
       "symbols": [
-        "feature_option_to_env"
+        "feature_option_to_env",
+        "feature_option_json"
       ]
     },
     {
@@ -287,7 +288,28 @@
   ],
   "ownership": "Construction consumes its string and feature JSON fields, read-only feature methods borrow, OCI parsing borrows through an explicit compatibility entry point, owned path/environment snapshots clone only where caller retains ownership.",
   "validation": {
-    "status": "not_run",
-    "command": "v -ownership -gc none -no-skip-unused -W test devcontainer"
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "devcontainer/features_ownership_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Compiled and executed each test file directly. The directory test runner failed ownership checking in upstream vtest.",
+    "source_check": "Verified pinned Git blob, mapped Rust declarations and comments, and V targets. Checked the mount projection against devcontainer_json.rs.",
+    "ownership_fixtures": {
+      "expected_move_rejections": [
+        "path_move"
+      ],
+      "positive_runs": []
+    },
+    "sanitizers": {
+      "status": "passed",
+      "flags": "-cc clang -cflags \"-fsanitize=address,undefined -fno-omit-frame-pointer\" -ldflags \"-fsanitize=address,undefined\"",
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    }
   }
 }
