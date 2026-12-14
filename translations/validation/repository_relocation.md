@@ -13,7 +13,7 @@ revision `837e39b678a28975f398d2cbfb8b9ed3ba87be82`, built with
 | File preservation | All 14,685 baseline files have a destination. The 3,982 moved archive, ranking, license and asset files are byte-identical. |
 | V source and fixture changes | 4,109 files have import or path edits. Other V sources and fixtures are byte-identical. |
 | Ranked source coverage | The covered Rust source identities match before and after. Top 400 covers 399 sources and Top 800 covers 799 sources. |
-| Source inventory and comment audit | Passed via `scripts/check_translation.py`. |
+| Source inventory and comment audit | `scripts/check_translation.py` reports one missing mapped symbol, `editing_convert_text_case`. The baseline source also lacks the declaration. |
 | Desktop editor | macOS build, document and desktop integration suite, native platform probe, host checks and ownership fixtures passed. The pre-move integration run hit a project-move assertion that did not reproduce in the relocated run. |
 | AddressSanitizer and UndefinedBehaviorSanitizer | The macOS document and desktop suites passed in both trees, including 296 matching integration checks. |
 | Top 1400 fifth batch | Both trees reported the same five failures among 32 gates. Four production modules failed to compile, and the SSH host filter behavior assertion failed. |
