@@ -1,0 +1,71 @@
+name: Top1400 seventh 30 ownership
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'modules/llm/modelcatalogcache/**'
+      - 'modules/foundation/abspath/**'
+      - 'modules/ui/uidivider/**'
+      - 'modules/theme/themecolors/**'
+      - 'modules/agent/draftpromptstore/**'
+      - 'modules/network/cloudapitypes/**'
+      - 'modules/language/lspinputhandler/**'
+      - 'modules/git/gitjobdebugqueue/**'
+      - 'modules/gpui/ownershipdataflow/**'
+      - 'modules/git/hostingprovider/**'
+      - 'modules/agent/edit_prediction/gitlogcontext/**'
+      - 'modules/llm/providers/bedrockmodels/**'
+      - 'modules/agent/messagequeue/**'
+      - 'modules/project/gittraversal/**'
+      - 'modules/collaboration/connectionpool/**'
+      - 'tooling/benchmarks/modelsearchbench/**'
+      - 'modules/ui/uitabbar/**'
+      - 'modules/collaboration/mockparticipant/**'
+      - 'modules/search/fuzzystrings/**'
+      - 'modules/ui/iconnames/**'
+      - 'modules/editor/inlays/**'
+      - 'modules/gpui/keymapbinding/**'
+      - 'modules/ui/tabledataengine/**'
+      - 'tooling/benchmarks/extensioncompilationbench/**'
+      - 'modules/ui/pickerpersistence/**'
+      - 'modules/ui/pickerpreview/**'
+      - 'modules/ui/tabularpreviewview/**'
+      - 'modules/project/contextserverextension/**'
+      - 'modules/gpui/deriveappcontext/**'
+      - 'modules/agent/getcodeactionstool/**'
+      - 'scripts/check_top1400_seventh30.sh'
+      - 'scripts/update_v.sh'
+      - 'scripts/install_ui.sh'
+      - '.github/workflows/top1400-seventh30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top1400-seventh30-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V UI native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libcairo2-dev libpango1.0-dev
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Install upstream V UI
+        run: bash scripts/install_ui.sh
+      - name: Check 30 modules with ownership mode
+        run: bash scripts/check_top1400_seventh30.sh
+      - name: Retain actual compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top1400-seventh30-ownership
+          path: build/top1400_seventh30/
