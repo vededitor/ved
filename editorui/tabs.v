@@ -195,7 +195,7 @@ fn (mut editor Editor) insert_file_tab(tab Tab, index int) {
 fn (mut editor Editor) recheck_opened_file(index int) {
 	// Reopened files and replacement previews can occupy a slot the scan
 	// already passed, even when it hasn't seen this path yet.
-	if editor.project_search_pending() {
+	if editor.project_search_pending() || editor.project_search.only_open_files() {
 		editor.project_search.next_tab = imin(editor.project_search.next_tab, index)
 	}
 	// The disk scan may have read an older version before this tab opened.

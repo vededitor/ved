@@ -184,12 +184,12 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 	if tab.project_search || tab.document.path.len == 0 { return }
 	// Queue changes before returning any saved undo history to Search.
 	// The next batch runs after the tab has been removed or replaced.
-	if tab.document.is_dirty() {
-		editor.refresh_discarded_search_tab(&tab.document.path)
-	} else if editor.project_search.only_open_files() && editor.project_search_pending() {
-		// Even a clean tab stops qualifying when it closes.
-		editor.recheck_search_tab(index)
+	if editor.project_search.only_open_files() {
+		// Closing a tab changes the set of eligible files even after the scan finishes.
+		editor.refresh_search_link(&tab.document.path, index)
 		editor.forget_pending_search_save(&tab.document.path)
+	} else if tab.document.is_dirty() {
+		editor.refresh_discarded_search_tab(&tab.document.path)
 	}
 }
 
@@ -850,7 +850,9 @@ fn (mut search ProjectTextSearch) retry_overflow() {
 }
 
 fn (search &ProjectTextSearch) has_pending_files() bool {
-	return search.pending_paths.len > 0 || search.files.scanning() || search.next_file < search.files.len()
+	// Closed files must stay unseen so opening a tab can add its matches.
+	return !search.only_open_files() && (search.pending_paths.len > 0
+		|| search.files.scanning() || search.next_file < search.files.len())
 }
 
 fn (editor &Editor) project_search_pending() bool {
@@ -1057,8 +1059,6 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if relative in editor.project_search.seen { return true }
 	if editor.project_search_skips_ignored(&target) { return true }
 	editor.project_search.seen[relative.clone()] = true
-	// Only Search Open Files leaves the files no tab has open.
-	if editor.project_search.only_open_files() { return true }
 	if !editor.project_search.included(&relative) { return true }
 	// A file with replacements not yet saved is searched as it is now.
 	if buffer >= 0 {

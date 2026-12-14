@@ -1619,7 +1619,7 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
-fn check_open_files_during_scan(root &string) ! {
+fn check_open_files_tab_changes(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		project := os.join_path(*root, 'search open files during scan')
@@ -1627,13 +1627,19 @@ fn check_open_files_during_scan(root &string) ! {
 		for name in ['a.txt', 'b.txt', 'closed.txt'] {
 			os.write_file(os.join_path(project, name), 'needle')!
 		}
-		for n in 0 .. 64 {
-			os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
-		}
-		for replace_preview in [false, true] {
+		for route in ['close', 'preview', 'settled open', 'settled close', 'settled preview', 'settled discard'] {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			click_project_file(mut editor, 0, 1)!
+			if !route.starts_with('settled') {
+				// Keep the open-tab scan running beyond its first batch.
+				for n in 0 .. 34 {
+					path := os.join_path(project, 'other-${n}.txt')
+					os.write_file(path, 'other')!
+					editor.open_path(path.clone())!
+				}
+				send(mut editor, `2`, cmd, '')
+			}
 			find_project_text(mut editor, 'needle')
 			assert editor.project_match_paths() == ['a.txt', 'b.txt', 'closed.txt']
 			send(mut editor, `j`, cmd | platform.mod_shift, '')
@@ -1646,18 +1652,30 @@ fn check_open_files_during_scan(root &string) ! {
 				editor.handle_event(&platform.Event{ kind: .none })!
 				if editor.project_match_paths().len > 0 { break }
 			}
+			if route.starts_with('settled') { settle_project_search(mut editor) }
 			assert editor.project_match_paths() == ['a.txt']
-			if replace_preview {
+			if route == 'settled open' {
+				editor.open_path(os.join_path(project, 'b.txt'))!
+			} else if route.ends_with('preview') {
 				send(mut editor, `1`, cmd, '')
 				click_project_file(mut editor, 1, 1)!
 				assert editor.document().path.ends_with('b.txt')
 			} else {
 				send(mut editor, `2`, cmd, '')
+				if route == 'settled discard' { send(mut editor, 0, 0, 'draft ') }
 				send(mut editor, `w`, cmd, '')
+				if route == 'settled discard' {
+					assert editor.prompt == .confirm_discard
+					send(mut editor, `d`, 0, '')
+				}
 			}
 			settle_project_search(mut editor)
-			expected := if replace_preview { ['b.txt'] } else { []string{} }
-			assert editor.project_match_paths() == expected
+			expected := match route {
+				'settled open' { ['a.txt', 'b.txt'] }
+				'preview', 'settled preview' { ['b.txt'] }
+				else { []string{} }
+			}
+			assert editor.project_match_paths() == expected, route
 		}
 	}
 }
@@ -4489,7 +4507,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_drafts_during_refresh(root)!
 	check_search_tab_order_during_scan(root)!
 	check_search_discard_during_scan(root)!
-	check_open_files_during_scan(root)!
+	check_open_files_tab_changes(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!
