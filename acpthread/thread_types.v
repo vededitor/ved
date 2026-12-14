@@ -2,6 +2,8 @@
 // Translated from acp_thread.rs:3845-3907,3987-4126.
 module acpthread
 
+import json2
+
 @[heap]
 pub struct AcpThread {
 pub mut:
@@ -189,7 +191,7 @@ pub mut:
 	stop_error_code     ?string
 	load_error          LoadError
 	commands            []AcpAvailableCommand
-	config_options      []AcpSessionConfigOption
+	config_options      []json2.Any
 }
 
 pub enum ThreadStatus {

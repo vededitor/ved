@@ -259,12 +259,12 @@ pub fn tool_call_from_patch(id string, patch &ToolCallPatch, origin ToolCallOrig
 	mut fallback_details := ?SandboxFallbackAuthorizationDetails(none)
 	mut not_applied := ?SandboxNotAppliedReason(none)
 	if data := meta {
-		stored_meta = data.clone()
 		if tool_name == none { tool_name = tool_name_from_meta(data.clone()) }
 		subagent_info = subagent_session_info_from_meta(data.clone())
 		authorization_details = sandbox_authorization_details_from_meta(data.clone())
 		fallback_details = sandbox_fallback_authorization_details_from_meta(data.clone())
 		not_applied = sandbox_not_applied_from_meta(data.clone())
+		stored_meta = data
 	}
 	mut effective := ?string(none)
 	if patch.title.state == .value && patch.title.value.trim_space() != '' {
@@ -272,9 +272,9 @@ pub fn tool_call_from_patch(id string, patch &ToolCallPatch, origin ToolCallOrig
 	}
 	mut label_tool_name := ?string(none)
 	mut retained_tool_name := ?string(none)
-	if data := tool_name {
-		label_tool_name = data.clone()
-		retained_tool_name = data.clone()
+	if tool := tool_name {
+		label_tool_name = tool.clone()
+		retained_tool_name = tool
 	}
 	label := new_tool_label(origin, effective, label_tool_name, kind or { AcpToolKind.other }, registry, mut cx)
 	mut result := ToolCall{

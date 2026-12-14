@@ -155,12 +155,6 @@ pub mut:
 	meta        ?Metadata
 }
 
-pub struct AcpSessionConfigOption implements IClone {
-pub mut:
-	id    string
-	value string
-}
-
 pub struct AcpNotice implements IClone {
 pub mut:
 	title string

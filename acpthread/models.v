@@ -15,23 +15,25 @@ pub mut:
 	patch   Patch[Metadata]
 }
 
+fn snapshot_metadata(value &?Metadata) ?Metadata {
+	if data := *value { return metadata_clone(data) }
+	return none
+}
+
 pub fn (update &MetadataUpdate) apply(mut stored ?Metadata) bool {
 	if update.patch.state == .undefined { return false }
-	previous := if old := stored { ?Metadata(old.clone()) } else { ?Metadata(none) }
+	previous := snapshot_metadata(stored)
 	if update.version == .v1 {
 		stored = if update.patch.state == .null {
 			?Metadata(none)
 		} else {
-			?Metadata(update.patch.value.clone())
+			metadata_clone(update.patch.value)
 		}
 	} else {
 		acp_apply_meta_update(mut stored, &update.patch)
-		// Empty entity metadata and absent metadata have the same meaning in v2.
-		current := if value := stored { ?Metadata(value.clone()) } else { ?Metadata(none) }
-		return !metadata_equal(current, previous, true)
 	}
-	current := if value := stored { ?Metadata(value.clone()) } else { ?Metadata(none) }
-	return !metadata_equal(current, previous, false)
+	// Empty entity metadata and absent metadata have the same meaning in v2.
+	return !metadata_equal(snapshot_metadata(stored), previous, update.version == .v2)
 }
 
 // Returned when the model stops because it exhausted its output token budget.

@@ -116,7 +116,7 @@ fn acp_apply_meta_update(mut stored ?Metadata, update &Patch[Metadata]) {
 		.null { stored = none }
 		.value {
 			mut values := map[string]JsonValue{}
-			if old := stored {
+			if old := snapshot_metadata(stored) {
 				for key, value in old.values { values[key.clone()] = json_value_clone(&value) }
 			}
 			for key, value in update.value.values {

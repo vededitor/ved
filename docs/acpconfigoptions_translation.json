@@ -1,0 +1,76 @@
+{
+  "module": "acpconfigoptions",
+  "rank": 1033,
+  "source_path": "crates/acp_thread/src/config_options.rs",
+  "source_blob": "1647adde7f3fe327499dec6aefaa130521a4d9e0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      110
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "from_v1",
+      "source_line": 4,
+      "file": "acpconfigoptions/acpconfigoptions.v",
+      "symbols": [
+        "from_v1"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "option_from_v1",
+      "source_line": 10,
+      "file": "acpconfigoptions/acpconfigoptions.v",
+      "symbols": [
+        "option_from_v1"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "select_option_from_v1",
+      "source_line": 86,
+      "file": "acpconfigoptions/acpconfigoptions.v",
+      "symbols": [
+        "select_option_from_v1"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "value_to_v1",
+      "source_line": 97,
+      "file": "acpconfigoptions/acpconfigoptions.v",
+      "symbols": [
+        "value_to_v1"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "ACP v1 and thread events use owned json2.Any wire values in place of SDK enums. Named categories and Other strings share the wire spelling."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "acpconfigoptions/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS. Sanitizer leak detection disabled.",
+    "integration": [
+      "acpv1/config_test.v",
+      "acpv1/handlers_test.v",
+      "acpv1/sessions_test.v",
+      "acpthread/config_options_test.v"
+    ],
+    "ownership_positive": "acpconfigoptions/ownership_fixtures/positive_batch.v.txt",
+    "ownership_rejection": "acpconfigoptions/ownership_fixtures/reject_move.v.txt"
+  }
+}

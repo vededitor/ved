@@ -2,68 +2,11 @@
 module acpv1
 
 import json2
+import acpconfigoptions
 
-// Typed JSON adapters for the unavailable ACP schema crate. The conversion
-// mirrors the pinned acp_thread::config_options::from_v1 implementation,
-// including its rejection of unknown kinds and preservation of nested metadata.
 pub fn parse_config_options(value &json2.Any) ![]json2.Any {
-	entries := cfg_array(value)!
-	mut options := []json2.Any{}
-	for entry in entries {
-		mut object := cfg_object(entry)!
-		id := cfg_required_string(entry, 'id')!
-		cfg_required_string(entry, 'name')!
-		kind := cfg_required_string(entry, 'type')!
-		current := cfg_field(entry, 'currentValue') or { return error('Missing configuration currentValue') }
-		match kind {
-			'boolean' {
-				if current !is bool { return error('Invalid boolean configuration value') }
-			}
-			'select' {
-				if current !is string { return error('Invalid select configuration value') }
-				choices_value := cfg_field(entry, 'options') or { return error('Missing configuration choices') }
-				choices := cfg_array(choices_value)!
-				mut converted := []json2.Any{}
-				mut shape := ''
-				for choice in choices {
-					mut item := cfg_object(choice)!
-					cfg_required_string(choice, 'name')!
-					if group := cfg_field_string(choice, 'group') {
-						if shape == 'ungrouped' {
-							return error('Unsupported legacy configuration choices')
-						}
-						shape = 'grouped'
-						group_value := cfg_field(choice, 'options') or { return error('Missing group choices') }
-						group_options := cfg_array(group_value)!
-						for group_option in group_options {
-							cfg_required_string(group_option, 'value')!
-							cfg_required_string(group_option, 'name')!
-						}
-						item.delete('group')
-						item['groupId'] = group.clone()
-					} else {
-						if shape == 'grouped' {
-							return error('Unsupported legacy configuration choices')
-						}
-						shape = 'ungrouped'
-						cfg_required_string(choice, 'value')!
-					}
-					converted << json2.Any(item)
-				}
-				object['options'] = json2.Any(converted)
-			}
-			else { return error('Unsupported legacy configuration option') }
-		}
-		if category := cfg_field(entry, 'category') {
-			if category !is json2.Null && category !is string {
-				return error('Unsupported legacy configuration category')
-			}
-		}
-		object.delete('id')
-		object['configId'] = id.clone()
-		options << json2.Any(object)
-	}
-	return options
+	if value is []json2.Any { return acpconfigoptions.from_v1(value) }
+	return error('Expected an array')
 }
 
 fn cfg_mode_state(value &json2.Any) !SessionModeState {
@@ -104,22 +47,6 @@ pub fn mode_from_v1(mode &json2.Any) json2.Any {
 	return json2.Any(result)
 }
 
-// A v2 value is tagged. v1 string IDs omit the type discriminator, while
-// booleans retain it. Unknown v2 extension values must fail without revealing
-// their payload in an error message.
 fn cfg_v2_value_to_v1(value &json2.Any) !map[string]json2.Any {
-	kind := cfg_required_string(value, 'type')!
-	member := cfg_field(value, 'value') or { return error('Missing configuration value') }
-	if kind == 'id' && member is string {
-		return {
-			'value': json2.Any(member.clone())
-		}
-	}
-	if kind == 'boolean' && member is bool {
-		return {
-			'type':  json2.Any('boolean')
-			'value': json2.Any(member)
-		}
-	}
-	return error('This configuration value is not supported by ACP v1')
+	return acpconfigoptions.value_to_v1(value)
 }

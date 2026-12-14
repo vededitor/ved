@@ -2,6 +2,9 @@
 // acp_thread.rs:5126-5352. Typed v1 session-update dispatch.
 module acpthread
 
+import json2
+import acpconfigoptions
+
 pub enum AcpSessionUpdateKind {
 	user_message_chunk
 	agent_message_chunk
@@ -42,7 +45,7 @@ pub mut:
 	session_info_update      AgentSessionInfoUpdate
 	available_commands       []AcpAvailableCommand
 	current_mode_id          string
-	config_options           []AcpSessionConfigOption
+	config_options           []json2.Any
 	usage_update             AcpUsageUpdate
 	usage_meta               ?Metadata
 	session_message          AcpSessionMessage
@@ -140,7 +143,7 @@ pub fn (mut t AcpThread) handle_session_update(source AcpSessionUpdate, mut cx A
 			cx.emit(AcpThreadEvent{ kind: .mode_updated, id: update.current_mode_id })
 		}
 		.config_option_update {
-			cx.emit(AcpThreadEvent{ kind: .config_options_updated, config_options: update.config_options })
+			cx.emit(AcpThreadEvent{ kind: .config_options_updated, config_options: acpconfigoptions.from_v1(&update.config_options)! })
 		}
 		.usage_update {
 			// V1 metadata describes this report, not a patch to the previous one.
