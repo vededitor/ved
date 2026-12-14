@@ -28,3 +28,18 @@ Validate using the repository's latest upstream compiler policy: `bash scripts/u
 | 1377 | 4adf8fe10e3131c03f136e46ddf4ac940855b363 | gitcloneprogress |
 
 Row chunks and selections reference the existing textbuffer module. Row chunk cache mutation uses exclusive borrows instead of implicit interior mutation. Savepoints and stderr progress have typed executor/reader boundaries; the Rust nested Result<Option<T>> is represented as a result carrying a struct with an optional field. The f32 serializers return clean JSON fragments instead of using Serde. Generic selection operations still require compiler instantiation checks.
+
+## Third batch (implementation, validation pending)
+
+| Rank | Source blob | V module |
+| --- | --- | --- |
+| 1370 | 749160f956de936ce5731c77269474d148801001 | channelindex |
+| 1379 | d18cb048726d6953edef9ea482d92bac05993d33 | helloworldexample |
+| 1383 | 2c1d7f153aa6f574ca649dc15e81b7b93ade22ae | imageinfo |
+| 1386 | 21239456a384c8adfdcf1824a6b919fc28666ebb | textoperationqueue |
+| 1391 | cb8b47ed0166ba1bf67842766cd50cdd30e8a6d2 | gpuiassets |
+| 1392 | 38d3adc1795631e8a504e36787c9ded8ad88c51f | zlogenvconfig |
+| 1396 | e300a6e7d533f8fd50a9e97e64ba159751d69b96 | sqltypedstatements |
+| 1400 | df587ecd79fe812fc6af10d2d529400701f7ac8f | gitpendingop |
+
+The hello-world and image status item render through upstream V UI (`import ui`); native browser startup and image observations remain host boundaries. UI needs the managed dependency from scripts/install_ui.sh. The SQL prepared wrappers reuse the existing sqlezstatement module and retain the connection lifetime. The channel index uses shared Arc owners and a scoped batch instead of a Rust insert guard. The operation queue uses an ordered array as a sum-tree adapter. The asset cache requires an app-shared allocator; pending-operation updates use exclusive callback borrows.
