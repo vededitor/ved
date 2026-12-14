@@ -1619,6 +1619,49 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn check_search_new_tab_during_refresh(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for reopen in [false, true] {
+			project := os.join_path(*root, 'search refresh reopen ${reopen}')
+			os.mkdir_all(project)!
+			preview := os.join_path(project, 'preview.txt')
+			source := os.join_path(project, 'source.txt')
+			os.write_file(preview, 'cat')!
+			os.write_file(source, 'cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if reopen { editor.open_path(source.clone())! }
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths() == ['preview.txt', 'source.txt']
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, 0, '')
+			send(mut editor, platform.key_f5, 0, '')
+			if reopen {
+				send(mut editor, `2`, cmd, '')
+				send(mut editor, `w`, cmd, '')
+			}
+			editor.open_path(source.clone())!
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'unrelated draft')
+			send(mut editor, `2`, cmd, '')
+			assert editor.prompt == .project_search && editor.project_match_paths().len == 0
+			send(mut editor, `s`, cmd, '')
+			assert editor.status == 'Saved 1 file.', editor.status
+			assert os.read_file(preview)! == 'dog' && os.read_file(source)! == 'cat'
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+			editor.open_path(source.clone())!
+			assert editor.document().text() == 'unrelated draft' && editor.document().is_dirty()
+			find_project_text(mut editor, 'draft')
+			assert editor.project_match_paths() == ['source.txt'] && editor.search_tab_unsaved()
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(source)! == 'unrelated draft' && !editor.search_tab_unsaved()
+		}
+	}
+}
+
 fn check_search_save_as_pending_paths(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4219,6 +4262,7 @@ fn check_project_search_replace(root &string) ! {
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
 	check_search_save_as_pending_paths(root)!
+	check_search_new_tab_during_refresh(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!
