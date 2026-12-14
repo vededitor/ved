@@ -1126,8 +1126,14 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if search.refresh_excerpt.len == 0 { return -1 }
 	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, none)
-	if index < 0 && search.refresh_indent != none {
-		index = search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, search.refresh_indent)
+	// A different line can share the preview at the old column after
+	// the original moves. Prefer its full context across indentation.
+	if search.refresh_indent != none && (index < 0 || search.matches[index].line_hash != search.refresh_line_hash) {
+		candidate := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt,
+			search.refresh_column, search.refresh_indent)
+		if candidate >= 0 && (index < 0 || search.matches[candidate].line_hash == search.refresh_line_hash) {
+			index = candidate
+		}
 	}
 	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
 		return -1

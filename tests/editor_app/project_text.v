@@ -922,9 +922,9 @@ fn check_project_refresh_moved_match(root &string) ! {
 	assert editor.document().selected_text() == 'needle'
 }
 
-fn check_project_refresh_clipped_lines(root &string) ! {
+fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 	for left in [false, true] {
-		project := os.join_path(*root, 'clipped search lines ${left}')
+		project := os.join_path(*root, 'clipped search lines ${left} ${reindent}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		// The match columns and visible excerpts are identical. Only
@@ -938,7 +938,10 @@ fn check_project_refresh_clipped_lines(root &string) ! {
 		find_project_text(mut editor, 'needle')
 		$if macos { send(mut editor, platform.key_enter, 0, '') }
 		send(mut editor, platform.key_down, 0, '')
-		os.write_file(path, second + first)!
+		// With reindentation, the wrong line is the only preview
+		// that still matches at the original column.
+		indent := if reindent { '    ' } else { '' }
+		os.write_file(path, indent + second + first)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
@@ -947,10 +950,10 @@ fn check_project_refresh_clipped_lines(root &string) ! {
 	}
 }
 
-fn check_project_refresh_multiline_match(root &string) ! {
+fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 	$if macos {
 		for regex in [false, true] {
-			project := os.join_path(*root, 'multiline refresh ${regex}')
+			project := os.join_path(*root, 'multiline refresh ${regex} ${reindent}')
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'notes.txt')
 			// Both results start at the same column on identical lines.
@@ -971,11 +974,12 @@ fn check_project_refresh_multiline_match(root &string) ! {
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 2
 			editor.select_project_match(1)
-			os.write_file(path, second + first)!
+			indent := if reindent { '\t' } else { '' }
+			os.write_file(path, indent + second + first)!
 			send(mut editor, platform.key_f5, 0, '')
 			settle_project_search(mut editor)
 			open_project_match(mut editor)
-			assert editor.document().anchor == 0, editor.status
+			assert editor.document().anchor == indent.len, editor.status
 			assert editor.document().selected_text() == if regex { 'needle\nB\nπ' } else { 'needle\nπ' }
 		}
 	}
@@ -1270,8 +1274,10 @@ fn check_project_text_search(root &string) ! {
 		check_project_refresh_indentation(root, true, width)!
 	}
 	check_project_refresh_moved_match(root)!
-	check_project_refresh_clipped_lines(root)!
-	check_project_refresh_multiline_match(root)!
+	for reindent in [false, true] {
+		check_project_refresh_clipped_lines(root, reindent)!
+		check_project_refresh_multiline_match(root, reindent)!
+	}
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!
