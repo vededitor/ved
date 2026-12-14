@@ -1,0 +1,146 @@
+{
+  "module": "gitilesprovider",
+  "rank": 1012,
+  "source_path": "crates/git_hosting_providers/src/providers/gitiles.rs",
+  "source_blob": "4cd1549e130febdfd2ec60eebee6303aa21c0379",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      100
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Gitiles",
+      "rust": "new",
+      "source_line": 15,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl Gitiles",
+      "rust": "build_url",
+      "source_line": 22,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "build_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "name",
+      "source_line": 35,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "base_url",
+      "source_line": 39,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "base_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "supports_avatars",
+      "source_line": 43,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "supports_avatars"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "format_line_number",
+      "source_line": 47,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "format_line_number"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "format_line_numbers",
+      "source_line": 51,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "format_line_numbers"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "parse_remote_url",
+      "source_line": 55,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "parse_remote_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "build_commit_permalink",
+      "source_line": 73,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "build_commit_permalink"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Gitiles",
+      "rust": "build_permalink",
+      "source_line": 84,
+      "file": "gitilesprovider/gitiles.v",
+      "symbols": [
+        "build_permalink"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// Joins `path` onto the base URL, preserving any existing path prefix.",
+      "file": "gitilesprovider/gitiles.v"
+    },
+    {
+      "source_line": 23,
+      "text": "///",
+      "file": "gitilesprovider/gitiles.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// `Url::join` cannot be used here because it drops the base path prefix",
+      "file": "gitilesprovider/gitiles.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// (e.g. `/plugins/gitiles`) when resolving a relative reference.",
+      "file": "gitilesprovider/gitiles.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The local URL and Git record adapters follow the existing hosting providers. net.urllib parses absolute URLs. SCP-style remotes are parsed separately.",
+    "Path encoding keeps repository separators and existing escapes while treating query and fragment delimiters in file names as data. Native URL normalization may differ from Rust url for uncommon inputs."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "gitilesprovider/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal, production and ASan/UBSan with leak detection disabled on macOS. Remote parsing and permalink tests ran offline.",
+    "ownership_positive": "gitilesprovider/ownership_fixtures/positive_remote.v.txt",
+    "ownership_rejection": "gitilesprovider/ownership_fixtures/reject_remote_move.v.txt"
+  }
+}
