@@ -1619,6 +1619,68 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn enable_open_file_filter(mut editor editorui.Editor) ! {
+	$if macos {
+		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+		editor.frame()!
+		// Only Search Open Files sits one button before Include Ignored.
+		x, y := editor.search_tab_include_ignored_point()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x - 24, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x - 24, y: y })!
+	}
+}
+
+fn check_capped_open_file_close(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'capped open files')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'a.txt')
+		second := os.join_path(project, 'b.txt')
+		original := 'needle\n'.repeat(99)
+		os.write_file(second, 'needle needle needle')!
+		for action in ['close', 'edit', 'save replacement', 'discard replacement'] {
+			os.write_file(first, original.clone())!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(first.clone())!
+			editor.open_path(second.clone())!
+			find_project_text(mut editor, 'needle')
+			enable_open_file_filter(mut editor)!
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 100
+			assert editor.project_match_paths().filter(it == 'b.txt').len == 1
+			if action.ends_with('replacement') {
+				select_project_match_in(mut editor, 'a.txt', 0)
+				send(mut editor, `h`, cmd | platform.mod_shift, '')
+				send(mut editor, 0, 0, 'changed')
+				send(mut editor, platform.key_enter, 0, '')
+				assert editor.search_tab_unsaved()
+			}
+			send(mut editor, `2`, cmd, '')
+			if action == 'edit' {
+				send(mut editor, `a`, cmd, '')
+				send(mut editor, 0, 0, 'draft')
+			} else {
+				if action == 'save replacement' { send(mut editor, `s`, cmd, '') }
+				send(mut editor, `w`, cmd, '')
+				if action == 'discard replacement' {
+					assert editor.prompt == .confirm_discard
+					send(mut editor, `d`, 0, '')
+				}
+			}
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == ['b.txt', 'b.txt', 'b.txt'], action
+			if action == 'save replacement' {
+				editor.open_path(first.clone())!
+				assert editor.document().text().starts_with('changed')
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == original
+			}
+		}
+	}
+}
+
 fn check_open_files_tab_changes(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -1643,12 +1705,7 @@ fn check_open_files_tab_changes(root &string) ! {
 			}
 			find_project_text(mut editor, 'needle')
 			assert editor.project_match_paths() == ['a.txt', 'b.txt', 'closed.txt']
-			send(mut editor, `j`, cmd | platform.mod_shift, '')
-			editor.frame()!
-			// Only Search Open Files sits one button before Include Ignored.
-			x, y := editor.search_tab_include_ignored_point()
-			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x - 24, y: y })!
-			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x - 24, y: y })!
+			enable_open_file_filter(mut editor)!
 			for _ in 0 .. 10 {
 				editor.handle_event(&platform.Event{ kind: .none })!
 				if editor.project_match_paths().len > 0 { break }
@@ -4550,6 +4607,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_tab_order_during_scan(root)!
 	check_search_discard_during_scan(root)!
 	check_open_files_tab_changes(root)!
+	check_capped_open_file_close(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

@@ -185,9 +185,15 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 	// Queue changes before returning any saved undo history to Search.
 	// The next batch runs after the tab has been removed or replaced.
 	if editor.project_search.only_open_files() {
-		// Closing a tab changes the set of eligible files even after the scan finishes.
-		editor.refresh_search_link(&tab.document.path, index)
-		editor.forget_pending_search_save(&tab.document.path)
+		// A closed file no longer qualifies, including its replacement rows.
+		// The document keeps its saved undo history independently of those rows.
+		path := &tab.document.path
+		editor.forget_pending_search_save(path)
+		if editor.invalidate_search_path(path, false) && editor.project_search.truncated() {
+			// Fill the released slots from the first omitted match.
+			editor.project_search.retry_overflow()
+			editor.project_search.next_tab = 0
+		}
 	} else if tab.document.is_dirty() {
 		editor.refresh_discarded_search_tab(&tab.document.path)
 	}
