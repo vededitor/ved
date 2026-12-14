@@ -639,7 +639,11 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 	}
 	if tab >= 0 {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
-		editor.check_tab_disk(tab)
+		// Reloading can remove rows from the batch being validated.
+		count := editor.project_search.matches.len
+		if editor.check_tab_disk(tab) && editor.project_search.matches.len != count {
+			return error(project_match_changed_message)
+		}
 	} else {
 		// Refresh can replace the preview with a fresh disk copy. Honor
 		// the same path-specific mode that reopening the file restores.

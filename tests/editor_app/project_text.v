@@ -1627,7 +1627,8 @@ fn check_open_files_tab_changes(root &string) ! {
 		for name in ['a.txt', 'b.txt', 'closed.txt'] {
 			os.write_file(os.join_path(project, name), 'needle')!
 		}
-		for route in ['close', 'preview', 'settled open', 'settled close', 'settled preview', 'settled discard'] {
+		for route in ['close', 'preview', 'settled open', 'settled close', 'settled preview', 'settled discard',
+			'settled edit', 'settled reload', 'settled replace'] {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			click_project_file(mut editor, 0, 1)!
@@ -1654,6 +1655,10 @@ fn check_open_files_tab_changes(root &string) ! {
 			}
 			if route.starts_with('settled') { settle_project_search(mut editor) }
 			assert editor.project_match_paths() == ['a.txt']
+			if route in ['settled edit', 'settled reload', 'settled replace'] {
+				check_open_file_match_changes(mut editor, &project, route)!
+				continue
+			}
 			if route == 'settled open' {
 				editor.open_path(os.join_path(project, 'b.txt'))!
 			} else if route.ends_with('preview') {
@@ -1677,6 +1682,43 @@ fn check_open_files_tab_changes(root &string) ! {
 			}
 			assert editor.project_match_paths() == expected, route
 		}
+	}
+}
+
+fn check_open_file_match_changes(mut editor editorui.Editor, project &string, route string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		source := os.join_path(*project, 'a.txt')
+		defer { os.write_file(source, 'needle') or { panic(err) } }
+		if route == 'settled replace' {
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'replacement')
+			os.write_file(source, 'changed')!
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.status.contains('match changed'), editor.status
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0
+			assert os.read_file(source)! == 'changed' && !editor.search_tab_unsaved()
+			return
+		}
+		send(mut editor, `2`, cmd, '')
+		if route == 'settled edit' {
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'draft')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+			send(mut editor, 0, 0, ' needle needle')
+		} else {
+			os.write_file(source, 'changed')!
+			send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0
+			os.write_file(source, 'needle needle')!
+			editor.check_disk_changes()
+		}
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['a.txt', 'a.txt']
+		assert editor.search_tab_unsaved() == (route == 'settled edit')
 	}
 }
 

@@ -212,10 +212,10 @@ fn (mut editor Editor) refresh_discarded_search_link(path &string) {
 }
 
 fn (mut editor Editor) recheck_search_tab(index int) {
-	// A running scan can visit the file on disk before its tab opens.
-	// Opening a tab alone also makes a completed search look pending.
-	if editor.project_search_pending() && (index < editor.project_search.next_tab
-		|| editor.project_search.has_pending_files()) {
+	// Open-file searches follow changes to their buffers after the last batch.
+	// A project-wide scan may also have read the disk copy before the tab opened.
+	if editor.project_search.only_open_files() || (editor.project_search_pending()
+		&& (index < editor.project_search.next_tab || editor.project_search.has_pending_files())) {
 		editor.refresh_search_link(&editor.tabs[index].document.path, index)
 	}
 }
