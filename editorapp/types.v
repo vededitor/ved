@@ -79,6 +79,7 @@ mut:
 	bookmarks           []Bookmark
 	folds               []Fold
 	saved_text          string
+	baseline_generation u64
 	saved_line_ending   tb.LineEnding
 	disk_bytes          string
 	observed_disk       ?DiskStamp

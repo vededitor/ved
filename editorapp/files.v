@@ -155,6 +155,7 @@ fn (mut d Document) apply_disk_snapshot_tracking(bytes string, stamp DiskStamp, 
 		d.buffer.set_line_ending(ending)
 	}
 	d.saved_line_ending = ending
+	d.baseline_generation++
 	d.saved_text = text
 	d.disk_bytes = bytes
 	d.has_bom = bom > 0
@@ -330,6 +331,7 @@ pub fn (mut d Document) save_as(path string) ! {
 	// replacement and directory sync. Every error leaves path/history/baseline
 	// unchanged, so the UI cannot report a failed save as a clean document.
 	d.path = target
+	d.baseline_generation++
 	d.saved_text = d.text()
 	d.saved_line_ending = d.line_ending()
 	d.disk_bytes = bytes

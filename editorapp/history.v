@@ -123,6 +123,7 @@ pub fn (mut d Document) toggle_read_only() bool {
 // Keep only entries crossed by Undo. A later edit can clear the normal
 // redo stack without losing the route back to the saved transaction.
 pub struct HistoryCheckpoint implements Owned {
+	baseline_generation u64
 	transaction tb.Lamport
 	depth       int
 	text_len    int
@@ -133,10 +134,21 @@ mut:
 pub fn (d &Document) history_checkpoint() ?HistoryCheckpoint {
 	if d.buffer.history.redo_stack.len != 0 { return none }
 	return HistoryCheckpoint{
+		baseline_generation: d.baseline_generation
 		transaction: d.last_applied_transaction_id()?
 		depth: d.undo_depth()
 		text_len: d.len()
 	}
+}
+
+// Undo and Redo can return to the same transaction at a new revision.
+// A separate edit at the same depth has a different transaction ID.
+pub fn (d &Document) at_checkpoint_since_save(checkpoint &HistoryCheckpoint) bool {
+	// A successful save or reload ends the original pending edit.
+	if d.baseline_generation != checkpoint.baseline_generation { return false }
+	if d.undo_depth() != checkpoint.depth || d.len() != checkpoint.text_len { return false }
+	transaction := d.last_applied_transaction_id() or { return false }
+	return transaction == checkpoint.transaction
 }
 
 pub fn (mut checkpoint HistoryCheckpoint) record_history_move(d &Document, redo bool) {

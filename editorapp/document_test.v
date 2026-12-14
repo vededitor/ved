@@ -860,6 +860,21 @@ fn test_change_navigation_anchors_survive_reload_and_skip_format_changes() {
 	assert document.adjacent_change(true) == none
 }
 
+fn test_history_checkpoint_distinguishes_redo_from_retyping() {
+	mut document := new_document('cat') or { panic(err) }
+	document.select_range(0, document.len())
+	document.insert('dog') or { panic(err) }
+	checkpoint := document.history_checkpoint() or { panic('missing replacement transaction') }
+	assert document.undo()
+	assert !document.at_checkpoint_since_save(&checkpoint)
+	assert document.redo()
+	assert document.at_checkpoint_since_save(&checkpoint)
+	assert document.undo()
+	document.insert('dog') or { panic(err) }
+	assert document.text() == 'dog'
+	assert !document.at_checkpoint_since_save(&checkpoint)
+}
+
 fn test_edit_history_restores_selections_and_groups_typing() {
 	mut document := new_document('alpha βeta') or { panic(err) }
 	document.select_range(6, document.len())

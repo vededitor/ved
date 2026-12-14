@@ -87,7 +87,6 @@ enum PasteMode {
 
 struct SavedSearchOrigin implements Owned {
 	tab_id      u64
-	revision    u32
 mut:
 	path        string
 	checkpoint editorapp.HistoryCheckpoint

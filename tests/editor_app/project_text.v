@@ -1715,7 +1715,16 @@ fn check_project_save_conflict(root &string) ! {
 		send(mut editor, `s`, cmd, '')
 		assert !editor.search_tab_unsaved() && editor.status == 'Saved 2 files.'
 		assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'dog'
-		send(mut editor, `1`, cmd, '')
+		editor.open_path(first.clone())!
+		assert editor.document().text() == 'dog'
+		// Typing a same-length replacement on a new branch is an independent edit.
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'cat'
+		send(mut editor, `a`, cmd, '')
+		send(mut editor, 0, 0, 'fox')
+		settle_project_search(mut editor)
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		assert !editor.search_tab_unsaved()
 		send(mut editor, 0, 0, 'independent edit')
 		settle_project_search(mut editor)
 		assert editor.document().is_dirty() && !editor.search_tab_unsaved()
@@ -1799,6 +1808,17 @@ fn check_project_save_all(root &string) ! {
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
 		settle_project_search(mut editor)
+		send(mut editor, `s`, shortcut, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
+		// Redo restores the replacement transaction at a new document revision.
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'cat'
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
 		send(mut editor, `s`, shortcut, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
