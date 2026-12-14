@@ -841,10 +841,11 @@ fn check_project_refresh_moved_match(root &string) ! {
 
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
-		for partial in [true, false] {
-			project := os.join_path(*root, 'capped excerpt ${partial}')
+		for route in ['partial', 'complete', 'rename', 'undo'] {
+			partial := route != 'complete'
+			project := os.join_path(*root, 'capped excerpt ${route}')
 			os.mkdir_all(project.clone())!
-			path := os.join_path(project, 'a.txt')
+			mut path := os.join_path(project, 'a.txt')
 			// In a partial file the duplicate is beyond even the extra probe.
 			// A cap reached in another file leaves this excerpt unique.
 			prefix := 'needle first\n'
@@ -859,6 +860,25 @@ fn check_capped_refresh_excerpt(root &string) ! {
 			find_project_text(mut editor, 'needle')
 			assert editor.project_match_paths().len == 100
 			select_project_match_in(mut editor, 'a.txt', 1)
+			if route in ['rename', 'undo'] {
+				// Refresh before an idle event can retry the partially scanned file.
+				send(mut editor, `1`, platform.mod_super, '')
+				send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+				send(mut editor, platform.key_home, 0, '')
+				send(mut editor, platform.key_f2, 0, '')
+				assert editor.prompt == .rename_project_entry
+				send(mut editor, 0, 0, 'aa')
+				send(mut editor, platform.key_enter, 0, '')
+				assert editor.project_match_paths()[1] == 'aa.txt'
+				if route == 'undo' {
+					send(mut editor, `z`, platform.mod_super, '')
+					assert editor.project_match_paths()[1] == 'a.txt'
+				} else {
+					path = os.join_path(project, 'aa.txt')
+				}
+				editor.focus_document()
+				send(mut editor, `2`, platform.mod_super, '')
+			}
 			changed := 'needle changed\n'
 			os.write_file(path, prefix + changed + 'needle original\n')!
 			send(mut editor, platform.key_f5, 0, '')

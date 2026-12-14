@@ -167,7 +167,9 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		defer { drop_owned(path) }
 		if relative := editor.project_search_relative(&path) {
 			if editor.project_search.included(&relative) && !editor.project_search_skips_ignored(&path) {
-				if matched { editor.project_search.seen[relative.clone()] = true }
+				if matched && editor.project_search.file_scan_complete(&old) {
+					editor.project_search.seen[relative.clone()] = true
+				}
 				renamed[old.clone()] = relative.clone()
 				continue
 			}
@@ -309,7 +311,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		// Replacements retain old excerpts, and an unfinished file can hide
 		// duplicates. Neither provides a unique context for tracking a move.
 		editor.project_search.refresh_excerpt = if result.replacement == none
-			&& !editor.project_search.may_resume_file(&result.path)
+			&& editor.project_search.file_scan_complete(&result.path)
 			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 			result.excerpt.clone()
 		} else { ''.to_owned() }
@@ -567,9 +569,14 @@ fn (search &ProjectTextSearch) truncated() bool {
 	return search.overflow_path.len > 0
 }
 
-// A capped scan can resume inside the probe file or reach unseen files.
+// The probe file is marked seen until retry_overflow queues it for another
+// scan. Its visible matches remain incomplete in both states.
+fn (search &ProjectTextSearch) file_scan_complete(path &string) bool {
+	return *path != search.overflow_path && *path in search.seen
+}
+
 fn (search &ProjectTextSearch) may_resume_file(path &string) bool {
-	return search.truncated() && (*path == search.overflow_path || *path !in search.seen)
+	return search.truncated() && !search.file_scan_complete(path)
 }
 
 // The discarded probe may be the first match of a file or follow a
