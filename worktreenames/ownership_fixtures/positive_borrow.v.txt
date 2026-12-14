@@ -1,0 +1,8 @@
+module main
+import worktreenames
+fn main() {
+	names := ['able-acorn'.to_owned()]
+	name := worktreenames.random_name(&names) or { return }
+	assert name !in names
+	assert names[0] == 'able-acorn'
+}

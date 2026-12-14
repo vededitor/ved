@@ -1,0 +1,8 @@
+module main
+import worktreenames
+fn consume(names []string) { assert names.len == 1 }
+fn main() {
+	names := ['able-acorn'.to_owned()]
+	consume(names)
+	println(worktreenames.random_name(&names) or { 'worktree' })
+}

@@ -20,7 +20,7 @@ mut:
 	remove_errors          map[string]string
 	remove_dispatch_errors map[string]bool
 	fs_errors              map[string]string
-	generated_name         ?string
+	requested_names        []string
 	fetch_error            string
 	cancel_after_record    ?arc.Atomic[bool]
 	opened_roots           []string
@@ -77,10 +77,6 @@ fn (mut host TestHost) enqueue_switch(job SwitchJob) ! { job.execute(mut host) }
 
 fn (mut host TestHost) enqueue_open_paths(job OpenPathsJob) ! { job.execute(mut host) }
 
-fn (mut host TestHost) generate_worktree_name(_ &[]string) !OptionalName {
-	return OptionalName{ name: if name := host.generated_name { name.clone() } else { none } }
-}
-
 fn (mut host TestHost) begin_fetch(repository &Repository, remote_name string, _ AskPassDelegate) !OperationReceiver {
 	host.events << 'fetch:${repository.id}:${remote_name}'
 	return host.receiver(OperationCompletion{
@@ -109,7 +105,8 @@ fn (mut host TestHost) await_worktrees(_ OperationReceiver) !WorktreesCompletion
 
 fn (mut host TestHost) worktree_directory_setting() !string { return '../worktrees' }
 
-fn (mut host TestHost) path_for_new_linked_worktree(repository &Repository, _ string, _ string) !string {
+fn (mut host TestHost) path_for_new_linked_worktree(repository &Repository, name string, _ string) !string {
+	host.requested_names << name
 	return host.paths[repository.id] or { error('missing test path') }
 }
 
@@ -298,6 +295,10 @@ fn test_deduplicated_creation_and_collision_guard() {
 	directory := '../worktrees'
 	start := start_worktree_creations(&repos, none, &names, &existing, none, &directory, mut host) or { panic(err) }
 	assert start.creation_infos.len == 2 && start.path_remapping.len == 3
+	assert host.requested_names.len == 3
+	assert host.requested_names[0].contains('-')
+	assert host.requested_names[0] == host.requested_names[1]
+	assert host.requested_names[0] == host.requested_names[2]
 	assert host.created == ['/new/repo', '/new/other']
 	paths := await_and_rollback_on_failure(start.creation_infos, arc.new(FileSystemIdentity{}), mut host) or { panic(err) }
 	assert paths == ['/new/repo', '/new/other']
@@ -305,6 +306,7 @@ fn test_deduplicated_creation_and_collision_guard() {
 		'/new/./repo': true
 	}
 	_ := start_worktree_creations(&repos, 'chosen', &names, &collision, none, &directory, mut host) or {
+		assert host.requested_names.last() == 'chosen'
 		assert err.msg() == 'A worktree already exists at /new/repo'
 		return
 	}

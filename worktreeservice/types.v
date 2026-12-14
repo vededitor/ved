@@ -192,11 +192,6 @@ pub:
 	new_root string
 }
 
-pub struct OptionalName {
-pub:
-	name ?string
-}
-
 pub struct OptionalWorktreeId {
 pub:
 	id ?u64
@@ -433,7 +428,6 @@ mut:
 	enqueue_creation(job CreationJob) !
 	enqueue_switch(job SwitchJob) !
 	enqueue_open_paths(job OpenPathsJob) !
-	generate_worktree_name(existing &[]string) !OptionalName
 	begin_fetch(repository &Repository, remote_name string, askpass AskPassDelegate) !OperationReceiver
 	await_operation(receiver OperationReceiver) !OperationCompletion
 	begin_list_worktrees(repository &Repository) !OperationReceiver

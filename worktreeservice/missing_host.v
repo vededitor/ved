@@ -27,10 +27,6 @@ pub fn (mut _ MissingHost) enqueue_open_paths(job OpenPathsJob) ! {
 	return error('missing worktreeservice dependency: Host.enqueue_open_paths')
 }
 
-pub fn (mut _ MissingHost) generate_worktree_name(existing &[]string) !OptionalName {
-	return error('missing worktreeservice dependency: Host.generate_worktree_name')
-}
-
 pub fn (mut _ MissingHost) begin_fetch(repository &Repository, remote_name string, askpass AskPassDelegate) !OperationReceiver {
 	return error('missing worktreeservice dependency: Host.begin_fetch')
 }

@@ -2,6 +2,7 @@ module worktreeservice
 
 import sync.arc
 import encoding.utf8
+import worktreenames
 
 // Path comparisons follow native Path component semantics: separators and
 // interior dots are normalized, parent components are retained without I/O.
@@ -165,8 +166,7 @@ pub fn start_worktree_creations(repositories &[]arc.Arc[Repository], requested_n
 	mut existing_keys := map[string]bool{}
 	for path in existing_paths.keys() { existing_keys[path_identity(&path)] = true }
 	name := requested_name or {
-		generated := host.generate_worktree_name(existing_names)!
-		generated.name or { 'worktree' }
+		worktreenames.random_name(existing_names) or { 'worktree' }
 	}
 	for i in 0 .. repositories.len {
 		repo := repositories[i].get()

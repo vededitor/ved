@@ -1,0 +1,69 @@
+{
+  "module": "worktreenames",
+  "rank": 1056,
+  "source_path": "crates/git_ui_core/src/worktree_names.rs",
+  "source_blob": "ad09907107bfd6d92092071af39423668f346e8f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      76
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "generate_worktree_name",
+      "source_line": 57,
+      "file": "worktreenames/names.v",
+      "symbols": [
+        "generate_worktree_name"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 57,
+      "text": "/// Generates a worktree name in `\"adjective-noun\"` format (e.g. `\"calm-river\"`).",
+      "file": "worktreenames/names.v"
+    },
+    {
+      "source_line": 58,
+      "text": "///",
+      "file": "worktreenames/names.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Tries up to 10 random combinations, skipping any name that already appears",
+      "file": "worktreenames/names.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// in `existing_names`. Returns `None` if no unused name is found.",
+      "file": "worktreenames/names.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "IndexSource supplies bounded random indices. The worktree service uses V rand.intn and retains its worktree fallback after ten collisions."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "worktreenames/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "integration": [
+      "worktreeservice/behavior_test.v"
+    ],
+    "execution": "Generator tested normally and with ASan/UBSan with leak detection disabled on macOS. Both word lists match the pinned Rust source. Worktree service production and behavior checks passed.",
+    "ownership_positive": "worktreenames/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "worktreenames/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
