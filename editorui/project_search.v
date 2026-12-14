@@ -168,26 +168,34 @@ fn (mut editor Editor) refresh_search_link_edit(path &string, dirty bool) {
 		}
 		editor.project_search.remove_search_results(&stale)
 	}
-	editor.refresh_search_link(path)
+	editor.refresh_search_link(path, false)
 }
 
 fn (mut editor Editor) refresh_discarded_search_link(path &string) {
-	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path) }
+	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path, false) }
 }
 
-fn (mut editor Editor) refresh_search_link(path &string) {
+fn (mut editor Editor) refresh_search_link(path &string, continued_edit bool) {
 	// Replacement rows keep the search tab connected to undo and redo.
 	// Revisit suppressed aliases without dropping those rows.
 	if relative := editor.project_search_relative(path) {
 		defer { drop_owned(relative) }
+		if continued_edit && relative !in editor.project_search.seen { return }
 		for result in editor.project_search.matches {
 			if result.path == relative && result.replacement != none {
-				editor.rescan_project_paths(editor.project_search.files.root.clone())
+				if !continued_edit { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 				return
 			}
 		}
-		editor.refresh_search_after_document_change(path, path)
-	} else {
+		if continued_edit && !editor.project_search.truncated() {
+			// Aliases are already hidden. Revisit the active buffer on the
+			// next batch without restarting the project file scan.
+			editor.invalidate_document_matches(path, path)
+			editor.project_search.next_tab = imin(editor.project_search.next_tab, editor.active_tab)
+		} else {
+			editor.refresh_search_after_document_change(path, path)
+		}
+	} else if !continued_edit {
 		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
 }
@@ -195,6 +203,13 @@ fn (mut editor Editor) refresh_search_link(path &string) {
 // Discard and reload revisit one path. Save As also revisits the new path.
 fn (mut editor Editor) refresh_search_after_document_change(source &string, destination &string) {
 	if editor.project_search.searched.len == 0 { return }
+	// Even a tab outside the search can have a hard link inside it.
+	if editor.invalidate_document_matches(source, destination) || editor.project_search.edited_links.len > 0 {
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
+	}
+}
+
+fn (mut editor Editor) invalidate_document_matches(source &string, destination &string) bool {
 	// Follow a chosen match or a pending F5 selection without moving an
 	// unrelated selection during the rescan.
 	old_path := editor.project_search_relative(source) or { ''.to_owned() }
@@ -221,10 +236,7 @@ fn (mut editor Editor) refresh_search_after_document_change(source &string, dest
 			new_path.clone()
 		} else { old_path.clone() }
 	}
-	// Even a tab outside the search can have a hard link inside it.
-	if old_in_search || new_in_search || editor.project_search.edited_links.len > 0 {
-		editor.rescan_project_paths(editor.project_search.files.root.clone())
-	}
+	return old_in_search || new_in_search
 }
 
 fn (mut editor Editor) invalidate_search_path(destination &string, folder bool) bool {

@@ -1905,6 +1905,13 @@ fn check_search_alias_history(root &string) ! {
 		settle_project_search(mut editor)
 		dirty := editor.project_match_paths()
 		assert dirty == ['other.txt', 'source.txt', 'source.txt', 'source.txt']
+		// The tab stays dirty while a second match appears and disappears.
+		send(mut editor, 0, 0, 'cat ')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['other.txt', 'source.txt', 'source.txt', 'source.txt', 'source.txt']
+		for _ in 0 .. 4 { send(mut editor, platform.key_backspace, 0, '') }
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == dirty
 		// Restore the saved bytes without invoking Undo.
 		for _ in 0 .. 4 { send(mut editor, platform.key_backspace, 0, '') }
 		settle_project_search(mut editor)

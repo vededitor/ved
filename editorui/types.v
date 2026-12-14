@@ -484,9 +484,14 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	defer {
 		if track_edit && active == editor.active_tab && active < editor.tabs.len
 			&& editor.tabs[active].navigation_id == tab_id
-			&& editor.tabs[active].document.revision() != revision
-			&& editor.tabs[active].document.is_dirty() != was_dirty {
-			editor.refresh_search_link_edit(&editor.tabs[active].document.path, !was_dirty)
+			&& editor.tabs[active].document.revision() != revision {
+			document := &editor.tabs[active].document
+			dirty := document.is_dirty()
+			if dirty != was_dirty {
+				editor.refresh_search_link_edit(&document.path, dirty)
+			} else if dirty && editor.project_search.has_edited_link(&document.path) {
+				editor.refresh_search_link(&document.path, true)
+			}
 		}
 	}
 	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_digit_edit = .none }
