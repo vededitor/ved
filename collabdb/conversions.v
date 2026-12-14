@@ -37,7 +37,7 @@ pub struct ProtoChannel implements IClone {
 pub:
 	id            u64
 	name          string
-	visibility    ChannelVisibility
+	visibility    ProtoChannelVisibility
 	parent_path   []u64
 	channel_order i32
 }
@@ -49,7 +49,7 @@ pub fn channel_from_model(value ChannelModel) Channel {
 pub fn (channel &Channel) to_proto() ProtoChannel {
 	mut parents := []u64{cap: channel.parent_path.len}
 	for parent in channel.parent_path { parents << u64(parent) }
-	return ProtoChannel{u64(channel.id), channel.name.clone(), channel.visibility, parents, channel.channel_order}
+	return ProtoChannel{u64(channel.id), channel.name.clone(), channel.visibility.to_proto(), parents, channel.channel_order}
 }
 
 pub fn (channel &Channel) root_id() i64 {
@@ -58,13 +58,13 @@ pub fn (channel &Channel) root_id() i64 {
 
 pub struct ProtoChannelMember implements IClone {
 pub:
-	role    ChannelRole
+	role    ProtoChannelRole
 	user_id u64
 	kind    ExternalProtoChannelMemberKind
 }
 
 pub fn (member &ChannelMember) to_proto() ProtoChannelMember {
-	return ProtoChannelMember{member.role, u64(member.user_id), member.kind}
+	return ProtoChannelMember{member.role.to_proto(), u64(member.user_id), member.kind}
 }
 
 pub struct ProtoCollaborator implements IClone {

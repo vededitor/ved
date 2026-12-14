@@ -22,19 +22,6 @@ pub type ExternalProtoRoom = WireRecord
 pub type ExternalProtoUpdateRepository = WireRecord
 pub type ExternalProtoWorktreeMetadata = WireRecord
 
-pub enum ChannelVisibility {
-	public_channel
-	members
-}
-
-pub enum ChannelRole {
-	admin
-	member
-	talker
-	guest
-	banned
-}
-
 pub enum PathStyle {
 	posix
 	windows
