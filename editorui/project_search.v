@@ -168,6 +168,18 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		stale[old.clone()] = true
 	}
 	editor.project_search.remove_search_results(&stale)
+	// F5 can still be waiting for the selected file's first result. Follow
+	// its move without marking it seen. Moving the root keeps paths relative.
+	if moved_root == none && editor.project_search.refresh_path.len > 0 {
+		absolute := os.join_path(editor.project_search.files.root, editor.project_search.refresh_path)
+		defer { drop_owned(absolute) }
+		if path := move.retarget(&absolute, destination) {
+			defer { drop_owned(path) }
+			editor.project_search.refresh_path = editor.project_search_relative(&path) or { ''.to_owned() }
+		} else if move.destination_contains(&absolute, destination) {
+			editor.project_search.refresh_path = ''
+		}
+	}
 	if editor.project_search.overflow_path in renamed {
 		editor.project_search.overflow_path = renamed[editor.project_search.overflow_path].clone()
 	}

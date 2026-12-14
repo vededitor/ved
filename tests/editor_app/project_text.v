@@ -767,6 +767,36 @@ fn check_project_refresh_selection(root &string) ! {
 	assert editor.prompt == .none && editor.document().anchor == 'needle then '.len
 }
 
+fn check_project_refresh_rename(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'rename during refresh')
+		os.mkdir_all(os.join_path(project, 'src'))!
+		os.write_file(os.join_path(project, 'src', 'notes.txt'), 'needle then needle')!
+		os.write_file(os.join_path(project, 'a.txt'), 'needle')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		select_project_match_in(mut editor, 'src/notes.txt', 1)
+		send(mut editor, platform.key_f5, 0, '')
+		// Rename the parent before the first idle event repopulates results.
+		assert editor.project_match_paths().len == 0
+		send(mut editor, `1`, platform.mod_super, '')
+		send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_f2, 0, '')
+		assert editor.prompt == .rename_project_entry
+		send(mut editor, 0, 0, 'dst')
+		send(mut editor, platform.key_enter, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['a.txt', 'dst/notes.txt', 'dst/notes.txt']
+		editor.focus_document()
+		send(mut editor, `2`, platform.mod_super, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(os.join_path(project, 'dst', 'notes.txt'))
+		assert editor.document().anchor == 'needle then '.len
+	}
+}
+
 fn check_project_refresh_moved_match(root &string) ! {
 	project := os.join_path(*root, 'refresh moved match')
 	os.mkdir_all(project)!
@@ -1036,6 +1066,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_indentation(root)!
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_selection(root)!
+	check_project_refresh_rename(root)!
 	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
