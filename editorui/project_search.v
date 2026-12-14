@@ -50,7 +50,8 @@ mut:
 	refresh_excerpt_unique bool
 	refresh_copy_count int
 	refresh_copy_index int
-	refresh_copies_allow_spacing bool
+	refresh_variant_count int
+	refresh_variant_index int
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_spacing_unique bool
 	refresh_indent_hash u64
@@ -661,13 +662,18 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		column: result.spacing.column
 	}
 	search.refresh_copy_count = 0
+	search.refresh_variant_count = 0
 	if !search.refresh_partial && !search.refresh_excerpt_unique && search.refresh_excerpt.len > 0 {
 		copies := search.refresh_copies(false)
 		search.refresh_copy_count = copies.len
 		search.refresh_copy_index = copies.index(selected)
-		// Ignoring spacing must not bring other variants into the group.
-		search.refresh_copies_allow_spacing = result.spacing.column > 0
-			&& search.refresh_copies(true).len == copies.len
+		// A tab or space variant before the selection changes its position
+		// when formatting makes all copies identical.
+		if result.spacing.column > 0 {
+			variants := search.refresh_copies(true)
+			search.refresh_variant_count = variants.len
+			search.refresh_variant_index = variants.index(selected)
+		}
 	}
 	search.refresh_indent = if search.refresh_excerpt_unique
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
@@ -1199,9 +1205,11 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 			&& search.file_scan_complete(&search.refresh_path) {
 			copies := search.refresh_copies(false)
 			if copies.len == search.refresh_copy_count { return copies[search.refresh_copy_index] }
-			if search.refresh_copies_allow_spacing {
-				formatted := search.refresh_copies(true)
-				if formatted.len == search.refresh_copy_count { return formatted[search.refresh_copy_index] }
+			if search.refresh_variant_count > 1 && search.refresh_variant_index >= 0 {
+				variants := search.refresh_copies(true)
+				if variants.len == search.refresh_variant_count {
+					return variants[search.refresh_variant_index]
+				}
 			}
 		}
 		return -1

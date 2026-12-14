@@ -993,6 +993,35 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 	}
 }
 
+fn check_project_refresh_duplicate_variants(root &string) ! {
+	for mode in ['before', 'after', 'removed'] {
+		project := os.join_path(*root, 'refresh duplicate variants ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		line := 'needle repeated\n'
+		variant := 'needle\trepeated\n'
+		before := if mode == 'before' { variant + line + line } else { line + line + variant }
+		os.write_file(path, before)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		// Select the second space-separated copy, skipping the tab variant.
+		selected := if mode == 'before' { 2 } else { 1 }
+		for _ in 0 .. selected { send(mut editor, platform.key_down, 0, '') }
+		prefix := 'needle added\n'
+		formatted := 'needle  repeated\n'
+		count := if mode == 'removed' { 2 } else { 3 }
+		os.write_file(path, prefix + formatted.repeat(count))!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		// If a copy disappeared, retain the file ordinal as the fallback.
+		index := if mode == 'removed' { 0 } else { selected }
+		assert editor.document().anchor == prefix.len + index * formatted.len, project
+	}
+}
+
 fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 	for left in [false, true] {
 		project := os.join_path(*root, 'clipped search lines ${left} ${reindent}')
@@ -1613,6 +1642,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_existing_duplicates(root)!
 	check_project_refresh_duplicate_order(root)!
+	check_project_refresh_duplicate_variants(root)!
 	for reindent in [false, true] {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!
