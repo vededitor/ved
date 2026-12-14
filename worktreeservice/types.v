@@ -343,8 +343,8 @@ pub fn (cell &CreationCell) snapshot() CreationSnapshot {
 		guard := cell.borrow_mut()
 		snapshot = CreationSnapshot{
 			status:                 guard.data.status
-			workspace:              if workspace := guard.data.workspace {
-				workspace.clone()
+			workspace:              if guard.data.workspace != none {
+				guard.data.workspace.clone()
 			} else {
 				none
 			}
