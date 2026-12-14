@@ -2289,6 +2289,7 @@ fn check_filtered_folder_rename(root &string) ! {
 		for name in ['keep.txt', 'skip.txt', 'before.md', 'after.md'] {
 			os.write_file(os.join_path(project, 'src', name), 'needle')!
 		}
+		os.write_file(os.join_path(project, 'src', 'empty.txt'), '')!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'needle')
@@ -2317,6 +2318,19 @@ fn check_filtered_folder_rename(root &string) ! {
 		send(mut editor, `z`, cmd | platform.mod_shift, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == after
+		// A new source folder can reuse both a matching and a nonmatching
+		// path. The next move's scan must visit both independently.
+		os.mkdir_all(os.join_path(project, 'src'))!
+		os.write_file(os.join_path(project, 'src', 'keep.txt'), 'needle needle')!
+		os.write_file(os.join_path(project, 'src', 'empty.txt'), 'needle')!
+		send(mut editor, platform.key_f2, 0, '')
+		assert editor.prompt == .rename_project_entry
+		send(mut editor, 0, 0, 'third')
+		send(mut editor, platform.key_enter, 0, '')
+		assert os.is_dir(os.join_path(project, 'third')), editor.status
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['src/empty.txt', 'src/keep.txt', 'src/keep.txt',
+			'third/keep.txt', 'third/skip.txt']
 	}
 }
 

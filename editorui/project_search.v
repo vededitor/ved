@@ -108,6 +108,20 @@ fn (mut search ProjectTextSearch) remove_search_results(stale &map[string]bool) 
 	}
 }
 
+fn (mut search ProjectTextSearch) forget_scanned_path(relative &string, folder bool) {
+	if !folder {
+		search.seen.delete(relative.clone())
+		return
+	}
+	prefix := *relative + '/'
+	defer { drop_owned(prefix) }
+	mut stale := []string{}
+	for path, _ in search.seen {
+		if path == *relative || path.starts_with(prefix) { stale << path.clone() }
+	}
+	for path in stale { search.seen.delete(path.clone()) }
+}
+
 fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, destination &string) {
 	// A replacement can live in the search tab even after a new query.
 	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
@@ -120,21 +134,14 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		}
 	}
 	if editor.project_search.files.root.len == 0 { return }
+	folder := os.is_dir(*destination)
 	// Even a file with no matches was marked seen. Let the incoming file
 	// participate in the new scan unless we carry its excerpts over below.
 	if move.destination_contains(&editor.project_search.files.root, destination) {
 		editor.project_search.seen = map[string]bool{}
 	} else if relative := editor.project_search_relative(destination) {
 		defer { drop_owned(relative) }
-		if os.is_dir(*destination) {
-			mut stale := []string{}
-			for path, _ in editor.project_search.seen {
-				if move.destination_contains(&path, &relative) { stale << path.clone() }
-			}
-			for path in stale { editor.project_search.seen.delete(path.clone()) }
-		} else {
-			editor.project_search.seen.delete(relative.clone())
-		}
+		editor.project_search.forget_scanned_path(&relative, folder)
 	}
 	// Classify each file by its old path before any source takes the name
 	// of a stale destination. Moving the search root keeps paths relative.
@@ -175,6 +182,11 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 			}
 		}
 		stale[old.clone()] = true
+	}
+	// Transfer completed scans first, then free the old names for new files.
+	if relative := editor.project_search_relative(&move.source.path) {
+		defer { drop_owned(relative) }
+		editor.project_search.forget_scanned_path(&relative, folder)
 	}
 	editor.project_search.remove_search_results(&stale)
 	if editor.project_search.refresh_path in renamed {
