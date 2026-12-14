@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
+
 const recent_file_limit = 64
 
 fn (mut editor Editor) remember_recent_file(tab_index int) {
@@ -18,20 +20,25 @@ fn (mut editor Editor) remember_recent_file(tab_index int) {
 	editor.recent_files << path
 }
 
+// Atomic saves replace the file identity for both open tabs and closed
+// search buffers. Update history only after the individual write succeeds.
+fn (mut project ProjectSidebar) save_tracked_document(mut document editorapp.Document) ! {
+	$if macos {
+		before := document.saved_file_identity()
+		document.save()!
+		project.track_saved_entry(&document.path, before, document.saved_file_identity())
+	} $else {
+		document.save()!
+	}
+}
+
 fn (mut editor Editor) save_tab(index int) ! {
 	if editor.tabs[index].project_search {
 		editor.save_search_buffers()!
 		return
 	}
 	first_save := !editor.tabs[index].document.has_saved_file()
-	$if macos {
-		before := editor.tabs[index].document.saved_file_identity()
-		editor.tabs[index].document.save()!
-		after := editor.tabs[index].document.saved_file_identity()
-		editor.project.track_saved_entry(&editor.tabs[index].document.path, before, after)
-	} $else {
-		editor.tabs[index].document.save()!
-	}
+	editor.project.save_tracked_document(mut editor.tabs[index].document)!
 	if first_save {
 		editor.remember_recent_file(index)
 		if index == editor.active_tab { editor.reveal_activated_project_file() }

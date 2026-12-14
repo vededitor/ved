@@ -472,7 +472,7 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 		progress.saved++
 	}
 	for index in buffers {
-		editor.project_search.buffers[index].document.save() or {
+		editor.project.save_tracked_document(mut editor.project_search.buffers[index].document) or {
 			return error('Cannot save ${editor.project_search.buffers[index].document.path}. ${err.msg()}')
 		}
 		editor.project_search.buffers[index].saved_replacement = true

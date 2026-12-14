@@ -626,6 +626,19 @@ fn check_live_creation_history(directory &string) ! {
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry && os.exists(copy)
 	send(mut editor, platform.key_escape, 0, '')
+	// Save the original through its tab and the closed copy through the
+	// search buffer. Both writes must keep creation history usable.
+	editor.focus_document()
+	assert editor.document().path == os.real_path(copy)
+	send(mut editor, `w`, platform.mod_super, '')
+	find_project_text(mut editor, 'draft')
+	send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+	send(mut editor, 0, 0, 'revised')
+	send(mut editor, platform.key_enter, platform.mod_super, '')
+	send(mut editor, `s`, platform.mod_super, '')
+	assert os.read_file(file)! == 'revised' && os.read_file(copy)! == 'revised'
+	send(mut editor, `1`, platform.mod_super, '')
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
 	editor.frame()!
 	for path in [copy, file, folder] {
 		C.zp_test_answer_alerts(1, 0)
@@ -637,7 +650,7 @@ fn check_live_creation_history(directory &string) ! {
 		appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
 		assert os.exists(path), editor.status
 	}
-	assert os.read_file(file)! == 'draft' && os.read_file(copy)! == 'draft'
+	assert os.read_file(file)! == 'revised' && os.read_file(copy)! == 'revised'
 }
 
 fn check_live_project_paste(directory &string) ! {
