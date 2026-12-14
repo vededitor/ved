@@ -20,5 +20,66 @@
       "dbquery/query.v"
     ],
     "semantics": "typed Query descriptor implements all binding arities, result shapes, preparation/execution error context and owned asynchronous write jobs; SQL token parsing remains in Sqlez dependency"
+  },
+  "targets": [
+    {
+      "file": "dbquery/query.v",
+      "dispatch": "direct",
+      "arm_lines": [
+        3,
+        31,
+        77,
+        107,
+        137,
+        167,
+        182,
+        214,
+        254,
+        273
+      ],
+      "symbols": [
+        "new_query",
+        "Query.operation",
+        "Query.context_operation",
+        "Query.run"
+      ]
+    },
+    {
+      "file": "dbquery/query.v",
+      "dispatch": "queued",
+      "arm_lines": [
+        16,
+        45,
+        61,
+        91,
+        121,
+        151,
+        197,
+        233,
+        292
+      ],
+      "symbols": [
+        "Query.write",
+        "WriteJob.run",
+        "Query.run"
+      ]
+    }
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 9332d52",
+    "compiler_revision": "9332d52665abce83d5eda87d91cb7d6ec4975f2f",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "dbquery/query_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal and ASan/UBSan with leak detection disabled",
+    "source_check": "Verified pinned blob, direct and queued query! arm lines and V target declarations",
+    "ownership_fixture": "dbquery/ownership_fixtures/reject_query_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Fixture connections and synchronous queue. Live SQLite and native scheduling are outside this check."
   }
 }

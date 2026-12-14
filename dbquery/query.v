@@ -90,6 +90,11 @@ pub fn (query Query) run(mut connection Connection) !QueryResult {
 	rows := statement.run(query.arguments) or {
 		return error('Error in ${name}, ${context} failed to execute or parse for: ${statement_text}: ${err.msg()}')
 	}
+	if shape in [.optional, .single] && rows.len > 1 {
+		// Mirror Sqlez maybe_row when the adapter supplies raw rows.
+		prefix := if op == .select_row_bound { 'Maybe row failed: ' } else { '' }
+		return error('Error in ${name}, ${context} failed to execute or parse for: ${statement_text}: ${prefix}maybe called with a query that returns more than one row.')
+	}
 	if shape == .single && rows.len == 0 {
 		return error('Error in ${name}, select_row_bound expected single row result but found none for: ${statement_text}')
 	}

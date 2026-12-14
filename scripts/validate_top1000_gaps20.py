@@ -67,12 +67,34 @@ def audit(row, selection, source_root):
     mapped = {(f['rust_owner'], f['rust'], f['source_line']) for f in mapping['functions']}
     assert mapped == expected, (row['module'], 'function map differs', expected - mapped, mapped - expected)
     assert len(mapping['functions']) == len(functions)
-    for function in mapping['functions']:
+    targets = mapping['functions']
+    if row['module'] == 'dbquery':
+        # query.rs generates methods entirely via query!, including a final
+        # "fn async" pattern. Check both dispatch paths against the pinned arms.
+        lines = raw.decode().splitlines()
+        macro = mapping['macro_translation']
+        assert macro['source_macro'] == 'query!'
+        assert lines[macro['source_line'] - 1] == 'macro_rules! query {'
+        arms = {'direct': [], 'queued': []}
+        for number, line in enumerate(lines, 1):
+            if line.strip().startswith('($vis:vis '):
+                arms['queued' if 'async' in line.split() else 'direct'].append(number)
+        assert sum(map(len, arms.values())) == macro['arms']
+        targets = mapping['targets']
+        assert len(targets) == len(arms)
+        assert {t['file'] for t in targets} == set(macro['targets'])
+        assert {t['dispatch']: t['arm_lines'] for t in targets} == arms
+    for function in targets:
         target = ROOT / function['file']
         assert target.is_file() and target.suffix == '.v'
         text = target.read_text()
         assert function['symbols'], function
         for symbol in function['symbols']:
+            if row['module'] == 'dbquery' and '.' in symbol:
+                owner, method = symbol.split('.')
+                pattern = r'\bfn\s+\(\w+ &?' + re.escape(owner) + r'\) ' + re.escape(method) + r'\('
+                assert re.search(pattern, text), symbol
+                continue
             name = symbol.rsplit('.', 1)[-1]
             assert re.search(r'\bfn\s+(?:\([^\n]*?\)\s+)?' + re.escape(name) + r'\s*(?:\[|\()', text), (row['module'], symbol)
     comments = {(c['line'], c['text']) for c in actual['comments']}
