@@ -1,0 +1,177 @@
+{
+  "module": "xtaskworkflows",
+  "rank": 1063,
+  "source_path": "tooling/xtask/src/tasks/workflows.rs",
+  "source_blob": "8107cb45710835b97e03d443f45b410c49e4c059",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      256
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl AsRef<str> for GitSha",
+      "rust": "as_ref",
+      "source_line": 39,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "as_ref"
+      ]
+    },
+    {
+      "rust_owner": "impl std::str::FromStr for GitSha",
+      "rust": "from_str",
+      "source_line": 47,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "from_str"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "parse_ref",
+      "source_line": 67,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "parse_ref"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowFile",
+      "rust": "zed",
+      "source_line": 105,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "zed"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowFile",
+      "rust": "extension",
+      "source_line": 112,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "extension"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowFile",
+      "rust": "extension_shared",
+      "source_line": 119,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "extension_shared"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowFile",
+      "rust": "generate_file",
+      "source_line": 126,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "generate_file"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowType",
+      "rust": "disclaimer",
+      "source_line": 174,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "disclaimer"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowType",
+      "rust": "folder_path",
+      "source_line": 188,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "folder_path"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkflowType",
+      "rust": "remove_generated_workflows",
+      "source_line": 196,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "remove_generated_workflows"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run_workflows",
+      "source_line": 217,
+      "file": "xtaskworkflows/workflows.v",
+      "symbols": [
+        "run_workflows"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 90,
+      "text": "/// The Git SHA to use when invoking this",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// Workflows living in the Zed repository",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// Workflows living in the `zed-extensions/workflows` repository that are",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 164,
+      "text": "/// required workflows for PRs to the extension organization",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Workflows living in each of the extensions to perform checks and version",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// bumps until a better, more centralized system for that is in place.",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 222,
+      "text": "// Remove all previously generated workflows to ensure these do not become stale.",
+      "file": "xtaskworkflows/workflows.v"
+    },
+    {
+      "source_line": 246,
+      "text": "/* workflows used for CI/CD in extension repositories */",
+      "file": "xtaskworkflows/workflows.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Host dispatches the sibling workflow builders by their Rust paths, returns names and serialized YAML, and runs workflow_checks validation. Tests use fixture builders and a validator because the full builder set and validator are not yet available in V.",
+    "The generator rejects path separators in the filename and refuses to write through a destination symlink."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "xtaskworkflows/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Real Git commit and tree verification, temporary workflow directories, and comparison of all 22 ordered builder paths and kinds against the pinned source.",
+    "ownership_positive": "xtaskworkflows/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "xtaskworkflows/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
