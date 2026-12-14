@@ -839,6 +839,37 @@ fn check_project_refresh_moved_match(root &string) ! {
 	assert editor.document().selected_text() == 'needle'
 }
 
+fn check_capped_refresh_excerpt(root &string) ! {
+	$if macos {
+		for partial in [true, false] {
+			project := os.join_path(*root, 'capped excerpt ${partial}')
+			os.mkdir_all(project.clone())!
+			path := os.join_path(project, 'a.txt')
+			// In a partial file the duplicate is beyond even the extra probe.
+			// A cap reached in another file leaves this excerpt unique.
+			prefix := 'needle first\n'
+			os.write_file(path, if partial {
+				prefix + 'needle original\n' + 'needle filler\n'.repeat(100) + 'needle original\n'
+			} else {
+				prefix + 'needle original\n'
+			})!
+			os.write_file(os.join_path(project, 'b.txt'), 'needle\n'.repeat(101))!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			assert editor.project_match_paths().len == 100
+			select_project_match_in(mut editor, 'a.txt', 1)
+			changed := 'needle changed\n'
+			os.write_file(path, prefix + changed + 'needle original\n')!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().path == os.real_path(path)
+			assert editor.document().anchor == if partial { prefix.len } else { prefix.len + changed.len }
+		}
+	}
+}
+
 fn check_project_refresh_indentation(root &string) ! {
 	project := os.join_path(*root, 'refresh indentation')
 	os.mkdir_all(project)!
@@ -1070,6 +1101,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_multiline_query(root)!
 	check_project_refresh_indentation(root)!
 	check_project_refresh_moved_match(root)!
+	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!
 	check_open_project_match_disk_changes(root)!

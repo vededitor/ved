@@ -306,9 +306,10 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		editor.project_search.refresh_path = result.path.clone()
 		editor.project_search.refresh_start = result.range.start
 		editor.project_search.refresh_column = result.location.column
-		// Replaced matches retain the old excerpt. Only track a move when
-		// the original context identifies one unreplaced occurrence.
+		// Replacements retain old excerpts, and an unfinished file can hide
+		// duplicates. Neither provides a unique context for tracking a move.
 		editor.project_search.refresh_excerpt = if result.replacement == none
+			&& !editor.project_search.may_resume_file(&result.path)
 			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 			result.excerpt.clone()
 		} else { ''.to_owned() }
