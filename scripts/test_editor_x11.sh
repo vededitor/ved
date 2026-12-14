@@ -1363,7 +1363,9 @@ wait_for_clipboard $'café\n8J+RqeKAjfCfkrs='
 archive_file="$test_directory/archive café.tar.gz"
 printf 'archive\n' > "$archive_file"
 xdotool key --clearmodifiers ctrl+o
-xdotool type --clearmodifiers --delay 15 "$archive_file"
+# Xvfb's default keymap can drop the accented character during synthetic
+# typing. Paste the exact UTF-8 path before checking the filename command.
+paste_clipboard "$archive_file" ctrl+v
 xdotool key --clearmodifiers Return
 wait_for_tab 'archive café.tar.gz'
 xdotool key --clearmodifiers ctrl+shift+p
