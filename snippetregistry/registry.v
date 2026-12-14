@@ -71,7 +71,7 @@ pub fn global(app &App) SnippetRegistry {
 }
 
 // An empty key denotes the global snippets file.
-fn file_kind(path &string) string {
+pub fn file_kind(path &string) string {
 	name := path.all_after_last('/')
 	if name in ['.', '..'] { return '' }
 	dot := name.last_index('.') or { name.len }
@@ -115,7 +115,7 @@ fn decode_snippet(name &string, value &settingsjson.JsonValue) !Snippet {
 	}
 }
 
-pub fn (registry &SnippetRegistry) register_snippets(file_path &string, contents &string) ! {
+pub fn file_to_snippets(file_path &string, contents &string) ![]arc.Arc[Snippet] {
 	document := settingsjson.parse_json_with_comments(contents)!
 	if document.kind != .object_value { return error('expected a snippet file object') }
 	mut items := []arc.Arc[Snippet]{}
@@ -127,6 +127,11 @@ pub fn (registry &SnippetRegistry) register_snippets(file_path &string, contents
 		}
 		items << arc.new(snippet)
 	}
+	return items
+}
+
+pub fn (registry &SnippetRegistry) register_snippets(file_path &string, contents &string) ! {
+	items := file_to_snippets(file_path, contents)!
 	// Publish a whole file at once, preserving the order of extension registrations.
 	file := FileSnippets{path: file_path.clone(), kind: file_kind(file_path), items: items}
 	mut state := unsafe { registry.state.get() }

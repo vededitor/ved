@@ -1,0 +1,163 @@
+{
+  "module": "snippetprovider",
+  "rank": 1002,
+  "source_path": "crates/snippet_provider/src/lib.rs",
+  "source_blob": "81d795c4f3069d1d8523f822840e6419613bcaa9",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      269
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 20,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "file_stem_to_key",
+      "source_line": 27,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "file_kind"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "file_to_snippets",
+      "source_line": 35,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "file_to_snippets"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "process_updates",
+      "source_line": 74,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "process_updates"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "initial_scan",
+      "source_line": 126,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "initial_scan"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalSnippetWatcher",
+      "rust": "new",
+      "source_line": 154,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "new_global_watcher"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetProvider",
+      "rust": "new",
+      "source_line": 169,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "new_provider"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetProvider",
+      "rust": "watch_directory",
+      "source_line": 189,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "watch_directory"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetProvider",
+      "rust": "lookup_snippets",
+      "source_line": 212,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "lookup_snippets"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetProvider",
+      "rust": "snippets_for",
+      "source_line": 259,
+      "file": "snippetprovider/provider.v",
+      "symbols": [
+        "snippets_for"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "/// Language name, or `None` if the snippet file is global.",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 65,
+      "text": "// Snippet with all of the metadata",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 88,
+      "text": "// Entry could have been removed, in which case we should no longer show completions for it.",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 91,
+      "text": "// Don't process dirs.",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 150,
+      "text": "// Watches global snippet directory, is created just once and reused across multiple projects",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 189,
+      "text": "/// Add directory to be watched for content changes",
+      "file": "snippetprovider/provider.v"
+    },
+    {
+      "source_line": 263,
+      "text": "// Look up global snippets as well.",
+      "file": "snippetprovider/provider.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The host calls init with the user snippets directory and an extension registration callback. An App owns one shared directory watcher and extension registry.",
+    "The host calls refresh with monotonic milliseconds. Local filesystem polling at one-second intervals replaces asynchronous GPUI filesystem events. There is no background task or remote filesystem adapter.",
+    "The empty language key selects global snippets. Lookup preserves sorted file paths and extension registration order. The shared file decoder logs and skips invalid snippet bodies."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 d2a07f9",
+    "compiler_revision": "d2a07f923da0f1dc7aca61ba249c44864254adc9",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "snippetprovider/provider_test.v",
+      "snippetregistry/registry_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal and ASan/UBSan with leak detection disabled",
+    "ownership_positive": "snippetprovider/ownership_fixtures/positive_provider.v.txt",
+    "ownership_rejection": "snippetprovider/ownership_fixtures/reject_provider_move.v.txt"
+  }
+}
