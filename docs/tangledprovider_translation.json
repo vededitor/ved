@@ -1,0 +1,180 @@
+{
+  "module": "tangledprovider",
+  "rank": 1038,
+  "source_path": "crates/git_hosting_providers/src/providers/tangled.rs",
+  "source_blob": "30df80fca788b77b62325b5aef897a46a48153ac",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      107
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Tangled",
+      "rust": "new",
+      "source_line": 15,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl Tangled",
+      "rust": "public_instance",
+      "source_line": 22,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust_owner": "impl Tangled",
+      "rust": "join_path",
+      "source_line": 26,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.join_path"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "name",
+      "source_line": 38,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.name"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "base_url",
+      "source_line": 42,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.base_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "supports_avatars",
+      "source_line": 46,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.supports_avatars"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "format_line_number",
+      "source_line": 50,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.format_line_number"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "format_line_numbers",
+      "source_line": 54,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.format_line_numbers"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "parse_remote_url",
+      "source_line": 58,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.parse_remote_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "build_commit_permalink",
+      "source_line": 79,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.build_commit_permalink"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Tangled",
+      "rust": "build_permalink",
+      "source_line": 90,
+      "file": "tangledprovider/tangled.v",
+      "symbols": [
+        "Tangled.build_permalink"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 26,
+      "text": "/// Joins the given path to the base URL.",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 27,
+      "text": "///",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// The path is rooted with a leading `/`, as Tangled owners may be AT",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// Protocol DIDs (e.g., `did:plc:abc123`). Passing a path starting with",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// `did:` to `Url::join` would otherwise be interpreted as an absolute URL",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// with a `did:` scheme.",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 67,
+      "text": "// The owner is either a handle (e.g., `user.tngl.sh`, sometimes",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 68,
+      "text": "// prefixed with `@` in web URLs) or an AT Protocol DID (e.g.,",
+      "file": "tangledprovider/tangled.v"
+    },
+    {
+      "source_line": 69,
+      "text": "// `did:plc:abc123`).",
+      "file": "tangledprovider/tangled.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The provider uses net.urllib and local Git records following the other V hosting providers. The remote parser matches the pinned git::RemoteUrl SCP username rule. new_permalink_params encodes repository path components and preserves directory separators.",
+    "Provider behavior is tested directly. Application registry startup and live hosting services were not exercised."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "tangledprovider/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS. Sanitizer leak detection disabled.",
+    "ownership_positive": "tangledprovider/ownership_fixtures/positive_remote.v.txt",
+    "ownership_rejection": "tangledprovider/ownership_fixtures/reject_move.v.txt"
+  }
+}
