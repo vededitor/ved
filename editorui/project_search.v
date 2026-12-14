@@ -654,7 +654,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
-	search.refresh_spacing = if search.refresh_indent != none && !search.refresh_partial
+	search.refresh_spacing = if search.refresh_indent != none
 		&& result.spacing.column > 0 && search.unique_spacing(result.spacing) == selected {
 		result.spacing
 	} else { editorapp.ProjectMatchSpacing{} }
@@ -1176,10 +1176,15 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	}
 	// A clipped preview at the old column can belong to a different line.
 	// Prefer a unique full-line match over a preview-only match.
-	if search.refresh_spacing.column > 0 && search.file_scan_complete(&search.refresh_path)
+	if search.refresh_spacing.column > 0
 		&& (index < 0 || search.matches[index].trimmed_hash != search.refresh_trimmed_hash) {
 		candidate := search.unique_spacing(search.refresh_spacing)
-		if candidate >= 0 { index = candidate }
+		// Either scan can hide a duplicate past the result limit. Only
+		// follow a reordered spacing match when both scans saw the file.
+		if candidate >= 0 && (search.matches[candidate].ordinal == search.refresh_ordinal
+			|| (!search.refresh_partial && search.file_scan_complete(&search.refresh_path))) {
+			index = candidate
+		}
 	}
 	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
 		return -1

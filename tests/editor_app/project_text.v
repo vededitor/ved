@@ -1120,6 +1120,36 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_capped_refresh_spacing(root &string) ! {
+	$if macos {
+		for mode in ['both', 'before', 'after', 'inserted'] {
+			project := os.join_path(*root, 'capped spacing ${mode}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			first := 'needle first\n'
+			tail := 'needle filler\n'.repeat(100)
+			before := if mode in ['before', 'both'] { tail.clone() } else { '' }
+			after := if mode == 'before' { '' } else { tail }
+			os.write_file(path, first + 'π needle selected\n' + before)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			assert editor.project_match_paths().len == if before.len > 0 { 100 } else { 2 }
+			editor.select_project_match(1)
+			// A capped rescan can hide duplicates. A different occurrence
+			// must not displace the result at the original offset.
+			inserted := if mode == 'inserted' { 'π needle other\n' } else { '' }
+			os.write_file(path, first + inserted + 'π\t  needle selected\n' + after)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == if after.len > 0 { 100 } else { 2 }
+			open_project_match(mut editor)
+			prefix := if mode == 'inserted' { 'π ' } else { 'π\t  ' }
+			assert editor.document().anchor == first.len + prefix.len, mode
+		}
+	}
+}
+
 fn check_project_refresh_clipped_spacing(root &string) ! {
 	$if macos {
 		for left in [false, true] {
@@ -1464,6 +1494,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_capped_refresh_spacing(root)!
 	check_project_refresh_clipped_spacing(root)!
 	check_project_refresh_spacing(root)!
 	check_project_refresh_regex_indent(root)!
