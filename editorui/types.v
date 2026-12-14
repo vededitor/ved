@@ -85,12 +85,18 @@ enum PasteMode {
 	match_indentation
 }
 
+struct SavedSearchOrigin implements Owned {
+	tab_id   u64
+	path     string
+	revision u32
+}
+
 struct Tab implements Owned {
 mut:
 	navigation_id     u64
 	last_activation   u64
 	preview           bool
-	saved_search_id   u64
+	saved_search      SavedSearchOrigin
 	// macOS's project search tab, whose document stays empty.
 	project_search    bool
 	document          editorapp.Document

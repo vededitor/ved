@@ -125,11 +125,16 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 			if !cached.is_dirty() && cached.verify_cached_snapshot() { source = index }
 		}
 	}
-	mut saved_search_id := u64(0)
+	mut saved_search := SavedSearchOrigin{}
 	$if macos {
-		if source >= 0 && editor.project_search.buffers[source].saved_replacement {
+		if source >= 0 && editor.project_search.buffers[source].saved_replacement
+			&& !editor.project_search.buffers[source].document.is_dirty() {
 			if search := editor.search_view_tab() {
-				saved_search_id = editor.tabs[search].navigation_id
+				saved_search = SavedSearchOrigin{
+					tab_id: editor.tabs[search].navigation_id
+					path: path.clone()
+					revision: editor.project_search.buffers[source].document.revision()
+				}
 			}
 		}
 	}
@@ -143,11 +148,11 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 	if document.has_saved_file() {
 		if closed := editor.closed_tab_for_path(&document.path) {
 			mut restored := editor.closed_tabs[closed].restore_tab(document)
-			restored.saved_search_id = saved_search_id
+			restored.saved_search = saved_search
 			return restored
 		}
 	}
-	return Tab{ document: document, saved_search_id: saved_search_id }
+	return Tab{ document: document, saved_search: saved_search }
 }
 
 fn (editor &Editor) tab_for_exact_path(path &string) ?int {
@@ -387,6 +392,30 @@ fn (mut editor Editor) advance_close_tabs() {
 	}
 }
 
+// Only the search that supplied this unchanged document can reclaim its undo history.
+fn (mut editor Editor) can_return_search_document(index int) bool {
+	$if macos {
+		origin := &editor.tabs[index].saved_search
+		document := &editor.tabs[index].document
+		if origin.tab_id == 0 || origin.path != document.path
+			|| origin.revision != document.revision() || document.is_dirty() { return false }
+		search := editor.search_view_tab() or { return false }
+		if editor.tabs[search].navigation_id != origin.tab_id
+			|| editor.search_buffer_index(&origin.path) != none { return false }
+		return editor.tabs[index].document.retain_saved_history()
+	}
+	return false
+}
+
+fn (mut editor Editor) return_last_tab_to_search() {
+	mut previous := editor.tabs.pop()
+	editor.project_search.buffers << SearchViewBuffer{
+		absolute_path: previous.document.path.clone()
+		document: previous.document
+		saved_replacement: true
+	}
+}
+
 fn (mut editor Editor) remove_tab(index int) {
 	if editor.tabs.len == 1 {
 		editor.running = false
@@ -399,12 +428,12 @@ fn (mut editor Editor) remove_tab(index int) {
 	tab := &editor.tabs[index]
 	detach_navigation_locations(mut editor.navigation_back, tab)
 	detach_navigation_locations(mut editor.navigation_forward, tab)
-	if editor.can_return_saved_preview(index) {
+	if editor.can_return_search_document(index) {
 		// Keep the remaining tabs in order and adjust the active index below.
 		for slot in index .. editor.tabs.len - 1 {
 			editor.swap_tab_slots(slot, slot + 1)
 		}
-		editor.return_last_preview_to_search()
+		editor.return_last_tab_to_search()
 	} else {
 		editor.tabs.delete(index)
 	}

@@ -46,11 +46,11 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 	detach_navigation_locations(mut editor.navigation_back, &editor.tabs[index])
 	detach_navigation_locations(mut editor.navigation_forward, &editor.tabs[index])
 	preview.navigation_id = editor.next_tab_id()
-	if editor.can_return_saved_preview(index) {
+	if editor.can_return_search_document(index) {
 		// Exchange slots without moving the active index, then take ownership.
 		editor.tabs << preview
 		editor.swap_tab_slots(index, editor.tabs.len - 1)
-		editor.return_last_preview_to_search()
+		editor.return_last_tab_to_search()
 	} else {
 		editor.tabs[index] = preview
 	}
@@ -60,29 +60,5 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 		editor.tab_changed()
 	} else {
 		editor.activate_tab(index)
-	}
-}
-
-// Only the search that supplied this clean preview can reclaim its undo history.
-fn (mut editor Editor) can_return_saved_preview(index int) bool {
-	$if macos {
-		id := editor.tabs[index].saved_search_id
-		if id == 0 || !editor.tabs[index].preview || editor.tabs[index].document.is_dirty() {
-			return false
-		}
-		search := editor.search_view_tab() or { return false }
-		if editor.tabs[search].navigation_id != id
-			|| editor.search_buffer_index(&editor.tabs[index].document.path) != none { return false }
-		return editor.tabs[index].document.retain_saved_history()
-	}
-	return false
-}
-
-fn (mut editor Editor) return_last_preview_to_search() {
-	mut previous := editor.tabs.pop()
-	editor.project_search.buffers << SearchViewBuffer{
-		absolute_path: previous.document.path.clone()
-		document: previous.document
-		saved_replacement: true
 	}
 }
