@@ -802,14 +802,17 @@ fn check_project_refresh_rename(root &string) ! {
 	}
 }
 
-fn check_project_refresh_rename_save(root &string) ! {
+fn check_project_refresh_rename_save(root &string, route string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		project := os.join_path(*root, 'rename during pending save')
-		os.mkdir_all(project)!
-		first := os.join_path(project, 'first.txt')
-		moved := os.join_path(project, 'moved.txt')
-		last := os.join_path(project, 'last.txt')
+		project := os.join_path(*root, 'rename during pending save ' + route)
+		folder := route != 'file'
+		before := if folder { os.join_path(project, 'src') } else { project.clone() }
+		after := if folder { os.join_path(project, 'moved') } else { project.clone() }
+		os.mkdir_all(before)!
+		first := os.join_path(before, 'first.txt')
+		moved := os.join_path(after, if folder { 'first.txt' } else { 'moved.txt' })
+		last := os.join_path(before, 'last.txt')
 		os.write_file(first, 'cat')!
 		os.write_file(last, 'cat')!
 		mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(760, 439)!, 760, 439)!
@@ -818,7 +821,7 @@ fn check_project_refresh_rename_save(root &string) ! {
 		send(mut editor, 0, 0, 'draft ')
 		assert editor.document().text() == 'draft cat', editor.document().text()
 		find_project_text(mut editor, 'cat')
-		select_project_match_in(mut editor, 'last.txt', 0)
+		select_project_match_in(mut editor, if folder { 'src/last.txt' } else { 'last.txt' }, 0)
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'dog')
 		send(mut editor, platform.key_enter, 0, '')
@@ -830,19 +833,32 @@ fn check_project_refresh_rename_save(root &string) ! {
 		assert editor.prompt == .rename_project_entry
 		send(mut editor, 0, 0, 'moved')
 		send(mut editor, platform.key_enter, 0, '')
+		assert os.exists(moved) && !os.exists(first), editor.status
+		// Replay the move before any idle event can repopulate the results.
+		if folder {
+			send(mut editor, `z`, cmd, '')
+			assert os.exists(first) && !os.exists(moved), editor.status
+			if route == 'redo folder' {
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert os.exists(moved) && !os.exists(first), editor.status
+			}
+		}
+		current := if route == 'undo folder' { first.clone() } else { moved.clone() }
+		obsolete := if route == 'undo folder' { moved.clone() } else { first.clone() }
+		preview := if route == 'redo folder' { os.join_path(after, 'last.txt') } else { last.clone() }
 		editor.focus_document()
-		assert editor.document().path == os.real_path(moved), editor.document().path
+		assert editor.document().path == os.real_path(current), editor.document().path
 		assert editor.document().text() == 'draft cat', editor.document().text()
 		send(mut editor, `2`, cmd, '')
 		assert editor.project_match_paths().len == 0
-		os.write_file(moved, 'external')!
+		os.write_file(current.clone(), 'external')!
 		send(mut editor, `s`, cmd, '')
-		assert editor.status.contains('Saved 0 files.') && editor.status.contains('moved.txt'), editor.status
-		assert os.read_file(moved)! == 'external' && os.read_file(last)! == 'cat'
-		os.write_file(moved, 'cat')!
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains(current), editor.status
+		assert os.read_file(current)! == 'external' && os.read_file(preview)! == 'cat'
+		os.write_file(current.clone(), 'cat')!
 		send(mut editor, `s`, cmd, '')
-		assert editor.status == 'Saved 2 files.' && !os.exists(first), editor.status
-		assert os.read_file(moved)! == 'draft cat' && os.read_file(last)! == 'dog'
+		assert editor.status == 'Saved 2 files.' && !os.exists(obsolete), editor.status
+		assert os.read_file(current)! == 'draft cat' && os.read_file(preview)! == 'dog'
 	}
 }
 
@@ -1168,7 +1184,9 @@ fn check_project_text_search(root &string) ! {
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!
-	check_project_refresh_rename_save(root)!
+	for route in ['file', 'undo folder', 'redo folder'] {
+		check_project_refresh_rename_save(root, route)!
+	}
 	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
