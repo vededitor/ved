@@ -116,6 +116,7 @@ mut:
 	config_paths []string
 	stream ?WatchStream
 	started bool
+	empty_on_reload_error bool
 	finished bool
 }
 
@@ -138,6 +139,11 @@ pub fn watch_config_dir(fs arc.Arc[FsIdentity], dir_path string, config_paths []
 	return receiver
 }
 
+// Consumers that probe empty reads need a signal on deletion and read failure.
+pub fn (mut task WatchTask) emit_empty_on_reload_error() {
+	task.empty_on_reload_error = true
+}
+
 pub fn (task &WatchTask) is_finished() bool { return task.finished }
 
 fn (mut task WatchTask) finish() bool {
@@ -154,9 +160,11 @@ fn (task &WatchTask) stream_id() ?u64 {
 }
 
 fn (mut task WatchTask) send_loaded(path &string, mut host Ui2SettingsHost) bool {
-	if contents := host.load(task.fs.get(), path) {
-		host.send(task.sender.id, contents) or { return task.finish() }
+	contents := host.load(task.fs.get(), path) or {
+		if !task.empty_on_reload_error { return true }
+		''.to_owned()
 	}
+	host.send(task.sender.id, contents) or { return task.finish() }
 	return true
 }
 

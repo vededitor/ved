@@ -1,0 +1,352 @@
+{
+  "module": "useragentsmd",
+  "rank": 1022,
+  "source_path": "crates/agent_settings/src/user_agents_md.rs",
+  "source_blob": "f078b0e2c8eeeb663aa771cac675fab663d71454",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      161
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl UserAgentsMdState",
+      "rust": "content",
+      "source_line": 36,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "content"
+      ]
+    },
+    {
+      "rust_owner": "impl UserAgentsMdState",
+      "rust": "error",
+      "source_line": 44,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "error"
+      ]
+    },
+    {
+      "rust_owner": "impl UserAgentsMd",
+      "rust": "global",
+      "source_line": 68,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust_owner": "impl UserAgentsMd",
+      "rust": "state",
+      "source_line": 72,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "state"
+      ]
+    },
+    {
+      "rust_owner": "impl UserAgentsMd",
+      "rust": "content",
+      "source_line": 76,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "content"
+      ]
+    },
+    {
+      "rust_owner": "impl UserAgentsMd",
+      "rust": "error",
+      "source_line": 81,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "error"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 87,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "init_user_agents_md"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "spawn_watcher",
+      "source_line": 109,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "spawn_watcher"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "probe_read_error",
+      "source_line": 148,
+      "file": "useragentsmd/useragentsmd.v",
+      "symbols": [
+        "probe_read_error"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! User-global `AGENTS.md` support.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Loads `~/.config/zed/AGENTS.md` (or the platform equivalent) into an",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! in-memory global, watches the file for changes, and surfaces read errors",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! through a caller-supplied notifier (so the host application can present",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! them with the same UI it uses for settings/keymap errors).",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//!",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Empty or whitespace-only files are treated as \"no user `AGENTS.md`\".",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Read errors are also treated as \"no user `AGENTS.md`\" for the purpose of",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! the system prompt, but the error itself is exposed via",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! [`UserAgentsMdState::Error`] and forwarded to the notifier.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//!",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! The file is read in full, mirroring how project rules / repo `AGENTS.md`",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! files are loaded by the native agent today.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// In-memory state of the user-global `AGENTS.md` file.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// The file is missing, empty, or whitespace-only.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// The file was loaded successfully; carries its trimmed contents.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// The file exists but could not be read; carries the error message.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// The trimmed `AGENTS.md` content, if the file was loaded successfully.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// The most recent read error, if the file exists but could not be read.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Global wrapper that owns the current [`UserAgentsMdState`] plus the watcher",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// task responsible for keeping it up to date.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "///",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// Holding the [`Task`] in a `_watcher` field (matching the",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// `_settings_files_watcher` pattern in `SettingsStore`) ties the watcher's",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// lifetime to the data it produces: replacing or removing the global cancels",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// the watcher.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Convenience accessor for the trimmed `AGENTS.md` content.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// Convenience accessor for the most recent read error.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Initialize the user-global `AGENTS.md` watcher.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "///",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Starts a background task that watches [`paths::agents_file`] for changes",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// and updates the [`UserAgentsMd`] global accordingly. The `on_change`",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// callback is invoked on the foreground thread whenever a new read completes,",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// so callers can show or dismiss notifications matching the",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "/// settings/keymap-error UI.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "///",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "/// Calling this more than once replaces the previous global, which drops the",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// previous watcher task and cancels it.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "// Keep the file watcher task alive for as long as this task runs.",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "// `watch_config_file` swallows file-open errors (it emits an empty",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "// string when the file is missing or unreadable), so we probe the",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "// path on each event to tell \"missing / empty\" apart from \"exists but",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "// failed to read\". This mirrors how `settings.json` is watched, with",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "// the extra probe being the only addition: settings.json doesn't need",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "// to surface read errors because invalid JSON is reported separately,",
+      "file": "useragentsmd/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "// but for AGENTS.md a raw read error is the only signal we get.",
+      "file": "useragentsmd/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The host supplies the platform agents file path, settingsfile filesystem and foreground notifier. It serializes App access, polls the owned settings watcher and delivers receiver messages to receive with the original Subscription. Missing files use error code 2 (ENOENT).",
+    "Global and optional string accessors return owned snapshots. V accepted a use after dropping the owner in a trial with an optional borrowed string, so the port copies these values. The state accessor borrows from the snapshot."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "useragentsmd/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs with a deterministic settings host on macOS. Sanitizer leak detection disabled. The settingsfile behavior suite also passed.",
+    "ownership_positive": "useragentsmd/ownership_fixtures/positive_state.v.txt",
+    "ownership_rejection": "useragentsmd/ownership_fixtures/reject_move.v.txt"
+  }
+}
