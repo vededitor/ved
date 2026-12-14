@@ -1,0 +1,242 @@
+{
+  "module": "gpuicoreutil",
+  "rank": 1060,
+  "source_path": "crates/gpui/src/util.rs",
+  "source_blob": "13ee752dadf00ac0f4f2e450bb908ba544550943",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      162
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "pub trait FluentBuilder",
+      "rust": "map",
+      "source_line": 12,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "fluent_map"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FluentBuilder",
+      "rust": "when",
+      "source_line": 20,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "when"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FluentBuilder",
+      "rust": "when_else",
+      "source_line": 28,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "when_else"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FluentBuilder",
+      "rust": "when_some",
+      "source_line": 41,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "when_some"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FluentBuilder",
+      "rust": "when_none",
+      "source_line": 54,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "when_none"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FutureExt",
+      "rust": "with_timeout",
+      "source_line": 65,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "with_timeout"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Future> FutureExt for T",
+      "rust": "with_timeout",
+      "source_line": 73,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "with_timeout"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Future> Future for WithTimeout<T>",
+      "rust": "poll",
+      "source_line": 100,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "poll"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "atomic_incr_if_not_zero",
+      "source_line": 113,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "atomic_incr_if_not_zero"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "round_half_toward_zero",
+      "source_line": 130,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "round_half_toward_zero"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "round_half_toward_zero_f64",
+      "source_line": 135,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "round_half_toward_zero_f64"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "round_to_device_pixel",
+      "source_line": 140,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "round_to_device_pixel"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "round_stroke_to_device_pixel",
+      "source_line": 145,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "round_stroke_to_device_pixel"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "floor_to_device_pixel",
+      "source_line": 154,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "floor_to_device_pixel"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "ceil_to_device_pixel",
+      "source_line": 159,
+      "file": "gpuicoreutil/util.v",
+      "symbols": [
+        "ceil_to_device_pixel"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// A helper trait for building complex objects with imperative conditionals in a fluent style.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 12,
+      "text": "/// Imperatively modify self with the given closure.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Conditionally modify self with the given closure.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Conditionally modify self with the given closure.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Conditionally unwrap and modify self with the given closure, if the given option is Some.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// Conditionally unwrap and modify self with the given closure, if the given option is None.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 63,
+      "text": "/// Extensions for Future types that provide additional combinators and utilities.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 65,
+      "text": "/// Requires a Future to complete before the specified duration has elapsed.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Similar to tokio::timeout.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 94,
+      "text": "/// Error returned by with_timeout when the timeout duration elapsed before the future resolved",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 113,
+      "text": "/// Increment the given atomic counter if it is not zero.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Return the new value of the counter.",
+      "file": "gpuicoreutil/util.v"
+    },
+    {
+      "source_line": 128,
+      "text": "/// Rounds to the nearest integer with 0.5 ties toward zero.",
+      "file": "gpuicoreutil/util.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Generic functions provide the fluent builder operations. fluent_map avoids the V map keyword.",
+    "The caller drives WithTimeout.poll using a future returning an optional output and a timer returning a readiness flag. The existing gpuiexecutor.Task only exposes blocking wait, so the tests use a controlled clock and pollable timer.",
+    "arc.Atomic[u64] represents AtomicUsize on the 64-bit target. GPUI window geometry delegates rounding, stroke and coverage to these helpers."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "gpuicoreutil/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "scripts/test_gpuiwindow.sh"
+    ],
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. All four GPUI window suites passed with ownership checking.",
+    "ownership_positive": "gpuicoreutil/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "gpuicoreutil/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

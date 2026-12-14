@@ -2,7 +2,7 @@
 // Modified V translation of Zed GPUI window.rs; see docs/window_upstream.json.
 module gpuiwindow
 
-import math
+import gpuicoreutil
 
 // Logical and scaled coordinates remain f32 as in GPUI. Atlas coordinates use
 // separate integer records, so device-pixel truncation is explicit.
@@ -156,11 +156,11 @@ fn f32_min(a f32, b f32) f32 { return if a < b { a } else { b } }
 fn f32_clamp(v f32, lo f32, hi f32) f32 { return f32_min(f32_max(v, lo), hi) }
 
 fn round_half_toward_zero(value f32) f32 {
-	return f32(math.copysign(math.ceil(math.abs(f64(value)) - 0.5), f64(value)))
+	return gpuicoreutil.round_half_toward_zero(value)
 }
 
 fn round_half_toward_zero_f64(value f64) f64 {
-	return math.copysign(math.ceil(math.abs(value) - 0.5), value)
+	return gpuicoreutil.round_half_toward_zero_f64(value)
 }
 
 pub struct Hsla {
@@ -296,8 +296,7 @@ pub fn (window &Window) snap_bounds(bounds Bounds) Bounds {
 }
 
 pub fn (window &Window) snap_stroke(value f32) f32 {
-	if value == 0 { return 0 }
-	return f32_max(1, round_half_toward_zero(f32_max(0, value) * window.state.scale_factor))
+	return gpuicoreutil.round_stroke_to_device_pixel(value, window.state.scale_factor)
 }
 
 pub fn (window &Window) snap_border_widths(edges Edges) Edges {
@@ -306,12 +305,12 @@ pub fn (window &Window) snap_border_widths(edges Edges) Edges {
 
 pub fn (window &Window) cover_bounds(bounds Bounds) Bounds {
 	scale := window.state.scale_factor
-	left := f32(math.floor(f64(bounds.left() * scale)))
-	top := f32(math.floor(f64(bounds.top() * scale)))
+	left := gpuicoreutil.floor_to_device_pixel(bounds.left(), scale)
+	top := gpuicoreutil.floor_to_device_pixel(bounds.top(), scale)
 	// Outward rounding must not turn an empty or negative-size region into a strip.
 	if bounds.is_empty() { return Bounds{ origin: Point{ x: left, y: top } } }
-	right := f32_max(left, f32(math.ceil(f64(bounds.right() * scale))))
-	bottom := f32_max(top, f32(math.ceil(f64(bounds.bottom() * scale))))
+	right := f32_max(left, gpuicoreutil.ceil_to_device_pixel(bounds.right(), scale))
+	bottom := f32_max(top, gpuicoreutil.ceil_to_device_pixel(bounds.bottom(), scale))
 	return Bounds.from_corners(Point{ x: left, y: top }, Point{ x: right, y: bottom })
 }
 
