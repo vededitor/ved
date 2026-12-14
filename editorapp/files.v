@@ -205,29 +205,31 @@ fn (d &Document) has_canonical_parent() bool {
 
 // Permission changes can leave the same file and contents in place.
 // Never carry history across a replacement, even with identical bytes.
-fn (d &Document) cached_file_stamp() ?DiskStamp {
-	previous := d.observed_disk or { return none }
-	// A missing or unreadable preview retains its last saved identity.
-	// Both callers verify the bytes before clearing either error.
-	if !d.has_disk_snapshot || previous.status != .current
-		|| d.disk_status_value !in [.current, .missing, .unavailable] {
-		return none
-	}
-	stamp := disk_stamp(&d.path)
-	if stamp.status != .current || stamp.identity() != previous.identity()
-		|| stamp.size != previous.size || !is_canonical_path(&d.path) { return none }
-	return stamp
+fn (d &Document) matches_cached_file(stamp DiskStamp) bool {
+	previous := d.observed_disk or { return false }
+	return d.has_disk_snapshot && previous.status == .current
+		&& d.disk_status_value in [.current, .missing, .unavailable]
+		&& stamp.status == .current && stamp.identity() == previous.identity()
+		&& stamp.size == previous.size && is_canonical_path(&d.path)
 }
 
-// Avoid rereading contents on each query. Confirm a changed stamp once
-// against the saved bytes before accepting metadata-only changes.
-pub fn (mut d Document) refresh_cached_stamp() bool {
-	stamp := d.cached_file_stamp() or { return false }
+// A search refresh can keep history during a temporary outage. This does
+// not authorize opening the cached text. Opening always checks the bytes.
+pub fn (mut d Document) retain_saved_history() bool {
+	stamp := disk_stamp(&d.path)
+	if stamp.status == .missing {
+		d.disk_status_value = .missing
+		return true
+	}
+	if !d.matches_cached_file(stamp) { return false }
 	if previous := d.observed_disk {
 		if d.disk_status_value == .current && previous == stamp { return true }
 	}
 	if stamp.size > auto_reload_max_bytes { return false }
-	bytes := read_monitored_file(&d.path, stamp) or { return false }
+	bytes := read_monitored_file(&d.path, stamp) or {
+		d.disk_status_value = .unavailable
+		return true
+	}
 	defer { drop_owned(bytes) }
 	if bytes != d.disk_bytes { return false }
 	d.observed_disk = stamp
@@ -237,7 +239,8 @@ pub fn (mut d Document) refresh_cached_stamp() bool {
 
 // Opening a cached document always verifies the contents.
 pub fn (mut d Document) verify_cached_snapshot() bool {
-	stamp := d.cached_file_stamp() or { return false }
+	stamp := disk_stamp(&d.path)
+	if !d.matches_cached_file(stamp) { return false }
 	bytes := read_document_file(&d.path) or { return false }
 	defer { drop_owned(bytes) }
 	if bytes != d.disk_bytes || disk_stamp(&d.path) != stamp { return false }

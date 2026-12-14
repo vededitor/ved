@@ -207,15 +207,14 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 
 fn (mut editor Editor) retain_search_edits() {
 	// Snapshot paths because opening a result can transfer its buffer to a
-	// tab between search batches. A fresh disk scan may miss deleted files.
+	// tab between search batches. Only dirty documents supply results
+	// before the disk scan. Saved history never supplies missing matches.
 	editor.project_search.pending_paths = []string{}
 	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
 		if editor.project_search.buffers[index].document.is_dirty() {
 			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
 		} else if !editor.project_search.buffers[index].saved_replacement
-			|| !editor.project_search.buffers[index].document.refresh_cached_stamp() {
-			// Keep undo history for unchanged saved replacements. Only dirty
-			// documents belong in the queue ahead of the regular disk scan.
+			|| !editor.project_search.buffers[index].document.retain_saved_history() {
 			editor.project_search.buffers.delete(index)
 		}
 	}

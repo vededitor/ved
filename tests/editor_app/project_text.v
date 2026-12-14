@@ -2062,7 +2062,8 @@ fn check_project_replacement_history(root &string) ! {
 			'permissions before retry', 'same size before open', 'same size before refresh',
 			'same size before retry', 'restored before open', 'restored before refresh',
 			'recreated after disappearance', 'unreadable before open', 'unreadable before refresh',
-			'unreadable then changed'] {
+			'unreadable then changed', 'missing during refresh', 'unreadable during refresh',
+			'recreated during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
@@ -2079,6 +2080,10 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route.ends_with(' during refresh') {
+					check_unavailable_search_refresh(mut editor, &path, route)!
+					continue
+				}
 				if route.starts_with('unreadable ') {
 					os.chmod(path, 0o200)!
 					send(mut editor, platform.key_enter, cmd, '')
@@ -2208,6 +2213,42 @@ fn check_project_replacement_history(root &string) ! {
 			send(mut editor, `z`, cmd | platform.mod_shift, '')
 			assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
 		}
+	}
+}
+
+fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, route string) ! {
+	$if macos {
+		moved := path.clone() + '.moved'
+		if route == 'unreadable during refresh' {
+			os.chmod(path.clone(), 0o200)!
+		} else {
+			os.rename(path.clone(), moved)!
+		}
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert !editor.search_tab_unsaved()
+		find_project_text(mut editor, 'dog')
+		assert 'note.txt' !in editor.project_match_paths()
+		if route == 'unreadable during refresh' {
+			os.chmod(path.clone(), 0o644)!
+		} else if route == 'recreated during refresh' {
+			os.write_file(*path, 'dog dog')!
+		} else {
+			os.rename(moved, path.clone())!
+		}
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		select_project_match_in(mut editor, 'note.txt', 0)
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(path.clone())
+		assert editor.document().disk_status() == .current && !editor.document().is_dirty()
+		send(mut editor, `z`, platform.mod_super, '')
+		if route == 'recreated during refresh' {
+			assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+		} else {
+			assert editor.document().text() == 'dog cat' && editor.document().is_dirty(), route
+		}
+		assert os.read_file(*path)! == 'dog dog'
 	}
 }
 
