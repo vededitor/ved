@@ -1619,11 +1619,12 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
-fn check_search_new_tab_during_refresh(root &string) ! {
+fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for reopen in [false, true] {
-			project := os.join_path(*root, 'search refresh reopen ${reopen}')
+		for route in ['open', 'reopen', 'reload', 'auto reload'] {
+			reload := route in ['reload', 'auto reload']
+			project := os.join_path(*root, 'search refresh draft ${route}')
 			os.mkdir_all(project)!
 			preview := os.join_path(project, 'preview.txt')
 			source := os.join_path(project, 'source.txt')
@@ -1631,25 +1632,35 @@ fn check_search_new_tab_during_refresh(root &string) ! {
 			os.write_file(source, 'cat')!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
-			if reopen { editor.open_path(source.clone())! }
+			if route != 'open' { editor.open_path(source.clone())! }
 			find_project_text(mut editor, 'cat')
 			assert editor.project_match_paths() == ['preview.txt', 'source.txt']
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, 0, '')
 			send(mut editor, platform.key_f5, 0, '')
-			if reopen {
+			if route == 'reopen' {
 				send(mut editor, `2`, cmd, '')
 				send(mut editor, `w`, cmd, '')
 			}
 			editor.open_path(source.clone())!
+			if reload {
+				os.write_file(source, 'new contents')!
+				if route == 'reload' {
+					send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+				} else {
+					editor.check_disk_changes()
+				}
+				assert editor.document().text() == 'new contents', editor.status
+			}
 			send(mut editor, `a`, cmd, '')
 			send(mut editor, 0, 0, 'unrelated draft')
-			send(mut editor, `2`, cmd, '')
+			send(mut editor, if reload { `3` } else { `2` }, cmd, '')
 			assert editor.prompt == .project_search && editor.project_match_paths().len == 0
 			send(mut editor, `s`, cmd, '')
-			assert editor.status == 'Saved 1 file.', editor.status
-			assert os.read_file(preview)! == 'dog' && os.read_file(source)! == 'cat'
+			assert editor.status == 'Saved 1 file.', '${route} ${editor.status}'
+			assert os.read_file(preview)! == 'dog'
+			assert os.read_file(source)! == if reload { 'new contents' } else { 'cat' }
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
 			editor.open_path(source.clone())!
@@ -4262,7 +4273,7 @@ fn check_project_search_replace(root &string) ! {
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
 	check_search_save_as_pending_paths(root)!
-	check_search_new_tab_during_refresh(root)!
+	check_search_drafts_during_refresh(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

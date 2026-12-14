@@ -142,12 +142,9 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 	} else {
 		editorapp.open_document(path)!
 	}
-	// A pending match predates this tab. Wait for the scan to match its
-	// contents again, unless we transferred an unsaved search buffer.
-	if editor.project_search.pending_save_paths.len > 0 && !document.is_dirty() {
-		if relative := editor.project_search_relative(&document.path) {
-			editor.project_search.pending_save_paths.delete(relative)
-		}
+	// Keep unsaved replacements transferred from the search buffer.
+	if source < 0 || !document.is_dirty() {
+		editor.forget_pending_search_save(&document.path)
 	}
 	if document.has_saved_file() {
 		if closed := editor.closed_tab_for_path(&document.path) {

@@ -28,6 +28,7 @@ fn (mut editor Editor) check_tab_disk(index int) bool {
 	top := editor.tabs[index].viewport_offset()
 	adjusted := editor.tabs[index].document.check_disk_tracking(top) or { return false }
 	editor.tabs[index].restore_reloaded_view(adjusted)
+	editor.forget_pending_search_save(&editor.tabs[index].document.path)
 	editor.needs_redraw = true
 	return true
 }
