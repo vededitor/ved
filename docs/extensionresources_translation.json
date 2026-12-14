@@ -1,0 +1,59 @@
+{
+  "module": "extensionmanifest",
+  "rank": 1044,
+  "source_path": "crates/extension/src/extension_resources.rs",
+  "source_blob": "31ae4cf92759b12ce2a7908eb534b285120dcad1",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      221
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "create_dir",
+      "source_line": 9,
+      "file": "extensionmanifest/resources.v",
+      "symbols": [
+        "create_dir"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "copy_extension_resources",
+      "source_line": 15,
+      "file": "extensionmanifest/resources.v",
+      "symbols": [
+        "copy_extension_resources"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "ResourceFs provides synchronous directory creation, manifest writes and overwrite copies. The native adapter copies resources sequentially. The CLI combines full manifest metadata from disk with compiled language, theme, icon theme, snippet and Wasm version fields. Injected copy callbacks remain supported."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "extensionmanifest/behavior_test.v",
+      "extensionmanifest/resources_test.v"
+    ],
+    "test_functions": 14,
+    "integration": [
+      "extensioncli/behavior_test.v",
+      "extensioncli/resources_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan on macOS with sanitizer leak detection disabled. Native resource tests also passed with Clang -O3. No live Wasm compilation or tar invocation.",
+    "ownership_positive": "extensionmanifest/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "extensionmanifest/ownership_fixtures/move.v.txt"
+    ]
+  }
+}

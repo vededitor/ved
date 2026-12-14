@@ -86,6 +86,13 @@ pub fn test_grammars(manifest &Manifest, extension_path &string, shared &arc.Arc
 	return grammars
 }
 
+fn validate_language_query(config &LanguageConfig, path &string, grammars &map[string]Language, host &Host) ! {
+	name := config.grammar or { return error('language ${config.name} provides query ${*path} but no grammar') }
+	grammar := grammars[name] or { return error("grammar not found: '${name}'") }
+	query := host.load_text(path)!
+	host.validate_query(&grammar, &query)!
+}
+
 pub fn test_languages(manifest &Manifest, extension_path &string, grammars &map[string]Language, context &TestingContext, shared &arc.Arc[Host]) ! {
 	host:=shared.get()
 	for relative in manifest.languages {
@@ -109,10 +116,7 @@ pub fn test_languages(manifest &Manifest, extension_path &string, grammars &map[
 				}
 				else {
 					if host.is_query_file(&file_name) {
-						grammar_name:=config.grammar or { return error('language ${config.name} provides query ${entry.path} but no grammar') }
-						grammar:=grammars[grammar_name] or { return error("grammar not found: '${grammar_name}'") }
-						query:=host.load_text(&entry.path)!
-						host.validate_query(&grammar,&query)!
+						validate_language_query(&config, &entry.path, grammars, host)!
 					} else if file_name.ends_with('.scm') { return error('query ${file_name} is not supported by Zed and should be removed')
 					} else if !context.is_known_resource(&entry.path) { return error("'${file_name}' is not a supported file in a language directory and should be removed") }
 				}

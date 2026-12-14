@@ -50,8 +50,9 @@ fn test_manifest_decoding_features_and_language_preferences() {
 	assert server.opt_in_languages().len == 1
 	language := 'JSON'
 	assert server.is_opt_in_for(&language)
-	snippets := manifest.snippets or { panic('missing snippets') }
-	assert snippets.paths().len == 2 && !snippets.single
+	if manifest.snippets != none {
+		assert manifest.snippets.paths().len == 2 && !manifest.snippets.single
+	}
 	assert manifest.snippets != none
 }
 

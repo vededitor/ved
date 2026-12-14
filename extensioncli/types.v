@@ -126,7 +126,7 @@ pub:
 	build_schema_path fn (&DebugAdapterEntry) !string = schema_path
 	join_schema_checks fn ([]SchemaJob) ! = missing_schema_executor
 	remove_dir fn (&string, bool, bool) ! = missing_remove
-	copy_resources fn (&Manifest, &string, &string) ! = missing_copy
+	copy_resources fn (&Manifest, &string, &string) ! = copy_native_resources
 	run fn (&ProcessSpec) !ProcessOutput = missing_run
 	write_file fn (&string, &[]u8) ! = missing_write
 	log fn (&string) = silent_log
@@ -152,7 +152,6 @@ fn missing_snippets(_ &[]u8, _ &string) ![]string { return error('VsSnippetsFile
 fn missing_schema_executor(_ []SchemaJob) ! { return error('futures::try_join_all schema executor unavailable') }
 fn schema_path(entry &DebugAdapterEntry) !string { if entry.schema_path.len == 0 { return error('debug adapter schema path is missing') }; return entry.schema_path.clone() }
 fn missing_remove(_ &string, _ bool, _ bool) ! { return error('remove_dir host unavailable') }
-fn missing_copy(_ &Manifest, _ &string, _ &string) ! { return error('copy_extension_resources host unavailable') }
 fn missing_run(_ &ProcessSpec) !ProcessOutput { return error('process host unavailable') }
 fn missing_write(_ &string, _ &[]u8) ! { return error('write host unavailable') }
 fn silent_log(_ &string) {}
