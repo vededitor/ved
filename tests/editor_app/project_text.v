@@ -1114,6 +1114,32 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_project_refresh_leading_space(root &string) ! {
+	for deepen in [false, true] {
+		project := os.join_path(*root, 'refresh leading space ${deepen}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		before := if deepen { ' ' } else { '\t  ' }
+		after := if deepen { '\t  ' } else { ' ' }
+		old_eol := if deepen { '\r\n' } else { '\n' }
+		new_eol := if deepen { '\n' } else { '\r\n' }
+		os.write_file(path, 'π needle first' + old_eol + before + 'needle selected')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, ' needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		// A different match now occupies the selected match's old offset.
+		os.write_file(path, 'π needle first' + new_eol + before + 'needle other' + new_eol
+			+ after + 'needle selected')!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().selected_text() == ' needle'
+		assert editor.document().position(editor.document().anchor).row == 2
+	}
+}
+
 fn check_project_refresh_indentation(root &string, capped bool, width int) ! {
 	project := os.join_path(*root, 'refresh indentation ${capped} ${width}')
 	os.mkdir_all(project)!
@@ -1345,6 +1371,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_project_refresh_leading_space(root)!
 	// Exercise an unclipped line, a cut inside the indentation, and
 	// a preview with the entire indentation outside its visible text.
 	for width in [1, 25, 48] {
