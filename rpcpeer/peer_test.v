@@ -470,6 +470,13 @@ fn test_structured_rpc_error_keeps_code_and_tags() {
 		assert err.code() == 5
 		assert err.msg() == 'RPC request Load failed: forbidden scope=project'
 		assert err is RpcError
+		if err is RpcError {
+			structured := err.structured()
+			scope := 'scope'
+			assert structured.error_code() == .forbidden
+			assert structured.error_tag(&scope) or { panic('missing scope') } == 'project'
+			assert structured.to_proto().message == 'forbidden'
+		}
 		return
 	}
 	assert false

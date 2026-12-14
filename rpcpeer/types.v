@@ -2,6 +2,7 @@
 // Zed rpc/src/peer.rs, revision 1ee5d079e0c70319134f3579db345be210b808bb.
 module rpcpeer
 
+import protoerror
 import sync
 import sync.arc
 
@@ -55,10 +56,13 @@ pub:
 	tags        []string
 }
 
+pub fn (failure &RpcError) structured() protoerror.AnyError {
+	return protoerror.from_response(failure.error_code, &failure.raw_message, &failure.tags,
+		&failure.request)
+}
+
 pub fn (failure &RpcError) msg() string {
-	mut result := 'RPC request ${failure.request} failed: ${failure.raw_message}'
-	for tag in failure.tags { result += ' ' + tag }
-	return result
+	return failure.structured().msg()
 }
 
 pub fn (failure &RpcError) code() int { return failure.error_code }
