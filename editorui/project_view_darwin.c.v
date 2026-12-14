@@ -639,6 +639,9 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 		if editor.tabs[tab].document.read_only { return error('The document is read-only.') }
 		editor.check_tab_disk(tab)
 	} else {
+		if editor.project_search.buffers[buffer].document.read_only {
+			return error('The document is read-only.')
+		}
 		if !editor.project_search.buffers[buffer].document.has_saved_file() {
 			return error(project_match_changed_message)
 		}

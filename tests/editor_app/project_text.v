@@ -2071,7 +2071,7 @@ fn check_project_replacement_history(root &string) ! {
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
 			'open tab', 'open tab replace all', 'open tab redo', 'undone edit', 'retyped result',
 			'manual restore', 'saved after undo', 'same length save',
-			'discard edit', 'discard undo', 'discard branch',
+			'discard edit', 'discard undo', 'discard branch', 'discard read-only branch',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
@@ -2095,6 +2095,9 @@ fn check_project_replacement_history(root &string) ! {
 			path := os.join_path(folder, 'note.txt')
 			os.write_file(path, 'cat cat')!
 			os.write_file(os.join_path(project, 'other.txt'), 'other')!
+			if route == 'discard read-only branch' {
+				os.write_file(os.join_path(project, 'a.txt'), 'dog')!
+			}
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if route.starts_with('open tab') { editor.open_path(path.clone())! }
@@ -2257,7 +2260,7 @@ fn check_project_replacement_history(root &string) ! {
 							send(mut editor, 0, 0, 'dog dog')
 							assert !editor.document().is_dirty()
 						}
-						if route == 'discard branch' {
+						if route in ['discard branch', 'discard read-only branch'] {
 							// Editing after Undo clears Redo. Neither discarded branch
 							// should replace the two saved search transactions.
 							for expected in ['dog cat', 'cat cat'] {
@@ -2280,6 +2283,11 @@ fn check_project_replacement_history(root &string) ! {
 							send(mut editor, `s`, cmd, '')
 							assert os.read_file(path)! == later_text
 						}
+						if route == 'discard read-only branch' {
+							open_command_palette(mut editor, 'Toggle Read-Only Mode')
+							send(mut editor, platform.key_enter, 0, '')
+							assert editor.document().read_only
+						}
 						send(mut editor, `w`, cmd, '')
 						if route.starts_with('discard ') {
 							assert editor.prompt == .confirm_discard
@@ -2287,7 +2295,28 @@ fn check_project_replacement_history(root &string) ! {
 							assert !editor.search_tab_unsaved()
 						}
 						assert editor.document().text() != 'dog dog'
+						if route == 'discard read-only branch' {
+							// Check the closed result before replacing an earlier file.
+							send(mut editor, `1`, cmd, '')
+							find_project_text(mut editor, 'dog')
+							assert editor.project_match_paths() == ['a.txt', 'note.txt', 'note.txt']
+							send(mut editor, platform.key_tab, 0, '')
+							send(mut editor, `a`, cmd, '')
+							send(mut editor, 0, 0, 'fox')
+							send(mut editor, platform.key_enter, cmd, '')
+							assert editor.status.contains('read-only'), editor.status
+							assert !editor.search_tab_unsaved()
+							send(mut editor, `1`, cmd, '')
+						}
 						send(mut editor, `t`, cmd | platform.mod_shift, '')
+						if route == 'discard read-only branch' {
+							assert editor.document().read_only
+							send(mut editor, `z`, cmd, '')
+							assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+							open_command_palette(mut editor, 'Toggle Read-Only Mode')
+							send(mut editor, platform.key_enter, 0, '')
+							assert !editor.document().read_only
+						}
 						if route in ['undone edit', 'retyped result', 'manual restore'] || route.starts_with('discard ') {
 							assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 							send(mut editor, `z`, cmd | platform.mod_shift, '')

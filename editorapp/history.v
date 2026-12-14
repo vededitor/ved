@@ -163,17 +163,18 @@ fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
 // Only for a closing document. Manual edits can restore the saved text
 // without restoring the original transactions. Reject size changes before
 // replay and verify the full saved content with is_dirty afterward.
+// Restoring closed history leaves the tab's read-only setting intact.
 pub fn (mut d Document) restore_saved_checkpoint(checkpoint &HistoryCheckpoint) bool {
 	if checkpoint.text_len != d.saved_text.len { return false }
 	common_depth := checkpoint.depth - checkpoint.undone.len
 	if d.undo_depth() < common_depth { return false }
 	for d.undo_depth() > common_depth {
-		if !d.undo() { return false }
+		if !d.undo_transaction() { return false }
 	}
 	d.buffer.history.redo_stack.clear()
 	for i := checkpoint.undone.len - 1; i >= 0; i-- {
 		d.buffer.history.redo_stack << checkpoint.undone[i].clone()
-		if !d.redo() { return false }
+		if !d.redo_transaction() { return false }
 	}
 	transaction := d.last_applied_transaction_id() or { return false }
 	return transaction == checkpoint.transaction && !d.is_dirty()
@@ -192,6 +193,10 @@ pub fn (d &Document) history_view_anchor(redo bool, offset int) ?tb.Anchor {
 
 pub fn (mut d Document) undo() bool {
 	if d.read_only { return false }
+	return d.undo_transaction()
+}
+
+fn (mut d Document) undo_transaction() bool {
 	d.break_undo_group()
 	transaction := d.buffer.undo() or { return false }
 	d.change_navigation_index = none
@@ -209,6 +214,10 @@ pub fn (mut d Document) undo() bool {
 
 pub fn (mut d Document) redo() bool {
 	if d.read_only { return false }
+	return d.redo_transaction()
+}
+
+fn (mut d Document) redo_transaction() bool {
 	transaction := d.buffer.redo() or { return false }
 	d.change_navigation_index = none
 	if entry := d.transaction_history[transaction.id.key()] {
