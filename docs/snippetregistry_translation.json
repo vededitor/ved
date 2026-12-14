@@ -1,0 +1,90 @@
+{
+  "module": "snippetregistry",
+  "rank": 1001,
+  "source_path": "crates/snippet_provider/src/registry.rs",
+  "source_blob": "574f414d7c8ceacdfc73e198f3ea4cebc11d9287",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      71
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "global",
+      "source_line": 24,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "try_global",
+      "source_line": 28,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "try_global"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "init_global",
+      "source_line": 33,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "init_global"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "new",
+      "source_line": 37,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "new_registry"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "register_snippets",
+      "source_line": 43,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "SnippetRegistry.register_snippets"
+      ]
+    },
+    {
+      "rust_owner": "impl SnippetRegistry",
+      "rust": "get_snippets",
+      "source_line": 62,
+      "file": "snippetregistry/registry.v",
+      "symbols": [
+        "SnippetRegistry.get_snippets"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "App holds the application-local registry slot. GPUI host wiring and file watching are separate.",
+    "An empty language key selects global snippets. Paths use slash-separated UTF-8 strings and exact path identity.",
+    "settingsjson decodes JSON with comments and trailing commas. snippetcore validates bodies. Invalid bodies are logged to stderr and skipped."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 d2a07f9",
+    "compiler_revision": "d2a07f923da0f1dc7aca61ba249c44864254adc9",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "snippetregistry/registry_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled",
+    "ownership_positive": "snippetregistry/ownership_fixtures/positive_registry.v.txt",
+    "ownership_rejection": "snippetregistry/ownership_fixtures/reject_registry_move.v.txt"
+  }
+}

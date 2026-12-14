@@ -1,0 +1,16 @@
+module main
+import snippetregistry
+
+fn main() {
+	kind := 'v'
+	registry := snippetregistry.new_registry()
+	reader := registry.clone()
+	path := 'v.json'
+	contents := '{"example":{"body":"original"}}'
+	registry.register_snippets(&path, &contents) or { panic(err) }
+	items := reader.get_snippets(&kind)
+	empty := '{}'
+	registry.register_snippets(&path, &empty) or { panic(err) }
+	assert items[0].get().body == 'original'
+	assert reader.get_snippets(&kind).len == 0
+}
