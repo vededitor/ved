@@ -662,28 +662,23 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	if included := editor.project_search.pending_save_paths[relative] {
 		return included || editor.pending == .save_all
 	}
-	// A file reopened from disk can share a path with a replacement
-	// without sharing its history. Only trust that row for Save All or
-	// while the original document has no later manual edit.
-	mut matched := false
+	// Refresh can retain a path after its tab was reopened or edited.
+	// Save All checks the whole group. Search needs a current match or
+	// a replacement still backed by the original document history.
+	mut checked_replacement := false
 	for result in editor.project_search.matches {
 		if result.path != relative { continue }
 		if editor.pending == .save_all { return true }
-		if result.replacement == none {
-			matched = true
+		if result.replacement != none {
+			if !same_origin || checked_replacement { continue }
+			if !document.has_manual_edit_after(&origin.checkpoint) { return true }
+			checked_replacement = true
 			continue
 		}
-		if same_origin && !document.has_manual_edit_after(&origin.checkpoint) { return true }
-		// A draft can repeat the replacement at the same offset. Only
-		// an ordinary match that still exists can qualify it for saving.
-		for candidate in editor.project_search.matches {
-			if candidate.path != relative || candidate.replacement != none { continue }
-			if document.project_match_is_current(&candidate, &editor.project_search.searched,
-				editor.project_search_options) { return true }
-		}
-		return false
+		if document.project_match_is_current(&result, &editor.project_search.searched,
+			editor.project_search_options) { return true }
 	}
-	return matched
+	return false
 }
 
 // tab_dirty reports whether a tab has unsaved changes; the search tab's are

@@ -2123,13 +2123,14 @@ fn check_search_tab_order_during_scan(root &string) ! {
 fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
+		for route in ['open', 'reopen', 'reopen before refresh', 'reload', 'auto reload', 'save', 'save all', 'save search',
 			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
 			'partial disk', 'partial disk matching', 'partial auto reload', 'partial reload',
 			'partial matching auto reload', 'partial disk changed', 'partial disk added match',
 			'partial disk preview'] {
 			open_later := route == 'open' || route.starts_with('partial disk')
-			new_tab := open_later || route == 'reopen'
+			reopen := route.starts_with('reopen')
+			new_tab := open_later || reopen
 			save := route.starts_with('save')
 			batch := route in ['save all', 'save search']
 			project := os.join_path(*root, 'search refresh draft ${route}')
@@ -2159,7 +2160,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 					os.write_file(os.join_path(project, 'zzz-${n}.txt'), 'other')!
 				}
 			}
-			send(mut editor, platform.key_f5, 0, '')
+			if route != 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
 			if route.starts_with('partial') {
 				for _ in 0 .. 10 {
 					editor.handle_event(&platform.Event{ kind: .none })!
@@ -2167,7 +2168,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				}
 				assert editor.project_match_paths() == ['source.txt']
 			}
-			if route == 'reopen' {
+			if reopen {
 				send(mut editor, `2`, cmd, '')
 				send(mut editor, `w`, cmd, '')
 			}
@@ -2235,6 +2236,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			draft := if route.ends_with('matching') { 'draft cat' } else { 'unrelated draft' }
 			send(mut editor, 0, 0, draft.clone())
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
+			if route == 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
 			assert editor.prompt == .project_search && editor.project_match_paths().len == 0, route
 			send(mut editor, `s`, cmd, '')
 			expected := if batch { 'Saved 0 files.' } else { 'Saved 1 file.' }
