@@ -1,0 +1,192 @@
+{
+  "module": "wslpicker",
+  "rank": 1046,
+  "source_path": "crates/recent_projects/src/wsl_picker.rs",
+  "source_blob": "9a826da0a4978f20068bae7ef17070a43b8fe29f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      296
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl WslPickerDelegate",
+      "rust": "new",
+      "source_line": 31,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust_owner": "impl WslPickerDelegate",
+      "rust": "selected_distro",
+      "source_line": 39,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "selected_distro"
+      ]
+    },
+    {
+      "rust_owner": "impl WslPickerDelegate",
+      "rust": "fetch_distros",
+      "source_line": 47,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "fetch_distros"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "name",
+      "source_line": 78,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "match_count",
+      "source_line": 82,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "selected_index",
+      "source_line": 86,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "set_selected_index",
+      "source_line": 90,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "placeholder_text",
+      "source_line": 100,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "update_matches",
+      "source_line": 104,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "confirm",
+      "source_line": 151,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "WslPickerDelegate.confirm"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "dismissed",
+      "source_line": 160,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "rust_owner": "impl picker::PickerDelegate for WslPickerDelegate",
+      "rust": "render_match",
+      "source_line": 164,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "rust_owner": "impl WslOpenModal",
+      "rust": "new",
+      "source_line": 199,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl WslOpenModal",
+      "rust": "confirm",
+      "source_line": 232,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "WslOpenModal.confirm"
+      ]
+    },
+    {
+      "rust_owner": "impl WslOpenModal",
+      "rust": "cancel",
+      "source_line": 270,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "cancel"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for WslOpenModal",
+      "rust": "focus_handle",
+      "source_line": 278,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for WslOpenModal",
+      "rust": "render",
+      "source_line": 286,
+      "file": "wslpicker/picker.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "Registry supplies current-user Lxss subkeys and DistributionName reads. Host binds the embedded picker, notifications, app state, dismissal and detached remote opening. Modal methods handle selection and dismissal directly. Rendering returns view descriptions."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "wslpicker/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "recentprojects/behavior_test.v"
+    ],
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. The recentprojects suite used -enable-globals. Tests use simulated registry and host callbacks. Native Windows registry access, GPUI rendering and WSL launch were not exercised.",
+    "ownership_positive": "wslpicker/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "wslpicker/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
