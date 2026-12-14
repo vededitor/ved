@@ -104,6 +104,11 @@ pub fn (task PredictionTask) run(mut host Ui2PredictionHost) !PredictionResult {
 	return host.finish_prediction(output)!
 }
 
+// Rust str slices require both endpoints to fall on UTF-8 character boundaries.
+fn is_text_boundary(text &string, offset int) bool {
+	return offset >= 0 && (offset == text.len || (offset < text.len && (*text)[offset] & 0xc0 != 0x80))
+}
+
 fn (task PredictionTask) run_background(mut host Ui2PredictionHost) !PredictionResult {
 	settings := task.settings or { return error('Unsupported edit prediction provider for FIM') }
 	snapshot := &task.input.snapshot
@@ -124,6 +129,10 @@ fn (task PredictionTask) run_background(mut host Ui2PredictionHost) !PredictionR
 	}
 	excerpt_text := inputs.cursor_excerpt.get()
 	if editable.start < 0 || editable.end < editable.start || editable.end > excerpt_text.len { return error('editable range lies outside cursor excerpt') }
+	if !is_text_boundary(excerpt_text, editable.start) || !is_text_boundary(excerpt_text, editable.end)
+		|| !is_text_boundary(excerpt_text, excerpt.cursor_offset_in_excerpt) {
+		return error('editable range or cursor is not on a UTF-8 boundary')
+	}
 	editable_text := excerpt_text[editable.start..editable.end]
 	cursor_in_editable := if excerpt.cursor_offset_in_excerpt > editable.start { excerpt.cursor_offset_in_excerpt - editable.start } else { 0 }
 	if cursor_in_editable > editable_text.len { return error('cursor lies outside editable range') }
@@ -160,7 +169,7 @@ pub fn infer_prompt_format(model &string) ?PromptFormat {
 		'codegemma' { .code_gemma }
 		'codestral', 'mistral' { .codestral }
 		'glm', 'glm-4', 'glm-4.5' { .glm }
-		else { if base.to_lower().contains('sweep-next-edit') { PromptFormat.sweep } else { none } }
+		else { if base.to_lower_ascii().contains('sweep-next-edit') { PromptFormat.sweep } else { none } }
 	}
 }
 
