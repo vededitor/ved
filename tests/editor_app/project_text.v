@@ -1619,6 +1619,48 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn check_search_save_as_pending_paths(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'pending search save as')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		target := os.join_path(project, 'target.txt')
+		preview := os.join_path(project, 'preview.txt')
+		os.write_file(preview, 'cat')!
+		os.write_file(source, 'original')!
+		os.write_file(target, 'cat')!
+		mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.focus_document()
+		send(mut editor, 0, 0, 'cat ')
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths() == ['preview.txt', 'source.txt', 'target.txt']
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, `s`, cmd | platform.mod_shift, '')
+		submit_save_path(mut editor, &target)
+		assert editor.prompt == .confirm_overwrite
+		send(mut editor, `y`, 0, '')
+		assert editor.document().path == os.real_path(target)
+		// Neither tab's new edits belong to the matches from before Save As.
+		send(mut editor, `a`, cmd, '')
+		send(mut editor, 0, 0, 'target draft')
+		editor.open_path(source.clone())!
+		send(mut editor, 0, 0, 'source draft ')
+		send(mut editor, `2`, cmd, '')
+		assert editor.prompt == .project_search && editor.project_match_paths().len == 0
+		send(mut editor, `s`, cmd, '')
+		assert editor.status == 'Saved 1 file.' && os.read_file(preview)! == 'dog', editor.status
+		assert os.read_file(source)! == 'original' && os.read_file(target)! == 'cat original'
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+	}
+}
+
 // Saving outside the search leaves the original disk matches in scope.
 fn check_search_after_excluded_save_as(root &string) ! {
 	$if macos {
@@ -4176,6 +4218,7 @@ fn check_project_search_replace(root &string) ! {
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
+	check_search_save_as_pending_paths(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

@@ -228,6 +228,12 @@ fn (mut editor Editor) invalidate_document_matches(source &string, destination &
 		drop_owned(old_path)
 		drop_owned(new_path)
 	}
+	// Save As invalidates both sets of matches, including those waiting
+	// for an F5 rescan. Later edits must qualify under the new contents.
+	if *source != *destination {
+		editor.project_search.pending_save_paths.delete(old_path.clone())
+		editor.project_search.pending_save_paths.delete(new_path.clone())
+	}
 	selected := editor.project_search.selected
 	if editor.project_search.chosen && selected >= 0 && selected < editor.project_search.matches.len {
 		path := &editor.project_search.matches[selected].path
