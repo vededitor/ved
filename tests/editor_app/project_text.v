@@ -1630,10 +1630,10 @@ fn enable_open_file_filter(mut editor editorui.Editor) ! {
 	}
 }
 
-fn check_edit_after_replace(root &string, open_only bool) ! {
+fn check_edit_after_replace(root &string, open_only bool, replacement string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		project := os.join_path(*root, 'edit after replace ${open_only}')
+		project := os.join_path(*root, 'edit after replace ${open_only} ${replacement.len}')
 		os.mkdir_all(project)!
 		source := os.join_path(project, 'source.txt')
 		os.write_file(source, 'needle')!
@@ -1644,11 +1644,11 @@ fn check_edit_after_replace(root &string, open_only bool) ! {
 		if open_only { enable_open_file_filter(mut editor)! }
 		settle_project_search(mut editor)
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
-		send(mut editor, 0, 0, 'changed')
+		if replacement.len > 0 { send(mut editor, 0, 0, replacement.clone()) }
 		send(mut editor, platform.key_enter, 0, '')
 		assert editor.search_tab_unsaved()
 		send(mut editor, `2`, cmd, '')
-		assert editor.document().text() == 'changed'
+		assert editor.document().text() == replacement
 		send(mut editor, `a`, cmd, '')
 		send(mut editor, 0, 0, 'unrelated draft')
 		// Saving the search before the next batch must leave this draft alone.
@@ -1661,17 +1661,17 @@ fn check_edit_after_replace(root &string, open_only bool) ! {
 		send(mut editor, `2`, cmd, '')
 		send(mut editor, `z`, cmd, '')
 		settle_project_search(mut editor)
-		assert editor.document().text() == 'changed' && editor.search_tab_unsaved()
+		assert editor.document().text() == replacement && editor.search_tab_unsaved()
 		send(mut editor, `z`, cmd, '')
 		settle_project_search(mut editor)
 		assert editor.document().text() == 'needle' && !editor.search_tab_unsaved()
 		assert editor.project_match_paths() == ['source.txt']
 		send(mut editor, `z`, cmd | platform.mod_shift, '')
 		settle_project_search(mut editor)
-		assert editor.document().text() == 'changed' && editor.search_tab_unsaved()
+		assert editor.document().text() == replacement && editor.search_tab_unsaved()
 		send(mut editor, `3`, cmd, '')
 		send(mut editor, `s`, cmd, '')
-		assert os.read_file(source)! == 'changed'
+		assert os.read_file(source)! == replacement
 	}
 }
 
@@ -4706,8 +4706,10 @@ fn check_project_search_replace(root &string) ! {
 	check_search_discard_during_scan(root)!
 	check_open_files_tab_changes(root)!
 	check_capped_open_file_close(root)!
-	check_edit_after_replace(root, true)!
-	check_edit_after_replace(root, false)!
+	for open_only in [true, false] {
+		check_edit_after_replace(root, open_only, 'changed')!
+		check_edit_after_replace(root, open_only, '')!
+	}
 	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
