@@ -2127,7 +2127,8 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
 			'partial disk', 'partial disk matching', 'partial auto reload', 'partial reload',
 			'partial matching auto reload', 'partial disk changed', 'partial disk added match',
-			'partial disk preview'] {
+			'partial disk preview', 'linked', 'linked matching'] {
+			linked := route.starts_with('linked')
 			open_later := route == 'open' || route.starts_with('partial disk')
 			reopen := route.starts_with('reopen')
 			new_tab := open_later || reopen
@@ -2139,6 +2140,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			source := os.join_path(project, 'source.txt')
 			os.write_file(preview, 'cat')!
 			os.write_file(source, 'cat')!
+			if linked { os.link(source, os.join_path(*root, 'alias ${route}.txt'))! }
 			if route == 'partial disk preview' { os.write_file(os.join_path(project, 'z.txt'), 'other')! }
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
@@ -2160,7 +2162,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 					os.write_file(os.join_path(project, 'zzz-${n}.txt'), 'other')!
 				}
 			}
-			if route != 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
+			if !linked && route != 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
 			if route.starts_with('partial') {
 				for _ in 0 .. 10 {
 					editor.handle_event(&platform.Event{ kind: .none })!
@@ -2237,12 +2239,18 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			send(mut editor, 0, 0, draft.clone())
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
 			if route == 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
-			assert editor.prompt == .project_search && editor.project_match_paths().len == 0, route
+			assert editor.prompt == .project_search, route
+			if linked {
+				assert editor.project_match_paths() == ['preview.txt']
+			} else {
+				assert editor.project_match_paths().len == 0, route
+			}
 			send(mut editor, `s`, cmd, '')
 			expected := if batch { 'Saved 0 files.' } else { 'Saved 1 file.' }
 			assert editor.status == expected, '${route} ${editor.status}'
 			assert os.read_file(preview)! == 'dog'
 			assert os.read_file(source)! == saved
+			if linked { send(mut editor, platform.key_f5, 0, '') }
 			settle_project_search(mut editor)
 			if !route.ends_with('matching') {
 				assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()

@@ -488,12 +488,14 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			document := &editor.tabs[active].document
 			dirty := document.is_dirty()
 			editor.recheck_search_tab(active)
-			if dirty { editor.exclude_pending_search_draft(&document.path) }
 			if dirty != was_dirty {
 				editor.refresh_search_link_edit(&document.path, dirty)
 			} else if dirty && editor.project_search.has_edited_link(&document.path) {
 				editor.refresh_search_link(&document.path, active)
 			}
+			// A hard-link rescan can queue the old match again. Exclude the
+			// draft after all rescans until the new text has been searched.
+			if dirty { editor.exclude_pending_search_draft(&document.path) }
 		}
 	}
 	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_digit_edit = .none }
