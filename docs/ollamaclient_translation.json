@@ -4,7 +4,7 @@
   "source_bytes": 31801,
   "source_lines": 912,
   "source_blob": "212ee0137cfc0218098cc25033d4c42d04330336",
-  "status": "reserved",
+  "status": "completed",
   "production_lines": 420,
   "module": "ollamaclient",
   "translation_map": "docs/ollamaclient_translation.json",
@@ -149,7 +149,7 @@
     {
       "rust": "show_model",
       "rust_owner": "free",
-      "source_line": 386,
+      "source_line": 387,
       "file": "ollamaclient/http.v",
       "symbols": [
         "show_model"
@@ -159,17 +159,36 @@
   "comments": [
     {
       "source_line": 159,
-      "text": "// https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values"
+      "text": "// https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values",
+      "file": "ollamaclient/source_comments.v"
     },
     {
       "source_line": 300,
-      "text": "// .contains expects &String, which would require an additional allocation"
+      "text": "// .contains expects &String, which would require an additional allocation",
+      "file": "ollamaclient/source_comments.v"
     },
     {
       "source_line": 386,
-      "text": "/// Fetch details of a model, used to determine model capabilities"
+      "text": "/// Fetch details of a model, used to determine model capabilities",
+      "file": "ollamaclient/source_comments.v"
     }
   ],
   "ownership": "Owned requests and response readers; lifetime-tied model names; borrowed HTTP clients, URLs, credentials, and headers. Custom stream destructor releases its interface and pending bytes; tests assert actual reader release and shared owner counts.",
-  "adapters": "docs/ollamaclient.md"
+  "adapters": "docs/ollamaclient.md",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "ollamaclient/client_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Behavior tests, positive borrow fixture and examples/top800_after400_batch10 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, 15 function mappings and three production comments.",
+    "ownership_fixture": "ollamaclient/ownership_fixtures/request_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use injected HTTP responses. No live Ollama service was contacted."
+  }
 }

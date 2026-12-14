@@ -194,3 +194,31 @@ fn test_model_wire_optional_empty_name_thinking_and_keep_alive_roundtrip() {
 	assert !plain.has_display_name && *plain.display_name() == 'plain'
 	assert plain.keep_alive == none && plain.max_token_count() == 0
 }
+
+fn tool_delta(calls string) string {
+	return '{"model":"tiny","created_at":"now","message":{"role":"assistant","content":"","tool_calls":' + calls + '},"done":false}'
+}
+
+fn test_tool_calls_reject_duplicate_known_fields() {
+	for calls in [
+		'[{"id":"a","id":"b","function":{"name":"f","arguments":{}}}]',
+		'[{"id":"a","function":{"name":"f","name":"g","arguments":{}}}]',
+		'[{"id":"a","function":{"name":"f","arguments":{},"arguments":null}}]',
+	] {
+		wire := tool_delta(calls)
+		if _ := decode_delta(&wire) { assert false } else { assert err.msg().contains('duplicate') }
+	}
+}
+
+fn test_tool_calls_preserve_nested_arguments_and_order() {
+	args := '{"n":18446744073709551615,"items":[1,{"text":"a,]b"}]}'
+	wire := tool_delta('[ {"id":"a","function":{"name":"f","arguments":' + args +
+		'}}, {"id":"b","function":{"name":"g","arguments":null}} ]')
+	delta := decode_delta(&wire)!
+	calls := delta.message.tool_calls or { panic('missing calls') }
+	assert calls.len == 2
+	assert calls[0].id == 'a'
+	assert calls[0].function.arguments.raw == args
+	assert calls[1].id == 'b'
+	assert calls[1].function.arguments.raw == 'null'
+}

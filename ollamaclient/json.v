@@ -227,6 +227,28 @@ pub fn encode_request(request &ChatRequest) !string {
 	return encoded
 }
 
+// The enclosing raw_object already validated the JSON. Slice each call from
+// that input so duplicate keys and large integers survive until typed decoding.
+fn decode_tool_calls(raw &string) ![]OllamaToolCall {
+	if !raw.starts_with('[') { return error('expected an array of tool calls') }
+	mut decoded := []OllamaToolCall{}
+	mut pos := skip_whitespace(raw, 1)
+	for pos < raw.len && (*raw)[pos] != `]` {
+		end := value_end(raw, pos)
+		wire := (*raw)[pos..end]
+		call := raw_object(&wire)!
+		id := json2.decode[string](call.field('id', true)!, strict: true)!
+		function_raw := call.field('function', true)!
+		function := raw_object(&function_raw)!
+		name := json2.decode[string](function.field('name', true)!, strict: true)!
+		call_arguments := function.field('arguments', true)!
+		decoded << OllamaToolCall{ id: id, function: OllamaFunctionCall{ name: name, arguments: JsonValue{ raw: call_arguments } } }
+		if end >= raw.len || (*raw)[end] == `]` { break }
+		pos = skip_whitespace(raw, end + 1)
+	}
+	return decoded
+}
+
 fn decode_message(text &string) !ChatMessage {
 	object := raw_object(text)!
 	role := json2.decode[string](object.field('role', true)!, strict: true)!
@@ -239,19 +261,7 @@ fn decode_message(text &string) !ChatMessage {
 			calls_raw := object.field('tool_calls', false)!
 			mut calls := ?[]OllamaToolCall(none)
 			if calls_raw != 'null' {
-				encoded := json2.decode[[]json2.Any](calls_raw, strict: true)!
-				mut decoded := []OllamaToolCall{}
-				for value in encoded {
-					wire := json2.encode(value)
-					call := raw_object(&wire)!
-					id := json2.decode[string](call.field('id', true)!, strict: true)!
-					function_raw := call.field('function', true)!
-					function := raw_object(&function_raw)!
-					name := json2.decode[string](function.field('name', true)!, strict: true)!
-					call_arguments := function.field('arguments', true)!
-					decoded << OllamaToolCall{ id: id, function: OllamaFunctionCall{ name: name, arguments: JsonValue{ raw: call_arguments } } }
-				}
-				calls = decoded
+				calls = decode_tool_calls(&calls_raw)!
 			}
 			return ChatMessage{ role: .assistant, content: content, tool_calls: calls,
 				images: decode_string_array_option(object.field('images', false)!)!.value,
