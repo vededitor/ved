@@ -1,0 +1,612 @@
+{
+  "module": "uitypography",
+  "rank": 1017,
+  "source_path": "crates/ui/src/styles/typography.rs",
+  "source_blob": "6411504d6cb4ec07d9704fcd135d31ff46152859",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      292
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "font_buffer",
+      "source_line": 12,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "font_buffer"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "font_ui",
+      "source_line": 20,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "font_ui"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_ui_size",
+      "source_line": 28,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_ui_size"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_ui_lg",
+      "source_line": 33,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_ui_lg"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_ui",
+      "source_line": 44,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_ui"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_ui_sm",
+      "source_line": 55,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_ui_sm"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_ui_xs",
+      "source_line": 66,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_ui_xs"
+      ]
+    },
+    {
+      "rust_owner": "pub trait StyledTypography: Styled + Sized",
+      "rust": "text_buffer",
+      "source_line": 77,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "text_buffer"
+      ]
+    },
+    {
+      "rust_owner": "impl TextSize",
+      "rust": "rems",
+      "source_line": 133,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "rems"
+      ]
+    },
+    {
+      "rust_owner": "impl TextSize",
+      "rust": "pixels",
+      "source_line": 147,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "pixels"
+      ]
+    },
+    {
+      "rust_owner": "impl HeadlineSize",
+      "rust": "rems",
+      "source_line": 180,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "rems"
+      ]
+    },
+    {
+      "rust_owner": "impl HeadlineSize",
+      "rust": "line_height",
+      "source_line": 191,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "line_height"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for Headline",
+      "rust": "render",
+      "source_line": 213,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl Headline",
+      "rust": "new",
+      "source_line": 226,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl Headline",
+      "rust": "size",
+      "source_line": 235,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "size"
+      ]
+    },
+    {
+      "rust_owner": "impl Headline",
+      "rust": "color",
+      "source_line": 241,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "color"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for Headline",
+      "rust": "scope",
+      "source_line": 249,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for Headline",
+      "rust": "description",
+      "source_line": 253,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for Headline",
+      "rust": "preview",
+      "source_line": 257,
+      "file": "uitypography/typography.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// Extends [`gpui::Styled`] with typography-related styling methods.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "/// Sets the font family to the buffer font.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Sets the font family to the UI font.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Sets the text size using a [`TextSize`].",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// The large size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// `1rem` or `16px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// Use `text_ui` for regular-sized text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// The default size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// `0.825rem` or `14px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Use `text_ui_sm` for smaller text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// The small size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// `0.75rem` or `12px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// Use `text_ui` for regular-sized text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// The extra small size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// `0.625rem` or `10px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 71,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Use `text_ui` for regular-sized text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "/// The font size for buffer text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Retrieves the default font size, or the user's custom font size if set.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// This should only be used for text that is displayed in a buffer,",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// or other places that text needs to match the user's buffer font size.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// A utility for getting the size of various semantic text sizes.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "/// The default size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// `0.825rem` or `14px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// The large size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// `1rem` or `16px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// The small size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// `0.75rem` or `12px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "/// The extra small size for UI text.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "/// `0.625rem` or `10px` at the default scale of `1rem` = `16px`.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "/// Note: The absolute size of this text will change based on a user's `ui_scale` setting.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "/// The `ui_font_size` set by the user.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "/// The `buffer_font_size` set by the user.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "// TODO: The terminal settings will need to be passed to",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "// ThemeSettings before we can enable this.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "text": "//// The `terminal.font_size` set by the user.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "// Terminal,",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Returns the text size in rems.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// The size of a [`Headline`] element",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "///",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// Defaults to a Major Second scale.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// An extra small headline - `~14px` @16px/rem",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "/// A small headline - `16px` @16px/rem",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// A medium headline - `~18px` @16px/rem",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// A large headline - `~20px` @16px/rem",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// An extra large headline - `~22px` @16px/rem",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "/// Returns the headline size in rems.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// Returns the line height for the headline size.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 203,
+      "text": "/// A headline element, used to emphasize some text and",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "text": "/// create a visual hierarchy.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Create a new headline element.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "text": "/// Set the size of the headline.",
+      "file": "uitypography/source_comments.v"
+    },
+    {
+      "source_line": 241,
+      "text": "/// Set the color of the headline.",
+      "file": "uitypography/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "StyledTypography functions consume gpuistyled.Styled builders and read live font settings from themesettingscore.App. UI rem conversion uses the 16px design baseline.",
+    "RenderedHeadline and Preview carry owned text and GPUI style refinements. The pinned renderer reads uicolor.Palette.text even when Headline.color sets an override. Native GPUI painting was not exercised."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "uitypography/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, optimized and ASan/UBSan runs on macOS with sanitizer leak detection disabled.",
+    "ownership_positive": "uitypography/ownership_fixtures/positive_render.v.txt",
+    "ownership_rejection": "uitypography/ownership_fixtures/reject_move.v.txt"
+  }
+}
