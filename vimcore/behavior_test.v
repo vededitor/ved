@@ -46,6 +46,8 @@ struct Call implements Owned, IClone {
 struct FixtureState implements Owned, Drop {
 mut:
 	data               SnapshotData
+	characters         []CharacterInsertion
+	insertions         []CharacterInsertion
 	calls              []Call
 	point_calls        []PointQuery
 	addon              []SharedVim
@@ -72,6 +74,8 @@ mut:
 @[markused]
 fn (mut state FixtureState) drop() {
 	state.data.drop()
+	state.characters = []CharacterInsertion{}
+	state.insertions = []CharacterInsertion{}
 	state.calls = []Call{}
 	state.point_calls = []PointQuery{}
 	state.addon = []SharedVim{}
@@ -179,6 +183,13 @@ fn fixture_point(resource &NativeResource, _ &Snapshot, query &PointQuery) !Poin
 		}
 		.buffer_to_display, .display_to_buffer { return PointReply{ point: query.point } }
 		.anchor_before { return PointReply{ anchor: anchor(query.point.row, query.point.column) } }
+		.buffer_character_at {
+			assert query.bias == .left
+			for item in state.characters {
+				if item.point == query.point { return PointReply{ character: item.character } }
+			}
+			return PointReply{}
+		}
 		.compare_anchors {
 			return PointReply{
 				ordering: if query.anchor.id < query.other_anchor.id {
@@ -243,6 +254,7 @@ fn fixture_editor_body(resource &NativeResource, request &Request) !Reply {
 			edit := request.mode_edit or { panic('missing local settings closure') }
 			edit.apply(mut state.document)
 		}
+		.insert_characters { state.insertions = request.insertions.clone() }
 		.select_display {
 			state.data.selections = request.selections.clone()
 			sync_fixture_selections(mut state)
@@ -479,16 +491,16 @@ fn test_lifecycle_register_action_subscriptions_and_exact_release() {
 		register_workspace(&rig.workspace, &rig.host)!
 		assert workspace_actions().len == 16
 		assert editor_actions().len == 51
-		assert sibling_modules().len == 12
+		assert sibling_modules().len == 11
 		assert rig.state().workspace_bindings.len == 16
 		mut value := activate(&rig.editor, mut globals, &rig.host)!
 		defer { value.drop() }
 		assert value.mode() == .normal
 		assert rig.state().addon.len == 1
-		assert rig.state().bindings.len == 51
-		assert calls(&rig, .register_sibling_module).len == 12
+		assert rig.state().bindings.len == 55
+		assert calls(&rig, .register_sibling_module).len == 11
 		assert value.owner.strong_count() == 2
-		assert value.owner.get().values[0].subscriptions.len == 53
+		assert value.owner.get().values[0].subscriptions.len == 57
 		unsafe {
 			mut cell := value.owner.get()
 			cell.values[0].set_status_label('label'.repeat(3), &rig.host)
@@ -1286,6 +1298,122 @@ fn test_owned_replies_release_void_editor_sibling_and_scalar_results() {
 		value.drop()
 		assert resource_count(1180) > 50
 		assert resource_count(1180) == resource_count(1380)
+	}
+	assert_resources_released()
+}
+
+fn test_insert_normal_before_operator_count_and_dot_replay() {
+	reset()
+	{
+		mut rig := new_rig()
+		defer { rig.drop() }
+		mut globals := Globals{ pre_count: 5, forced_motion: true, dot_recording: true }
+		mut value := new_fixture_vim(&rig, &globals)!
+		defer { value.drop() }
+		mut cell := unsafe { value.owner.get() }
+		cell.values[0].mode = .insert
+		cell.values[0].operator_stack = [Operator{ kind: .delete }]
+		action := Action{ kind: .normal_before }
+		value.dispatch_action(&action, mut globals, &rig.host)!
+		assert cell.values[0].operator_stack.len == 0 && value.mode() == .insert
+		assert globals.dot_recording && globals.pre_count == ?u64(5) && globals.forced_motion
+		value.dispatch_action(&action, mut globals, &rig.host)!
+		assert !globals.dot_recording && globals.pre_count == none && !globals.forced_motion
+		assert globals.recorded_count == ?u64(5)
+		assert globals.recorded_actions.last().action.kind == .normal_before
+		assert one(&rig, .repeat_insert).count == 5
+		assert calls(&rig, .create_mark).len == 0 && value.mode() == .insert
+		globals.dot_replaying = true
+		mut reversed := selection(1, 4, 1, 8)
+		reversed.reversed = true
+		reversed.goal = SelectionGoal{ kind: .horizontal_position, start: 4 }
+		set_selections(&rig, [reversed, selection(2, 0, 2, 0)])
+		value.dispatch_action(&action, mut globals, &rig.host)!
+		assert value.mode() == .normal
+		assert one(&rig, .create_mark).text == '^'
+		assert !one(&rig, .dismiss_menus_and_popups).flag
+		assert calls(&rig, .repeat_insert).len == 1
+		assert rig.state().data.selections == [selection(1, 3, 1, 3), selection(2, 0, 2, 0)]
+	}
+	assert_resources_released()
+}
+
+fn test_insert_temporary_normal_preserves_selection() {
+	reset()
+	{
+		mut rig := new_rig()
+		defer { rig.drop() }
+		mut globals := Globals{}
+		mut value := new_fixture_vim(&rig, &globals)!
+		defer { value.drop() }
+		mut cell := unsafe { value.owner.get() }
+		cell.values[0].mode = .insert
+		set_selections(&rig, [selection(3, 2, 3, 6)])
+		value.dispatch_action(&Action{kind: .temporary_normal}, mut globals, &rig.host)!
+		assert value.mode() == .normal && cell.values[0].temp_mode
+		assert calls(&rig, .select_display).len == 0
+		cell.values[0].switch_mode(.normal, false, mut globals, &rig.host)!
+		assert value.mode() == .insert && !cell.values[0].temp_mode
+	}
+	assert_resources_released()
+}
+
+fn test_insert_helix_append_restore_only_if_unchanged() {
+	for scenario in 0 .. 5 {
+		reset()
+		check_helix_append(scenario)!
+		assert_resources_released()
+	}
+}
+
+fn check_helix_append(scenario int) ! {
+	mut rig := new_rig()
+	defer { rig.drop() }
+	mut globals := Globals{ helix_enabled: true }
+	mut value := new_fixture_vim(&rig, &globals)!
+	defer { value.drop() }
+	mut cell := unsafe { value.owner.get() }
+	cell.values[0].mode = .insert
+	cell.values[0].helix_append_state = HelixAppendState{
+		selections_before_append: [AnchorRange{anchor(0, 1), anchor(0, 5)}]
+		cursors_after_append: [AnchorRange{anchor(0, 5), anchor(0, 5)}]
+	}
+	set_selections(&rig, [selection(0, 5, 0, 5)])
+	if scenario == 1 { cell.values[0].current_tx = u64(7) }
+	if scenario == 2 { cell.values[0].current_anchor = anchor_selection(0, 5, 0, 5) }
+	if scenario == 3 { set_selections(&rig, [selection(0, 4, 0, 4)]) }
+	if scenario == 4 { set_selections(&rig, [selection(0, 5, 0, 5), selection(1, 0, 1, 0)]) }
+	value.dispatch_action(&Action{kind: .normal_before}, mut globals, &rig.host)!
+	assert value.mode() == .helix_normal && cell.values[0].helix_append_state == none
+	assert calls(&rig, .dismiss_menus_and_popups).len == 1
+	if scenario == 0 {
+		assert rig.state().data.selections == [selection(0, 1, 0, 5)]
+	} else {
+		assert calls(&rig, .select_anchor_ranges).len == 0
+	}
+}
+
+fn test_insert_adjacent_characters_use_heads_and_one_edit_batch() {
+	reset()
+	{
+		mut rig := new_rig()
+		defer { rig.drop() }
+		mut globals := Globals{}
+		mut value := new_fixture_vim(&rig, &globals)!
+		defer { value.drop() }
+		register_insert(&value, &rig.editor, &rig.host)!
+		mut state := unsafe { rig.state() }
+		assert state.bindings.len == 4
+		state.characters = [CharacterInsertion{Point{0, 1}, `λ`}, CharacterInsertion{Point{1, 0}, `\n`},
+			CharacterInsertion{Point{2, 1}, `🍐`}, CharacterInsertion{Point{1, 2}, `x`}]
+		mut reversed := selection(1, 1, 1, 4)
+		reversed.reversed = true
+		set_selections(&rig, [selection(0, 0, 0, 0), reversed, selection(2, 0, 2, 0), selection(2, 2, 2, 2)])
+		assert state.bindings[2].dispatch(&Action{kind: .insert_from_above}, mut globals, &rig.host)!
+		assert state.insertions == [CharacterInsertion{Point{1, 1}, `λ`}, CharacterInsertion{Point{2, 2}, `x`}]
+		assert state.bindings[3].dispatch(&Action{kind: .insert_from_below}, mut globals, &rig.host)!
+		assert state.insertions == [CharacterInsertion{Point{1, 1}, `🍐`}]
+		assert calls(&rig, .insert_characters).len == 2
 	}
 	assert_resources_released()
 }

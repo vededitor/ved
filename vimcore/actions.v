@@ -24,7 +24,7 @@ pub fn editor_actions() []ActionKind {
 }
 
 pub fn sibling_modules() []string {
-	return ['normal', 'insert', 'helix', 'motion', 'command', 'replace', 'indent', 'rewrap', 'object',
+	return ['normal', 'helix', 'motion', 'command', 'replace', 'indent', 'rewrap', 'object',
 		'visual', 'change_list', 'digraph']
 }
 
@@ -87,6 +87,7 @@ pub fn activate(editor &Handle, mut globals Globals, host &Host) !SharedVim {
 	}
 	host.editor_call_void(editor, Request{ kind: .install_addon, vims: [entity.clone()] })!
 	for kind in editor_actions() { entity.action(editor, kind, host)! }
+	register_insert(&entity, editor, host)!
 	for name in sibling_modules() {
 		host.editor_call_void(editor, Request{ kind: .register_sibling_module, name: name.clone(), vims: [entity.clone()] })!
 	}
@@ -116,6 +117,9 @@ pub fn action_name(action &Action) string {
 
 fn (mut vim Vim) dispatch_action(action &Action, mut globals Globals, host &Host) ! {
 	match action.kind {
+		.normal_before { vim.normal_before(action, mut globals, host)! }
+		.temporary_normal { vim.temporary_normal(mut globals, host)! }
+		.insert_from_above, .insert_from_below { vim.insert_around(action.kind == .insert_from_below, host)! }
 		.switch_to_normal_mode { vim.switch_mode(.normal, false, mut globals, host)! }
 		.switch_to_insert_mode { vim.switch_mode(.insert, false, mut globals, host)! }
 		.switch_to_replace_mode { vim.switch_mode(.replace, false, mut globals, host)! }

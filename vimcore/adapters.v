@@ -76,6 +76,8 @@ pub enum ActionKind {
 	push_helix_next
 	push_helix_previous
 	paste
+	insert_from_above
+	insert_from_below
 }
 
 pub struct Action implements Owned, IClone, Drop {
@@ -192,6 +194,9 @@ pub enum RequestKind {
 	set_mark
 	observe_insertion
 	stop_replayer
+	dismiss_menus_and_popups
+	insert_characters
+	repeat_insert
 }
 
 pub enum Axis {
@@ -234,6 +239,7 @@ pub mut:
 	listeners              []WeakVim
 	observers              []SettingsObserver
 	vims                   []SharedVim
+	insertions             []CharacterInsertion
 	selections             []Selection
 	anchor_selections      []AnchorSelection
 	ranges                 []AnchorRange
@@ -263,6 +269,7 @@ pub fn (mut r Request) drop() {
 	r.listeners = []WeakVim{}
 	r.observers = []SettingsObserver{}
 	r.vims = []SharedVim{}
+	r.insertions = []CharacterInsertion{}
 	r.selections = []Selection{}
 	r.anchor_selections = []AnchorSelection{}
 	r.ranges = []AnchorRange{}

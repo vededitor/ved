@@ -352,6 +352,8 @@ pub enum PointOperation {
 	display_to_buffer
 	anchor_before
 	compare_anchors
+	// Clip the buffer point with the requested bias and read the next scalar.
+	buffer_character_at
 }
 
 pub struct PointQuery implements Copy {
@@ -369,6 +371,7 @@ pub:
 	point    Point
 	anchor   Anchor
 	ordering int
+	character ?rune
 }
 
 pub struct NavigationOverlay implements IClone {

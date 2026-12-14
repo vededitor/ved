@@ -1,0 +1,109 @@
+{
+  "module": "vimcore",
+  "rank": 1031,
+  "source_path": "crates/vim/src/insert.rs",
+  "source_blob": "063c442c141d1f5859b55c7ddc871aadb3be7b34",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      136
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "register",
+      "source_line": 24,
+      "file": "vimcore/insert.v",
+      "symbols": [
+        "register_insert"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "normal_before",
+      "source_line": 36,
+      "file": "vimcore/insert.v",
+      "symbols": [
+        "normal_before"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "temporary_normal",
+      "source_line": 103,
+      "file": "vimcore/insert.v",
+      "symbols": [
+        "temporary_normal"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "insert_around",
+      "source_line": 113,
+      "file": "vimcore/insert.v",
+      "symbols": [
+        "insert_around"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Switches to normal mode with cursor positioned before the current character.",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 15,
+      "text": "/// Temporarily switches to normal mode for one command.",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// Inserts the next character from the line above into the current line.",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Inserts the next character from the line below into the current line.",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 54,
+      "text": "// Restore the pre-append selections only if nothing happened in",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 55,
+      "text": "// insert mode: no edits (tracked by current_tx/current_anchor)",
+      "file": "vimcore/insert.v"
+    },
+    {
+      "source_line": 56,
+      "text": "// and the cursors are still where the append left them.",
+      "file": "vimcore/insert.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The vimcore Host supplies editor snapshots, clipped buffer character queries, batched edits, popup dismissal, mark storage and counted replay. See docs/vimcore_adapters.md."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "vimcore/behavior_test.v"
+    ],
+    "test_functions": 21,
+    "execution": "Vim core fixture suite on macOS with normal, Clang -O3 and ASan/UBSan builds. Sanitizer leak detection disabled. Native GPUI and Neovim were not exercised.",
+    "ownership_positive": "vimcore/ownership_fixtures/retained_owner.v.txt",
+    "ownership_rejections": [
+      "vimcore/ownership_fixtures/request_move.v.txt",
+      "vimcore/ownership_fixtures/snapshot_escape.v.txt"
+    ]
+  }
+}

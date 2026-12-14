@@ -10,12 +10,28 @@ conversion implementations at the end of the file. `source_comments.v` preserves
 all **151 production comments**, with their Rust source lines. The files use the
 source's GPL-3.0-or-later license.
 
-The local implementation includes the 16 workspace action closures, 51 editor
-action closures, 12 sibling registration calls, activation/deactivation and
+The local implementation includes the 16 workspace action closures, 51 core editor
+actions, four insert actions, 11 sibling registration calls, activation/deactivation and
 settings observation, input and event handling, counts and recording, mode
 transitions, transaction grouping and undo, selection adjustment, focus handling,
 key contexts and editor configuration, and all four Helix jump behaviors. The
 Vim/Helix mode and operator projections retain the sibling Rust type semantics.
+
+## Insert actions
+
+The rank 1031 port of `crates/vim/src/insert.rs` registers its four actions
+directly on the editor. Hosts should no longer register a separate insert module.
+
+For `buffer_character_at`, clip the requested buffer point to the left in
+the supplied snapshot and return the next Unicode scalar in `PointReply.character`.
+Return `none` at EOF. The insert handler skips newlines and sends the editor
+one `insert_characters` request. Apply its insertions together as zero-width
+edits at the original buffer points, preserving the snapshot coordinates.
+
+On insert exit, `dismiss_menus_and_popups` carries the source's false flag.
+A counted insert sends the sibling replay handler `repeat_insert` with the
+consumed count and the from-insert flag set. Replay dispatches `NormalBefore`
+with `dot_replaying` set so the final exit does not schedule another repeat.
 
 ## Ownership and entity lifetime
 
