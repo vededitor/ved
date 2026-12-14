@@ -53,7 +53,7 @@ or claim that every Zed/GPUI service has been attached to the desktop target.
 ## Desktop builds and releases
 
 The [Desktop editor workflow](.github/workflows/editor.yml) builds Linux x86-64,
-macOS ARM64, and Windows x86-64 archives for pull requests, pushes to `master` or `main`,
+macOS ARM64, and Windows x86-64 archives for pull requests, editor-related pushes to `master` or `main`,
 tag pushes, and manual runs. Each job renders a PNG with the packaged editor.
 Download test builds from the workflow run.
 

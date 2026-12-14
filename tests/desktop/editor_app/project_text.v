@@ -6140,13 +6140,15 @@ fn check_project_search_replace(root &string) ! {
 	check_project_search_ignored(root)!
 }
 
-fn wait_for_search_ignore_state(mut editor editorui.Editor, path &string, ignored bool) ! {
-	deadline := time.sys_mono_now() + 4 * time.second
-	for editor.project_ignores(os.real_path(*path)) != ignored && time.sys_mono_now() < deadline {
-		editor.run_step()!
+$if macos {
+	fn wait_for_search_ignore_state(mut editor editorui.Editor, path &string, ignored bool) ! {
+		deadline := time.sys_mono_now() + 4 * time.second
+		for editor.project_ignores(os.real_path(*path)) != ignored && time.sys_mono_now() < deadline {
+			editor.run_step()!
+		}
+		assert editor.project_ignores(os.real_path(*path)) == ignored
+		settle_project_search(mut editor)
 	}
-	assert editor.project_ignores(os.real_path(*path)) == ignored
-	settle_project_search(mut editor)
 }
 
 fn check_refreshed_project_selection_after_unignore(root &string) ! {
@@ -6422,30 +6424,32 @@ fn check_project_search_ignore_changes(root &string) ! {
 	}
 }
 
-fn check_move_to_ignored_path(mut editor editorui.Editor, project &string, relative string) ! {
-	cmd := platform.mod_super
-	send(mut editor, `1`, cmd, '')
-	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
-	send(mut editor, platform.key_end, 0, '')
-	open_command_palette(mut editor, 'Move Project Entry')
-	send(mut editor, platform.key_enter, 0, '')
-	assert editor.prompt == .move_project_entry
-	send(mut editor, 0, 0, relative.clone())
-	send(mut editor, platform.key_enter, 0, '')
-	target := os.join_path(*project, relative)
-	assert os.exists(target), editor.status
-	// A new filename pattern is recognized by the next Git status scan.
-	wait_for_search_ignore_state(mut editor, &target, true)!
-	if editor.search_tab_options().include_ignored {
-		assert editor.project_match_paths() == ['build/main.txt', 'build/out.txt']
-	} else {
-		assert editor.project_match_paths().len == 0, relative
+$if macos {
+	fn check_move_to_ignored_path(mut editor editorui.Editor, project &string, relative string) ! {
+		cmd := platform.mod_super
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+		send(mut editor, platform.key_end, 0, '')
+		open_command_palette(mut editor, 'Move Project Entry')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .move_project_entry
+		send(mut editor, 0, 0, relative.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		target := os.join_path(*project, relative)
+		assert os.exists(target), editor.status
+		// A new filename pattern is recognized by the next Git status scan.
+		wait_for_search_ignore_state(mut editor, &target, true)!
+		if editor.search_tab_options().include_ignored {
+			assert editor.project_match_paths() == ['build/main.txt', 'build/out.txt']
+		} else {
+			assert editor.project_match_paths().len == 0, relative
+		}
+		send(mut editor, `z`, cmd, '')
+		settle_project_search(mut editor)
+		assert os.exists(os.join_path(*project, 'main.txt'))
+		editor.focus_document()
+		send(mut editor, `2`, cmd, '')
 	}
-	send(mut editor, `z`, cmd, '')
-	settle_project_search(mut editor)
-	assert os.exists(os.join_path(*project, 'main.txt'))
-	editor.focus_document()
-	send(mut editor, `2`, cmd, '')
 }
 
 // check_project_search_ignored follows Zed's search, which leaves the files
