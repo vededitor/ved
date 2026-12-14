@@ -64,3 +64,15 @@ The hang monitor worker owns the detector and callback; OS thread, channel and o
 | 1365 | 1c522be43cfbe131b0524b2d572d1fbe3df92 | githostingproviders |
 
 The list transfers owned V UI child elements, with explicit geometry instead of GPUI flex. The tool-permission migration uses the existing JSON arena and translates the sibling settings traversal, preserving existing configured permissions. The VSync port requires a native DWM host and preserves the original QPC conversion, including its division-by-zero failure. The patch metrics parser had a supporting fragment in adapters.v; this primary port replaces it and adds the full header/range logic. It retains the sibling patch types and their int-width limitation. Git hosting registration requires concrete sibling provider factories and a repository/registry host; synchronous host remote lookup stands in for the Rust async operation. Compiler validation remains pending.
+
+## Sixth batch — draft ports
+
+| Rank | Source blob | V module |
+|---|---|---|
+| 1368 | 4960cb986010be6bab270d68b0f32407470478c9 | uifacepile |
+| 1384 | fa7b226596f03c7c7642d1be39e4c762ffb88291 | grammars |
+| 1387 | 7705e0f2cf50857a522d1ca6d0fd0e8d7a8c2ea6 | evalutils |
+| 1388 | ffb9223377b31fabb737735df11e9b8570b5ea91 | anthropictelemetry |
+| 1394 | a5e38c97b3613ca735fb4eea8f26472ab3f66049 | htmlextension |
+
+Facepile renders owned V UI elements in reverse stacking order; Avatar image/clipping and component registration require the V UI host. The grammar registry shares the existing native language and config owners, using an asset/grammar host and a TOML decoder; asset embedding and grammar linkage remain external. Evaluation preserves the warm-up, 32-task concurrency contract, processor calls, outcome grouping and threshold assertion; the real background executor/channel is still a sibling interface. Anthropic telemetry preserves provider/key gating, owned detached work, payload shape and HTTP status handling; networking and executor services are host-supplied and no telemetry was sent while porting. HTML language server installation uses typed npm, filesystem and settings adapters. All 30 ranks now have draft implementations; compiler/behavior audits and full integration are still pending.
