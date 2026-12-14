@@ -35,13 +35,14 @@
       "source_line": 98,
       "file": "workspacesettings/settings.v",
       "symbols": [
-        "from_settings"
+        "from_settings",
+        "focus_from_settings"
       ]
     },
     {
       "rust": "accessible_mode",
       "rust_owner": "pub trait AccessibleMode",
-      "source_line": 177,
+      "source_line": 178,
       "file": "workspacesettings/settings.v",
       "symbols": [
         "Ui2App.accessible_mode"
@@ -59,10 +60,11 @@
     {
       "rust": "observe_accessible_mode",
       "rust_owner": "free",
-      "source_line": 187,
+      "source_line": 192,
       "file": "workspacesettings/settings.v",
       "symbols": [
-        "observe_accessible_mode"
+        "observe_accessible_mode",
+        "Ui2App.settings_changed"
       ]
     },
     {
@@ -196,5 +198,22 @@
       "file": "workspacesettings/source_comments.v"
     }
   ],
-  "dependency_adapters": "docs/workspacesettings_adapters.md"
+  "dependency_adapters": "docs/workspacesettings_adapters.md",
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "workspacesettings/settings_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Direct behavior tests, the positive borrow fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, eight Rust declarations, V targets and 22 original comments.",
+    "ownership_fixture": "workspacesettings/ownership_fixtures/use_after_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use the Ui2App adapter. Native settings registration was not exercised. Delays beyond the V timer range retain exact milliseconds and use time.infinite for the timer."
+  }
 }

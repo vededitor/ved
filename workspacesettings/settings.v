@@ -46,7 +46,22 @@ pub:
 pub struct FocusFollowsMouse {
 pub:
 	enabled bool
+	// Preserve the full settings value even when the timer cannot represent it.
+	debounce_ms u64
 	debounce time.Duration
+}
+
+fn focus_from_settings(focus content.FocusFollowsMouse) FocusFollowsMouse {
+	delay := focus.debounce_ms or { u64(250) }
+	return FocusFollowsMouse{
+		enabled: focus.enabled or { false }
+		debounce_ms: delay
+		debounce: if delay > u64(time.infinite.milliseconds()) {
+			time.infinite
+		} else {
+			time.Duration(delay) * time.millisecond
+		}
+	}
 }
 
 pub struct ActivePanelModifiers {
@@ -127,10 +142,7 @@ pub fn from_settings(settings &SettingsContent) WorkspaceSettings {
 		fullscreen_mode: workspace.fullscreen_mode or { panic('fullscreen_mode not resolved') }
 		zoomed_padding: workspace.zoomed_padding or { panic('zoomed_padding not resolved') }
 		window_decorations: workspace.window_decorations or { panic('window_decorations not resolved') }
-		focus_follows_mouse: FocusFollowsMouse{
-			enabled: focus.enabled or { false }
-			debounce: time.Duration(focus.debounce_ms or { u64(250) }) * time.millisecond
-		}
+		focus_follows_mouse: focus_from_settings(focus)
 	}
 }
 

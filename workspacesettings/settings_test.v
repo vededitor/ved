@@ -5,6 +5,10 @@ import workspacecontent as content
 import time
 
 fn resolved_content() SettingsContent {
+	return resolved_with_focus(content.FocusFollowsMouse{})
+}
+
+fn resolved_with_focus(focus content.FocusFollowsMouse) SettingsContent {
 	return SettingsContent{
 		workspace: content.WorkspaceSettingsContent{
 			active_pane_modifiers: content.ActivePaneModifiers{border_size: content.PixelSetting{value: 2}, inactive_opacity: content.InactiveOpacity{value: 0.6}}
@@ -40,7 +44,7 @@ fn resolved_content() SettingsContent {
 			fullscreen_mode: .simple
 			zoomed_padding: true
 			window_decorations: .server
-			focus_follows_mouse: content.FocusFollowsMouse{}
+			focus_follows_mouse: focus
 		}
 		tab_bar: content.TabBarSettingsContent{show: true, show_nav_history_buttons: false, show_tab_bar_buttons: true, show_pinned_tabs_in_separate_row: true}
 		status_bar: content.StatusBarSettingsContent{show: true, show_active_file: true, active_language_button: true, cursor_position_button: false, line_endings_button: true, active_encoding_button: .non_utf8, pending_keystrokes_indicator: true}
@@ -53,6 +57,7 @@ fn test_resolved_settings_copy_all_fields_and_retain_source_owners() {
 	assert settings.active_pane_modifiers.border_size or { 0 } == 2
 	assert settings.bottom_dock_layout == .full
 	assert settings.window_title_format == 'name' && settings.window_title_separator == ':'
+	assert settings.focus_follows_mouse.debounce_ms == 250
 	assert settings.focus_follows_mouse.debounce == 250 * time.millisecond
 	assert !settings.focus_follows_mouse.enabled
 	assert settings.command_aliases['Save'].value == 'SaveAll'
@@ -95,4 +100,38 @@ fn test_workspacecontent_alias_json_refactor_roundtrip_and_errors() {
 	invalid := '{"command_aliases":false}'
 	content.workspace_settings_content_from_json(&invalid) or { return }
 	assert false
+}
+
+fn test_focus_debounce_preserves_zero_and_handles_timer_limits() {
+	limit := u64(time.infinite.milliseconds())
+	for delay in [u64(0), 42, limit, limit + 1, max_u64] {
+		source := resolved_with_focus(content.FocusFollowsMouse{enabled: true, debounce_ms: delay})
+		settings := from_settings(&source)
+		focus := settings.focus_follows_mouse
+		assert focus.enabled
+		assert focus.debounce_ms == delay
+		if delay <= limit {
+			assert focus.debounce == time.Duration(delay) * time.millisecond
+		} else {
+			assert focus.debounce == time.infinite
+		}
+	}
+}
+
+fn turn_off_accessible(value bool, mut app Ui2App) {
+	app.observed_values << value
+	if value {
+		app.settings = WorkspaceSettings{accessible_mode: false}
+		app.settings_changed()
+	}
+}
+
+fn test_nested_accessible_change_updates_last_value_before_callback() {
+	mut app := Ui2App{}
+	token := observe_accessible_mode(mut app, turn_off_accessible)
+	app.settings = WorkspaceSettings{accessible_mode: true}
+	app.settings_changed()
+	app.settings_changed()
+	assert app.observed_values == [true, false]
+	assert token.observer.strong_count() == 1
 }
