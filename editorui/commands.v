@@ -432,7 +432,6 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 			top := editor.tabs[active].document.history_view_anchor(command == .redo,
 				editor.tabs[active].viewport_offset())
-			was_dirty := editor.tabs[active].document.is_dirty()
 			applied := if command == .undo {
 				editor.tabs[active].document.undo()
 			} else {
@@ -441,9 +440,6 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			if !applied {
 				editor.needs_redraw = true
 				return
-			}
-			if was_dirty != editor.tabs[active].document.is_dirty() {
-				editor.refresh_search_link_history(&editor.tabs[active].document.path, !was_dirty)
 			}
 			if editor.tabs[active].saved_search.tab_id != 0 {
 				editor.tabs[active].saved_search.checkpoint.record_history_move(&editor.tabs[active].document,

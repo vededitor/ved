@@ -473,6 +473,22 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		if !accepted { return }
 	}
 	active := editor.active_tab
+	// Check once per input event, after all selections have been edited.
+	// Saving and reloading have their own search refresh paths.
+	track_edit := event.kind in [.key_down, .clipboard, .mouse_down, .mouse_up]
+		&& editor.project_search.searched.len > 0 && editor.prompt != .confirm_reload
+		&& !editor.tabs[active].project_search && editor.tabs[active].document.path.len > 0
+	tab_id := editor.tabs[active].navigation_id
+	revision := editor.tabs[active].document.revision()
+	was_dirty := track_edit && editor.tabs[active].document.is_dirty()
+	defer {
+		if track_edit && active == editor.active_tab && active < editor.tabs.len
+			&& editor.tabs[active].navigation_id == tab_id
+			&& editor.tabs[active].document.revision() != revision
+			&& editor.tabs[active].document.is_dirty() != was_dirty {
+			editor.refresh_search_link_edit(&editor.tabs[active].document.path, !was_dirty)
+		}
+	}
 	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_digit_edit = .none }
 	$if macos {
 		if drag := editor.search_input_drag {

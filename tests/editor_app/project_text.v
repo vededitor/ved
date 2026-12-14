@@ -1888,18 +1888,36 @@ fn check_search_alias_history(root &string) ! {
 		os.write_file(path, 'first cat\nsecond cat')!
 		os.link(path, os.join_path(project, 'alias.txt'))!
 		os.write_file(os.join_path(project, 'other.txt'), 'cat')!
-		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		services := platform.HostServices{
+			set_title: fn (_ string) {}
+			set_clipboard: fn (_ string) bool { return true }
+			clipboard_text: fn () ?string { return 'cat '.to_owned() }
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.hosted(760, 429, services)!, 760, 429)!
 		editor.open_path(project.clone())!
 		editor.open_path(path.clone())!
-		send(mut editor, 0, 0, 'cat ')
 		find_project_text(mut editor, 'cat')
+		clean := editor.project_match_paths()
+		assert clean == ['alias.txt', 'alias.txt', 'other.txt', 'source.txt', 'source.txt']
+		select_project_match_in(mut editor, 'source.txt', 1)
+		send(mut editor, `2`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'cat ')
+		settle_project_search(mut editor)
 		dirty := editor.project_match_paths()
 		assert dirty == ['other.txt', 'source.txt', 'source.txt', 'source.txt']
-		select_project_match_in(mut editor, 'source.txt', 2)
-		send(mut editor, `2`, platform.mod_super, '')
+		// Restore the saved bytes without invoking Undo.
+		for _ in 0 .. 4 { send(mut editor, platform.key_backspace, 0, '') }
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == clean
+		send(mut editor, `v`, platform.mod_super, '')
+		reply := editor.window.poll(0)!
+		assert reply.kind == .clipboard
+		editor.handle_event(&reply)!
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == dirty
 		send(mut editor, `z`, platform.mod_super, '')
 		settle_project_search(mut editor)
-		assert editor.project_match_paths() == ['alias.txt', 'alias.txt', 'other.txt', 'source.txt', 'source.txt']
+		assert editor.project_match_paths() == clean
 		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == dirty

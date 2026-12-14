@@ -142,7 +142,7 @@ fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 	}
 }
 
-fn (mut editor Editor) refresh_search_link_history(path &string, dirty bool) {
+fn (mut editor Editor) refresh_search_link_edit(path &string, dirty bool) {
 	if editor.project_search.searched.len == 0 || path.len == 0 { return }
 	key := project_hard_link_key(path) or { return }
 	defer { drop_owned(key) }
