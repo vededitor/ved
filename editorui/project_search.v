@@ -175,6 +175,20 @@ fn (mut editor Editor) refresh_search_link_edit(path &string, dirty bool) {
 	editor.refresh_search_link(path, none)
 }
 
+fn (mut editor Editor) refresh_discarded_search_tab(path &string) {
+	// The scan may have skipped the disk entry in favor of this draft,
+	// even if a subsequent edit already cleared the draft's results.
+	if editor.project_search_pending() {
+		if relative := editor.project_search_relative(path) {
+			drop_owned(relative)
+			editor.refresh_search_link(path, none)
+			editor.forget_pending_search_save(path)
+			return
+		}
+	}
+	editor.refresh_discarded_search_link(path)
+}
+
 fn (mut editor Editor) refresh_discarded_search_link(path &string) {
 	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path, none) }
 }

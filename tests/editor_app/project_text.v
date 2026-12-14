@@ -1619,6 +1619,47 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn check_search_discard_during_scan(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'search discard during scan')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'a.txt')
+		os.write_file(os.join_path(project, 'b.txt'), 'needle')!
+		for n in 0 .. 64 {
+			os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+		}
+		for route in ['remove', 'restore', 'edit then restore'] {
+			disk_matches := route != 'remove'
+			saved := if disk_matches { 'needle' } else { 'disk' }
+			os.write_file(source, saved)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(source.clone())!
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, if disk_matches { 'draft' } else { 'needle' })
+			send(mut editor, `f`, platform.mod_control | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'needle')
+			// Seeing b.txt means the scan has passed both the tab and its disk entry.
+			for _ in 0 .. 10 {
+				editor.handle_event(&platform.Event{ kind: .none })!
+				if 'b.txt' in editor.project_match_paths() { break }
+			}
+			assert 'b.txt' in editor.project_match_paths()
+			assert ('a.txt' in editor.project_match_paths()) != disk_matches
+			send(mut editor, `2`, cmd, '')
+			if route == 'edit then restore' { send(mut editor, 0, 0, 'more ') }
+			send(mut editor, `w`, cmd, '')
+			assert editor.prompt == .confirm_discard
+			send(mut editor, `d`, 0, '')
+			settle_project_search(mut editor)
+			expected := if disk_matches { ['a.txt', 'b.txt'] } else { ['b.txt'] }
+			assert editor.project_match_paths() == expected, route
+			assert !editor.search_tab_unsaved() && os.read_file(source)! == saved
+		}
+	}
+}
+
 fn check_search_tab_order_during_scan(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4404,6 +4445,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_save_as_pending_paths(root)!
 	check_search_drafts_during_refresh(root)!
 	check_search_tab_order_during_scan(root)!
+	check_search_discard_during_scan(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!
