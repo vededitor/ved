@@ -71,3 +71,7 @@ These are unverified ports. Collection merging uses explicit copy/merge callback
 | 1378 | projectclangdext | 7e6ebc30d06024241e10fe5428a218dee316583f |
 
 V UI/application ownership, weak-handle dispatch, native jump-list updates, transport, LSP, extension download and project/Git access use typed host interfaces pending sibling integration. The callback entrypoints are translated, but hosts still need to supply registration, task scheduling, cleanup and execution. Telemetry snapshots run sequentially in this draft; the Rust implementation joins async tasks. No telemetry is sent by the port. Independent agent execution and local V compiler access were unavailable. All 30 selected sources now have draft implementation files; none is claimed as ownership-compiler verified or fully audited. Inline Rust test modules are not included in the production-port count.
+
+### Focused ownership validation
+
+Run `bash scripts/update_v.sh` followed by `bash scripts/check_top1400_first30.sh`. This checks each module separately using the latest production ownership compiler and V UI dependency and preserves failures in `build/top1400_first30/`. The dedicated GitHub Actions workflow runs the same checks. A successful `-check -shared` is not a complete generic-instantiation or native integration test. No passing results are asserted in this document.
