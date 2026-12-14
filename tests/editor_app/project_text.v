@@ -2236,12 +2236,30 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert editor.document().is_dirty() == (route in ['dirty', 'replacement'])
 			send(mut editor, `a`, cmd, '')
 			draft := if route.ends_with('matching') { 'draft cat' } else { 'unrelated draft' }
-			send(mut editor, 0, 0, draft.clone())
+			send(mut editor, 0, 0, if route == 'linked matching' { 'first cat' } else { draft.clone() })
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
 			if route == 'reopen before refresh' { send(mut editor, platform.key_f5, 0, '') }
 			assert editor.prompt == .project_search, route
 			if linked {
 				assert editor.project_match_paths() == ['preview.txt']
+				// The draft is excluded from Cmd+S but still belongs to Save All.
+				os.write_file(preview, 'external')!
+				send(mut editor, `s`, cmd | platform.mod_alt, '')
+				assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+				assert os.read_file(source)! == saved && os.read_file(preview)! == 'external'
+				if route == 'linked matching' {
+					// Let the automatic rescan find the shifted match before retrying.
+					settle_project_search(mut editor)
+					assert editor.project_match_paths() == ['preview.txt', 'source.txt']
+					send(mut editor, `s`, cmd | platform.mod_alt, '')
+					assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+					assert os.read_file(source)! == saved && os.read_file(preview)! == 'external'
+					send(mut editor, `2`, cmd, '')
+					send(mut editor, `a`, cmd, '')
+					send(mut editor, 0, 0, draft.clone())
+					send(mut editor, `3`, cmd, '')
+				}
+				os.write_file(preview, 'cat')!
 			} else {
 				assert editor.project_match_paths().len == 0, route
 			}
@@ -2250,7 +2268,11 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert editor.status == expected, '${route} ${editor.status}'
 			assert os.read_file(preview)! == 'dog'
 			assert os.read_file(source)! == saved
-			if linked { send(mut editor, platform.key_f5, 0, '') }
+			if linked {
+				settle_project_search(mut editor)
+				assert editor.search_tab_unsaved() == route.ends_with('matching'), route
+				send(mut editor, platform.key_f5, 0, '')
+			}
 			settle_project_search(mut editor)
 			if !route.ends_with('matching') {
 				assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
