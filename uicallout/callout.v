@@ -18,6 +18,7 @@ pub mut:
 	icon string
 	color string
 	styles []string
+	attributes map[string]string
 	children []Element
 	height f32
 	min_height f32
@@ -34,7 +35,7 @@ pub fn (value &Element) clone() Element {
 	if original := value.text { text = original.clone() }
 	return Element{kind: value.kind.clone(), id: value.id.clone(), text: text,
 		icon: value.icon.clone(), color: value.color.clone(), styles: value.styles.clone(),
-		children: children, height: value.height, min_height: value.min_height,
+		attributes: value.attributes.clone(), children: children, height: value.height, min_height: value.min_height,
 		width: value.width, background: value.background.clone(),
 		background_opacity: value.background_opacity, border_color: value.border_color.clone()}
 }

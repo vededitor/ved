@@ -2,6 +2,8 @@
 module conversation
 
 import json2
+import sessionnotice
+import uicallout
 
 pub fn render_resume_notice(cx &ViewContext) UiElement {
 	return ctrl_with_border(ctrl_callout('Resumed Session', 'This agent does not support viewing previous messages. However, your session will still continue from where you last left off.', 'info', []UiElement{}), 'bottom')
@@ -14,24 +16,62 @@ pub fn (view &ThreadView) render_codex_windows_warning(cx &ViewContext) UiElemen
 	]), view.callout_border_position())
 }
 
-pub fn (view &ThreadView) render_session_notices(cx &ViewContext) ?UiElement {
-	if view.thread.notices.len == 0 { return none }
-	mut rows := []UiElement{}
-	for entry in view.thread.notices {
-		rows << UiElement{
-			kind:    'session_notice'
-			id:      'session-notice:${entry.id}'
-			text:    entry.notice.message.clone()
-			style:   {
-				'notice': json2.encode(entry.notice)
-			}
-			actions: [ctrl_action('dismiss_notice', {
-				'id':           entry.id.str()
-				'focus_handle': view.activation_focus_handle()
-			})]
+// Lower the callout tree to the conversation renderer, binding the action
+// only to its button so the rest of the notice remains selectable.
+fn notice_element(node &uicallout.Element, focus &string) UiElement {
+	mut result := UiElement{
+		kind: node.kind.clone()
+		id: node.id.clone()
+		style: node.attributes.clone()
+	}
+	for style in node.styles { result.style[style] = 'true' }
+	if text := node.text { result.text = text.get().clone() }
+	if node.icon != '' { result.style['icon'] = node.icon.clone() }
+	if node.color != '' { result.style['color'] = node.color.clone() }
+	if node.height != 0 { result.style['height_px'] = node.height.str() }
+	if node.min_height != 0 { result.style['min_height_px'] = node.min_height.str() }
+	if node.border_color != '' { result.style['border_color'] = node.border_color.clone() }
+	if node.background != '' {
+		result.style['background'] = node.background.clone()
+		result.style['background_opacity'] = node.background_opacity.str()
+	}
+	if tooltip := node.attributes['tooltip'] { result.tooltip = tooltip.clone() }
+	if token := node.attributes['dismiss'] {
+		if token != '' {
+			result.actions << ctrl_action('dismiss_notice', {
+				'id': token.clone()
+				'focus_handle': focus.clone()
+			})
 		}
 	}
-	return UiElement{ kind: 'session_notice_list', id: 'session-notices', children: rows }
+	for child in node.children { result.children << notice_element(&child, focus) }
+	return result
+}
+
+pub fn (view &ThreadView) render_session_notices(cx &ViewContext) ?UiElement {
+	if view.thread.notices.len == 0 { return none }
+	focus := view.activation_focus_handle()
+	list := sessionnotice.session_notice_list('session-notices')
+	mut style := list.attributes.clone()
+	for flag in list.styles { style[flag] = 'true' }
+	style['direction'] = 'column'
+	mut rows := []UiElement{}
+	for entry in view.thread.notices {
+		title := if entry.notice.title == '' { entry.notice.message.clone() } else { entry.notice.title.clone() }
+		mut detail := ?string(none)
+		if text := entry.notice.description { detail = text.clone() }
+		notice := sessionnotice.Notice{
+			severity: entry.notice.severity.clone()
+			title: title
+			description: detail
+		}
+		tree := sessionnotice.new('session-notice:${entry.id}', &notice, entry.id.str()).render(f32(cx.thread_entries.line_height))
+		mut row := notice_element(&tree, &focus)
+		row.kind = 'session_notice'
+		row.style['notice'] = json2.encode(entry.notice)
+		rows << row
+	}
+	return UiElement{kind: 'session_notice_list', id: list.id.clone(), style: style, children: rows}
 }
 
 // Skill subscriptions compare the entire issue, including its error message.

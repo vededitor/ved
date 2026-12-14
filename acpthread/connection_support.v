@@ -163,6 +163,9 @@ pub mut:
 
 pub struct AcpNotice implements IClone {
 pub mut:
+	title string
+	severity string = 'info'
+	description ?string
 	message string
 	meta    ?Metadata
 }

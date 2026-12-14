@@ -1,0 +1,10 @@
+module main
+
+import sessionnotice
+
+fn main() {
+	notice := sessionnotice.new('one', &sessionnotice.Notice{severity: 'info', title: 'Ready'}, '1')
+	row := notice.render(20)
+	notice.render(20)
+	assert row.id == 'one'
+}

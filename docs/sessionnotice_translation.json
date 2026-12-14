@@ -1,0 +1,107 @@
+{
+  "module": "sessionnotice",
+  "rank": 1025,
+  "source_path": "crates/agent_ui/src/ui/session_notice.rs",
+  "source_blob": "8e03511b963cd7d18ad1481b89ac65bb99a9015e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      205
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl SessionNotice",
+      "rust": "new",
+      "source_line": 13,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for SessionNotice",
+      "rust": "render",
+      "source_line": 53,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "session_notice_list",
+      "source_line": 58,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "session_notice_list"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "preview_notice",
+      "source_line": 67,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "preview_notice"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for SessionNoticePreview",
+      "rust": "scope",
+      "source_line": 75,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for SessionNoticePreview",
+      "rust": "name",
+      "source_line": 79,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for SessionNoticePreview",
+      "rust": "description",
+      "source_line": 83,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for SessionNoticePreview",
+      "rust": "preview",
+      "source_line": 87,
+      "file": "sessionnotice/sessionnotice.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The uicallout element tree carries accessibility attributes, the 192 px rem conversion and a dismissal token. The conversation view binds the token to its thread action and falls back to the older message field when the title is empty. Preview buttons have no binding.",
+    "The tests inspect the element tree and dispatch the action through the conversation model. Native GPUI drawing and accessibility services were not exercised."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "sessionnotice/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. The uicallout behavior suite passed. conversation/session_notice_test.v passed normally and under ASan/UBSan. Sanitizer leak detection disabled.",
+    "ownership_positive": "sessionnotice/ownership_fixtures/positive_render.v.txt",
+    "ownership_rejection": "sessionnotice/ownership_fixtures/reject_move.v.txt"
+  }
+}
