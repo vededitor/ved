@@ -1,0 +1,144 @@
+{
+  "module": "statustoast",
+  "rank": 1055,
+  "source_path": "crates/notifications/src/status_toast.rs",
+  "source_blob": "21d2de966974acfbff1ccab8296c06dfda96a838",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      251
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl StatusToast",
+      "rust": "new",
+      "source_line": 20,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl StatusToast",
+      "rust": "icon",
+      "source_line": 43,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "icon"
+      ]
+    },
+    {
+      "rust_owner": "impl StatusToast",
+      "rust": "auto_dismiss",
+      "source_line": 48,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "set_auto_dismiss"
+      ]
+    },
+    {
+      "rust_owner": "impl StatusToast",
+      "rust": "action",
+      "source_line": 53,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "set_action"
+      ]
+    },
+    {
+      "rust_owner": "impl StatusToast",
+      "rust": "dismiss_button",
+      "source_line": 71,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "dismiss_button"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for StatusToast",
+      "rust": "render",
+      "source_line": 78,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl ToastView for StatusToast",
+      "rust": "action",
+      "source_line": 131,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "action"
+      ]
+    },
+    {
+      "rust_owner": "impl ToastView for StatusToast",
+      "rust": "auto_dismiss",
+      "source_line": 135,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "auto_dismiss"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for StatusToast",
+      "rust": "focus_handle",
+      "source_line": 141,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for StatusToast",
+      "rust": "scope",
+      "source_line": 149,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for StatusToast",
+      "rust": "description",
+      "source_line": 153,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for StatusToast",
+      "rust": "preview",
+      "source_line": 159,
+      "file": "statustoast/toast.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The host supplies entity and focus handles, dismissal and URL dispatch. Mutable setters configure the owned toast. Rendering returns a V element tree with callable actions and tooltip metadata."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "statustoast/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Element tree and callback tests used a fixture host.",
+    "ownership_positive": "statustoast/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "statustoast/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

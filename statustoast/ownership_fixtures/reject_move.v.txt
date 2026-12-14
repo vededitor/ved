@@ -1,0 +1,8 @@
+module main
+import statustoast
+fn consume(toast statustoast.StatusToast) { assert toast.auto_dismiss() }
+fn main() {
+	toast := statustoast.new('Ready'.to_owned(), statustoast.Handles{1, 2})
+	consume(toast)
+	println(toast.focus_handle()) // expected: use of moved value
+}
