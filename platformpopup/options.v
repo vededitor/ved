@@ -1,15 +1,6 @@
 // Zed crates/gpui/src/platform/popup.rs @ 1ee5d079e0c70319134f3579db345be210b808bb.
 module platformpopup
 
-// Options for a parent-anchored popup window such as a menu, dropdown, context menu or tooltip.
-//
-// A popup is placed relative to an anchor rectangle on its parent window rather than at an
-// absolute screen position. The platform resolves the final position, so this works both on
-// systems where the compositor owns window placement (Wayland) and on platforms with absolute
-// coordinates.
-//
-// The popup's size comes from WindowOptions.window_bounds, whose
-// origin is ignored. All coordinates are in logical pixels.
 pub struct Rect {
 pub:
 	x f64
@@ -22,6 +13,15 @@ pub:
 	x f64
 	y f64
 }
+// Options for a parent-anchored popup window such as a menu, dropdown, context menu or tooltip.
+//
+// A popup is placed relative to an anchor rectangle on its parent window rather than at an
+// absolute screen position. The platform resolves the final position, so this works both on
+// systems where the compositor owns window placement (Wayland) and on platforms with absolute
+// coordinates.
+//
+// The popup's size comes from WindowOptions.window_bounds, whose
+// origin is ignored. All coordinates are in logical pixels.
 pub struct PopupOptions {
 pub:
 	// The window the popup is anchored to.

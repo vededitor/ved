@@ -1,8 +1,8 @@
 // Zed crates/gpui_wgpu/benches/layout_line.rs @ 1ee5d079e0c70319134f3579db345be210b808bb.
 module layoutlinebench
 
-pub const lilex = 'assets/fonts/lilex/Lilex-Regular.ttf'
-pub const ibm_plex = 'assets/fonts/ibm-plex-sans/IBMPlexSans-Regular.ttf'
+pub const lilex = 'editorplatform/fonts/lilex/Lilex-Regular.ttf'
+pub const ibm_plex = 'editorplatform/fonts/ibm-plex-sans/IBMPlexSans-Regular.ttf'
 // ~4 000 chars of typical ASCII code text, as a single display line.
 //
 // layout_line is handed one line at a time, already split on \n by its

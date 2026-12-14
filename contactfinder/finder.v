@@ -89,7 +89,7 @@ pub fn (finder &ContactFinder) render(frame ui.Rect,host &ContactHost) ui.Elemen
 		ui.label('','Contacts',ui.rect(8,4,frame.width-16,22),ui.TextStyle{}),
 		ui.label('','Invite new contacts',ui.rect(8,26,frame.width-16,22),ui.TextStyle{size:12}),
 	])
-	children << ui.label('contact-query',placeholder_text(),ui.rect(8,52,frame.width-16,28),ui.TextStyle{})
+	children << ui.text_field_with_change('contact-query',placeholder_text(),'',ui.rect(8,52,frame.width-16,28),ui.BoxStyle{bg:0x353535,radius:4},ui.TextStyle{},0)
 	for i in 0 .. finder.delegate.match_count() {
 		if item := finder.delegate.render_match(i,i==finder.delegate.selected_index(),ui.rect(0,80+f64(i)*28,frame.width,28),host) { children << item }
 	}

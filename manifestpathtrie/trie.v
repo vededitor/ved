@@ -92,6 +92,15 @@ pub fn (mut trie RootPathTrie) remove(path &TriePath) {
 	for i in 0 .. parts.len-1 {
 		current=trie.nodes[current].children[(*parts)[i]] or { return }
 	}
-	trie.nodes[current].children.delete((*parts)[parts.len-1])
-	// Disconnected arena nodes are reclaimed when the trie is destroyed.
+	key := &(*parts)[parts.len-1]
+	removed := trie.nodes[current].children[*key] or { return }
+	trie.nodes[current].children.delete(*key)
+	// Release the removed subtree's owned labels, paths and child maps now.
+	// Its unused arena slots are reclaimed with the trie itself.
+	mut pending := [removed]
+	for pending.len > 0 {
+		index := pending.pop()
+		for _, child in trie.nodes[index].children { pending << child }
+		trie.nodes[index] = Node{}
+	}
 }

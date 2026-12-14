@@ -31,19 +31,11 @@ pub fn (p PatternExample) render(frame ui.Rect) ui.Element {
 		large << slash(ui.rect(0,22+f64(i)*56,256,height),color,56.0/6,56.0/6)
 	}
 	children << ui.view('',ui.rect(172,132,256,216),ui.BoxStyle{bg:0x00ff00,opacity:0.16,border_color:0x0000ff,border_left:1,border_right:1,border_top:1,border_bottom:1},large)
-	children << ui.view('',ui.rect(180,360,240,40),ui.BoxStyle{...border(),bg:0xff0000,transparent:false},[])
-	// Approximate the source's 45-degree gradient using clipped color strips.
-	mut strips:=[]ui.Element{}
-	for i in 0 .. 240 {
-		t:=f64(i)/239
-		red:=u32(255*(1-t))
-		blue:=u32(255*t)
-		strips << ui.view('',ui.rect(f64(i),0,1,40),ui.BoxStyle{bg:(red<<16)|blue},[])
-	}
-	children << ui.view('',ui.rect(180,412,240,40),border(),strips)
+	children << ui.view('',ui.rect(180,360,240,40),ui.BoxStyle{bg:0xff0000,border_color:0x0000ff,border_left:1,border_right:1,border_top:1,border_bottom:1},[])
+	children << ui.view('',ui.rect(180,412,240,40),ui.BoxStyle{gradient:ui.linear_gradient(45,ui.gradient_stop(0xff0000,0),ui.gradient_stop(0x0000ff,1)),border_color:0x0000ff,border_left:1,border_right:1,border_top:1,border_bottom:1},[])
 	return ui.view('pattern-example',ui.rect((frame.width-600)/2,(frame.height-600)/2,600,600),ui.BoxStyle{bg:0xffffff},children)
 }
-fn build_screen() ui.Element {return PatternExample{}.render(ui.bounds())}
+fn build_screen() ui.Element { example := PatternExample{}; return example.render(ui.bounds()) }
 fn on_event(_ string) {}
 pub fn run_example() {ui.run_window_with_options(ui.WindowOptions{title:'Pattern Example',width:600,height:600},build_screen,on_event)}
 pub fn main_example() {run_example()}

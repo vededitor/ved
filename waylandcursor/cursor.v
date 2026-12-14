@@ -21,7 +21,7 @@ pub:
 pub interface CursorHost {
 mut:
 	create_surface() u64
-	load_theme(connection u64,shm u64,name &?string,size u32) !u64
+	load_theme(connection u64,shm u64,name ?string,size u32) !u64
 	get_cursor(theme u64,name &string) ?CursorImage
 	set_buffer_scale(surface u64,scale int)
 	set_cursor(pointer u64,serial u32,surface u64,hot_x int,hot_y int)
@@ -57,7 +57,9 @@ fn (mut cursor Cursor) set_theme_internal(name ?string,mut host CursorHost) {
 	if theme:=cursor.loaded_theme {
 		if theme.name==name && theme.scaled_size==cursor.scaled_size {return}
 	}
-	theme:=host.load_theme(cursor.connection,cursor.shm,&name,cursor.scaled_size) or {
+	mut load_name := ?string(none)
+	if value := name { load_name = value.clone() }
+	theme:=host.load_theme(cursor.connection,cursor.shm,load_name,cursor.scaled_size) or {
 		message:='Wayland: Failed to load cursor theme: ${err.msg()}'
 		host.warn(&message)
 		return

@@ -24,8 +24,8 @@ import json2
 pub const namespace = 'created_git_worktrees'
 pub struct CreatedWorktreeRecord {
 pub:
-	created_at_seconds u64
-	created_at_subsec_nanos u32
+	created_at_seconds u64 @[required]
+	created_at_subsec_nanos u32 @[required]
 }
 pub struct Timestamp {
 pub:
