@@ -1444,6 +1444,37 @@ fn check_stale_project_replacements(root &string) ! {
 	}
 }
 
+fn check_project_replace_moved_match(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for tab in [false, true] {
+			project := os.join_path(*root, 'replace moved match ${tab}')
+			os.mkdir_all(project)!
+			first := os.join_path(project, 'a.txt')
+			last := os.join_path(project, 'b.txt')
+			os.write_file(first, 'cat')!
+			os.write_file(last, 'cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if tab { editor.open_path(last.clone())! }
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			editor.frame()!
+			os.write_file(last, '🐾 cat')!
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.status.contains('match changed'), editor.status
+			assert !editor.search_tab_unsaved()
+			settle_project_search(mut editor)
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.search_tab_unsaved(), editor.status
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(first)! == 'dog'
+			assert os.read_file(last)! == '🐾 dog'
+		}
+	}
+}
+
 fn check_project_replace_disk_changes(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -5261,6 +5292,7 @@ fn check_project_search_replace(root &string) ! {
 	check_partial_search_undo(root)!
 	check_project_save_all_after_save_as(root)!
 	check_project_save_conflict(root)!
+	check_project_replace_moved_match(root)!
 	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
 	check_adjacent_project_replacements(root)!

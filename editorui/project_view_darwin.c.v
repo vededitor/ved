@@ -724,6 +724,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 			if all && buffer >= 0 && editor.document_matches_changed(&editor.project_search.buffers[buffer].document,
 				count_only: true) {
 				editor.refresh_stale_search_file(editor.project_search.buffers[buffer].absolute_path.clone())
+				editor.report(project_match_refresh_message)
 				return
 			}
 		}
@@ -734,7 +735,13 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 			editor.project_search.buffers[buffer].document.project_match_is_current(result, &query, editor.project_search_options)
 		}
 		if !current {
-			editor.report(project_match_changed_message)
+			if editor.project_search.matches.any(it.path == result.path && it.replacement != none) {
+				editor.report(project_match_changed_message)
+				return
+			}
+			path := os.join_path(editor.project_search.files.root, result.path)
+			if path !in editor.project_search.stale_paths { editor.project_search.stale_paths << path }
+			editor.report(project_match_refresh_message)
 			return
 		}
 	}

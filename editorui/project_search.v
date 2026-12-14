@@ -7,6 +7,7 @@ import os
 import time
 
 const project_match_changed_message = 'This match changed. Press F5 to refresh the results.'
+const project_match_refresh_message = 'This match changed. Refreshing results.'
 const project_search_limit = 100
 // Probe one extra match to distinguish a complete page from truncated results.
 const project_search_probe_limit = project_search_limit + 1
@@ -35,6 +36,7 @@ mut:
 	next_tab     int
 	pending_paths []string
 	edited_tabs []u64
+	stale_paths []string
 	// Save All checks every pending path during refresh. The value records
 	// whether saving from the search tab also included that path.
 	pending_save_paths map[string]bool
@@ -704,6 +706,7 @@ fn (mut editor Editor) reset_search_scan(refresh bool) {
 	search.overflow_path = ''
 	search.seen = map[string]bool{}
 	search.edited_tabs.clear()
+	search.stale_paths.clear()
 	search.edited_links = map[string]bool{}
 	search.next_tab = 0
 	search.next_file = 0
@@ -1018,6 +1021,18 @@ fn (mut editor Editor) advance_project_search() {
 		}
 	}
 	editor.project_search.edited_tabs.clear()
+	// Recheck after a rejected replacement. An immediate retry may
+	// already have restored the file or created replacement history.
+	for path in editor.project_search.stale_paths {
+		if index := editor.tab_for_exact_path(&path) {
+			if editor.search_matches_changed(index) { editor.refresh_search_link(&path, index) }
+		} else if buffer := editor.search_buffer_index(&path) {
+			if editor.document_matches_changed(&editor.project_search.buffers[buffer].document, SearchMatchCheck{}) {
+				editor.refresh_stale_search_file(path.clone())
+			}
+		}
+	}
+	editor.project_search.stale_paths.clear()
 	if !editor.project_search_pending() { return }
 	before := editor.project_search.matches.len
 	query := editor.project_search.searched.clone()
@@ -1299,7 +1314,6 @@ fn (mut editor Editor) refresh_stale_search_file(path string) {
 	} else {
 		editor.project_search.pending_paths << path
 	}
-	editor.report('This match changed. Refreshing results.')
 }
 
 fn (mut editor Editor) open_project_match() {
@@ -1349,6 +1363,7 @@ fn (mut editor Editor) open_project_match() {
 			}
 			editor.project_search.chosen = true
 			editor.refresh_stale_search_file(target)
+			editor.report(project_match_refresh_message)
 			return
 		}
 		editor.insert_tab(tab, editor.tabs.len)
