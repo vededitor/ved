@@ -1910,6 +1910,52 @@ fn check_capped_search_alias_edits(root &string) ! {
 	}
 }
 
+fn check_capped_search_pending_replacement(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'capped search pending replacement')
+		os.mkdir_all(project.clone())!
+		path := os.join_path(project, 'source.txt')
+		other := os.join_path(project, 'other.txt')
+		os.write_file(path, 'original cat')!
+		os.link(path, os.join_path(project, 'alias.txt'))!
+		os.write_file(other, 'cat\n'.repeat(99))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(path.clone())!
+		send(mut editor, 0, 0, 'draft ')
+		find_project_text(mut editor, 'cat')
+		select_project_match_in(mut editor, 'other.txt', 1)
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'kitten')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		send(mut editor, `2`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'cat cat ')
+		settle_project_search(mut editor)
+		grown := editor.project_match_paths()
+		assert grown.len == 100
+		assert grown.filter(it == 'source.txt').len == 3
+		assert grown.filter(it == 'other.txt').len == 97
+		// Resume the hidden tail without skipping the replacement row or
+		// duplicating matches, then cross the cap again.
+		send(mut editor, `z`, platform.mod_super, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().filter(it == 'other.txt').len == 99
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == grown
+		send(mut editor, `3`, platform.mod_super, '')
+		assert editor.search_tab_unsaved()
+		assert os.read_file(other)! == 'cat\n'.repeat(99)
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(other)
+		assert editor.document().anchor == 'cat\nkitten\n'.len
+		assert editor.document().selected_text() == 'cat'
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(other)! == 'cat\nkitten\n' + 'cat\n'.repeat(97)
+	}
+}
+
 fn check_search_alias_history(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search alias history')
@@ -3606,6 +3652,7 @@ fn check_project_search_replace(root &string) ! {
 	check_discarded_search_alias(root)!
 	check_search_alias_history(root)!
 	check_capped_search_alias_edits(root)!
+	check_capped_search_pending_replacement(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!

@@ -873,14 +873,22 @@ fn (search &ProjectTextSearch) has_edited_link(path &string) bool {
 	return key in search.edited_links
 }
 
-// An incremental scan can retain disk rows or later tabs ahead of an edited
-// tab. A fresh scan visits only earlier tabs before this one, so it cannot
-// trigger the same retry. Keep replacement rows tied to their transactions.
-fn (editor &Editor) cached_matches_displace_tab(index int, before int) bool {
-	if editor.project_search.matches.any(it.replacement != none) { return false }
+// Resuming a file starts after its last retained range. Keep the prefix
+// through the last replacement so its offsets and ordinals stay intact.
+fn (search &ProjectTextSearch) replacement_prefixes() map[string]int {
+	mut prefixes := map[string]int{}
+	for result in search.matches {
+		if result.replacement != none { prefixes[result.path.clone()] = result.ordinal + 1 }
+	}
+	return prefixes
+}
+
+// Only rows that can be released should trigger a retry. Otherwise a full
+// page of retained replacements would keep restarting the same scan.
+fn (editor &Editor) cached_matches_displace_tab(index int, before int, prefixes &map[string]int) bool {
 	for i in 0 .. before {
 		relative := &editor.project_search.matches[i].path
-		if i > 0 && editor.project_search.matches[i - 1].path == *relative { continue }
+		if editor.project_search.matches[i].ordinal != (*prefixes)[*relative] { continue }
 		path := os.join_path(editor.project_search.files.root, *relative)
 		defer { drop_owned(path) }
 		tab := editor.tab_for_exact_path(&path) or { return true }
@@ -908,14 +916,21 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		before := editor.project_search.matches.len
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
-		if editor.project_search.matches.len > project_search_limit && before > 0
-			&& editor.cached_matches_displace_tab(index, before) {
+		if editor.project_search.matches.len > project_search_limit && before > 0 {
+			prefixes := editor.project_search.replacement_prefixes()
+			defer { drop_owned(prefixes) }
+			if !editor.cached_matches_displace_tab(index, before, &prefixes) { return true }
 			if editor.project_search.chosen && editor.project_search.selected < before {
 				editor.project_search.remember_project_match(editor.project_search.selected)
+			}
+			mut retained := []editorapp.ProjectTextMatch{}
+			for result in editor.project_search.matches {
+				if result.ordinal < prefixes[result.path] { retained << result.clone() }
 			}
 			editor.project_search.chosen = false
 			editor.queue_search_edits(false)
 			editor.project_search.reset_scan()
+			editor.project_search.matches = retained
 			return false
 		}
 		return true
