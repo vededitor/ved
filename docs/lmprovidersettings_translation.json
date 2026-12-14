@@ -42,5 +42,22 @@
       "file": "lmprovidersettings/source_comments.v"
     }
   ],
-  "dependency_adapters": "docs/lmprovidersettings_adapters.md"
+  "dependency_adapters": "docs/lmprovidersettings_adapters.md",
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "lmprovidersettings/settings_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Behavior tests, positive ownership fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified settings blob, functions, comments, provider reserved lists and resolve_custom_headers in provider.rs (blob 92a6d7d6c5a40d9cfb81c0a2515becb204d3b903).",
+    "ownership_fixture": "lmprovidersettings/ownership_fixtures/use_after_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "UI registration remains external. Header warnings use stderr and the map stores one value per normalized name. Upstream vfmt failed to compile due to ownership errors."
+  }
 }

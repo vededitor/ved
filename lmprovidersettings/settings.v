@@ -16,7 +16,7 @@ pub:
  values map[string]string
 }
 
-// The provider module owns environment interpolation, validation, warnings, and
+// The provider module owns validation, warnings, and
 // reserved-header policy. This typed adapter keeps that dependency explicit.
 pub interface HeaderResolver {
  resolve_custom_headers(provider_name &string, raw &map[string]string, reserved &[]string) CustomHeaders

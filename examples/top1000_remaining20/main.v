@@ -100,10 +100,10 @@ fn exercise_vimdigraphinput() {
 }
 
 fn exercise_lmprovidersettings() {
-	resolver := lmprovidersettings.UnavailableHeaderResolver{}
+	resolver := lmprovidersettings.ProviderHeaderResolver{}
 	provider := 'OpenAI'.to_owned()
-	headers := lmprovidersettings.custom_headers_from(&provider, none, &lmprovidersettings.empty_reserved, &resolver)
-	assert headers.values.len == 0
+	headers := lmprovidersettings.custom_headers_from(&provider, {'X-Trace': 'test'}, &lmprovidersettings.empty_reserved, &resolver)
+	assert headers.values['x-trace'] == 'test'
 	assert provider == 'OpenAI'
 	assert lmprovidersettings.preserved_keys == ['version']
 }

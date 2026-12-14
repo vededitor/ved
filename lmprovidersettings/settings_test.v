@@ -65,3 +65,42 @@ fn test_empty_headers_skip_the_unavailable_external_resolver() {
 	assert custom_headers_from(&name, map[string]string{}, &empty_reserved, &resolver).values.len == 0
 	assert name == 'provider'
 }
+
+fn test_reserved_headers_are_exact_case_insensitive_matches() {
+	resolver := ProviderHeaderResolver{}
+	name := 'Anthropic'
+	headers := custom_headers_from(&name, {
+		'authorization': 'blocked'
+		'CONTENT-TYPE': 'blocked'
+		'Accept': 'blocked'
+		'x-API-key': 'blocked'
+		'Authorization-Forwarded': 'ok'
+		'X-Api-Key-Trace': 'trace'
+	}, &anthropic_reserved, &resolver)
+	assert headers.values == {'authorization-forwarded': 'ok', 'x-api-key-trace': 'trace'}
+}
+
+fn test_invalid_headers_do_not_drop_valid_neighbors() {
+	resolver := ProviderHeaderResolver{}
+	name := 'Test'
+	headers := custom_headers_from(&name, {
+		'Bad Name': 'bad'
+		'': 'bad'
+		'X:Colon': 'bad'
+		'X-Newline': 'line1\nline2'
+		'X-Delete': '\x7f'
+		'X-Allowed': 'a\tb'
+		'X-Empty': ''
+	}, &empty_reserved, &resolver)
+	assert headers.values == {'x-allowed': 'a\tb', 'x-empty': ''}
+}
+
+fn test_provider_settings_resolve_real_headers() {
+	source := settings_content()
+	resolver := ProviderHeaderResolver{}
+	settings := from_settings(&source, &resolver)
+	assert settings.anthropic_compatible['compat'].custom_headers.values['custom'] == 'ac'
+	assert settings.openai_compatible['local'].custom_headers.values['custom'] == 'local'
+	assert settings.bedrock.custom_headers.values['custom'] == 'b'
+	assert settings.google.custom_headers.values.len == 0
+}
