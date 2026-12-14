@@ -2,6 +2,7 @@
 // Modified translation of crates/client/src/telemetry.rs.
 module clienttelemetry
 
+import eventcoalescer
 import sync.arc
 import json2
 
@@ -16,6 +17,7 @@ pub fn new_telemetry(mut host Host) arc.Arc[Telemetry] {
 	if config.desktop_environment != none { desktop = config.desktop_environment.clone() }
 	state := arc.new(StateCell{
 		state: TelemetryState{
+			event_coalescer:     eventcoalescer.new()
 			settings:            settings
 			architecture:        config.architecture.clone()
 			release_channel:     config.release_channel

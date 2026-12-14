@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module clienttelemetry
 
+import eventcoalescer
 import sync
 import sync.arc
 import json2
@@ -173,7 +174,7 @@ mut:
 	log_file                                []arc.Arc[NativeHandle]
 	is_staff                                ?bool
 	first_event_date_time                   ?i64
-	event_coalescer                         EventCoalescer
+	event_coalescer                         eventcoalescer.EventCoalescer
 	max_queue_size                          int
 	worktrees_with_project_type_events_sent map[u64]bool
 	os_name                                 string

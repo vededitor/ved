@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Exact telemetry_events wire shapes and the imported event_coalescer behavior.
+// Exact telemetry_events wire shapes.
 module clienttelemetry
 
+import eventcoalescer
 import json2
 import encoding.utf8
 import math
@@ -219,48 +220,4 @@ pub fn parse_history(content &[]u8) !HistoricalEvents {
 	return HistoricalEvents{ events: events, parse_error_count: failures }
 }
 
-struct PeriodData {
-	environment string
-	start       i64
-	end         ?i64
-}
-
-pub struct EditPeriod {
-pub:
-	start       i64
-	end         i64
-	environment string
-}
-
-struct EventCoalescer {
-mut:
-	state []PeriodData
-}
-
-fn (mut coalescer EventCoalescer) log_event(environment &string, now i64) ?EditPeriod {
-	if coalescer.state.len == 0 {
-		coalescer.state << PeriodData{ environment: environment.clone(), start: now }
-		return none
-	}
-	previous_start := coalescer.state[0].start
-	previous_end := coalescer.state[0].end
-	previous_environment := coalescer.state[0].environment.clone()
-	period_end := previous_end or { previous_start + 1000000 }
-	within_timeout := now <= period_end || u64(now) - u64(period_end) < 20000000000
-	same := previous_environment == *environment
-	if !within_timeout || !same {
-		result := EditPeriod{
-			start:       previous_start
-			end:         if within_timeout {
-				now
-			} else {
-				period_end
-			}
-			environment: previous_environment.clone()
-		}
-		coalescer.state = [PeriodData{ environment: environment.clone(), start: now }]
-		return result
-	}
-	coalescer.state = [PeriodData{ environment: environment.clone(), start: previous_start, end: now }]
-	return none
-}
+pub type EditPeriod = eventcoalescer.EditPeriod

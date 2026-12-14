@@ -32,10 +32,10 @@ History is loaded before live registration; queue snapshots and subscriber
 registration happen under the lock. Closed senders are pruned during the next
 event. Parsing uses the final 5 MiB, skips a partial initial line, validates
 UTF-8, ignores blank lines, and counts malformed records. Project detection,
-sorted types and per-worktree deduplication are local. The sibling event
-coalescer's twenty-second timeout and one-millisecond single-event duration are
-implemented locally, followed by the source's shared ten-minute try-lock
-throttle. All platform OS-name/version branches are retained.
+sorted types and per-worktree deduplication are local. The client passes its
+clock reading to `eventcoalescer`, which applies the twenty-second timeout
+and one-millisecond single-event duration before the shared ten-minute
+try-lock throttle. All platform OS-name/version branches are retained.
 
 ## Required native adapter contracts
 

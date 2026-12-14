@@ -1,0 +1,52 @@
+{
+  "module": "eventcoalescer",
+  "rank": 1021,
+  "source_path": "crates/client/src/telemetry/event_coalescer.rs",
+  "source_blob": "e58112ac08cb93c6deac635aba16ab4c6b2dc70b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      68
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl EventCoalescer",
+      "rust": "new",
+      "source_line": 22,
+      "file": "eventcoalescer/coalescer.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl EventCoalescer",
+      "rust": "log_event",
+      "source_line": 26,
+      "file": "eventcoalescer/coalescer.v",
+      "symbols": [
+        "log_event"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "clienttelemetry retains the host clock and passes one i64 nanosecond reading per event. The synthetic end saturates at max_i64. EditPeriod names the returned tuple fields."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "eventcoalescer/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. clienttelemetry/telemetry_test.v passed normally and with ASan/UBSan. Sanitizer leak detection disabled.",
+    "ownership_positive": "eventcoalescer/ownership_fixtures/positive_period.v.txt",
+    "ownership_rejection": "eventcoalescer/ownership_fixtures/reject_move.v.txt"
+  }
+}
