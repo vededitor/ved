@@ -1,0 +1,411 @@
+{
+  "module": "repltable",
+  "rank": 1039,
+  "source_path": "crates/repl/src/outputs/table.rs",
+  "source_blob": "da9b0472778dbfebbc213f6e8b19f651fb9afce5",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      286
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "cell_content",
+      "source_line": 77,
+      "file": "repltable/table.v",
+      "symbols": [
+        "cell_content"
+      ]
+    },
+    {
+      "rust_owner": "impl TableView",
+      "rust": "new",
+      "source_line": 92,
+      "file": "repltable/table.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl TableView",
+      "rust": "create_clipboard_content",
+      "source_line": 140,
+      "file": "repltable/table.v",
+      "symbols": [
+        "create_clipboard_content"
+      ]
+    },
+    {
+      "rust_owner": "impl TableView",
+      "rust": "render_row",
+      "source_line": 181,
+      "file": "repltable/table.v",
+      "symbols": [
+        "TableView.render_row"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for TableView",
+      "rust": "render",
+      "source_line": 246,
+      "file": "repltable/table.v",
+      "symbols": [
+        "TableView.render"
+      ]
+    },
+    {
+      "rust_owner": "impl OutputContent for TableView",
+      "rust": "clipboard_content",
+      "source_line": 279,
+      "file": "repltable/table.v",
+      "symbols": [
+        "TableView.clipboard_content"
+      ]
+    },
+    {
+      "rust_owner": "impl OutputContent for TableView",
+      "rust": "has_clipboard_content",
+      "source_line": 283,
+      "file": "repltable/table.v",
+      "symbols": [
+        "TableView.has_clipboard_content"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # Table Output for REPL",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module provides functionality to render tabular data in Zed's REPL output.",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! It supports the [Frictionless Data Table Schema](https://specs.frictionlessdata.io/table-schema/)",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! for data interchange, implemented by Pandas in Python and Polars for Deno.",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! # Python Example",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! Tables can be created and displayed in two main ways:",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! 1. Using raw JSON data conforming to the Tabular Data Resource specification.",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! 2. Using Pandas DataFrames (in Python kernels).",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! ## Raw JSON Method",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//! To create a table using raw JSON, you need to provide a JSON object that conforms",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! to the Tabular Data Resource specification. Here's an example:",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//! ```json",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//! {",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//!     \"schema\": {",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "//!         \"fields\": [",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "//!             {\"name\": \"id\", \"type\": \"integer\"},",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "//!             {\"name\": \"name\", \"type\": \"string\"},",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "//!             {\"name\": \"age\", \"type\": \"integer\"}",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "//!         ]",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "//!     },",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//!     \"data\": [",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "//!         {\"id\": 1, \"name\": \"Alice\", \"age\": 30},",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "//!         {\"id\": 2, \"name\": \"Bob\", \"age\": 28},",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "//!         {\"id\": 3, \"name\": \"Charlie\", \"age\": 35}",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "//!     ]",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "//! }",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "//! ```",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "//! ## Pandas Method",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "//! To create a table using Pandas in a Python kernel, you can use the following steps:",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "//! ```python",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "//! import pandas as pd",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "//! # Enable table schema output",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "//! pd.set_option('display.html.table_schema', True)",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "//! # Create a DataFrame",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "//! df = pd.DataFrame({",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "//!     'id': [1, 2, 3],",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "//!     'name': ['Alice', 'Bob', 'Charlie'],",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "//!     'age': [30, 28, 35]",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "//! })",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "//!",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "//! # Display the DataFrame",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "//! display(df)",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "//! ```",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "/// TableView renders a static table inline in a buffer.",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "///",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// It uses the <https://specs.frictionlessdata.io/tabular-data-resource/>",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// specification for data interchange.",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "// Declare constant for the padding multiple on the line height",
+      "file": "repltable/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "text": "// Width fudge factor: border + 2 (heading), padding",
+      "file": "repltable/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "REPL media arrives as Jupyter JSON. The owned view snapshots formatted cells and cached Markdown. The host supplies buffer font measurements, retains the table view and paints the typed layout. Native GPUI drawing was not exercised."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "repltable/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS. Sanitizer leak detection disabled.",
+    "integration": [
+      "reploutputs/outputs_test.v"
+    ],
+    "ownership_positive": "repltable/ownership_fixtures/positive_view.v.txt",
+    "ownership_rejection": "repltable/ownership_fixtures/reject_move.v.txt"
+  }
+}

@@ -1,0 +1,21 @@
+module main
+
+import repltable
+
+struct Metrics {}
+
+fn (mut _ Metrics) table_text_width(text &string) f32 {
+	return f32(text.len)
+}
+
+fn consume(view repltable.TableView) {
+	assert view.has_clipboard_content()
+}
+
+fn main() {
+	mut m := Metrics{}
+	data := '{"schema":{"fields":[]},"data":[]}'
+	view := repltable.new(&data, mut m)!
+	consume(view)
+	consume(view)
+}

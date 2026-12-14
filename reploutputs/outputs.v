@@ -2,6 +2,7 @@
 // Modified translation of crates/repl/src/outputs.rs.
 module reploutputs
 
+import repltable
 import sync.arc
 
 /// When deciding what to render from a collection of mediatypes, we need to rank them in order of importance
@@ -164,12 +165,12 @@ pub fn (output &Output) content(mut host Host) ?OutputVisual {
 	if output.kind == .message {
 		return OutputVisual{ kind: .message, text: output.message.clone() }
 	}
-	handle := output.handle or { return none }
+	if output.handle == none { return none }
 	if output.kind == .error_output {
-		element := host.render_error(&output.ename, &output.evalue, handle.get().id) or { return none }
+		element := host.render_error(&output.ename, &output.evalue, output.handle.get().id) or { return none }
 		return OutputVisual{ kind: .error_output, handle: element }
 	}
-	return OutputVisual{ kind: output.kind, handle: handle.clone() }
+	return OutputVisual{ kind: output.kind, handle: output.handle.clone() }
 }
 
 pub struct RenderedOutput {
@@ -194,15 +195,15 @@ pub fn (output &Output) render(workspace arc.Weak[NativeEntity], mut host Host) 
 	table := output.kind == .table
 	mut controls := []OutputControl{}
 	if output.kind == .error_output {
-		if handle := output.handle {
-			trace := host.full_text(handle.get().id)
+		if output.handle != none {
+			trace := host.full_text(output.handle.get().id)
 			full_error := '${output.ename}: ${output.evalue}\n${trace}'
-			controls << OutputControl{ kind: .copy_full_error, element_id: 'copy-full-error'.to_owned(), tooltip: 'Copy Full Error'.to_owned(), handle: handle.clone(), workspace: workspace.clone(), clipboard_text: full_error }
-			controls << OutputControl{ kind: .open_full_error, element_id: 'open-full-error-in-buffer-traceback'.to_owned(), tooltip: 'Open Full Error in Buffer'.to_owned(), transparent: true, handle: handle.clone(), workspace: workspace.clone(), ename: output.ename.clone(), evalue: output.evalue.clone() }
+			controls << OutputControl{ kind: .copy_full_error, element_id: 'copy-full-error'.to_owned(), tooltip: 'Copy Full Error'.to_owned(), handle: output.handle.clone(), workspace: workspace.clone(), clipboard_text: full_error }
+			controls << OutputControl{ kind: .open_full_error, element_id: 'open-full-error-in-buffer-traceback'.to_owned(), tooltip: 'Open Full Error in Buffer'.to_owned(), transparent: true, handle: output.handle.clone(), workspace: workspace.clone(), ename: output.ename.clone(), evalue: output.evalue.clone() }
 		}
 	} else if output.kind != .message && output.kind != .clear_wait {
-		if handle := output.handle {
-			controls = render_output_controls(handle.clone(), workspace.clone(), mut host)
+		if output.handle != none {
+			controls = render_output_controls(output.handle.clone(), workspace.clone(), mut host)
 		}
 	}
 	return RenderedOutput{ horizontal_scroll: table, overflow_hidden: !table, content_flex_one: !table, content_full_width: !table, content_overflow_hidden: !table, max_width: max_width, content: content, controls: controls }
@@ -247,7 +248,10 @@ pub fn new_output(data &Media, display_id ?string, mut host Host) Output {
 			return Output{ kind: .image, handle: handle, display: display_id }
 		}
 		.data_table {
-			return Output{ kind: .table, handle: host.new_table(&media.value), display: display_id }
+			view := repltable.new(&media.value, mut host) or {
+				return Output{ kind: .message, message: 'Failed to parse table'.to_owned() }
+			}
+			return Output{ kind: .table, handle: host.new_table(view), display: display_id }
 		}
 		.html { return html_output(&media.value, display_id, mut host) }
 		// Any other media types are not supported
@@ -263,6 +267,6 @@ fn html_output(html &string, display_id ?string, mut host Host) Output {
 }
 
 pub fn (output &Output) clone_handle() ?arc.Arc[NativeEntity] {
-	if handle := output.handle { return handle.clone() }
+	if output.handle != none { return output.handle.clone() }
 	return none
 }

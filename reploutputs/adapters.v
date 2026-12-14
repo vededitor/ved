@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module reploutputs
 
+import repltable
 import sync.arc
 
 // Retained GPUI entity. The integration layer supplies a release hook; Arc
@@ -150,7 +151,8 @@ mut:
 	new_markdown(text &string) arc.Arc[NativeEntity]
 	new_image(data &string) !arc.Arc[NativeEntity]
 	new_json(data &string) !arc.Arc[NativeEntity]
-	new_table(data &string) arc.Arc[NativeEntity]
+	table_text_width(text &string) f32
+	new_table(view repltable.TableView) arc.Arc[NativeEntity]
 	html_to_markdown(html &string) !string
 	clipboard_content(id u64) ?ClipboardItem
 	has_clipboard_content(id u64) bool

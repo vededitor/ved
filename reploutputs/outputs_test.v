@@ -1,7 +1,10 @@
 // vtest vflags: -ownership -gc none
 module reploutputs
 
+import repltable
 import sync.arc
+
+const table_json = '{"schema":{"fields":[{"name":"id","type":"integer"}]},"data":[{"id":42}]}'
 
 struct TestHost {
 mut:
@@ -51,7 +54,12 @@ fn (mut h TestHost) new_json(s &string) !arc.Arc[NativeEntity] {
 	return h.make(s)
 }
 
-fn (mut h TestHost) new_table(s &string) arc.Arc[NativeEntity] { return h.make(s) }
+fn (mut _ TestHost) table_text_width(text &string) f32 { return f32(text.runes().len * 8) }
+
+fn (mut h TestHost) new_table(view repltable.TableView) arc.Arc[NativeEntity] {
+	text := view.clipboard_content() or { panic('missing table clipboard') }
+	return h.make(&text)
+}
 
 fn (mut h TestHost) html_to_markdown(s &string) !string {
 	if *s == 'bad' { return error('parse') }
@@ -135,7 +143,7 @@ fn test_media_selection_fallbacks_and_display_id() {
 	mut h := TestHost{}
 	data := Media{
 		items: [MediaItem{ kind: .plain, value: 'plain' },
-			MediaItem{ kind: .data_table, value: 'table' }]
+			MediaItem{ kind: .data_table, value: table_json }]
 	}
 	out := new_output(&data, 'display', mut h)
 	assert out.kind == .table
@@ -264,10 +272,14 @@ fn test_controls_retain_entities_and_weak_workspaces() {
 	rendered.controls[1].activate(mut h)
 	assert h.added == 1 && h.titles == ['REPL Output']
 	assert w.strong_count() == 1
-	table_data := make_media(.data_table, 'table')
+	table_data := make_media(.data_table, table_json)
 	table := new_output(&table_data, none, mut h)
 	visual := table.render(w.downgrade(), mut h)
 	assert visual.horizontal_scroll && !visual.content_overflow_hidden
+	visual.controls[0].activate(mut h)
+	assert h.clipboard.last().text == '| id |\n|---|\n| 42 |\n'
+	bad_table := make_media(.data_table, '{}')
+	assert new_output(&bad_table, none, mut h).message == 'Failed to parse table'
 }
 
 fn expired_workspace() arc.Weak[NativeEntity] {
