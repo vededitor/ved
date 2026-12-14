@@ -1,0 +1,116 @@
+{
+  "module": "focusvisibleexample",
+  "rank": 1026,
+  "source_path": "crates/gpui/examples/focus_visible.rs",
+  "source_blob": "c5b3d5dfec3a189d088a621baff55eb55a121b6c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      235
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Example",
+      "rust": "new",
+      "source_line": 21,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl Example",
+      "rust": "on_tab",
+      "source_line": 49,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "on_tab"
+      ]
+    },
+    {
+      "rust_owner": "impl Example",
+      "rust": "on_tab_prev",
+      "source_line": 54,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "on_tab_prev"
+      ]
+    },
+    {
+      "rust_owner": "impl Example",
+      "rust": "on_quit",
+      "source_line": 60,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "on_quit"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for Example",
+      "rust": "render",
+      "source_line": 66,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for Example",
+      "rust": "button_base",
+      "source_line": 67,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "button_base"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run_example",
+      "source_line": 200,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "run_example"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 226,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "main_example"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "start",
+      "source_line": 232,
+      "file": "focusvisibleexample/focusvisibleexample.v",
+      "symbols": [
+        "start"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The example uses gpuidiv for focus handles, style refinement, hit testing, click dispatch and button paint records. Tab traversal cycles through the three ordered stops. The macOS host draws a fixed 800 by 600 layout with AppKit system fonts.",
+    "The web start hook is tested through an application host. Browser execution and interactive foreground input remain unverified."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "focusvisibleexample/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. examples/focus_visible --check passed normally and under ASan/UBSan with six offscreen sRGB samples and click message checks. Sanitizer leak detection disabled.",
+    "ownership_positive": "focusvisibleexample/ownership_fixtures/positive_frame.v.txt",
+    "ownership_rejection": "focusvisibleexample/ownership_fixtures/reject_move.v.txt"
+  }
+}
