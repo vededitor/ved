@@ -685,10 +685,14 @@ fn (mut editor Editor) remember_project_match(selected int) {
 	search.refresh_case_context = editorapp.ProjectMatchCase{}
 	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
 		if !search.refresh_partial && result.case_context.byte_column > 0
-			&& search.unique_case_context(result.case_context) == selected {
+			&& search.unique_case_context(result.case_context, false) == selected {
+			spacing := &result.case_context.spacing
 			search.refresh_case_context = editorapp.ProjectMatchCase{
 				line_hash: result.case_context.line_hash
 				byte_column: result.case_context.byte_column
+				spacing: if spacing.column > 0 && search.unique_case_context(result.case_context, true) == selected {
+					editorapp.ProjectMatchSpacing{ line_hash: spacing.line_hash, column: spacing.column }
+				} else { editorapp.ProjectMatchSpacing{} }
 			}
 		}
 		key := result.folded_excerpt()
@@ -1230,10 +1234,14 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
-fn (search &ProjectTextSearch) unique_case_context(key editorapp.ProjectMatchCase) int {
+fn (search &ProjectTextSearch) unique_case_context(key editorapp.ProjectMatchCase, ignore_spacing bool) int {
 	mut found := -1
 	for index, result in search.matches {
-		if result.path != search.refresh_path || result.replacement != none || result.case_context != key { continue }
+		if result.path != search.refresh_path || result.replacement != none { continue }
+		if ignore_spacing {
+			if result.case_context.spacing != key.spacing { continue }
+		} else if result.case_context.line_hash != key.line_hash
+			|| result.case_context.byte_column != key.byte_column { continue }
 		if found >= 0 { return -1 }
 		found = index
 	}
@@ -1278,7 +1286,10 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if !partial && search.refresh_case_context.byte_column > 0
 		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
 		&& search.matches[index].spacing != search.refresh_spacing)) {
-		candidate := search.unique_case_context(search.refresh_case_context)
+		mut candidate := search.unique_case_context(search.refresh_case_context, false)
+		if candidate < 0 && search.refresh_case_context.spacing.column > 0 {
+			candidate = search.unique_case_context(search.refresh_case_context, true)
+		}
 		if candidate >= 0 { index = candidate }
 	}
 	if index < 0 && search.refresh_folded.len > 0 {

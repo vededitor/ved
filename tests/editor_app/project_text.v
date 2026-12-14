@@ -1092,19 +1092,23 @@ fn check_project_refresh_case_ellipsis(root &string) ! {
 }
 
 fn check_project_refresh_clipped_case(root &string) ! {
-	for mode in ['right', 'left', 'extra matches'] {
+	for mode in ['right', 'left', 'extra matches', 'format', 'format extra matches', 'duplicate before', 'duplicate after'] {
 		left := mode == 'left'
-		extra := mode == 'extra matches'
+		extra := mode.ends_with('extra matches')
+		formatted := mode.starts_with('format') || mode.starts_with('duplicate')
 		project := os.join_path(*root, 'refresh clipped case ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		prefix := if left { 'A' + 'π'.repeat(40) } else { '' }
 		suffix := if left { '\n' } else { 'π'.repeat(90) + 'A\n' }
 		before := if extra { 'ß s then s' } else { 'Straße then Straße' }
-		after := if extra { 'SS S then ' } else { 'STRASSE then ' }
+		after := if formatted {
+			if extra { '\tSS  S then\t' } else { '\tSTRASSE  then\t' }
+		} else if extra { 'SS S then ' } else { 'STRASSE then ' }
 		word := if extra { 'S' } else { 'STRASSE' }
 		line := prefix + before + suffix
-		os.write_file(path, line)!
+		variant := 'strasse   then strasse' + suffix
+		os.write_file(path, if mode == 'duplicate before' { line + variant } else { line.clone() })!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, word.to_lower())
@@ -1113,10 +1117,16 @@ fn check_project_refresh_clipped_case(root &string) ! {
 		// The old preview survives on a different line. Only the hidden
 		// label distinguishes the lines after Unicode case folding.
 		other := line.replace('A', 'B')
-		os.write_file(path, other + prefix + after + word + suffix)!
+		tail := if mode == 'duplicate after' { variant.clone() } else { '' }
+		os.write_file(path, other + prefix + after + word + suffix + tail)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
+		if mode.starts_with('duplicate') {
+			// Formatting alone cannot disambiguate these lines. Keep the old preview.
+			assert editor.document().anchor == 'Straße then '.len, project
+			continue
+		}
 		assert editor.document().anchor == other.len + prefix.len + after.len, project
 		assert editor.document().selected_text() == word
 	}

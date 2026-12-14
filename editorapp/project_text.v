@@ -36,6 +36,7 @@ pub struct ProjectMatchCase {
 pub:
 	line_hash u64
 	byte_column int // One-based in the folded line, or zero when unavailable.
+	spacing ProjectMatchSpacing // Column counts folded bytes excluding spaces and tabs.
 }
 
 pub struct ProjectTextMatch implements IClone {
@@ -177,6 +178,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	mut spacing_hash := u64(0)
 	mut spacing_column := u32(1)
 	mut folded_line_hash := u64(0)
+	mut folded_spacing_hash := u64(0)
 	mut folded_column := 1
 	mut trimmed_line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
@@ -216,6 +218,11 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 				folded := fold_case(&(*text)[line_start..line_end])
 				defer { drop_owned(folded) }
 				folded_line_hash = hash.sum64_string(folded, 0)
+				folded_spacing_hash = if folded.trim(' \t').len == folded.len {
+					project_spacing_hash(&folded, folded_line_hash)
+				} else {
+					project_context_hash(&folded, 0, true)
+				}
 			}
 			content_start = line_start
 			for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
@@ -251,6 +258,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
 		excerpt, indent, clipped := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
+		has_content := (*text)[found.start..found.end].trim_left(' \t').len > 0
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
@@ -259,9 +267,19 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
 			case_context: if options.ignore_case && found.end <= line_end {
-				ProjectMatchCase{ line_hash: folded_line_hash, byte_column: folded_column }
+				ProjectMatchCase{
+					line_hash: folded_line_hash
+					byte_column: folded_column
+					// Each skipped space or tab occupies one folded byte.
+					spacing: if has_content {
+						ProjectMatchSpacing{
+							line_hash: folded_spacing_hash
+							column: u32(folded_column) - (column - spacing_column)
+						}
+					} else { ProjectMatchSpacing{} }
+				}
 			} else { ProjectMatchCase{} }
-			spacing: if (*text)[found.start..found.end].trim_left(' \t').len > 0 {
+			spacing: if has_content {
 				ProjectMatchSpacing{ line_hash: spaced_context, column: spacing_column }
 			} else { ProjectMatchSpacing{} }
 			indent: indent
