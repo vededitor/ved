@@ -21,6 +21,14 @@ pub:
 	excerpt_bytes int
 }
 
+// Identify an occurrence across horizontal spacing changes, including
+// when the preview hides the part of the line that distinguishes it.
+pub struct ProjectMatchSpacing {
+pub:
+	line_hash u64
+	column u32 // One-based non-whitespace column, or zero for ineligible matches.
+}
+
 pub struct ProjectTextMatch implements IClone {
 pub mut:
 	path     string
@@ -30,6 +38,7 @@ pub:
 	excerpt  string
 	line_hash u64
 	trimmed_hash u64
+	spacing  ProjectMatchSpacing
 	indent   ProjectMatchIndent
 	location FileLocation
 	range    SelectionRange
@@ -135,6 +144,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	mut content_start := -1
 	mut indent_hash := u64(0)
 	mut line_hash := u64(0)
+	mut spacing_hash := u64(0)
+	mut spacing_column := u32(1)
 	mut trimmed_line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
@@ -148,10 +159,12 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			content_start = -1
 			line_end = text.index_after('\n', line_start) or { text.len }
 			line++
+			spacing_column = 1
 			column = 1
 			column_at = line_start
 		}
 		for column_at < found.start {
+			if (*text)[column_at] !in [` `, `\t`] { spacing_column++ }
 			column_at = next_scalar(text, column_at)
 			column++
 		}
@@ -171,6 +184,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			} else {
 				hash.sum64_string((*text)[content_start..content_end], 0)
 			}
+			spacing_hash = project_spacing_hash(&(*text)[content_start..content_end], trimmed_line_hash)
 		}
 		mut context_hash := line_hash
 		mut trimmed_hash := trimmed_line_hash
@@ -193,12 +207,33 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			excerpt: excerpt
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
+			spacing: if found.end <= line_end && (*text)[found.start..found.end].trim_left(' \t').len > 0 {
+				ProjectMatchSpacing{ line_hash: spacing_hash, column: spacing_column }
+			} else { ProjectMatchSpacing{} }
 			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found
 			line_breaks: if found.end > line_end { (*text)[found.start..found.end].count('\n') } else { 0 }
 		}
 	}
+}
+
+// The input is already trimmed. Reuse the existing hash on lines with
+// ordinary single spaces and normalize other lines once per matched line.
+fn project_spacing_hash(content &string, trimmed_hash u64) u64 {
+	if !content.contains('\t') && !content.contains('  ') { return trimmed_hash }
+	mut normalized := []u8{cap: content.len}
+	mut space := false
+	for ch in *content {
+		if ch in [` `, `\t`] {
+			if !space { normalized << u8(` `) }
+			space = true
+		} else {
+			normalized << ch
+			space = false
+		}
+	}
+	return hash.sum64(normalized, 0)
 }
 
 // The continuation begins at the first newline. Preserve line breaks

@@ -1114,6 +1114,33 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_project_refresh_clipped_spacing(root &string) ! {
+	$if macos {
+		for left in [false, true] {
+			project := os.join_path(*root, 'refresh clipped spacing ${left}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			prefix := if left { 'A' + 'π'.repeat(40) } else { 'π' }
+			suffix := if left { '\n' } else { 'π'.repeat(90) + 'A\n' }
+			line := prefix + ' needle then needle' + suffix
+			os.write_file(path, line)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			editor.select_project_match(1)
+			// Only the label outside the preview distinguishes the new line
+			// at the original offset from the selected line before formatting.
+			other := line.replace('A', 'B')
+			moved := prefix + '\t  needle  then   '
+			os.write_file(path, other + moved + 'needle' + suffix)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().anchor == other.len + moved.len, project
+		}
+	}
+}
+
 fn check_project_refresh_spacing(root &string) ! {
 	$if macos {
 		for mode in ['unique', 'duplicate before', 'duplicate after'] {
@@ -1431,6 +1458,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_project_refresh_clipped_spacing(root)!
 	check_project_refresh_spacing(root)!
 	check_project_refresh_regex_indent(root)!
 	check_project_refresh_leading_space(root)!

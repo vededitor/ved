@@ -47,7 +47,7 @@ mut:
 	refresh_start int
 	refresh_ordinal int
 	refresh_excerpt string
-	refresh_spacing string
+	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_indent_hash u64
 	refresh_line_hash u64
 	refresh_trimmed_hash u64
@@ -654,13 +654,10 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
-	search.refresh_spacing = ''
-	if search.refresh_indent != none && !search.refresh_partial {
-		key := spacing_key(result)
-		if key.len > 0 && search.unique_spacing(&key) == selected {
-			search.refresh_spacing = key.clone()
-		}
-	}
+	search.refresh_spacing = if search.refresh_indent != none && !search.refresh_partial
+		&& result.spacing.column > 0 && search.unique_spacing(result.spacing) == selected {
+		result.spacing
+	} else { editorapp.ProjectMatchSpacing{} }
 }
 
 // Rerun the stored query without changing the field being edited. F5 also
@@ -1155,25 +1152,10 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 	return if candidates > 1 { same_line } else { found }
 }
 
-// Collapse horizontal spacing only when the entire matched line is visible.
-// Previews already render tabs as spaces. A NUL (invalid in document text)
-// marks the first matched non-space so repeated words remain distinct.
-fn spacing_key(result &editorapp.ProjectTextMatch) string {
-	if result.line_breaks != 0 || result.excerpt.starts_with('…')
-		|| result.excerpt.ends_with('…') { return '' }
-	mut text := result.excerpt.runes()
-	start := int(result.location.column) - 1
-	mut at := start
-	for at < text.len && text[at] == ` ` { at++ }
-	if at >= text.len || at - start >= result.range.end - result.range.start { return '' }
-	text.insert(at, rune(0))
-	return text.string().fields().join(' ')
-}
-
-fn (search &ProjectTextSearch) unique_spacing(key &string) int {
+fn (search &ProjectTextSearch) unique_spacing(key editorapp.ProjectMatchSpacing) int {
 	mut found := -1
 	for index, result in search.matches {
-		if result.path != search.refresh_path || spacing_key(&result) != *key { continue }
+		if result.path != search.refresh_path || result.spacing != key { continue }
 		if found >= 0 { return -1 }
 		found = index
 	}
@@ -1192,8 +1174,12 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 			index = candidate
 		}
 	}
-	if index < 0 && search.refresh_spacing.len > 0 && search.file_scan_complete(&search.refresh_path) {
-		index = search.unique_spacing(&search.refresh_spacing)
+	// A clipped preview at the old column can belong to a different line.
+	// Prefer a unique full-line match over a preview-only match.
+	if search.refresh_spacing.column > 0 && search.file_scan_complete(&search.refresh_path)
+		&& (index < 0 || search.matches[index].trimmed_hash != search.refresh_trimmed_hash) {
+		candidate := search.unique_spacing(search.refresh_spacing)
+		if candidate >= 0 { index = candidate }
 	}
 	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
 		return -1
@@ -1207,7 +1193,7 @@ fn (mut editor Editor) restore_project_match() {
 		if editor.project_search.chosen || !partial {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
-			editor.project_search.refresh_spacing = ''
+			editor.project_search.refresh_spacing = editorapp.ProjectMatchSpacing{}
 		}
 	}
 	// Navigation during the scan takes precedence over the old selection.
