@@ -973,13 +973,14 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
-fn check_project_refresh_indentation(root &string) ! {
-	project := os.join_path(*root, 'refresh indentation')
+fn check_project_refresh_indentation(root &string, capped bool) ! {
+	project := os.join_path(*root, 'refresh indentation ${capped}')
 	os.mkdir_all(project)!
 	path := os.join_path(project, 'notes.txt')
+	tail := if capped { 'needle filler\n'.repeat(100) } else { '' }
 	first := 'needle first\n'
 	line := 'π needle then needle\n'
-	os.write_file(path, first + '\t' + line)!
+	os.write_file(path, first + '\t' + line + tail)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	find_project_text(mut editor, 'needle')
@@ -988,7 +989,7 @@ fn check_project_refresh_indentation(root &string) ! {
 	}
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_down, 0, '')
-	os.write_file(path, first + '    ' + line)!
+	os.write_file(path, first + '    ' + line + tail)!
 	send(mut editor, platform.key_f5, 0, '')
 	settle_project_search(mut editor)
 	open_project_match(mut editor)
@@ -1001,7 +1002,7 @@ fn check_project_refresh_indentation(root &string) ! {
 	}
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_down, 0, '')
-	os.write_file(path, first + '    π needle plus needle\n' + line + '\t' + line)!
+	os.write_file(path, first + '    π needle plus needle\n' + line + '\t' + line + tail)!
 	send(mut editor, platform.key_f5, 0, '')
 	settle_project_search(mut editor)
 	open_project_match(mut editor)
@@ -1202,7 +1203,8 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
-	check_project_refresh_indentation(root)!
+	check_project_refresh_indentation(root, false)!
+	check_project_refresh_indentation(root, true)!
 	check_project_refresh_moved_match(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!

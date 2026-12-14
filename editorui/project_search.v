@@ -643,7 +643,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 		result.excerpt.clone()
 	} else { ''.to_owned() }
-	search.refresh_ignore_indent = !search.refresh_partial && search.refresh_excerpt.len > 0
+	search.refresh_ignore_indent = search.refresh_excerpt.len > 0
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
 }
 
@@ -1121,6 +1121,18 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 	return found
 }
 
+fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
+	if search.refresh_excerpt.len == 0 { return -1 }
+	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, false)
+	if index < 0 && search.refresh_ignore_indent {
+		index = search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, true)
+	}
+	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
+		return -1
+	}
+	return index
+}
+
 fn (mut editor Editor) restore_project_match() {
 	partial := editor.project_search.may_resume_file(&editor.project_search.refresh_path)
 	defer {
@@ -1131,15 +1143,9 @@ fn (mut editor Editor) restore_project_match() {
 	}
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }
-	mut selected := -1
-	if !editor.project_search.refresh_partial && editor.project_search.refresh_excerpt.len > 0 {
-		selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
-			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, false)
-		if selected < 0 && editor.project_search.refresh_ignore_indent {
-			selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
-				&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, true)
-		}
-	}
+	// A partial scan may hide duplicates. Prefer the original offset
+	// there and require the same occurrence for any excerpt fallback.
+	mut selected := if editor.project_search.refresh_partial { -1 } else { editor.project_search.refreshed_excerpt_index() }
 	if selected < 0 {
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path
@@ -1153,14 +1159,8 @@ fn (mut editor Editor) restore_project_match() {
 			}
 		}
 	}
-	// An incomplete scan can hide duplicate excerpts. Prefer the old
-	// offset, then accept a moved line only at the same occurrence.
-	if selected < 0 && editor.project_search.refresh_partial && editor.project_search.refresh_excerpt.len > 0 {
-		candidate := editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
-			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, false)
-		if candidate >= 0 && editor.project_search.matches[candidate].ordinal == editor.project_search.refresh_ordinal {
-			selected = candidate
-		}
+	if selected < 0 && editor.project_search.refresh_partial {
+		selected = editor.project_search.refreshed_excerpt_index()
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected
