@@ -2091,7 +2091,7 @@ fn check_project_replacement_history(root &string) ! {
 			'closed middle preview', 'missing during preview', 'kept preview', 'reopened result',
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
 			'open tab', 'open tab replace all', 'open tab redo', 'undone edit', 'retyped result',
-			'manual restore', 'saved after undo', 'same length save',
+			'manual restore', 'saved after undo', 'same length save', 'clear closed history',
 			'discard edit', 'discard undo', 'discard branch', 'discard read-only branch',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
@@ -2187,6 +2187,28 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route == 'clear closed history' {
+					open_project_match(mut editor)
+					open_command_palette(mut editor, 'Toggle Bookmark')
+					send(mut editor, platform.key_enter, 0, '')
+					open_command_palette(mut editor, 'Toggle Read-Only Mode')
+					send(mut editor, platform.key_enter, 0, '')
+					assert editor.document().read_only && editor.document().bookmark_rows() == [0]
+					send(mut editor, `w`, cmd, '')
+					editor.open_path(path.clone())!
+					assert editor.document().read_only && editor.document().bookmark_rows() == [0]
+					send(mut editor, `w`, cmd, '')
+					send(mut editor, `1`, cmd, '')
+					open_command_palette(mut editor, 'Clear Navigation History')
+					send(mut editor, platform.key_enter, 0, '')
+					send(mut editor, `y`, 0, '')
+					assert editor.status == 'Navigation history cleared.'
+					editor.open_path(path.clone())!
+					assert !editor.document().read_only
+					assert editor.document().bookmark_rows().len == 0
+					check_saved_replacement_undo(mut editor, &path)!
+					continue
+				}
 				if route.ends_with(' during refresh') {
 					check_unavailable_search_refresh(mut editor, &project, &path, route)!
 					continue

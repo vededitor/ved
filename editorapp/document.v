@@ -98,6 +98,17 @@ pub fn (d &Document) line_ending() tb.LineEnding { return d.buffer.snapshot_valu
 
 pub fn (d &Document) line_ending_label() string { return d.line_ending().label() }
 
+// A closed tab owns its view settings. Project Search retains the
+// document's text and edit transactions independently of that tab.
+pub fn (mut d Document) clear_closed_tab_state() {
+	d.read_only = false
+	d.bookmarks.clear()
+	d.update_selection(0, 0, false)
+	d.select_next = SelectNextState{}
+	d.selection_undo.clear()
+	d.selection_redo.clear()
+}
+
 pub fn (mut d Document) set_cursor(offset int, extend bool) {
 	d.select_range(if extend { d.anchor } else { offset }, offset)
 }
