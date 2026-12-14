@@ -3358,8 +3358,8 @@ fn check_capped_refresh_state(root &string) ! {
 
 fn check_partial_refresh_selection(root &string) ! {
 	$if macos {
-		for navigate in [false, true] {
-			project := os.join_path(*root, 'partial refresh selection ${navigate}')
+		for action in ['resume', 'select', 'open'] {
+			project := os.join_path(*root, 'partial refresh selection ${action}')
 			os.mkdir_all(project.clone())!
 			if !init_project_test_repository(&project)! { return }
 			first := os.join_path(project, 'a.txt')
@@ -3377,13 +3377,24 @@ fn check_partial_refresh_selection(root &string) ! {
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 100
 			assert editor.project_match_paths().last() == 'b.txt'
-			if navigate { editor.select_project_match(99) }
+			if action == 'select' {
+				editor.select_project_match(99)
+			} else if action == 'open' {
+				// Opening the fallback confirms it even without arrow-key navigation.
+				open_project_match(mut editor)
+				assert editor.document().path == os.real_path(selected)
+				assert editor.document().anchor == 0
+				send(mut editor, `2`, platform.mod_super, '')
+				assert (editor.search_tab_title() or { '' }) == 'cat'
+				send(mut editor, platform.key_f5, 0, '')
+				settle_project_search(mut editor)
+			}
 			os.write_file(os.join_path(project, '.gitignore'), 'a.txt\n')!
 			wait_for_search_ignore_state(mut editor, &first, true)!
 			assert editor.project_match_paths() == ['b.txt', 'b.txt']
 			open_project_match(mut editor)
 			assert editor.document().path == os.real_path(selected)
-			assert editor.document().anchor == if navigate { 0 } else { inserted.len }
+			assert editor.document().anchor == if action == 'resume' { inserted.len } else { 0 }
 		}
 	}
 }

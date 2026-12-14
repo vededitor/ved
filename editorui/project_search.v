@@ -844,6 +844,9 @@ fn (mut editor Editor) open_project_match() {
 		}
 		editor.insert_tab(tab, editor.tabs.len)
 	}
+	// Opening a result confirms the selection even if F5 is still looking
+	// for the previous occurrence. Failed opens leave the refresh intact.
+	editor.project_search.chosen = true
 	editor.dismiss_prompt()
 	editor.focus_document()
 	editor.status = ''
