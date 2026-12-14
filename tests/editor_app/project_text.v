@@ -1731,6 +1731,12 @@ fn check_project_save_all(root &string) ! {
 		assert os.read_file(extra)! == 'cat' && os.read_file(last)! == 'external'
 		assert editor.search_tab_unsaved() && editor.status.contains('Saved 0 files.')
 		assert editor.prompt == .project_search && editor.status.contains('preview.txt')
+		// F5 temporarily clears the result rows while the save group still exists.
+		send(mut editor, platform.key_f5, 0, '')
+		assert editor.project_match_paths().len == 0
+		send(mut editor, `s`, shortcut, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
 		os.write_file(last, 'cat')!
 		send(mut editor, `s`, shortcut, '')
 		assert editor.status == 'Saved 3 files.', editor.status
@@ -2106,6 +2112,15 @@ fn check_capped_search_multiple_files(root &string) ! {
 		assert capped.filter(it == 'b.txt').len == 1
 		// The selected match returns only after the earlier file finishes.
 		send(mut editor, `z`, cmd, '')
+		// Save All can run before the next idle event rescans the source tab.
+		os.write_file(second, 'external')!
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('b.txt'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert os.read_file(source)! == 'original cat'
+		assert os.read_file(first)! == 'cat\n'.repeat(96)
+		assert os.read_file(second)! == 'external'
+		os.write_file(second, 'cat cat cat')!
 		settle_project_search(mut editor)
 		assert editor.project_match_paths().filter(it == 'a.txt').len == 96
 		assert editor.project_match_paths().filter(it == 'b.txt').len == 3

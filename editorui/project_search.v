@@ -34,6 +34,9 @@ mut:
 	edited_links map[string]bool
 	next_tab     int
 	pending_paths []string
+	// Save All must still preflight the search group while a refresh
+	// temporarily removes a matching tab's rows.
+	pending_save_paths map[string]bool
 	next_file    int
 	selected     int
 	// F5 can change the order of files and the number of matches.
@@ -182,11 +185,17 @@ fn (mut editor Editor) refresh_search_link(path &string, continued_edit bool) {
 	if relative := editor.project_search_relative(path) {
 		defer { drop_owned(relative) }
 		if continued_edit && relative !in editor.project_search.seen { return }
+		mut matched := false
 		for result in editor.project_search.matches {
-			if result.path == relative && result.replacement != none {
+			if result.path != relative { continue }
+			matched = true
+			if result.replacement != none {
 				if !continued_edit { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 				return
 			}
+		}
+		if matched {
+			editor.project_search.pending_save_paths[relative.clone()] = true
 		}
 		if continued_edit && !editor.project_search.truncated() {
 			// Aliases are already hidden. Revisit the active buffer on the
@@ -478,11 +487,18 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.chosen = false
 	editor.project_search.fold_pending = false
 	editor.queue_search_edits(true)
-	editor.project_search.reset_scan()
+	editor.project_search.reset_scan(refresh_files)
 	editor.status = ''
 }
 
-fn (mut search ProjectTextSearch) reset_scan() {
+fn (mut search ProjectTextSearch) reset_scan(refresh bool) {
+	if refresh {
+		for result in search.matches {
+			if result.path !in search.pending_save_paths { search.pending_save_paths[result.path.clone()] = true }
+		}
+	} else {
+		search.pending_save_paths = map[string]bool{}
+	}
 	search.matches = []editorapp.ProjectTextMatch{}
 	search.expansions = []SearchExpansion{}
 	search.overflow_path = ''
@@ -525,9 +541,12 @@ fn (editor &Editor) project_search_dirty() bool {
 // prompt must only save files held exclusively by the search tab.
 fn (editor &Editor) search_saves_tab(index int) bool {
 	if editor.pending !in [.none, .save_all, .close_tab] { return false }
-	if editor.tabs[index].project_search || editor.project_search.matches.len == 0 { return false }
+	if editor.tabs[index].project_search { return false }
+	pending := editor.pending == .save_all && editor.project_search.pending_save_paths.len > 0
+	if editor.project_search.matches.len == 0 && !pending { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
+	if pending && relative in editor.project_search.pending_save_paths { return true }
 	for index_match in 0 .. editor.project_search.matches.len {
 		if editor.project_search.matches[index_match].path == relative { return true }
 	}
@@ -781,6 +800,7 @@ fn (mut editor Editor) advance_project_search() {
 		}
 	}
 	if editor.project_search_pending() { return }
+	editor.project_search.pending_save_paths = map[string]bool{}
 	editor.project_search.fold_pending = false
 	// A folded file can appear in a later batch. Prune its fold only
 	// after the last candidate has been searched.
@@ -909,6 +929,9 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		}
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
+		if relative in editor.project_search.pending_save_paths {
+			editor.project_search.pending_save_paths.delete(relative.clone())
+		}
 		if relative in editor.project_search.seen { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.project_search.seen[relative.clone()] = true
@@ -927,7 +950,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 			}
 			editor.project_search.chosen = false
 			editor.queue_search_edits(false)
-			editor.project_search.reset_scan()
+			editor.project_search.reset_scan(true)
 			editor.project_search.matches = retained
 			return false
 		}
