@@ -231,8 +231,13 @@ pub fn (mut d Document) replace_project_ranges(ranges &[]SelectionRange, texts &
 
 pub fn (d &Document) at_project_replacement(search_id u64) bool {
 	if search_id == 0 { return false }
-	transaction := d.last_applied_transaction_id() or { return false }
-	return d.pending_project_transaction(transaction, search_id)
+	// A line-ending change leaves the most recent text edit in effect.
+	for index := d.undo_depth() - 1; index >= 0; index-- {
+		transaction := &d.buffer.history.undo_stack[index].transaction
+		if transaction.edit_ids.len == 0 { continue }
+		return d.pending_project_transaction(transaction.id, search_id)
+	}
+	return false
 }
 
 // Save All must still check the replacement group when a later manual

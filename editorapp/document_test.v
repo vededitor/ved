@@ -875,6 +875,23 @@ fn test_history_checkpoint_distinguishes_redo_from_retyping() {
 	assert !document.at_checkpoint_since_save(&checkpoint)
 }
 
+fn test_project_replacement_skips_format_changes_but_stops_at_manual_text() {
+	mut document := new_document('cat') or { panic(err) }
+	ranges := [SelectionRange{ start: 0, end: 3 }]
+	texts := ['dog']
+	document.replace_project_ranges(&ranges, &texts, 7) or { panic(err) }
+	document.change_line_ending(.windows) or { panic(err) }
+	assert document.at_project_replacement(7)
+	assert !document.at_project_replacement(8)
+	document.insert('later') or { panic(err) }
+	document.change_line_ending(.unix) or { panic(err) }
+	assert !document.at_project_replacement(7)
+	assert document.undo() && document.undo()
+	assert document.at_project_replacement(7)
+	assert document.redo() && document.redo()
+	assert !document.at_project_replacement(7)
+}
+
 fn test_project_checkpoint_before_first_replacement_excludes_unrelated_redo() {
 	mut document := new_document('cat') or { panic(err) }
 	document.set_cursor(3, false)
