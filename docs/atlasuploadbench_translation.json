@@ -1,0 +1,117 @@
+{
+  "module": "atlasuploadbench",
+  "rank": 1008,
+  "source_path": "crates/gpui_platform/benches/atlas_upload.rs",
+  "source_blob": "9ad76e2b041da3a10dde6207c053a5c2b90c6720",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      264
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "atlas_upload",
+      "source_line": 34,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "atlas_upload"
+      ]
+    },
+    {
+      "rust_owner": "impl Fixture",
+      "rust": "new",
+      "source_line": 75,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "new_fixture"
+      ]
+    },
+    {
+      "rust_owner": "impl Fixture",
+      "rust": "insert",
+      "source_line": 89,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "insert"
+      ]
+    },
+    {
+      "rust_owner": "impl Fixture",
+      "rust": "prepare",
+      "source_line": 101,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "prepare"
+      ]
+    },
+    {
+      "rust_owner": "impl Fixture",
+      "rust": "validate_pixels",
+      "source_line": 125,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "validate_pixels"
+      ]
+    },
+    {
+      "rust_owner": "impl Batch<'_>",
+      "rust": "run",
+      "source_line": 158,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "impl Drop for Batch<'_>",
+      "rust": "drop",
+      "source_line": 169,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "check_batch"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "make_entry",
+      "source_line": 183,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "make_entry"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "tile_scene",
+      "source_line": 214,
+      "file": "atlasuploadbench/atlas_upload.v",
+      "symbols": [
+        "tile_scene"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "Driver supplies Criterion iteration counts, timing boundaries, a headless renderer and its MetalAtlas. Scene describes a single sprite at the origin with a matching mask.",
+    "The V atlas builder clones bytes on a miss to satisfy the owned AtlasBuild contract. SVG path and dimensions or image ID and frame are encoded in AtlasKey.identity.",
+    "check_batch runs explicitly after successful insertion outside the timed region. Errors propagate without checking a partially completed batch."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "atlasuploadbench/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal, production and ASan/UBSan with leak detection disabled on macOS. Exercised all 16 cases using metalatlas and an in-memory texture backend. Native GPU timings were not measured.",
+    "ownership_positive": "atlasuploadbench/ownership_fixtures/positive_entry.v.txt",
+    "ownership_rejection": "atlasuploadbench/ownership_fixtures/reject_moved_entry.v.txt"
+  }
+}

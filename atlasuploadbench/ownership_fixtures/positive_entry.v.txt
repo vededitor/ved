@@ -1,0 +1,10 @@
+module main
+
+import atlasuploadbench as bench
+import metalatlas
+
+fn main() {
+	entry := bench.make_entry(.polychrome, metalatlas.Size{3, 2}, 4)
+	assert entry.bytes.len == 24
+	assert entry.key.identity == 'image:4:0'
+}
