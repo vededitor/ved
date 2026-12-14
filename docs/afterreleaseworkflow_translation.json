@@ -1,0 +1,187 @@
+{
+  "module": "afterreleaseworkflow",
+  "rank": 1068,
+  "source_path": "tooling/xtask/src/tasks/workflows/after_release.rs",
+  "source_blob": "587ddfcf3aad62d4cce0399c9bcea91eaa3f2030",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      224
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "after_release",
+      "source_line": 21,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "after_release"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rebuild_releases_page",
+      "source_line": 73,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "rebuild_releases_page"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "refresh_cloud_releases",
+      "source_line": 74,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "refresh_cloud_releases"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "revalidate_zed_dev",
+      "source_line": 78,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "revalidate_zed_dev"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "post_to_discord",
+      "source_line": 94,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "post_to_discord"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "get_release_url",
+      "source_line": 95,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "get_release_url"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "get_content",
+      "source_line": 109,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "get_content"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "discord_webhook_action",
+      "source_line": 126,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "discord_webhook_action"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "publish_winget",
+      "source_line": 144,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "publish_winget"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "sync_winget_pkgs_fork",
+      "source_line": 145,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "sync_winget_pkgs_fork"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "set_package_name",
+      "source_line": 165,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "set_package_name"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "winget_releaser",
+      "source_line": 180,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "winget_releaser"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "publish_snap",
+      "source_line": 203,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "publish_snap"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "download_release_tarball",
+      "source_line": 204,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "download_release_tarball"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "create_sentry_release",
+      "source_line": 217,
+      "file": "afterreleaseworkflow/workflow.v",
+      "symbols": [
+        "create_sentry_release"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 113,
+      "text": "// v1.4.1",
+      "file": "afterreleaseworkflow/workflow.v"
+    },
+    {
+      "source_line": 130,
+      "text": "// v5.3.0",
+      "file": "afterreleaseworkflow/workflow.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// v2",
+      "file": "afterreleaseworkflow/workflow.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Returns xtaskworkflows.Workflow with YAML ready for the host to prepend its generated-file header. Reuses deploydocsworkflow, workflowsteps and workflowvars. Release-specific job helpers emit the pinned YAML directly."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "afterreleaseworkflow/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Output matched .github/workflows/after_release.yml at the source revision byte for byte after excluding the two header lines. No release jobs were run.",
+    "ownership_positive": "afterreleaseworkflow/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "afterreleaseworkflow/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

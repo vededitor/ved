@@ -1,0 +1,14 @@
+module main
+
+import afterreleaseworkflow
+import xtaskworkflows
+
+fn inspect(workflow &xtaskworkflows.Workflow) {
+	assert workflow.name == 'after_release'
+}
+
+fn main() {
+	workflow := afterreleaseworkflow.after_release()
+	inspect(&workflow)
+	inspect(&workflow)
+}
