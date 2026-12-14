@@ -1,0 +1,17 @@
+module main
+import appkitfieldexample as field
+import nativeviewexample as native
+
+fn release(_ u64) {}
+
+fn frame() native.Element {
+	web := native.native_object(1, release)
+	view := native.NativeView{object: web.clone(), composition: native.native_object(2, release), focus: native.native_object(3, release)}
+	example := field.Example{web_view: view, web_view_object: web, appkit_field: native.native_object(4, release)}
+	return example.render()
+}
+
+fn main() {
+	tree := frame()
+	assert tree.children[1].children[0].native_view != none
+}

@@ -1,0 +1,212 @@
+{
+  "module": "appkitfieldexample",
+  "rank": 1019,
+  "source_path": "crates/gpui/examples/native_view_appkit_field.rs",
+  "source_blob": "bb0721e7a4bb69ca00d1bd82db5ef47a344a1255",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      226
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "new",
+      "source_line": 58,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "focus_appkit_field",
+      "source_line": 146,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "focus_appkit_field"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "keyboard_input",
+      "source_line": 155,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "keyboard_input"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "render",
+      "source_line": 178,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "ns_string",
+      "source_line": 199,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "ns_string"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run",
+      "source_line": 204,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 219,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "main_macos"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 224,
+      "file": "appkitfieldexample/appkitfield.v",
+      "symbols": [
+        "main_other"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Shows that an AppKit control outside GPUI keeps keyboard input beside a native view.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! The window holds a `WKWebView` and, in its top right corner, an `NSTextView`",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! that GPUI knows nothing about. Click that field and type: the text goes into",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! it, and the line at the top says which of the three has keyboard input.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//!",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! A second after it opens, the example also gives the field keyboard input",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! itself and prints whether the field still had it half a second later.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "// SAFETY: These are AppKit and WebKit classes used as documented, on",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "// the main thread.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "// A text view takes keyboard input itself, where a text field",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "// would pass it to an editor that AppKit manages.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// SAFETY: The pointer is the live web view, which is in no view hierarchy.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "// SAFETY: Attaching the web view put it in the GPUI window, whose",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "// content view is live, on the main thread.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "// Keeps the field in the corner as the window resizes:",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "// `NSViewMinXMargin`, with `NSViewMaxYMargin` or `NSViewMinYMargin`.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "// SAFETY: The field is live and in the window, on the main thread.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// Which view the window's first responder is, or is inside.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// SAFETY: The views are live and in the window, on the main thread.",
+      "file": "appkitfieldexample/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "// SAFETY: `text` is nul-terminated, and `NSString` copies it.",
+      "file": "appkitfieldexample/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "FieldHost drives the main-thread responder watch and renders through nativeviewexample elements. The runnable examples/native_view_appkit_field host uses AppKit and WebKit directly for composition and event dispatch. Full GPUI compositor integration remains outside this example."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "appkitfieldexample/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, optimized and ASan/UBSan behavior runs on macOS with sanitizer leak detection disabled. Native macOS --check verified offscreen focus transfer and retention. Linux arm64 fallback cross-compiled only.",
+    "ownership_positive": "appkitfieldexample/ownership_fixtures/positive_frame.v.txt",
+    "ownership_rejection": "appkitfieldexample/ownership_fixtures/reject_move.v.txt"
+  }
+}
