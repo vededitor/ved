@@ -957,7 +957,8 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 }
 
 fn check_project_refresh_duplicate_order(root &string) ! {
-	for mode in ['insert', 'remove', 'extra copy', 'indent', 'spacing', 'extra variant', 'exact'] {
+	for mode in ['insert', 'remove', 'extra copy', 'indent', 'spacing', 'extra variant', 'exact',
+		'case', 'case spacing', 'extra case'] {
 		project := os.join_path(*root, 'refresh duplicate order ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -972,13 +973,20 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 		send(mut editor, platform.key_down, 0, '')
 		// An unrelated match changes the file ordinal but leaves the
 		// second copy identifiable. A third copy makes the order ambiguous.
-		prefix := if mode == 'remove' { 'π\n' } else { first + 'needle added\n' }
+		prefix := match mode {
+			'remove' { 'π\n' }
+			'extra case' { first + 'needle inserted\n' } // Preserve the old offset as a fallback.
+			else { first + 'needle added\n' }
+		}
 		indent := if mode == 'indent' { '\t' } else { '' }
-		copy := if mode in ['spacing', 'extra variant'] {
-			'needle  repeated\n'
-		} else { indent + line }
+		copy := match mode {
+			'spacing', 'extra variant' { 'needle  repeated\n' }
+			'case', 'extra case' { 'NEEDLE REPEATED\n' }
+			'case spacing' { 'NEEDLE  REPEATED\n' }
+			else { indent + line }
+		}
 		extra := match mode {
-			'extra copy' { line.clone() }
+			'extra copy', 'extra case' { line.clone() }
 			'extra variant', 'exact' { 'needle\trepeated\n' }
 			else { '' }
 		}
@@ -986,7 +994,7 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
-		expected := if mode in ['extra copy', 'extra variant'] {
+		expected := if mode in ['extra copy', 'extra variant', 'extra case'] {
 			prefix.len
 		} else { prefix.len + copy.len + indent.len }
 		assert editor.document().anchor == expected, project
@@ -1157,6 +1165,33 @@ fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 		open_project_match(mut editor)
 		assert editor.document().selected_text() == 'needle'
 		assert editor.document().position(editor.document().anchor).row == 0
+	}
+}
+
+fn check_project_refresh_repeated_multiline_case(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'refresh repeated multiline case')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		line := 'needle\nπ Straße\n'
+		os.write_file(path, line + line)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		send(mut editor, platform.key_enter, platform.mod_control, '')
+		send(mut editor, 0, 0, 'π')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 2
+		editor.select_project_match(1)
+		// The inserted result shares the first line with the two copies.
+		prefix := 'needle\nπ added\n'
+		moved := 'NEEDLE\nΠ   STRASSE\n'
+		os.write_file(path, prefix + moved + moved)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().anchor == prefix.len + moved.len, project
+		assert editor.document().selected_text() == 'NEEDLE\nΠ'
 	}
 }
 
@@ -1759,6 +1794,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_existing_duplicates(root)!
 	check_project_refresh_duplicate_order(root)!
+	check_project_refresh_repeated_multiline_case(root)!
 	check_project_refresh_duplicate_variants(root)!
 	check_project_refresh_case_change(root)!
 	check_project_refresh_case_ellipsis(root)!

@@ -683,18 +683,20 @@ fn (mut editor Editor) remember_project_match(selected int) {
 	}
 	search.refresh_folded = ''
 	search.refresh_case_context = editorapp.ProjectMatchCase{}
-	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
-		if !search.refresh_partial && result.case_context.byte_column > 0
-			&& search.unique_case_context(result.case_context, false) == selected {
-			spacing := &result.case_context.spacing
-			search.refresh_case_context = editorapp.ProjectMatchCase{
-				line_hash: result.case_context.line_hash
-				byte_column: result.case_context.byte_column
-				spacing: if spacing.column > 0 && search.unique_case_context(result.case_context, true) == selected {
-					editorapp.ProjectMatchSpacing{ line_hash: spacing.line_hash, column: spacing.column }
-				} else { editorapp.ProjectMatchSpacing{} }
-			}
+	if editor.project_search_options.ignore_case && !search.refresh_partial
+		&& (search.refresh_excerpt_unique || search.refresh_copy_count > 1)
+		&& result.case_context.byte_column > 0
+		&& search.case_context_index(result.case_context, false) == selected {
+		spacing := &result.case_context.spacing
+		search.refresh_case_context = editorapp.ProjectMatchCase{
+			line_hash: result.case_context.line_hash
+			byte_column: result.case_context.byte_column
+			spacing: if spacing.column > 0 && search.case_context_index(result.case_context, true) == selected {
+				editorapp.ProjectMatchSpacing{ line_hash: spacing.line_hash, column: spacing.column }
+			} else { editorapp.ProjectMatchSpacing{} }
 		}
+	}
+	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
 		key := result.folded_excerpt()
 		if key.len > 0 {
 			exact, spaced := search.folded_excerpt_matches(&key)
@@ -1234,7 +1236,12 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
-fn (search &ProjectTextSearch) unique_case_context(key editorapp.ProjectMatchCase, ignore_spacing bool) int {
+fn (search &ProjectTextSearch) case_context_index(key editorapp.ProjectMatchCase, ignore_spacing bool) int {
+	// Folding must not merge other variants into the group of identical
+	// copies. Require the same count before and after the refresh.
+	expected := if search.refresh_excerpt_unique { 1 } else { search.refresh_copy_count }
+	target := if search.refresh_excerpt_unique { 0 } else { search.refresh_copy_index }
+	mut count := 0
 	mut found := -1
 	for index, result in search.matches {
 		if result.path != search.refresh_path || result.replacement != none { continue }
@@ -1242,10 +1249,11 @@ fn (search &ProjectTextSearch) unique_case_context(key editorapp.ProjectMatchCas
 			if result.case_context.spacing != key.spacing { continue }
 		} else if result.case_context.line_hash != key.line_hash
 			|| result.case_context.byte_column != key.byte_column { continue }
-		if found >= 0 { return -1 }
-		found = index
+		if count == target { found = index }
+		count++
+		if count > expected { return -1 }
 	}
-	return found
+	return if count == expected { found } else { -1 }
 }
 
 // Fold each preview once. The occurrence marker stays in its word when
@@ -1282,13 +1290,13 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		}
 	}
 	// An unchanged preview can belong to a different line when the
-	// distinguishing text is clipped. Prefer a unique full line match.
+	// distinguishing text is clipped. Prefer the full line when the copy count is stable.
 	if !partial && search.refresh_case_context.byte_column > 0
 		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
 		&& search.matches[index].spacing != search.refresh_spacing)) {
-		mut candidate := search.unique_case_context(search.refresh_case_context, false)
+		mut candidate := search.case_context_index(search.refresh_case_context, false)
 		if candidate < 0 && search.refresh_case_context.spacing.column > 0 {
-			candidate = search.unique_case_context(search.refresh_case_context, true)
+			candidate = search.case_context_index(search.refresh_case_context, true)
 		}
 		if candidate >= 0 { index = candidate }
 	}
