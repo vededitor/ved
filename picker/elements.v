@@ -11,6 +11,12 @@ pub enum ElementKind {
 	uniform_list
 	list
 	native
+	button
+	icon_button
+	popover_menu
+	context_menu
+	menu_header
+	menu_entry
 }
 
 pub enum ListSizing {
@@ -25,6 +31,20 @@ pub enum Elevation {
 
 pub struct Style {
 pub:
+	full_width       bool
+	padding_rem      f32
+	justify_between  bool
+	border_top_1     bool
+	accent           bool
+	small_icon       bool
+	vertical         bool
+	margin_x_rem     f32
+	key_size_px      f32
+	selected_tinted_accent bool
+	toggle_at_end    bool
+	attach_top_right bool
+	anchor_bottom_right bool
+	offset_px        Point
 	cursor_pointer   bool
 	ghost_hover      bool
 	gap              int
@@ -71,6 +91,10 @@ pub enum BindingKind {
 	tooltip
 	visible_range
 	item_processor
+	footer_click
+	footer_tooltip
+	build_menu
+	menu_action
 }
 
 pub struct UiEvent {
@@ -90,6 +114,8 @@ pub:
 	index int
 	view  WeakPicker
 mut:
+	action   Action
+	items    []PickerAction
 	backend  Environment
 	trackers []BoundsTracker
 	focus    []Object
@@ -114,11 +140,18 @@ pub fn (binding &Binding) dispatch(event UiEvent) ![]Element {
 			return []Element{}
 		}
 		.tooltip { return [binding.render_tooltip()!] }
+		.footer_tooltip { return [binding.footer_tooltip()!] }
+		.build_menu { return [binding.build_menu()!] }
+		.menu_action {
+			binding.dispatch_menu_action()!
+			return []Element{}
+		}
 		else {}
 	}
 	if view := binding.view.upgrade() {
 		defer { drop_owned(view) }
 		match binding.kind {
+			.footer_click { view.dispatch_action(binding.action, false)! }
 			.click { view.handle_click(binding.index, event.secondary)! }
 			.right_mouse_up { view.handle_click(binding.index, event.platform)! }
 			.hover {
@@ -225,7 +258,7 @@ pub fn (view &Picker) render_element(index int) !Element {
 		}
 	}
 	separators := view.delegate().separators_after_indices(view)!
-	separator := index in separators
+	has_separator := index in separators
 	return Element{
 		kind:     .div
 		id:       'item'
@@ -233,9 +266,9 @@ pub fn (view &Picker) render_element(index int) !Element {
 		style:    Style{
 			cursor_pointer:  selectable
 			ghost_hover:     fallback
-			border_variant:  separator
-			border_bottom_1: separator
-			padding_y_px:    if separator { f32(-1) } else { f32(0) }
+			border_variant:  has_separator
+			border_bottom_1: has_separator
+			padding_y_px:    if has_separator { f32(-1) } else { f32(0) }
 		}
 		children: children
 		bindings: bindings

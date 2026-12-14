@@ -90,6 +90,8 @@ mut:
 	finalized         bool
 	effect            bool
 	preview_data      bool
+	custom_footer     bool
+	footer_actions    []PickerAction
 	custom_checkbox   bool
 	missing_match     bool
 	clamp             bool
@@ -135,7 +137,7 @@ fn all_overrides() []DelegateMethod {
 		.is_item_selected, .toggle_item_selected, .selected_item_count, .clear_selection,
 		.confirm_multi, .confirm_input, .should_dismiss, .confirm_completion, .select_child,
 		.select_parent, .has_another_open_menu, .try_get_preview_data_for_match,
-		.preview_layout_changed, .render_match_with_checkbox]
+		.preview_layout_changed, .render_match_with_checkbox, .render_footer, .actions_menu]
 }
 
 fn fixture_delegate(state &arc.Arc[picker.Fixture], defaults bool) Delegate {
@@ -281,6 +283,10 @@ fn delegate_call(resource &NativeResource, view &Picker, request &DelegateReques
 		.try_get_preview_data_for_match {
 			if state.preview_data { return DelegateReply{ objects: [state.handles[6].clone()] } }
 		}
+		.render_footer {
+			if state.custom_footer { return DelegateReply{elements: [Element{kind: .native, id: 'custom-footer'}]} }
+		}
+		.actions_menu { return DelegateReply{actions: state.footer_actions.clone()} }
 		.render_match {
 			if !state.missing_match {
 				return DelegateReply{ elements: [Element{ kind: .native, id: 'match', index: request.index, selected: request.selected, objects: [state.handles[10].clone()] }] }
@@ -843,4 +849,106 @@ fn test_constructor_failure_task_failure_and_retained_cancelled_delivery() {
 	assert lease.releases == 1
 	drop_owned(failure_view)
 	finish_fixture(&state)
+}
+
+fn test_footer_delegate_override_and_absence() {
+	state := fixture()
+	mut inner := unsafe { state.get() }
+	view := fixture_picker(&state, Config{})!
+	before := calls(inner, .head_focus_handle)
+	assert view.render_footer()!.len == 0
+	assert calls(inner, .head_focus_handle) == before
+	inner.custom_footer = true
+	inner.footer_actions = [button('Accept', .confirm)]
+	custom := view.render_footer()!
+	assert custom.len == 1 && custom[0].id == 'custom-footer'
+	assert delegated(inner, .actions_menu) == 1
+	assert calls(inner, .head_focus_handle) == before
+}
+
+fn test_footer_preview_controls_use_logical_layout_and_focused_tooltips() {
+	state := fixture()
+	mut inner := unsafe { state.get() }
+	view := fixture_picker(&state, Config{preview_backends: [inner.handles[7].clone()]})!
+	hidden := view.render_footer()!
+	assert hidden[0].children.len == 1
+	assert hidden[0].children[0].children.len == 1
+	toggle := &hidden[0].children[0].children[0]
+	assert !toggle.style.accent && toggle.children[0].style.key_size_px == 12
+	toggle.bindings[0].dispatch(UiEvent{})!
+	inner.clamp = true
+	inner.footer_actions = [button('Accept', .confirm)]
+	visible := view.render_footer()!
+	assert visible[0].children.len == 2
+	controls := &visible[0].children[0]
+	assert controls.children[0].style.accent && controls.children[1].style.vertical
+	assert controls.children[3].selected && controls.children[3].text == 'DiffSplitAuto'
+	assert !controls.children[2].selected
+	tip := controls.children[2].bindings[1].dispatch(UiEvent{})!
+	assert tip[0].children[0].text == 'Preview Below'
+	assert inner.calls.last().action == .set_preview_below && inner.calls.last().object == 5
+	controls.children[2].bindings[0].dispatch(UiEvent{})!
+	below := view.render_footer()!
+	assert below[0].children[0].children[2].selected
+	assert below[0].children[0].children[3].text == 'DiffSplit'
+	controls.children[3].bindings[0].dispatch(UiEvent{})!
+	assert view.preview_layout()? == .right
+	assert view.strong_count() == 1
+}
+
+fn test_footer_menu_rebuilds_and_restores_focus_before_toggle_dispatch() {
+	state := fixture()
+	mut inner := unsafe { state.get() }
+	inner.footer_actions = [header('Commands').toggled(true), separator().toggled(false),
+		button('Open', .toggle_actions_menu), button('Switch', .toggle_actions_menu).toggled(false),
+		PickerAction{label: 'Native', objects: [inner.handles[10].clone()]}.toggled(true)]
+	view := fixture_picker(&state, Config{})!
+	footer := view.render_footer()!
+	assert footer[0].style.full_width && footer[0].style.border_top_1
+	assert footer[0].children.len == 1
+	popover := &footer[0].children[0]
+	assert popover.objects[0].raw() == 4
+	assert popover.style.attach_top_right && popover.style.anchor_bottom_right
+	assert popover.style.offset_px.y == -2
+	assert popover.children[0].style.selected_tinted_accent
+	popover.children[0].bindings[0].dispatch(UiEvent{})!
+	assert inner.calls.last().op == .menu_toggle && inner.calls.last().object == 4
+	inner.footer_actions.clear()
+	for _ in 0 .. 2 {
+		menu := popover.bindings[0].dispatch(UiEvent{})!
+		assert menu[0].objects[0].raw() == 5
+		assert menu[0].children.len == 5
+		assert menu[0].children[0].kind == .menu_header && menu[0].children[0].bindings.len == 0
+		assert menu[0].children[1].kind == .divider && menu[0].children[1].bindings.len == 0
+		assert !menu[0].children[2].style.toggle_at_end
+		assert menu[0].children[3].style.toggle_at_end && !menu[0].children[3].selected
+		assert menu[0].children[4].selected
+		command := menu[0].children[4].bindings[0].menu_command()?
+		assert command.objects[0].raw() == 11
+		before := calls(inner, .focus)
+		menu[0].children[2].bindings[0].dispatch(UiEvent{})!
+		assert calls(inner, .focus) == before
+		menu[0].children[3].bindings[0].dispatch(UiEvent{})!
+		assert inner.calls[inner.calls.len - 2].op == .focus
+		assert inner.calls[inner.calls.len - 2].object == 5
+		assert inner.calls.last().op == .menu_toggle
+		menu[0].children[4].bindings[0].dispatch(UiEvent{})!
+		assert inner.calls.last().op == .dispatch_menu_action
+	}
+}
+
+fn test_footer_focus_failure_stops_toggle_dispatch() {
+	state := fixture()
+	mut inner := unsafe { state.get() }
+	inner.footer_actions = [button('Switch', .toggle_actions_menu).toggled(false)]
+	view := fixture_picker(&state, Config{})!
+	footer := view.render_footer()!
+	menu := footer[0].children[0].bindings[0].dispatch(UiEvent{})!
+	inner.fail_ops = [.focus]
+	menu[0].children[0].bindings[0].dispatch(UiEvent{}) or {
+		assert err.msg().contains('focus')
+		assert calls(inner, .menu_toggle) == 0
+		return
+	}
+	assert false
 }

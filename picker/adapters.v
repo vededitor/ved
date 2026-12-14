@@ -49,6 +49,7 @@ pub enum NativeOp {
 	spacing_base_04_rem
 	key_binding
 	log_error
+	dispatch_menu_action
 }
 
 pub struct NativeCall {
@@ -236,15 +237,6 @@ pub mut:
 	tasks    []Task
 	elements []Element
 	actions  []PickerAction
-}
-
-// The action payload belongs to the imported footer module. A native object
-// may carry its framework Action, while label/order remain typed values.
-pub struct PickerAction implements IClone {
-pub:
-	label   string
-	action  Action
-	objects []Object
 }
 
 pub struct Delegate {

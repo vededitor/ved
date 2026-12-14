@@ -1,0 +1,139 @@
+{
+  "module": "picker",
+  "rank": 1070,
+  "source_path": "crates/picker/src/footer.rs",
+  "source_blob": "809df14bf69d24c2f852e4a237e8c0f3129887f3",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      226
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl PickerAction",
+      "rust": "button",
+      "source_line": 26,
+      "file": "picker/footer.v",
+      "symbols": [
+        "button"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerAction",
+      "rust": "header",
+      "source_line": 34,
+      "file": "picker/footer.v",
+      "symbols": [
+        "header"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerAction",
+      "rust": "separator",
+      "source_line": 39,
+      "file": "picker/footer.v",
+      "symbols": [
+        "separator"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerAction",
+      "rust": "toggled",
+      "source_line": 44,
+      "file": "picker/footer.v",
+      "symbols": [
+        "toggled"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerAction",
+      "rust": "add_to_menu",
+      "source_line": 52,
+      "file": "picker/footer.v",
+      "symbols": [
+        "add_to_menu"
+      ]
+    },
+    {
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "rust": "render_footer",
+      "source_line": 84,
+      "file": "picker/footer.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "rust": "render_default_footer",
+      "source_line": 95,
+      "file": "picker/footer.v",
+      "symbols": [
+        "render_default_footer"
+      ]
+    },
+    {
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "rust": "render_preview_controls",
+      "source_line": 125,
+      "file": "picker/footer.v",
+      "symbols": [
+        "render_preview_controls"
+      ]
+    },
+    {
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "rust": "render_actions_button",
+      "source_line": 191,
+      "file": "picker/footer.v",
+      "symbols": [
+        "render_actions_button"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Line in the Actions menu on the default footer.",
+      "file": "picker/footer.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// A non-clickable section title.",
+      "file": "picker/footer.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// A divider between groups of entries.",
+      "file": "picker/footer.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Make it possible to turn the previous item on and off",
+      "file": "picker/footer.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The picker module represents optional footers as zero or one owned Element. Existing delegate, weak picker bindings, native focus handles and key binding objects supply the host boundary.",
+    "The popover binding owns its action list and builds a fresh menu per invocation. Picker commands route through dispatch_action. Native action objects use the dispatch_menu_action backend operation."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "picker/behavior_test.v"
+    ],
+    "test_functions": 16,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Tests exercise the picker through a fixture backend without a native window.",
+    "ownership_positive": "picker/ownership_fixtures/positive_footer.v.txt",
+    "ownership_rejections": [
+      "picker/ownership_fixtures/reject_footer_move.v.txt"
+    ]
+  }
+}
