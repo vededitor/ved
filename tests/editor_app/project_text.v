@@ -1556,6 +1556,52 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+// Saving outside the search leaves the original disk matches in scope.
+fn check_search_after_excluded_save_as(root &string) ! {
+	$if macos {
+		for scenario in ['outside', 'filtered', 'linked'] {
+			project := os.join_path(*root, 'excluded save as ${scenario}')
+			os.mkdir_all(project.clone())!
+			source := os.join_path(project, 'source.txt')
+			target := if scenario == 'filtered' {
+				os.join_path(project, 'target.md')
+			} else {
+				os.join_path(*root, 'outside ${scenario}.txt')
+			}
+			os.write_file(source, 'first cat\nsecond cat')!
+			os.write_file(os.join_path(project, 'earlier.txt'), 'cat')!
+			if scenario == 'linked' { os.link(source, os.join_path(project, 'alias.txt'))! }
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(source.clone())!
+			send(mut editor, 0, 0, 'cat ')
+			find_project_text(mut editor, 'cat')
+			if scenario == 'filtered' {
+				send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+				send(mut editor, platform.key_tab, 0, '')
+				send(mut editor, 0, 0, '*.txt')
+				settle_project_search(mut editor)
+			}
+			assert editor.project_match_paths() == ['earlier.txt', 'source.txt', 'source.txt', 'source.txt']
+			select_project_match_in(mut editor, 'source.txt', 2)
+			send(mut editor, `2`, platform.mod_super, '')
+			send(mut editor, `s`, platform.mod_super | platform.mod_shift, '')
+			submit_save_path(mut editor, &target)
+			assert editor.prompt == .none, editor.status
+			settle_project_search(mut editor)
+			if scenario == 'linked' {
+				assert editor.project_match_paths() == ['alias.txt', 'alias.txt', 'earlier.txt', 'source.txt', 'source.txt']
+			} else {
+				assert editor.project_match_paths() == ['earlier.txt', 'source.txt', 'source.txt']
+			}
+			send(mut editor, `3`, platform.mod_super, '')
+			open_project_match(mut editor)
+			assert editor.document().path == os.real_path(source)
+			assert editor.document().anchor == 'first cat\nsecond '.len
+		}
+	}
+}
+
 // A conflict in a search-only buffer must not save the open tab first.
 fn check_project_save_conflict(root &string) ! {
 	$if macos {
@@ -3359,6 +3405,7 @@ fn check_project_search_replace(root &string) ! {
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
+	check_search_after_excluded_save_as(root)!
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!

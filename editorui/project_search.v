@@ -125,6 +125,8 @@ fn (mut search ProjectTextSearch) forget_scanned_path(relative &string, folder b
 // Revisit live documents before disk candidates, retaining existing excerpts.
 fn (mut editor Editor) rescan_project_paths(root string) {
 	editor.project_search.retry_overflow()
+	// Rebuild hard-link exclusions from the edits that still exist.
+	editor.project_search.edited_links = map[string]bool{}
 	editor.project_search.next_tab = 0
 	editor.queue_search_edits(false)
 	if files := editorapp.project_files(root) {
@@ -170,7 +172,8 @@ fn (mut editor Editor) refresh_search_after_save_as(source &string, destination 
 			new_path.clone()
 		} else { old_path.clone() }
 	}
-	if old_in_search || new_in_search {
+	// Even a tab outside the search can have a hard link inside it.
+	if old_in_search || new_in_search || editor.project_search.edited_links.len > 0 {
 		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
 }
@@ -841,7 +844,11 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	if editor.project_search.edited_links.len > 0 {
 		if key := project_hard_link_key(&target) {
 			defer { drop_owned(key) }
-			if key in editor.project_search.edited_links { return true }
+			if key in editor.project_search.edited_links {
+				// A later rescan can search this alias once the edit moves away.
+				editor.project_search.seen.delete(relative.clone())
+				return true
+			}
 		}
 	}
 	editorapp.search_project_file(&target, &relative, query, project_search_probe_limit,
