@@ -92,18 +92,30 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
 	if query.len == 0 || query.contains('\r') { return }
 	validate_document_text(query) or { return }
-	// A resumed search may already show the first matches in this file.
-	// Keep their replacement ranges and evaluate boundaries on the full text.
+	// A capped retry can retain replacements without the earlier matches.
+	// Fill ordinal gaps against the full text so regex and word boundaries
+	// stay intact, skipping the replacement text itself.
 	mut resume_at := 0
 	mut next_ordinal := 0
-	for i := results.len - 1; i >= 0; i-- {
-		if results[i].path == *path {
-			resume_at = results[i].range.end
-			next_ordinal = results[i].ordinal + 1
-			break
+	retained := results.len
+	for i in 0 .. retained {
+		if results[i].path != *path { continue }
+		ordinal := results[i].ordinal
+		span := results[i].range
+		if ordinal > next_ordinal {
+			count := imin(ordinal - next_ordinal, limit - results.len)
+			append_project_segment(text, path, query, options, resume_at, span.start, next_ordinal, count, mut results)
+			if results.len >= limit { return }
 		}
+		resume_at = span.end
+		next_ordinal = ordinal + 1
 	}
-	matches := search_ranges(text, query, options, limit - results.len, resume_at)
+	append_project_segment(text, path, query, options, resume_at, text.len, next_ordinal, limit - results.len, mut results)
+}
+
+fn append_project_segment(text &string, path &string, query &string, options SearchOptions, resume_at int,
+	end int, next_ordinal int, count int, mut results []ProjectTextMatch) {
+	matches := search_ranges(text, query, options, count, resume_at)
 	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	mut line_start := 0
@@ -112,6 +124,7 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 	mut column := u32(1)
 	mut column_at := 0
 	for index, found in matches {
+		if found.end > end { break }
 		// A match beginning on the newline belongs to the preceding line.
 		for found.start > line_end {
 			line_start = line_end + 1

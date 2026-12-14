@@ -1910,9 +1910,9 @@ fn check_capped_search_alias_edits(root &string) ! {
 	}
 }
 
-fn check_capped_search_pending_replacement(root &string) ! {
+fn check_capped_search_pending_replacement(root &string, replacement_index int) ! {
 	$if macos {
-		project := os.join_path(*root, 'capped search pending replacement')
+		project := os.join_path(*root, 'capped search pending replacement ${replacement_index}')
 		os.mkdir_all(project.clone())!
 		path := os.join_path(project, 'source.txt')
 		other := os.join_path(project, 'other.txt')
@@ -1924,7 +1924,7 @@ fn check_capped_search_pending_replacement(root &string) ! {
 		editor.open_path(path.clone())!
 		send(mut editor, 0, 0, 'draft ')
 		find_project_text(mut editor, 'cat')
-		select_project_match_in(mut editor, 'other.txt', 1)
+		select_project_match_in(mut editor, 'other.txt', replacement_index)
 		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'kitten')
 		send(mut editor, platform.key_enter, 0, '')
@@ -1947,12 +1947,19 @@ fn check_capped_search_pending_replacement(root &string) ! {
 		send(mut editor, `3`, platform.mod_super, '')
 		assert editor.search_tab_unsaved()
 		assert os.read_file(other)! == 'cat\n'.repeat(99)
+		// The match after a late replacement is beyond the visible page.
+		if replacement_index == 97 { select_project_match_in(mut editor, 'other.txt', 96) }
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(other)
-		assert editor.document().anchor == 'cat\nkitten\n'.len
-		assert editor.document().selected_text() == 'cat'
+		if replacement_index == 97 {
+			assert editor.document().anchor == 'cat\n'.len * replacement_index
+			assert editor.document().selected_text() == 'kitten'
+		} else {
+			assert editor.document().anchor == 'cat\nkitten\n'.len
+			assert editor.document().selected_text() == 'cat'
+		}
 		send(mut editor, `s`, platform.mod_super, '')
-		assert os.read_file(other)! == 'cat\nkitten\n' + 'cat\n'.repeat(97)
+		assert os.read_file(other)! == 'cat\n'.repeat(replacement_index) + 'kitten\n' + 'cat\n'.repeat(98 - replacement_index)
 	}
 }
 
@@ -3652,7 +3659,8 @@ fn check_project_search_replace(root &string) ! {
 	check_discarded_search_alias(root)!
 	check_search_alias_history(root)!
 	check_capped_search_alias_edits(root)!
-	check_capped_search_pending_replacement(root)!
+	check_capped_search_pending_replacement(root, 1)!
+	check_capped_search_pending_replacement(root, 97)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!

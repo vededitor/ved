@@ -873,22 +873,12 @@ fn (search &ProjectTextSearch) has_edited_link(path &string) bool {
 	return key in search.edited_links
 }
 
-// Resuming a file starts after its last retained range. Keep the prefix
-// through the last replacement so its offsets and ordinals stay intact.
-fn (search &ProjectTextSearch) replacement_prefixes() map[string]int {
-	mut prefixes := map[string]int{}
-	for result in search.matches {
-		if result.replacement != none { prefixes[result.path.clone()] = result.ordinal + 1 }
-	}
-	return prefixes
-}
-
 // Only rows that can be released should trigger a retry. Otherwise a full
 // page of retained replacements would keep restarting the same scan.
-fn (editor &Editor) cached_matches_displace_tab(index int, before int, prefixes &map[string]int) bool {
+fn (editor &Editor) cached_matches_displace_tab(index int, before int) bool {
 	for i in 0 .. before {
 		relative := &editor.project_search.matches[i].path
-		if editor.project_search.matches[i].ordinal != (*prefixes)[*relative] { continue }
+		if editor.project_search.matches[i].replacement != none { continue }
 		path := os.join_path(editor.project_search.files.root, *relative)
 		defer { drop_owned(path) }
 		tab := editor.tab_for_exact_path(&path) or { return true }
@@ -917,15 +907,13 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		if editor.project_search.matches.len > project_search_limit && before > 0 {
-			prefixes := editor.project_search.replacement_prefixes()
-			defer { drop_owned(prefixes) }
-			if !editor.cached_matches_displace_tab(index, before, &prefixes) { return true }
+			if !editor.cached_matches_displace_tab(index, before) { return true }
 			if editor.project_search.chosen && editor.project_search.selected < before {
 				editor.project_search.remember_project_match(editor.project_search.selected)
 			}
 			mut retained := []editorapp.ProjectTextMatch{}
 			for result in editor.project_search.matches {
-				if result.ordinal < prefixes[result.path] { retained << result.clone() }
+				if result.replacement != none { retained << result.clone() }
 			}
 			editor.project_search.chosen = false
 			editor.queue_search_edits(false)
