@@ -83,9 +83,14 @@ pub:
 	value ?FeatureValue
 }
 
+pub struct FeatureRead {
+pub:
+	entry ?FeatureEntry
+}
+
 pub interface FeatureMapReader {
 mut:
-	next_entry() !?FeatureEntry
+	next_entry() !FeatureRead
 }
 
 pub fn expecting() string { return 'a map of font features' }
@@ -93,7 +98,8 @@ pub fn expecting() string { return 'a map of font features' }
 pub fn deserialize(mut reader FeatureMapReader) !FontFeatures {
 	mut result := []FontFeature{}
 	for {
-		entry := reader.next_entry()! or { break }
+		next := reader.next_entry()!
+		entry := next.entry or { break }
 		if !is_valid_feature_tag(&entry.key) {
 			log.error('Incorrect font feature tag: ${entry.key}')
 			continue

@@ -38,6 +38,7 @@ pub:
 	diagram      DiagramType
 	accent_count int
 pub mut:
+	mindmap  MindmapAccents
 	tracker  NodeTracker
 	stack    []AccentStackEntry
 	counters map[string]int
@@ -48,16 +49,12 @@ pub type ProcessEvent = fn (mut HandlerState, Event) !Event
 pub struct HandlerAdapters {
 pub:
 	class_diagram ProcessEvent = missing_class_diagram
-	mindmap       ProcessEvent = missing_mindmap
+	mindmap       ProcessEvent = process_mindmap
 	sequence      ProcessEvent = missing_sequence
 }
 
 fn missing_class_diagram(mut state HandlerState, event Event) !Event {
 	return error('class_diagram::ClassDiagramAccents adapter is not connected (${state.diagram}, ${event.element.name})')
-}
-
-fn missing_mindmap(mut state HandlerState, event Event) !Event {
-	return error('mindmap::MindmapAccents adapter is not connected (${state.diagram}, ${event.element.name})')
 }
 
 fn missing_sequence(mut state HandlerState, event Event) !Event {
