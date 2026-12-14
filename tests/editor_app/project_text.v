@@ -1028,14 +1028,17 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 }
 
 fn check_project_refresh_case_change(root &string) ! {
-	for reverse in [false, true] {
-		project := os.join_path(*root, 'refresh case ${reverse}')
+	for mode in ['expand', 'contract', 'format', 'duplicate before', 'duplicate after', 'exact'] {
+		reverse := mode == 'contract'
+		project := os.join_path(*root, 'refresh case ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		first := 'strasse first\n'
 		before := if reverse { 'STRASSE' } else { 'Straße' }
 		after := if reverse { 'Straße' } else { 'STRASSE' }
-		os.write_file(path, first + before + ' then ' + before + '\n')!
+		variant := 'STRASSE   then STRASSE\n'
+		extra := if mode == 'duplicate before' { variant.clone() } else { '' }
+		os.write_file(path, first + before + ' then ' + before + '\n' + extra)!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'strasse')
@@ -1044,12 +1047,19 @@ fn check_project_refresh_case_change(root &string) ! {
 		send(mut editor, platform.key_down, 0, '')
 		// Unicode case folding changes the second match's source column.
 		inserted := 'strasse plus strasse\n'
-		os.write_file(path, first + inserted + after + ' then ' + after + '\n')!
+		formatted := mode in ['format', 'duplicate before', 'duplicate after']
+		prefix := if formatted { '\t' + after + '  then\t ' } else { after + ' then ' }
+		tail := if mode in ['duplicate after', 'exact'] { variant.clone() } else { '' }
+		os.write_file(path, first + inserted + prefix + after + '\n' + tail)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
-		assert editor.document().anchor == first.len + inserted.len + after.len + ' then '.len
-		assert editor.document().selected_text() == after
+		if mode.starts_with('duplicate') {
+			assert editor.document().anchor == first.len + 'strasse plus '.len, project
+		} else {
+			assert editor.document().anchor == first.len + inserted.len + prefix.len, project
+			assert editor.document().selected_text() == after
+		}
 	}
 }
 

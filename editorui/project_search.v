@@ -49,6 +49,7 @@ mut:
 	refresh_excerpt string
 	refresh_excerpt_unique bool
 	refresh_folded string
+	refresh_folded_allow_spacing bool
 	refresh_copy_count int
 	refresh_copy_index int
 	refresh_variant_count int
@@ -682,8 +683,12 @@ fn (mut editor Editor) remember_project_match(selected int) {
 	search.refresh_folded = ''
 	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
 		key := result.folded_excerpt()
-		if key.len > 0 && search.unique_folded_excerpt(&key) == selected {
-			search.refresh_folded = key.clone()
+		if key.len > 0 {
+			exact, spaced := search.folded_excerpt_matches(&key)
+			if exact == selected {
+				search.refresh_folded = key.clone()
+				search.refresh_folded_allow_spacing = result.spacing.column > 0 && spaced == selected
+			}
 		}
 	}
 }
@@ -1216,14 +1221,24 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
-fn (search &ProjectTextSearch) unique_folded_excerpt(key &string) int {
-	mut found := -1
+// Fold each preview once. The occurrence marker stays in its word when
+// comparing fields, so repeated words remain distinct across formatting.
+fn (search &ProjectTextSearch) folded_excerpt_matches(key &string) (int, int) {
+	words := key.fields()
+	mut exact := -1
+	mut spaced := -1
+	mut count := 0
 	for index, result in search.matches {
-		if result.path != search.refresh_path || result.folded_excerpt() != *key { continue }
-		if found >= 0 { return -1 }
-		found = index
+		if result.path != search.refresh_path { continue }
+		folded := result.folded_excerpt()
+		if folded == *key {
+			if exact >= 0 { return -1, -1 }
+			exact = index
+		} else if folded.fields() != words { continue }
+		spaced = index
+		count++
 	}
-	return found
+	return exact, if count == 1 { spaced } else { -1 }
 }
 
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
@@ -1240,7 +1255,8 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		}
 	}
 	if index < 0 && search.refresh_folded.len > 0 {
-		index = search.unique_folded_excerpt(&search.refresh_folded)
+		exact, spaced := search.folded_excerpt_matches(&search.refresh_folded)
+		index = if exact < 0 && search.refresh_folded_allow_spacing { spaced } else { exact }
 	}
 	// Either scan can hide a duplicate past the result limit. Follow a
 	// reordered match only when both scans finished this file.
