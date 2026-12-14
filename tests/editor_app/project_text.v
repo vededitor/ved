@@ -993,19 +993,24 @@ fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 
 fn check_project_refresh_trailing_whitespace(root &string) ! {
 	$if macos {
-		for mode in ['short', 'clipped', 'multiline'] {
+		for mode in ['short', 'clipped', 'multiline', 'clip', 'unclip'] {
 			project := os.join_path(*root, 'refresh trailing whitespace ${mode}')
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'notes.txt')
 			line := match mode {
 				'clipped' { 'needle' + 'π'.repeat(90) }
+				// With the two-byte label, only trailing whitespace extends
+				// past the preview's 160-byte limit.
+				'clip', 'unclip' { 'needle' + 'π'.repeat(76) }
 				'multiline' { 'needle\nπ' }
 				else { 'needle' }
 			}
 			first := line + ' A\n'
 			selected := line + ' B'
 			last := line + ' C\n'
-			os.write_file(path, first + selected + ' \t\n' + last)!
+			before := if mode == 'clip' { '\n' } else { ' \t\n' }
+			after := if mode == 'clip' { ' \t\n' } else { '\n' }
+			os.write_file(path, first + selected + before + last)!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 			editor.open_path(project.clone())!
 			find_project_text(mut editor, 'needle')
@@ -1016,7 +1021,7 @@ fn check_project_refresh_trailing_whitespace(root &string) ! {
 			}
 			assert editor.project_match_paths().len == 3
 			editor.select_project_match(1)
-			os.write_file(path, first + last + selected + '\n')!
+			os.write_file(path, first + last + selected + after)!
 			send(mut editor, platform.key_f5, 0, '')
 			settle_project_search(mut editor)
 			open_project_match(mut editor)

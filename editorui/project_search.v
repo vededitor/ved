@@ -1111,19 +1111,21 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 	mut best_preserved := -1
 	for index, result in search.matches {
 		if result.path != *path { continue }
-		if original := indent {
-			other := result.indent
-			if column <= original.columns || result.location.column <= other.columns
-				|| result.location.column - other.columns != column - original.columns
-				|| result.excerpt[other.excerpt_bytes..].trim_right(' ') != (*excerpt)[original.excerpt_bytes..].trim_right(' ') { continue }
-		} else if result.location.column != column || result.excerpt != *excerpt { continue }
-		found = index
-		candidates++
 		same_context := if indent != none {
 			result.trimmed_hash == search.refresh_trimmed_hash
 		} else {
 			result.line_hash == search.refresh_line_hash
 		}
+		if original := indent {
+			other := result.indent
+			if column <= original.columns || result.location.column <= other.columns
+				|| result.location.column - other.columns != column - original.columns { continue }
+			// Trailing whitespace alone can add or remove the preview ellipsis.
+			// Compare previews only as a fallback for edits outside the excerpt.
+			if !same_context && result.excerpt[other.excerpt_bytes..].trim_right(' ') != (*excerpt)[original.excerpt_bytes..].trim_right(' ') { continue }
+		} else if result.location.column != column || result.excerpt != *excerpt { continue }
+		found = index
+		candidates++
 		if !same_context { continue }
 		// Identical previews can hide different tabs and spaces. Prefer
 		// matches that preserve the original indentation or trailing whitespace.
