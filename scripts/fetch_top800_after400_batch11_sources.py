@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', nargs='?', type=Path, default=ROOT / 'build/upstream')
     args = parser.parse_args()
-    selection = json.loads((ROOT / 'docs/top800_after400_batch11_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/top800_after400_batch11_selection.json').read_text())
     revision = selection['source_revision']
     for row in selection['modules']:
         path = args.destination / row['source_path']

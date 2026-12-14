@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exercise public move/borrow/escape gates on the actual markdownpreview types."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import json
 import os
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'markdownpreview'
 COMPILER = os.environ.get('V_COMPILER', 'v')
 PREFIX = '''module main
-import markdownpreview as mp
+import modules.ui.markdownpreview as mp
 fn release(_ mp.NativeKind, _ u64) {}
 fn consume(owner mp.NativeHandle) { println(owner.id) }
 '''
@@ -77,7 +78,7 @@ def run():
                 match = re.match(r'(.+\.v):(\d+):(\d+): error: (.+)$', line)
                 if match:
                     path = Path(match[1])
-                    actual_path = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+                    actual_path = path.resolve() if path.is_absolute() else (repo_path(ROOT, path)).resolve()
                     diagnostics.append({'file': str(actual_path), 'line': int(match[2]),
                                         'column': int(match[3]), 'message': match[4]})
             passed = completed.returncode == 0 if diagnostic is None else (
@@ -93,7 +94,7 @@ def run():
                 print(output)
                 raise SystemExit(f'markdownpreview ownership gate failed: {name}')
     record = {'compiler': COMPILER, 'flags': ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-no-skip-unused', '-check'], 'cases': results}
-    (ROOT / 'docs' / 'markdown_preview_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+    (validation_output(ROOT, 'markdown_preview_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')
     print('markdownpreview: positive control and five ownership rejection cases passed')
 
 if __name__ == '__main__': run()

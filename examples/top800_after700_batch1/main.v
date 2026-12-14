@@ -2,29 +2,29 @@
 // Combined ownership controls for twenty translations strictly after rank 700.
 module main
 
-import acpsubmission
-import aionboarding
-import autoupdatehelper
-import buttonlike
-import contextlistener
-import creasemap
-import datatableexample
-import exampleeditor
-import extensionbump
-import helloweb
-import httpproxy
-import iconbutton
-import icontheme
-import kerneloptions
-import mercuryprediction
-import nativekernel
-import pickerwindowcontrols
-import projecttaskstore
+import modules.agent.acp.acpsubmission
+import modules.application.aionboarding
+import modules.application.autoupdatehelper
+import modules.ui.buttonlike
+import modules.agent.contextlistener
+import modules.editor.creasemap
+import modules.gpui.datatableexample
+import modules.gpui.exampleeditor
+import tooling.extensionbump
+import modules.platform.web.helloweb
+import modules.network.httpproxy
+import modules.ui.iconbutton
+import modules.theme.icontheme
+import modules.terminal.kerneloptions
+import modules.agent.edit_prediction.mercuryprediction
+import modules.terminal.nativekernel
+import modules.ui.pickerwindowcontrols
+import modules.project.projecttaskstore
 import sync.arc
-import terminalinlineassistant
-import terminaltooleval
-import themesettings
-import xtaskgpui
+import modules.agent.terminalinlineassistant
+import modules.agent.terminaltooleval
+import modules.theme.themesettings
+import tooling.xtaskgpui
 
 // Ownership positive control: kerneloptions/ownership_fixtures/positive.v.txt
 fn check_kerneloptions() {

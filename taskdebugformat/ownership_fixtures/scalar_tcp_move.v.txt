@@ -1,8 +1,0 @@
-module main
-import taskdebugformat
-fn main() {
-	tcp := taskdebugformat.TcpArgumentsTemplate{port: u16(0)}
-	moved := tcp
-	println(tcp.host()) // expected: use of moved value: `tcp`
-	println(moved.host())
-}

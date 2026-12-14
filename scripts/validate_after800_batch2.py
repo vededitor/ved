@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build twenty selected ports, run behavior suites and exact ownership rejections."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -40,7 +41,7 @@ def save_report(path, report):
 
 
 def selection_identity():
-    manifest = json.loads((ROOT / 'docs/after800_batch2_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/after800_batch2_selection.json').read_text())
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 20
     identity = {key: manifest[key] for key in (
         'source_revision', 'selection_baseline', 'requested_source_count',
@@ -99,13 +100,13 @@ def validate(args, report):
     assert selected <= {row['module'] for row in selection['modules']}, 'Unknown module selection'
     inputs = ['scripts/validate_after800_batch2.py',
               'scripts/audit_after800_batch2.py', 'scripts/source_inventory.py']
-    manifest = json.loads((ROOT / 'docs/after800_batch2_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/after800_batch2_selection.json').read_text())
     inputs.extend(sorted({row.get('ranking_file', manifest.get('ranking_file', 'top1000.txt'))
                           for row in manifest['modules'] if row['module'] in selected}))
     inputs.extend(f'docs/{module}_translation.json' for module in sorted(selected))
     if not args.module:
         inputs.extend(['examples/after800_batch2/main.v'])
-    input_fingerprints = {name: digest(ROOT / name) for name in inputs}
+    input_fingerprints = {name: digest(repo_path(ROOT, name)) for name in inputs}
     from audit_after800_batch2 import audit
     source_audit = audit(args.source_root.resolve(), set(args.module))
     rows = source_audit['modules']
@@ -126,7 +127,7 @@ def validate(args, report):
 
     def fingerprints(module):
         return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in sorted((ROOT / module).rglob('*')) if path.is_file()}
+                for path in sorted((repo_path(ROOT, module)).rglob('*')) if path.is_file()}
 
     def local_dependencies(module):
         pending, found = [module], set()
@@ -135,10 +136,10 @@ def validate(args, report):
             if name in found:
                 continue
             found.add(name)
-            for source in (ROOT / name).glob('*.v'):
+            for source in (repo_path(ROOT, name)).glob('*.v'):
                 for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                     candidate = imported.replace('.', '/')
-                    if (ROOT / candidate).is_dir():
+                    if (repo_path(ROOT, candidate)).is_dir():
                         pending.append(candidate)
         return sorted(found)
 
@@ -187,8 +188,8 @@ def validate(args, report):
 
     for source_row in rows:
         module = source_row['module']
-        tests = sorted((ROOT / module).glob('*_test.v'))
-        fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+        tests = sorted((repo_path(ROOT, module)).glob('*_test.v'))
+        fixtures = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt'))
         assert tests, (module, 'at least one behavior file is required')
         assert sum('positive' not in path.name for path in fixtures) >= 1, (module, 'at least one ownership rejection is required')
         assert any('positive' in path.name for path in fixtures), (module, 'an imported positive ownership control is required')
@@ -198,7 +199,7 @@ def validate(args, report):
                       local_dependency_fingerprints=dependencies)
         report['modules'].append(result)
         library = build / (module + '.so')
-        run([str(compiler), *FLAGS, '-shared', '-o', str(library), module], module + '_production')
+        run([str(compiler), *FLAGS, '-shared', '-o', str(library), repo_path(ROOT, module).as_posix()], module + '_production')
         library.unlink()
         result['production_compile'] = 'passed'
         test_flags = FLAGS.copy()
@@ -233,7 +234,7 @@ def validate(args, report):
                 if fixture_directory.exists():
                     shutil.rmtree(fixture_directory)
                 fixture_directory.mkdir(exist_ok=True)
-                for production in (ROOT / module).glob('*.v'):
+                for production in (repo_path(ROOT, module)).glob('*.v'):
                     if not production.name.endswith('_test.v'):
                         shutil.copyfile(production, fixture_directory / production.name)
                 target = fixture_directory / 'case.v'
@@ -305,7 +306,7 @@ def validate(args, report):
     report['sanitizers'] = dict(enabled=args.sanitizers, leak_detection=False)
     save()
     assert selection == selection_identity(), 'source selection changed during validation'
-    assert input_fingerprints == {name: digest(ROOT / name) for name in inputs}, 'validation inputs changed during the run'
+    assert input_fingerprints == {name: digest(repo_path(ROOT, name)) for name in inputs}, 'validation inputs changed during the run'
     assert dependency_names == {name: local_dependencies(name) for name in module_names}, 'dependency sets changed during the run'
     assert initial_sources == {name: fingerprints(name) for name in all_names}, 'module/dependency file sets changed during the run'
     assert report['validator_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'validator changed during the run'

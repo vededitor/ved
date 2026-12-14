@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 : "${V_COMPILER:?Set V_COMPILER to the latest unmodified upstream V compiler}"
 mkdir -p build/sandbox/asan build/tmp
 export TMPDIR="$PWD/build/tmp"
-for test_file in sandbox/*_test.v; do
+for test_file in modules/sandbox/sandbox/*_test.v; do
   test_name="$(basename "$test_file" .v)"
   binary="$PWD/build/sandbox/asan/$test_name"
   "$V_COMPILER" -ownership -W -enable-globals -gc none -cc gcc -g \

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the complete rank-91 production inventory and V traceability."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -60,7 +61,7 @@ FUNCTIONS = {
 }
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'cloud_models_{suffix}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'cloud_models_{suffix}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -75,12 +76,12 @@ def record(path):
     # Separate markers make this pass reproducible without touching hand-written
     # implementation notes or the exact, original-source comment ledger.
     for file in {group[2] for group in COMMENT_GROUPS}:
-        target = ROOT / 'cloudmodels' / file
+        target = ROOT / 'modules/llm/providers/cloudmodels' / file
         text = re.sub(r'^[ \t]*// BEGIN translated source comments L\d+-L\d+\n.*?^[ \t]*// END translated source comments\n', '', target.read_text(), flags=re.M | re.S)
         target.write_text(text)
     translated_comments = {}
     for first, last, file, anchor, symbols, explanation in COMMENT_GROUPS:
-        target = ROOT / 'cloudmodels' / file
+        target = ROOT / 'modules/llm/providers/cloudmodels' / file
         text = target.read_text()
         # vfmt may split a struct initializer after the opening brace.
         candidates = [anchor]
@@ -150,7 +151,7 @@ def record(path):
         symbols = translated['implementation_symbols']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger]+sorted({found[s] for s in symbols}), **translated})
-    (ROOT / ledger).write_text('\n'.join(lines).rstrip('\n')+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip('\n')+'\n')
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     write('upstream', {'rank': 91, 'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
         'path': SOURCE, 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

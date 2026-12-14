@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the exact rank-23 provenance, functions, comments and macro audits."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '8d6614c543bd6d2b44e48abd648bd5dc2c8dc12897baee251a4161d2f41d6ee3'
 
 
 def write(name, value):
-    (ROOT / 'docs' / ('project_panel_' + name + '.json')).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / ('project_panel_' + name + '.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def struct_fields(source, name):
@@ -64,7 +65,7 @@ def record(path):
         marker = f"project_panel.rs:L{item['line']}:C{index:03d}"
         lines += ['// ' + marker, *['// ' + line for line in item['text'].splitlines()], '']
         comments.append({'source_line': item['line'], 'text': item['text'], 'marker': marker, 'v_file': 'projectpanel/source_comments.v'})
-    (ROOT / 'projectpanel/source_comments.v').write_text('\n'.join(lines))
+    (ROOT / 'modules/project/projectpanel/source_comments.v').write_text('\n'.join(lines))
     write('comment_preservation', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
 
     block = source[source.index('actions!('):source.index('#[derive(Clone, Debug, Default)]\nstruct FoldedAncestors')]
@@ -72,7 +73,7 @@ def record(path):
     actions = re.findall(r'^\s+([A-Z]\w*),\s*$', masked_block, re.M)
     snake = lambda name: re.sub(r'(?<!^)(?=[A-Z])', '_', name).lower()
     action_lines = ['// SPDX-License-Identifier: GPL-3.0-or-later', '// The actions! macro is expanded into typed V actions.', 'module projectpanel', '', 'pub enum Action {', *['\t' + snake(name) for name in actions], '}', '', 'pub fn (action Action) rust_name() string {', '\treturn match action {', *[f"\t\t.{snake(name)} {{ '{name}' }}" for name in actions], '\t}', '}', '', 'pub fn (mut panel ProjectPanel) dispatch_registered_action(action Action, mut cx PanelContext) bool {', '\treturn panel.dispatch_action(action.rust_name(), false, none, mut cx)', '}', '']
-    (ROOT / 'projectpanel/actions_generated.v').write_text('\n'.join(action_lines))
+    (ROOT / 'modules/project/projectpanel/actions_generated.v').write_text('\n'.join(action_lines))
 
     special = {
         ('impl Default for UpdateVisibleEntriesTask', 'default'): 'update_visible_entries_task_default',

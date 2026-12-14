@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Audit pinned source identity, production scope, mapped declarations and every source comment."""
+from repository_layout import repo_path
 import hashlib
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ import re
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "docs/ranks_151_155/source_manifest.json"
+MANIFEST = ROOT / 'translations/reports/ranks_151_155/source_manifest.json'
 BUILD = ROOT / "build/ranks_151_155/source_audit"
 
 def main():
@@ -16,7 +17,7 @@ def main():
     results = []
     for spec in manifest["modules"]:
         assert spec["rank"] >= manifest["first_allowed_rank"] == 151
-        module = ROOT / spec["module"]
+        module = repo_path(ROOT, spec["module"])
         if not module.is_dir():
             continue
         url = f"https://raw.githubusercontent.com/zed-industries/zed/{manifest['source_revision']}/{spec['path']}"
@@ -37,7 +38,7 @@ def main():
         for text in comments:
             assert text in production, (spec["module"], "missing comment", text)
         for target in spec["targets"]:
-            code = (ROOT / target["file"]).read_text()
+            code = (repo_path(ROOT, target["file"])).read_text()
             for symbol in target["symbols"]:
                 pattern = r"\bfn\s*(?:\([^)]*\)\s*)?" + re.escape(symbol) + r"(?:\[|\s*\()"
                 assert re.search(pattern, code), (target["file"], symbol)

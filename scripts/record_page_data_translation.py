@@ -4,6 +4,7 @@
 Usage: python scripts/record_page_data_translation.py SOURCE_PAGE_DATA_RS
 This is a source inventory, not a translator or a behavioral test runner.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -17,7 +18,7 @@ SOURCE_SHA256 = '2144ed371b1a5ee9541fc1ac53a8df9c57327f016345fd89600a2fd8dbbc75a
 
 
 def save(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(source):
@@ -30,7 +31,7 @@ def record(source):
     save('page_data_source_inventory.json', inv)
     functions = []
     for part in ['general', 'layout', 'services', 'language']:
-        data = json.loads((ROOT / f'docs/page_data_{part}_map.json').read_text())
+        data = json.loads((repo_path(ROOT, f'docs/page_data_{part}_map.json')).read_text())
         for item in data if isinstance(data, list) else data['functions']:
             functions.append({
                 'rust_owner': item.get('rust_owner', 'free'),
@@ -74,7 +75,7 @@ def record(source):
         if part == 'source':
             source_comments.extend([f'// page_data.rs:{line}', *['// ' + text for text in comment['text'].splitlines()], ''])
         ledger.append({'source_line': line, 'text': comment['text'], 'v_files': [path]})
-    (ROOT / 'settingspage/source_comments.v').write_text('\n'.join(source_comments))
+    (ROOT / 'modules/settings/settingspage/source_comments.v').write_text('\n'.join(source_comments))
     save('page_data_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     prefix = b''.join(original.splitlines(keepends=True)[:11847])
     save('page_data_upstream.json', {

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import inlaymap
-import filefinder
-import keymapfile
-import elicitation
-import editoreditprediction
+import modules.editor.inlaymap
+import modules.search.filefinder
+import modules.settings.keymapfile
+import modules.agent.elicitation
+import modules.editor.editoreditprediction
 
 fn main() {
 	$if !ownership ? {

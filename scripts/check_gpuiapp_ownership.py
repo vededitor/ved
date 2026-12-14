@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check ownership and explicit closed-result boundaries against public APIs."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -11,7 +12,7 @@ BUILD = ROOT/'build/gpuiapp/ownership'
 BUILD.mkdir(parents=True,exist_ok=True)
 COMPILER = os.environ.get('V_COMPILER','v')
 FLAGS = ['-ownership','-enable-globals','-nocache','-no-parallel','-path',str(ROOT)+'|@vlib|@vmodules']
-HEADER = 'module main\nimport gpuiapp\n__global probe_releases = 0\nfn release(id u64) { if id == 9001 || id == 9002 { probe_releases++ } }\nfn make_resource(id u64) gpuiapp.Resource {\n dispatch := unsafe { gpuiapp.static_resource_release(release) }\n return gpuiapp.new_resource(id,dispatch)\n}\nfn make_cell() gpuiapp.AppCell { return gpuiapp.new_app(gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),make_resource(9001),make_resource(9002)) }\nfn make_app() gpuiapp.App { return gpuiapp.App{platform:gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),text_system_resource:make_resource(3),background:make_resource(4),foreground:make_resource(5),asset_source_resource:make_resource(6),svg_renderer_resource:make_resource(7),http_client_resource:make_resource(8),missing_glyph_callback:gpuiapp.new_missing_glyph_slot()} }\n'
+HEADER = 'module main\nimport modules.gpui.gpuiapp\n__global probe_releases = 0\nfn release(id u64) { if id == 9001 || id == 9002 { probe_releases++ } }\nfn make_resource(id u64) gpuiapp.Resource {\n dispatch := unsafe { gpuiapp.static_resource_release(release) }\n return gpuiapp.new_resource(id,dispatch)\n}\nfn make_cell() gpuiapp.AppCell { return gpuiapp.new_app(gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),make_resource(9001),make_resource(9002)) }\nfn make_app() gpuiapp.App { return gpuiapp.App{platform:gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),text_system_resource:make_resource(3),background:make_resource(4),foreground:make_resource(5),asset_source_resource:make_resource(6),svg_renderer_resource:make_resource(7),http_client_resource:make_resource(8),missing_glyph_callback:gpuiapp.new_missing_glyph_slot()} }\n'
 
 CASES = {}
 
@@ -124,7 +125,7 @@ def main():
     if positive.returncode:
         raise SystemExit('Positive control did not compile; negatives are not counted:\n' + positive.stdout)
     records.append({'case':'positive_compile', 'category':'positive_control', 'passed':True, 'exit_code':0})
-    scope_file = (ROOT / 'gpuiapp/scoped.v').resolve()
+    scope_file = (ROOT / 'modules/gpui/gpuiapp/scoped.v').resolve()
     scope_line = next(n for n, line in enumerate(scope_file.read_text().splitlines(), 1)
                       if '$compile_error(' in line and 'scoped callback result' in line)
     for name, (category, body, phrases) in CASES.items():
@@ -163,7 +164,7 @@ def main():
               'ownership_rejection_cases':sum(record.get('category') == 'ownership' for record in records),
               'api_boundary_rejection_cases':sum(record.get('category') in ['scoped_result','retained_value_type','scoped_inspector_type'] for record in records),
               'positive_controls':sum(record.get('category') == 'positive_control' for record in records)}
-    (ROOT / 'docs/gpui_app_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+    (validation_output(ROOT, 'gpui_app_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
     raise SystemExit(0 if report['all_passed'] else 1)
 
 if __name__ == '__main__':

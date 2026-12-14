@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Audit the exact pinned Rust bodies and comments for ranks 107–109."""
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -20,12 +21,12 @@ PORTS = [
 ]
 
 def record(stem, suffix):
-    return json.loads((ROOT / 'docs' / f'{stem}_{suffix}.json').read_text())
+    return json.loads((repo_path(ROOT, Path("docs") / (f'{stem}_{suffix}.json'))).read_text())
 
 def audit(source_root, selected=None):
-    selected = selected or [p[1] for p in PORTS if (ROOT / p[1]).is_dir()]
+    selected = selected or [p[1] for p in PORTS if (repo_path(ROOT, p[1])).is_dir()]
     assert selected, 'No rank 107–109 port is present'
-    ranking = (ROOT / 'top 200.txt').read_text()
+    ranking = (ROOT / 'translations/rankings/top200.txt').read_text()
     totals = {'bodies': 0, 'comments': 0}
     for rank, module, stem, relative, blob, bodies, comment_count, license_name in PORTS:
         if module not in selected:
@@ -65,16 +66,16 @@ def audit(source_root, selected=None):
             for symbol in entry['v_symbols']:
                 assert symbol in declared and not declared[symbol].endswith('_test.v'), (module, symbol)
             assert entry['v_files'], (module, entry, 'missing implementation files')
-            assert all((ROOT / name).is_file() and not name.endswith('_test.v') for name in entry['v_files'])
+            assert all((repo_path(ROOT, name)).is_file() and not name.endswith('_test.v') for name in entry['v_files'])
         ledger = record(stem, 'comment_preservation')
         assert [(c['line'], c['text']) for c in actual['comments']] == [
             (c['source_line'], c['text']) for c in ledger['comments']
         ], (module, 'comment ledger mismatch')
         for comment in ledger['comments']:
             block = '// ' + comment['marker'] + '\n' + '\n'.join('// ' + line for line in comment['text'].splitlines())
-            assert block in (ROOT / comment['v_file']).read_text(), (module, comment['marker'])
+            assert block in (repo_path(ROOT, comment['v_file'])).read_text(), (module, comment['marker'])
             if 'translated_comment' in comment:
-                assert comment['translated_comment'] in (ROOT / comment['translated_v_file']).read_text(), (module, comment['marker'], 'translated comment missing')
+                assert comment['translated_comment'] in (repo_path(ROOT, comment['translated_v_file'])).read_text(), (module, comment['marker'], 'translated comment missing')
             for symbol in comment.get('implementation_symbols', []):
                 assert symbol in declared, (module, comment['marker'], symbol)
         totals['bodies'] += bodies

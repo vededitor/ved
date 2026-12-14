@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank-30 production logic/SQL/comments; never translate or execute tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import ast
 import hashlib
@@ -18,7 +19,7 @@ FUNCTION = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def v_string(text):
@@ -118,7 +119,7 @@ def record(path, sql_only=False):
         sql_v += [f"// SQL source: persistence.rs:{item['source_line']} ({item['kind']}).",
                   f"pub fn {item['v_symbol']}() string {{",
                   '\treturn ' + v_string(item['sql']), '}', '']
-    sql_file = ROOT / 'workspacepersistence/sql.v'
+    sql_file = ROOT / 'modules/workspace/workspacepersistence/sql.v'
     if sql_only or not sql_file.exists():
         sql_file.write_text('\n'.join(sql_v))
     else:
@@ -149,14 +150,14 @@ def record(path, sql_only=False):
         comment_source += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
         ledger.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                        'v_files': ['workspacepersistence/source_comments.v']})
-    (ROOT / 'workspacepersistence/source_comments.v').write_text('\n'.join(comment_source))
+    (ROOT / 'modules/workspace/workspacepersistence/source_comments.v').write_text('\n'.join(comment_source))
     write('workspace_persistence_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     if sql_only:
         print(f'Generated {len(sql_records)} production SQL bodies, 45 migrations and 97 source comments.')
         return
 
     by_line = {}
-    for file in (ROOT / 'workspacepersistence').glob('*.v'):
+    for file in (ROOT / 'modules/workspace/workspacepersistence').glob('*.v'):
         if file.name in ('source_comments.v', 'sql.v'):
             continue
         value = file.read_text()
@@ -243,8 +244,8 @@ def record(path, sql_only=False):
         'tests': 'Excluded; none ported, created, or run.',
         'license': 'GPL-3.0-or-later', 'license_source': 'crates/workspace/Cargo.toml',
         'example_entrypoint': 'workspacepersistence.example_summary',
-        'v_source_bytes': sum(file.stat().st_size for file in (ROOT / 'workspacepersistence').glob('*.v')),
-        'v_files_sha256': {str(file.relative_to(ROOT)): hashlib.sha256(file.read_bytes()).hexdigest() for file in sorted((ROOT / 'workspacepersistence').glob('*.v'))},
+        'v_source_bytes': sum(file.stat().st_size for file in (ROOT / 'modules/workspace/workspacepersistence').glob('*.v')),
+        'v_files_sha256': {str(file.relative_to(ROOT)): hashlib.sha256(file.read_bytes()).hexdigest() for file in sorted((ROOT / 'modules/workspace/workspacepersistence').glob('*.v'))},
     })
     print(f'Recorded 92 production bodies, one source-proven test-only exclusion, {len(sql_records)} SQL bodies and all 97 comments.')
 

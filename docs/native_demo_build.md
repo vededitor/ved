@@ -1,6 +1,6 @@
 # Native build of the combined demonstration
 
-The root `main.v` compiles, links and runs with ownership checking enabled.
+The console entry point `cmd/native_demo/main.v` compiles, links and runs with ownership checking enabled.
 Use the staged build when the combined V and C compiler processes exceed the
 available memory:
 

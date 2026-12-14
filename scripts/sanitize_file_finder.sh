@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
  -ldflags '-fsanitize=address -no-pie' \
  -enable-globals -nocache -no-parallel -no-skip-unused \
  -path "$PWD|@vlib|@vmodules" \
- -o build/filefinder/behavior_asan filefinder/file_finder_test.v \
+ -o build/filefinder/behavior_asan modules/search/filefinder/file_finder_test.v \
  > build/filefinder/asan_build.log 2>&1
 ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 \
  build/filefinder/behavior_asan > build/filefinder/asan.log 2>&1

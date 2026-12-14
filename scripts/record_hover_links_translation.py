@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-43 source, function/site and comment traceability records."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -89,14 +90,14 @@ def blob(raw):
 
 
 def write(stem, value):
-    (ROOT / 'docs' / f'hover_links_{stem}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (f'hover_links_{stem}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def adapted_comments(comments):
     indexed = {c['line']: c['text'] for c in comments}
     result = {}
     for filename in sorted({group[2] for group in GROUPS}):
-        path = ROOT / 'hoverlinks' / filename
+        path = ROOT / 'modules/editor/hoverlinks' / filename
         text = re.sub(r'^[ \t]*// hover_links\.rs adapted L\d+-L\d+\n.*?^[ \t]*// end hover_links\.rs adapted\n', '', path.read_text(), flags=re.M | re.S)
         for start, end, _, symbol, anchor in [g for g in GROUPS if g[2] == filename]:
             original = [indexed[line] for line in range(start, end + 1) if line in indexed]
@@ -176,7 +177,7 @@ def record(path):
         ledger += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': 'hoverlinks/source_comments.v', 'v_files': ['hoverlinks/source_comments.v'], **adapted[comment['line']]})
-    (ROOT / 'hoverlinks/source_comments.v').write_text('\n'.join(ledger))
+    (ROOT / 'modules/editor/hoverlinks/source_comments.v').write_text('\n'.join(ledger))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     cargo = path.parents[1] / 'Cargo.toml'
     cargo_raw = cargo.read_bytes()

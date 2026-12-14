@@ -1,0 +1,8 @@
+module main
+import tooling.xtaskwebrtc
+fn inspect(args xtaskwebrtc.SetupWebrtcArgs) { assert args.force }
+fn main() {
+	args := xtaskwebrtc.parse_args(&['--force'])!
+	inspect(args)
+	inspect(args)
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify the recorded production-function inventory against V declarations."""
+from repository_layout import repo_path
 from pathlib import Path
 import json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
@@ -7,7 +8,7 @@ ROOT=Path(__file__).resolve().parent.parent
 def declarations(module='acpthread'):
     found={}
     rx=re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(',re.M)
-    for path in (ROOT/module).glob('*.v'):
+    for path in (repo_path(ROOT, module)).glob('*.v'):
         for m in rx.finditer(path.read_text()):
             # Explicit V lifetimes belong to the receiver type, not its mapped
             # source symbol: Cursor['a].next still maps to Cursor.next.
@@ -24,8 +25,8 @@ def declarations(module='acpthread'):
 def check(module, map_name, inventory_name, expected_production_count=None, label=None):
     display=label or module
     found=declarations(module)
-    source_map=json.loads((ROOT/'docs'/map_name).read_text())
-    inventory=json.loads((ROOT/'docs'/inventory_name).read_text())
+    source_map=json.loads((repo_path(ROOT, Path("docs") / (map_name))).read_text())
+    inventory=json.loads((repo_path(ROOT, Path("docs") / (inventory_name))).read_text())
     key=lambda item:(item['source_line'],item['rust_owner'],item['rust_name'])
     expected={key(item) for item in inventory['functions']}
     mapped=[key(item) for item in source_map['functions']]
@@ -54,14 +55,14 @@ def check(module, map_name, inventory_name, expected_production_count=None, labe
 
 def check_gitpanel_comments():
     """Every source comment must survive in the indexed V comment ledger."""
-    inventory=json.loads((ROOT/'docs/gitpanel_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/gitpanel_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/gitpanel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/git/gitpanel_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if expected != actual:
         print('gitpanel: comment ledger differs from the source inventory');return False
     for comment in ledger['comments']:
-        source=(ROOT/comment['v_file']).read_text()
+        source=(repo_path(ROOT, comment['v_file'])).read_text()
         block='// '+comment['marker']+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
         if block not in source:
             print('gitpanel: missing comment',comment['marker']);return False
@@ -70,23 +71,23 @@ def check_gitpanel_comments():
 
 def check_lspstore_comments():
     """Verify the fourth source's comments against its indexed V ledgers."""
-    inventory=json.loads((ROOT/'docs/lsp_store_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/lsp_store_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/lsp_store_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/project/lsp_store_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if expected != actual:
         print('lspstore: comment ledger differs from the source inventory');return False
     for comment in ledger['comments']:
         block='// lsp_store.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('lspstore: missing comment at source line',comment['source_line']);return False
     print(f'lspstore: all {len(actual)} production-prefix comments preserved.')
     return True
 
 def check_thread_view_comments():
     """Verify all sixth-source comments, including the preserved test ledger."""
-    inventory=json.loads((ROOT/'docs/thread_view_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/thread_view_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/thread_view_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/agent/thread_view_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if expected != actual:
@@ -95,15 +96,15 @@ def check_thread_view_comments():
         marker=comment.get('marker','thread_view.rs:'+str(comment['source_line']))
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
         files=comment.get('v_files') or [comment['v_file']]
-        if not any(block in (ROOT/path).read_text() for path in files):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in files):
             print('thread_view: missing comment at source line',comment['source_line']);return False
     print(f'thread_view: all {len(actual)} source-prefix comments preserved.')
     return True
 
 def check_editorelement_comments():
     """Verify all seventh-source comments using the indexed V ledger markers."""
-    inventory=json.loads((ROOT/'docs/editor_element_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/editor_element_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/editor_element_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/editor/editor_element_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected) != 262 or expected != actual:
@@ -114,7 +115,7 @@ def check_editorelement_comments():
         marker=f"element.rs:L{comment['source_line']}:C{index:03d}"
         if comment['marker'] != marker:
             print('editorelement: incorrect comment marker',comment['marker']);return False
-        source=(ROOT/comment['v_file']).read_text()
+        source=(repo_path(ROOT, comment['v_file'])).read_text()
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
         if block not in source:
             print('editorelement: missing comment',marker);return False
@@ -123,32 +124,32 @@ def check_editorelement_comments():
 
 def check_agent_panel_comments():
     """Verify the eighth source's preserved comments without executing tests."""
-    inventory=json.loads((ROOT/'docs/agent_panel_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/agent_panel_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/agent_panel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/agent/agent_panel_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if expected != actual:
         print('agentpanel: comment ledger differs from the source inventory');return False
     for comment in ledger['comments']:
         block='// agent_panel.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('agentpanel: missing comment at source line',comment['source_line']);return False
     print(f'agentpanel: all {len(actual)} source-prefix comments preserved.')
     return True
 
 def check_page_data_comments():
     """Verify the tenth source's comments and its local concatenation macro."""
-    inventory=json.loads((ROOT/'docs/page_data_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/page_data_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/page_data_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/settings/page_data_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected) != 24 or expected != actual:
         print('settingspage: comment ledger differs from source inventory');return False
     for comment in ledger['comments']:
         block='// page_data.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('settingspage: missing comment at source line',comment['source_line']);return False
-    mapping=json.loads((ROOT/'docs/page_data_translation_map.json').read_text())
+    mapping=json.loads((ROOT/'translations/mappings/shared/page_data_translation_map.json').read_text())
     found=declarations('settingspage')
     if not all(symbol in found for macro in mapping['macros'] for symbol in macro['v_symbols']):
         print('settingspage: missing translated macro');return False
@@ -157,8 +158,8 @@ def check_page_data_comments():
 
 def check_gitstore_comments():
     """The ninth source has production code after its inline test module."""
-    inventory=json.loads((ROOT/'docs/git_store_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/git_store_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/git_store_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/project/git_store_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=304 or expected!=actual:
@@ -170,29 +171,29 @@ def check_gitstore_comments():
     for index,comment in enumerate(ledger['comments'],start=1):
         marker=f"git_store.rs:L{comment['source_line']}:C{index:03d}"
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if comment['marker']!=marker or block not in (ROOT/comment['v_file']).read_text():
+        if comment['marker']!=marker or block not in (repo_path(ROOT, comment['v_file'])).read_text():
             print('gitstore: missing comment',marker);return False
     print('gitstore: all 304 production comments preserved, including the production suffix.')
     return True
 
 def check_editor_comments():
-    inventory=json.loads((ROOT/'docs/editor_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/editor_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/editor_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/editor/editor_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if expected != actual:
         print('editorcore: comment ledger differs from the source inventory');return False
     for comment in ledger['comments']:
         block='// editor.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('editorcore: missing comment at source line',comment['source_line']);return False
     print('editorcore: all 349 source comments preserved.')
     return True
 
 def check_outlinepanel_comments():
     """Verify every eleventh-source comment and the action registration macro."""
-    inventory=json.loads((ROOT/'docs/outline_panel_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/outline_panel_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/outline_panel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/editor/outline_panel_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=31 or expected!=actual:
@@ -202,9 +203,9 @@ def check_outlinepanel_comments():
     for index,comment in enumerate(ledger['comments'],start=1):
         marker=f"outline_panel.rs:L{comment['source_line']}:C{index:03d}"
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if comment['marker']!=marker or block not in (ROOT/comment['v_file']).read_text():
+        if comment['marker']!=marker or block not in (repo_path(ROOT, comment['v_file'])).read_text():
             print('outlinepanel: missing comment',marker);return False
-    mapping=json.loads((ROOT/'docs/outline_panel_translation_map.json').read_text())
+    mapping=json.loads((ROOT/'translations/mappings/editor/outline_panel_translation_map.json').read_text())
     macros=mapping.get('macros',[])
     if len(macros)!=1 or macros[0]['rust_name']!='actions!' or macros[0]['source_line']!=65 or macros[0]['action_count']!=18:
         print('outlinepanel: expected the source action-registration macro');return False
@@ -216,8 +217,8 @@ def check_outlinepanel_comments():
 
 def check_gpuiwindow_comments():
     """Include every rank-13 comment and explicitly exclude the const test helper."""
-    inventory=json.loads((ROOT/'docs/window_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/window_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/window_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/gpui/window_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=1124 or expected!=actual:
@@ -227,7 +228,7 @@ def check_gpuiwindow_comments():
     helpers=[f for f in inventory['functions'] if f['test_only']]
     if len(helpers)!=15 or not any(f['rust_name']=='placeholder' and f['rust_owner']=='impl HitboxId' for f in helpers):
         print('gpuiwindow: expected all 15 excluded test/test-support helpers');return False
-    source=(ROOT/'gpuiwindow/source_comments.v').read_text()
+    source=(ROOT/'modules/gpui/gpuiwindow/source_comments.v').read_text()
     for index,comment in enumerate(ledger['comments'],start=1):
         marker=f"window.rs:L{comment['source_line']}:C{index:04d}"
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
@@ -238,8 +239,8 @@ def check_gpuiwindow_comments():
 
 def check_native_agent_comments():
     """Include both production sections around the rank-14 inline test module."""
-    inventory=json.loads((ROOT/'docs/native_agent_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/native_agent_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/native_agent_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/agent/native_agent_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=342 or expected!=actual:
@@ -249,15 +250,15 @@ def check_native_agent_comments():
         print('nativeagent: missing production functions after the inline test module');return False
     for comment in ledger['comments']:
         block='// agent.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('nativeagent: missing comment at source line',comment['source_line']);return False
     print('nativeagent: all 342 production comments preserved, including the production suffix.')
     return True
 
 def check_devcontainer_comments():
     """Check rank-16 source/comment records without executing its inline tests."""
-    inventory=json.loads((ROOT/'docs/devcontainer_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/devcontainer_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/devcontainer_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/project/devcontainer_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=158 or expected!=actual:
@@ -266,15 +267,15 @@ def check_devcontainer_comments():
         print('devcontainer: incorrect production boundary');return False
     for comment in ledger['comments']:
         block='// devcontainer_manifest.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('devcontainer: missing comment at source line',comment['source_line']);return False
     print('devcontainer: all 158 production comments preserved; inline tests excluded.')
     return True
 
 def check_acpv1_comments():
     """The rank-15 handler suffix follows both test_support and tests modules."""
-    inventory=json.loads((ROOT/'docs/acpv1_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/acpv1_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/acpv1_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/agent/acpv1_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=55 or expected!=actual:
@@ -284,7 +285,7 @@ def check_acpv1_comments():
     helpers=[f['rust_name'] for f in inventory['functions'] if f['test_only']]
     if helpers!=['new_for_test']:
         print('acpv1: expected one excluded test-only constructor');return False
-    source=(ROOT/'acpv1/source_comments.v').read_text()
+    source=(ROOT/'modules/agent/acp/acpv1/source_comments.v').read_text()
     for index,comment in enumerate(ledger['comments'],start=1):
         marker=f"acp/v1.rs:L{comment['source_line']}:C{index:03d}"
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
@@ -294,8 +295,8 @@ def check_acpv1_comments():
     return True
 
 def check_zed_app_comments_and_actions():
-    inventory=json.loads((ROOT/'docs/zed_app_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs/zed_app_comment_preservation.json').read_text())
+    inventory=json.loads((ROOT/'translations/inventories/zed_app_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'translations/mappings/application/zed_app_comment_preservation.json').read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=89 or expected!=actual:
@@ -304,15 +305,15 @@ def check_zed_app_comments_and_actions():
         print('zedapp: incorrect production boundary');return False
     for comment in ledger['comments']:
         block='// zed.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in comment['v_files']):
             print('zedapp: missing comment at source line',comment['source_line']);return False
-    mapping=json.loads((ROOT/'docs/zed_app_translation_map.json').read_text())
+    mapping=json.loads((ROOT/'translations/mappings/application/zed_app_translation_map.json').read_text())
     if [m['action_count'] for m in mapping['macros']]!=[13,3,1]:
         print('zedapp: expected 17 action declarations in three macros');return False
     found=declarations('zedapp')
     if not all(symbol in found for macro in mapping['macros'] for symbol in macro['v_symbols']):
         print('zedapp: missing action definition functions');return False
-    action_source=(ROOT/'zedapp/actions_definitions.v').read_text()
+    action_source=(ROOT/'modules/application/zedapp/actions_definitions.v').read_text()
     names=re.findall(r"name:\s*'([^']+)'",action_source)
     expected_names=[action['name'] for macro in mapping['macros'] for action in macro['actions']]
     if names!=expected_names:
@@ -322,9 +323,9 @@ def check_zed_app_comments_and_actions():
 
 def check_ranked_comments_and_macros(module, prefix, source_name, comment_count, last_line, minimum_macros=0, production_sections=None):
     """Check the next parallel ports' exact source ledgers without running tests."""
-    inventory=json.loads((ROOT/'docs'/f'{prefix}_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs'/f'{prefix}_comment_preservation.json').read_text())
-    mapping=json.loads((ROOT/'docs'/f'{prefix}_translation_map.json').read_text())
+    inventory=json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
+    ledger=json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_comment_preservation.json'))).read_text())
+    mapping=json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_translation_map.json'))).read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=comment_count or expected!=actual:
@@ -336,7 +337,7 @@ def check_ranked_comments_and_macros(module, prefix, source_name, comment_count,
         marker=comment.get('marker',f"{source_name}:{comment['source_line']}")
         files=comment.get('v_files') or [comment['v_file']]
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in files):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in files):
             print(f'{module}: missing preserved comment {marker}');return False
     source_by_line={f['source_line']:f for f in inventory['functions']}
     for item in mapping['functions']:
@@ -368,8 +369,8 @@ def check_ranked_comments_and_macros(module, prefix, source_name, comment_count,
 
 def check_parallel_port_comments(module, prefix, expected_comments, production_end, excluded_helpers):
     """Audit pinned ranks 17, 19 and 21 independently of their regeneration scripts."""
-    inventory=json.loads((ROOT/'docs'/f'{prefix}_source_inventory.json').read_text())
-    ledger=json.loads((ROOT/'docs'/f'{prefix}_comment_preservation.json').read_text())
+    inventory=json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
+    ledger=json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_comment_preservation.json'))).read_text())
     expected=[(c['line'],c['text']) for c in inventory['comments']]
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=expected_comments or expected!=actual:
@@ -384,7 +385,7 @@ def check_parallel_port_comments(module, prefix, expected_comments, production_e
         if not marker or not all(files):
             print(f'{module}: comment lacks a destination marker');return False
         block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
-        if not any(block in (ROOT/path).read_text() for path in files):
+        if not any(block in (repo_path(ROOT, path)).read_text() for path in files):
             print(f'{module}: missing comment {marker}');return False
     print(f'{module}: all {expected_comments} source comments preserved; inline tests excluded.')
     return True

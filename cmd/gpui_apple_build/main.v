@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import gpuiapplebuild
+import modules.platform.macos.gpuiapplebuild
 import os
 
 fn main() {

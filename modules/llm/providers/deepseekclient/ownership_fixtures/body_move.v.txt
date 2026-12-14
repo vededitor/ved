@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import modules.llm.providers.deepseekclient
+
+fn release(_ u64) {}
+
+fn main() {
+	body := deepseekclient.Body{owner: deepseekclient.native_lease(1, release)}
+	_ := deepseekclient.response(200, 'OK', body)
+	_ := deepseekclient.response(200, 'OK', body) // expected: use of moved value
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Public API ownership checks: reject moved owners and escaping borrowed text."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -9,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = '''module main
-import zetaprompt
+import modules.agent.edit_prediction.zetaprompt
 fn make_input() zetaprompt.Zeta2PromptInput {
  return zetaprompt.Zeta2PromptInput{
   cursor_path: zetaprompt.shared_text('a.v')
@@ -89,7 +90,7 @@ def main() -> int:
             records.append({'case':name,'expected':expected,'passed':passed,'exit_code':result.returncode,'diagnostics':result.stdout})
             print(('PASS ' if passed else 'FAIL ')+name+': '+expected)
             if not passed: print(result.stdout or 'Compiler accepted invalid program')
-    path=ROOT/'docs'/'zeta_prompt_ownership_validation.json'
+    path=validation_output(ROOT, 'zeta_prompt_ownership_validation.json')
     path.write_text(json.dumps({'compiler':Path(compiler).name,'checks':records,'passed':sum(r['passed'] for r in records),'total':len(records)},indent=2)+'\n')
     return 0 if all(r['passed'] for r in records) else 1
 

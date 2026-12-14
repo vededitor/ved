@@ -1,8 +1,0 @@
-module main
-import extensionhostproxy
-fn main() {
-	host := extensionhostproxy.new_proxy()
-	proxy := extensionhostproxy.ThemeProxy{}
-	host.register_theme_proxy(proxy)
-	host.register_theme_proxy(proxy) // expected: use of moved value: `proxy`
-}

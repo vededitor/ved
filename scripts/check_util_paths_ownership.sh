@@ -10,7 +10,7 @@ root=Path.cwd();build=root/'build/utilpaths/ownership'
 compiler=os.environ.get('V_COMPILER','v')
 flags=['-ownership','-enable-globals','-nocache','-no-parallel','-path',str(root)+'|@vlib|@vmodules']
 header='''module main
-import utilpaths
+import modules.foundation.utilpaths
 fn use_path(p utilpaths.Path) { assert p.raw.len > 0 }
 fn use_shared(p utilpaths.SharedPath) { assert p.storage.get().path.raw.len > 0 }
 fn use_matcher(p utilpaths.PathMatcher) { assert p.sources.len == 0 }
@@ -40,7 +40,7 @@ for name,(body,expected) in cases.items():
  results.append(dict(case=name,passed=passed,expected_file=str(p.relative_to(root)),expected_line=line,expected_diagnostic=expected,exit_code=proc.returncode))
  print(name+': '+('passed' if passed else 'FAILED\n'+proc.stdout),flush=True)
 positive='''module main
-import utilpaths
+import modules.foundation.utilpaths
 import sync.arc
 __global released = 0
 fn release(id u64) { assert id == 7; released++ }
@@ -82,6 +82,8 @@ if proc.returncode==0:
 passed=proc.returncode==0 and run is not None and run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',run.stdout)
 results.append(dict(case='borrow_clone_move_weak_lifetime_and_exact_native_release_positive',passed=passed,compile_exit_code=proc.returncode,run_exit_code=run.returncode if run else None))
 print('positive: '+('passed' if passed else 'FAILED\n'+(run.stdout if run else proc.stdout)),flush=True)
-(root/'docs/util_paths_ownership_validation.json').write_text(json.dumps(dict(module='utilpaths',flags=flags[:4],cases=results,all_passed=all(r['passed'] for r in results)),indent=2)+'\n')
+report_path = root / "build/validation" / 'util_paths_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(dict(module='utilpaths',flags=flags[:4],cases=results,all_passed=all(r['passed'] for r in results)),indent=2)+'\n')
 raise SystemExit(0 if all(r['passed'] for r in results) else 1)
 PY

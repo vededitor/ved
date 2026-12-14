@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact rank-55 provenance, production bodies, comments, and macros."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +17,7 @@ BLOB = '7a2dc03df1e8d0565c223782bd2a0147ce8a2627'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -73,7 +74,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'marker': marker, 'text': comment['text'],
                          'v_file': 'collabpanel/source_comments.v'})
-    (ROOT / 'collabpanel/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/collaboration/collabpanel/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('collab_panel_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('collabpanel')
     special = {

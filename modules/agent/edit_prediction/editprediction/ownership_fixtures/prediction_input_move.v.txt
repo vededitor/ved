@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import modules.text.bufferdiff
+import modules.agent.edit_prediction.editprediction
+
+fn main() {
+	snapshot := bufferdiff.local_text_snapshot(1, 7, 'old')
+	buffer := editprediction.Buffer{ entity_id: 3, text: snapshot.clone() }
+	input := editprediction.PredictionBuildInput{ id: 'once'.to_owned() }
+	_ := editprediction.new_rejected_prediction(input, &buffer, &snapshot, .canceled)
+	println(input.id) // expected: use of moved value
+}

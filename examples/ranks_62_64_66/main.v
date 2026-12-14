@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import zedfs
-import editprediction
-import terminalview
+import modules.storage.zedfs
+import modules.agent.edit_prediction.editprediction
+import modules.terminal.terminalview
 
 fn main() {
 	$if !ownership ? {

@@ -2,6 +2,7 @@
 """Record all rank-31 source functions, comments, closures and async boundaries.
 Usage: python3 scripts/record_project_core_translation.py /path/to/project.rs
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -39,7 +40,7 @@ def mapped(function):
 
 
 def write(suffix,value):
-    (ROOT/'docs'/f'project_core_{suffix}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'project_core_{suffix}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 
 def record(path):
@@ -106,12 +107,12 @@ def record(path):
     comments=[]
     insertions={}
     declaration=re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(',re.M)
-    for file in (ROOT/'projectcore').glob('*.v'):
+    for file in (ROOT/'modules/project/projectcore').glob('*.v'):
         if file.name=='source_comments.v':continue
         text=re.sub(r'^// project\.rs adapted L\d+:C\d+\n.*?^// end project\.rs adapted L\d+:C\d+\n','',file.read_text(),flags=re.M|re.S)
         file.write_text(text)
     anchors={}
-    for file in (ROOT/'projectcore').glob('*.v'):
+    for file in (ROOT/'modules/project/projectcore').glob('*.v'):
         if file.name=='source_comments.v':continue
         text=file.read_text()
         for match in declaration.finditer(text):
@@ -147,7 +148,7 @@ def record(path):
         text=file.read_text()
         for offset,blocks in sorted(positions.items(),reverse=True):text=text[:offset]+''.join(blocks)+text[offset:]
         file.write_text(text)
-    (ROOT/ledger).write_text('\n'.join(lines).rstrip()+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     cargo=path.parents[1]/'Cargo.toml';cargo_raw=cargo.read_bytes()
     write('upstream',{'rank':31,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

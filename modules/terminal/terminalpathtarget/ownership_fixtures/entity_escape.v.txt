@@ -1,0 +1,7 @@
+module main
+import modules.terminal.terminalpathtarget
+fn invalid() &terminalpathtarget.TerminalView {
+	view := terminalpathtarget.new_terminal()
+	return view.get() // expected: cannot return a reference to local storage `view`
+}
+fn main() { println(invalid().has_hover()) }

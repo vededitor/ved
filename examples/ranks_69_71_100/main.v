@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import actionlog
-import buffercodegen
-import gpuijournal
+import modules.text.actionlog
+import modules.agent.buffercodegen
+import modules.gpui.gpuijournal
 
 fn main() {
 	$if !ownership ? {

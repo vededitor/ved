@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check exact-line ownership diagnostics and a native final-release control."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -14,7 +15,7 @@ FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 PATH_FLAGS = ['-path', f'{ROOT}|@vlib|@vmodules']
 CASES = {
     'native_handle_use_after_move': ("""module main
-import terminalview
+import modules.terminal.terminalview
 fn release(_ terminalview.NativeKind, _ u64) {}
 fn consume(handle terminalview.NativeHandle) { _ = handle.id }
 fn main() {
@@ -24,7 +25,7 @@ fn main() {
 }
 """, 'use of moved value', 8),
     'move_directly_borrowed_native_handle': ("""module main
-import terminalview
+import modules.terminal.terminalview
 fn release(_ terminalview.NativeKind, _ u64) {}
 fn consume(handle terminalview.NativeHandle) { _ = handle.id }
 fn main() {
@@ -35,7 +36,7 @@ fn main() {
 }
 """, 'borrowed', 8),
     'view_consumed_by_read_only_builder': ("""module main
-import terminalview
+import modules.terminal.terminalview
 fn release(_ terminalview.NativeKind, _ u64) {}
 fn main() {
  owner := terminalview.new_native_handle(7, .terminal, release)
@@ -47,7 +48,7 @@ fn main() {
 }
 """, 'use of moved value', 9),
     'block_capture_consumed_by_renderer': ("""module main
-import terminalview
+import modules.terminal.terminalview
 fn release(_ terminalview.NativeKind, _ u64) {}
 fn main() {
  properties := terminalview.BlockProperties{height: 3, captures: [terminalview.new_native_handle(7, .callback, release)]}
@@ -58,7 +59,7 @@ fn main() {
 }
 """, 'use of moved value', 7),
     'task_id_consumed_by_rerun_override': ("""module main
-import terminalview
+import modules.terminal.terminalview
 fn main() {
  task_id := 'build'.to_owned()
  action := terminalview.terminal_rerun_override(task_id)
@@ -69,7 +70,7 @@ fn main() {
 }
 
 positive = """module main
-import terminalview
+import modules.terminal.terminalview
 __global (released int)
 fn release(_ terminalview.NativeKind, _ u64) { released++ }
 fn consume(handle terminalview.NativeHandle) { assert handle.id == 7 }
@@ -125,4 +126,4 @@ record = {**identity, 'flags': FLAGS,
           'negative_checks': len(CASES), 'positive_checks': 1, 'cases': results}
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(r['passed'] for r in results): raise SystemExit(1)
-(ROOT / 'docs/terminal_view_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'terminal_view_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

@@ -2,16 +2,16 @@
 // Link every declaration in the ten translated modules; native services are not invoked.
 module main
 
-import agentdb
-import agentsandbox
-import editorgitblame
-import editorrunnables
-import iostextinput
-import languagemodelcore
-import openrouterprovider
-import prettiercore
-import reploutputs
-import rpcpeer
+import modules.agent.agentdb
+import modules.agent.agentsandbox
+import modules.editor.editorgitblame
+import modules.editor.editorrunnables
+import modules.platform.ios.iostextinput
+import modules.llm.languagemodelcore
+import modules.llm.providers.openrouterprovider
+import modules.language.prettiercore
+import modules.terminal.reploutputs
+import modules.network.rpcpeer
 
 fn main() {
 	assert sizeof(agentdb.DbThread) > 0

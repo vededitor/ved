@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 51's complete pinned production function/comment/macro coverage."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -41,7 +42,7 @@ def symbol(f):
     if name == 'focus_prev': return 'modal_focus_prev'
     return ALIASES.get(name,name)
 def write(name,data):
-    (ROOT/'docs'/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def record(path):
     raw=path.read_bytes()
     assert hashlib.sha256(raw).hexdigest()==SHA256
@@ -59,7 +60,7 @@ def record(path):
         marker=f"keymap_editor.rs:L{c['line']}:C{i:03d}"
         lines += ['// '+marker,*['// '+t for t in c['text'].splitlines()],'']
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
-    (ROOT/ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('keymap_editor_comment_preservation.json',{'source':SOURCE,'source_commit':COMMIT,'comments':comments})
     found=declarations('keymapeditor')
     entries=[]

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile positive controls and require real V ownership failures for rank104."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib,json,os,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -7,7 +8,7 @@ BUILD=ROOT/'build/keymap_file/ownership';BUILD.mkdir(parents=True,exist_ok=True)
 V=os.environ.get('V_COMPILER','v')
 FLAGS=['-ownership','-W','-gc','none','-cc','gcc','-cflags','-pipe','-nocache','-no-parallel','-no-skip-unused','-path',str(ROOT)+'|@vlib|@vmodules']
 CASES={
-'use_after_move':("""import keymapfile
+'use_after_move':("""import modules.settings.keymapfile
 fn consume(value keymapfile.KeymapFile) { println(value.section_entries.len) }
 fn main() {
  text := '[{"bindings":{"a":"copy"}}]'
@@ -16,7 +17,7 @@ fn main() {
  println(file.section_entries.len)
 }
 """,'use of moved value'),
-'move_borrowed_keymap':("""import keymapfile
+'move_borrowed_keymap':("""import modules.settings.keymapfile
 fn consume(value keymapfile.KeymapFile) { println(value.section_entries.len) }
 fn main() {
  text := '[{"bindings":{"a":"copy"}}]'
@@ -26,7 +27,7 @@ fn main() {
  println(sections.section_entries[0].binding_entries[0].action.str())
 }
 """,r'cannot move .*borrowed'),
-'escape_sections':("""import keymapfile
+'escape_sections':("""import modules.settings.keymapfile
 fn escaped() &keymapfile.KeymapFile {
  text := '[{"bindings":{"a":"copy"}}]'
  file := keymapfile.parse(&text) or { panic(err) }
@@ -34,7 +35,7 @@ fn escaped() &keymapfile.KeymapFile {
 }
 fn main() { println(escaped().section_entries.len) }
 """,'cannot return a reference to local storage'),
-'move_update_target_name':("""import keymapfile
+'move_update_target_name':("""import modules.settings.keymapfile
 fn consume(text string) { println(text) }
 fn main() {
  name := 'copy'.to_owned()
@@ -46,7 +47,7 @@ fn main() {
  println(*target.action_name)
 }
 """,r'cannot move .*borrowed'),
-'move_owned_operation':("""import keymapfile
+'move_owned_operation':("""import modules.settings.keymapfile
 fn consume(operation keymapfile.KeybindUpdateOperation) { assert operation.kind == .add }
 fn main() {
  name := 'copy'.to_owned()
@@ -58,7 +59,7 @@ fn main() {
  println(operation.source.action_name)
 }
 """,'use of moved value'),
-'positive_clone_borrow':("""import keymapfile
+'positive_clone_borrow':("""import modules.settings.keymapfile
 fn consume(value keymapfile.KeymapFile) { assert value.section_entries.len == 1 }
 fn main() {
  $if ownership ? {} $else { panic('ownership mode required') }
@@ -94,4 +95,4 @@ for name,(source,expected) in CASES.items():
   assert not re.search(r'double[ -]free|double .*free|AddressSanitizer|runtime error:',executed.stdout+executed.stderr,re.I),(name,executed.stdout,executed.stderr)
   results.append({'fixture':name,'compiled':True,'executed':True})
  print(name+': passed')
-(ROOT/'docs/keymap_file_ownership_validation.json').write_text(json.dumps({'compiler':V,'flags':FLAGS,'fixtures':results},indent=2)+'\n')
+(validation_output(ROOT, 'keymap_file_ownership_validation.json')).write_text(json.dumps({'compiler':V,'flags':FLAGS,'fixtures':results},indent=2)+'\n')

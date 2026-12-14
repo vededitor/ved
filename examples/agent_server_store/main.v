@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import agentserverstore
+import modules.project.agentserverstore
 
 fn main() {
 	$if !ownership ? {

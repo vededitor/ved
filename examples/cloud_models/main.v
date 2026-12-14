@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import cloudmodels
+import modules.llm.providers.cloudmodels
 
 fn main() {
 	host := cloudmodels.new_host(0, cloudmodels.NativeApi{})

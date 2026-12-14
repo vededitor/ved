@@ -1,6 +1,6 @@
 module main
 
-import semantictokens
+import modules.editor.semantictokens
 
 fn main() {
 	println(semantictokens.example_summary())

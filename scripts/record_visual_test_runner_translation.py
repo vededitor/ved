@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank-85 pinned source, executable mappings and comment/capture ownership."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -19,7 +20,7 @@ FUNCTIONS={
 3139:['ThreadItemIconDecorationsTestView.render'],3223:['run_thread_item_icon_decorations_visual_tests','run_view_test'],3279:['run_error_wrapping_visual_tests','run_view_test'],
 3331:['create_project_with_worktree'],3370:['open_sidebar_test_window','WindowBuilder.build'],3462:['cleanup_sidebar_test_window'],3495:['run_sidebar_duplicate_project_names_visual_tests'],}
 
-def write(suffix,data): (ROOT/'docs'/f'visual_test_runner_{suffix}.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+def write(suffix,data): (repo_path(ROOT, Path("docs") / (f'visual_test_runner_{suffix}.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 
 def adapted(text,line):
@@ -54,9 +55,9 @@ def record(path):
   translated=adapted(c['text'],c['line'])
   blocks.setdefault(symbol,[]).append(translated)
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':ledger,'translated_comment':translated,'translated_v_file':declared[symbol],'implementation_symbols':symbols})
- (ROOT/ledger).write_text('\n'.join(lines).rstrip()+'\n')
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip()+'\n')
  for file in sorted({declared[s] for s in blocks}):
-  content=(ROOT/file).read_text()
+  content=(repo_path(ROOT, file)).read_text()
   content=re.sub(r'// BEGIN ADAPTED SOURCE COMMENTS [^\n]*\n.*?// END ADAPTED SOURCE COMMENTS\n','',content,flags=re.S)
   for symbol,block in blocks.items():
    if declared[symbol]!=file:continue
@@ -67,7 +68,7 @@ def record(path):
    match=re.search(pattern,content);assert match,(symbol,file)
    comment='// BEGIN ADAPTED SOURCE COMMENTS '+symbol+'\n'+'\n'.join(block)+'\n// END ADAPTED SOURCE COMMENTS\n'
    content=content[:match.start()]+comment+content[match.start():]
-  (ROOT/file).write_text(content)
+  (repo_path(ROOT, file)).write_text(content)
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  production=raw.decode();masked,_=mask_rust(production)
  ownership=('Immediate GPUI update/read closures become scoped native calls borrowing Context, handles and request arguments. WindowBuilder and PromptAction are concrete Owned, non-cloneable FnOnce payloads consumed by build/run; they retain actual native Host/Handle Arc owners and complete fixture data. Task is unique Owned+Drop, owns Request and strong/weak capture arrays, cancels unfinished work and releases its native ticket exactly once. AppState and native Handle clones share sync.arc allocations; WeakHandle shares an Arc-backed native weak lease, retains no strong entity, and upgrades only through the native weak-entity API. Snapshot data and render trees clone independently through IClone. Native callbacks must not retain borrowed requests; creation results carry one native ownership reference and borrowed lookups require retain_handle. Source control flow, branching, timers, aggregation and UI descriptions remain in V.')

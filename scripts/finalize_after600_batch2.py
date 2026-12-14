@@ -6,6 +6,7 @@ sources. It never converts an unavailable or reserved source into completion.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -27,7 +28,7 @@ def digest(path):
 
 def module_files(name):
     return {str(path.relative_to(ROOT)): digest(path)
-            for path in sorted((ROOT / name).rglob('*')) if path.is_file()}
+            for path in sorted((repo_path(ROOT, name)).rglob('*')) if path.is_file()}
 
 
 def main():
@@ -35,10 +36,10 @@ def main():
         raise RuntimeError('Finalization requires Python assertions.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after600_batch2_validation.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after600_batch2_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
-    manifest_path = ROOT / 'docs/after600_batch2_selection.json'
+    manifest_path = ROOT / 'translations/reports/after600_batch2_selection.json'
     manifest = json.loads(manifest_path.read_text())
     proof = prove()
     assert manifest['completed_source_count'] == manifest['selected_source_count']
@@ -56,7 +57,7 @@ def main():
     behavior_groups = ownership_rejections = positive_controls = 0
 
     for selected in manifest['modules']:
-        path = ROOT / selected['validation_receipt']
+        path = repo_path(ROOT, selected['validation_receipt'])
         receipt = json.loads(path.read_text())
         assert receipt['status'] == 'passed', selected['module']
         assert receipt['flags'] == FLAGS
@@ -85,7 +86,7 @@ def main():
             assert expected == module_files(name), (name, 'Dependency changed after validation.')
             source_fingerprints.update(expected)
         for name, expected in receipt['validation_input_fingerprints'].items():
-            assert digest(ROOT / name) == expected, (name, 'Validation input changed.')
+            assert digest(repo_path(ROOT, name)) == expected, (name, 'Validation input changed.')
             input_fingerprints[name] = expected
         behavior_groups += row['behavior_groups']
         ownership_rejections += len(row['ownership_rejections'])
@@ -145,9 +146,9 @@ def main():
     assert digest(example) == example_hash
     assert digest(manifest_path) == manifest_hash
     assert digest(compiler) == executable_hash
-    assert all(digest(ROOT / path) == expected for path, expected in source_fingerprints.items())
-    assert all(digest(ROOT / path) == expected for path, expected in input_fingerprints.items())
-    assert all(digest(ROOT / row['file']) == row['sha256'] for row in receipts)
+    assert all(digest(repo_path(ROOT, path)) == expected for path, expected in source_fingerprints.items())
+    assert all(digest(repo_path(ROOT, path)) == expected for path, expected in input_fingerprints.items())
+    assert all(digest(repo_path(ROOT, row['file'])) == row['sha256'] for row in receipts)
     report['status'] = 'passed'
     report['selection_manifest_sha256'] = manifest_hash
     report['finalizer_sha256'] = digest(__file__)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 105, including its production section after the inline tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -48,7 +49,7 @@ OWNERSHIP = ('V -ownership: immutable inputs use & borrows, mutation uses mut, r
     'GPUI, ACP schema/status, jsonschema/fancy-regex and URL/confusable operations have typed adapter contracts.')
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'elicitation_{suffix}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (f'elicitation_{suffix}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -110,11 +111,11 @@ def record(path):
         line = comment['line']; marker = f'elicitation.rs:L{line}:C{index:03d}'
         ledger += ['// ' + marker] + ['// ' + part for part in comment['text'].splitlines()] + ['']
         filename, symbol, translated = adapted[line]
-        assert translated in (ROOT / filename).read_text()
+        assert translated in (repo_path(ROOT, filename)).read_text()
         comments.append({'source_line': line, 'text': comment['text'], 'marker': marker,
                          'v_file': 'elicitation/source_comments.v', 'translated_v_file': filename,
                          'translated_comment': translated, 'implementation_symbols': [symbol]})
-    (ROOT / 'elicitation/source_comments.v').write_text('\n'.join(ledger))
+    (ROOT / 'modules/agent/elicitation/source_comments.v').write_text('\n'.join(ledger))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     write('upstream', {'rank': 105, 'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
           'path': SOURCE, 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

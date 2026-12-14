@@ -7,9 +7,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 
 # Include unused declarations so a small example cannot hide an invalid port.
 for module in inlayhints projectcore gitrepository; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
-    -shared -o "build/ranks_29_31_33/lib${module}.so" "$module"
+    -shared -o "build/ranks_29_31_33/lib${module}.so" "$module_path"
 done
 
 "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \

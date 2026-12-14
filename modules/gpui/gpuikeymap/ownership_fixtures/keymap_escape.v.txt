@@ -1,0 +1,13 @@
+module main
+import modules.gpui.gpuikeymap
+fn leak() &[]gpuikeymap.KeyBinding {
+	keymap := gpuikeymap.new_keymap([gpuikeymap.KeyBinding{
+		action: gpuikeymap.Action{name: 'owned'.to_owned()}
+		keystrokes: [gpuikeymap.Keystroke{key: 'x'.to_owned()}]
+	}], gpuikeymap.KeymapAdapters{})
+	return keymap.bindings() // expected: cannot return a reference to local storage
+}
+fn main() {
+	println(leak().len)
+}
+

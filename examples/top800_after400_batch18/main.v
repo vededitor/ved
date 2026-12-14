@@ -6,28 +6,28 @@ module main
 // Keep imports in source rank order. Upstream V 076d37f reports a spurious
 // messages[0] move when predictionanthropic is imported before predictionsynthesis.
 // The same ownership flags, calls, and assertions pass with the wrapper first.
-import wsltransport
-import gpuiinteractive
-import markdownhtmlparser
-import gitbranchmode
-import predictionsynthesis
-import gpuiimage
+import modules.remote.wsltransport
+import modules.gpui.gpuiinteractive
+import modules.ui.markdownhtmlparser
+import modules.git.gitbranchmode
+import modules.agent.edit_prediction.predictionsynthesis
+import modules.gpui.gpuiimage
 import sync.arc
-import debuggerconsole
-import gpuiappcontext
-import gitblameui
-import acptools
-import projectimagestore
-import wgpucontext
-import gitsolodiff
-import webplatform
-import debuggerhover
-import predictionanthropic
-import anthropicclient
-import predictionmetricscli
-import extensioncard
-import tabswitcher
-import gpuicolor
+import modules.debugger.debuggerconsole
+import modules.gpui.gpuiappcontext
+import modules.git.gitblameui
+import modules.agent.acp.acptools
+import modules.project.projectimagestore
+import modules.platform.graphics.wgpucontext
+import modules.git.gitsolodiff
+import modules.platform.web.webplatform
+import modules.editor.debuggerhover
+import modules.agent.edit_prediction.predictionanthropic
+import modules.llm.providers.anthropicclient
+import modules.agent.edit_prediction.predictionmetricscli
+import modules.extensions.extensioncard
+import modules.workspace.tabswitcher
+import modules.gpui.gpuicolor
 
 // #427: crates/remote/src/transport/wsl.rs
 // Imported ownership control: wsltransport/ownership_fixtures/positive_command.v.txt

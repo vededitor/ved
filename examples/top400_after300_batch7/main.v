@@ -3,16 +3,16 @@
 // Every check uses local state; native adapters are not needed to run it.
 module main
 
-import lsplogstore
-import daptransport
-import channelstore
-import userstore
-import mediaplayback
-import dbchannels
-import breakpointstore
-import dbbuffers
-import dapstore
-import evalcli
+import modules.project.lsplogstore
+import modules.debugger.daptransport
+import modules.collaboration.channelstore
+import modules.collaboration.userstore
+import modules.collaboration.mediaplayback
+import modules.collaboration.dbchannels
+import modules.project.breakpointstore
+import modules.collaboration.dbbuffers
+import modules.project.dapstore
+import modules.agent.evalcli
 
 fn smoke_lsp_logs() {
 	mut tracker := lsplogstore.RpcRequestTracker{}

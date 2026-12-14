@@ -6,5 +6,5 @@ mkdir -p build/threadmetadatastore build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 scripts/record_thread_metadata_store_translation.py --test-sql
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/threadmetadatastore/behavior_tests threadmetadatastore/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/threadmetadatastore/behavior_tests modules/agent/threadmetadatastore/behavior_test.v
 ./build/threadmetadatastore/behavior_tests

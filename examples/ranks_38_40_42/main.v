@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import languagebuffer
-import lspcommand
-import editorsplit
+import modules.language.languagebuffer
+import modules.project.lspcommand
+import modules.editor.editorsplit
 
 fn main() {
 	$if !ownership ? {

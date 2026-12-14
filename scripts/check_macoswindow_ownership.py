@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check real rejected moves and live borrows through rank 52's public API."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -12,7 +13,7 @@ BUILD.mkdir(parents=True, exist_ok=True)
 COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-check', '-path', str(ROOT) + '|@vlib|@vmodules']
 HEADER = '''module main
-import macoswindow
+import modules.platform.macos.macoswindow
 import sync.arc
 fn release(_ macoswindow.NativeKind, _ u64) {}
 fn make_window() macoswindow.MacWindow {
@@ -109,5 +110,5 @@ proc = subprocess.run([COMPILER, *FLAGS, str(path)], cwd=ROOT, text=True, stdout
 (BUILD / 'positive.log').write_text(proc.stdout)
 results.append({'case': 'borrow_clone_and_retained_handle_positive_control', 'passed': proc.returncode == 0, 'exit_code': proc.returncode})
 print('borrow_clone_and_retained_handle_positive_control: ' + ('passed' if proc.returncode == 0 else 'FAILED\n' + proc.stdout), flush=True)
-(ROOT / 'docs' / 'macos_window_ownership_validation.json').write_text(json.dumps({'module': 'macoswindow', 'flags': FLAGS[:5], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
+(validation_output(ROOT, 'macos_window_ownership_validation.json')).write_text(json.dumps({'module': 'macoswindow', 'flags': FLAGS[:5], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
 raise SystemExit(0 if all(r['passed'] for r in results) else 1)

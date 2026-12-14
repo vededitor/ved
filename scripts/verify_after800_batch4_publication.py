@@ -67,7 +67,7 @@ def main():
                 '545615112028a023a69bae19c1e533b1afcb5598',
                 snapshot.revision],
             scope='Committed module file sets, complete local production dependency closure, validator inputs and combined example match the final freshly executed receipt. The published source commit is reachable from the fetched origin/main. This publication proof itself is committed subsequently.')
-        (ROOT / 'docs/after800_batch4_publication.json').write_text(json.dumps(output, indent=2) + '\n')
+        (ROOT / 'translations/validation/after800_batch4_publication.json').write_text(json.dumps(output, indent=2) + '\n')
         print(json.dumps({key: output[key] for key in ['status', 'published_source_commit', 'module_count',
             'module_file_count', 'behavior_groups', 'ownership_positive_controls', 'expected_ownership_rejections']}, indent=2))
     finally:

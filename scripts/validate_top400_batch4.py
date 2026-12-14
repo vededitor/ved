@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit and compile the fourth top400 batch with unmodified latest V."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -40,7 +41,7 @@ def run(command, log, environment=None):
 
 def audit(row, revision):
     module = row["module"]
-    spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+    spec = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
     assert spec["rank"] == row["rank"]
     assert spec["source_path"] == row["source_path"]
     assert spec["source_revision"] == revision
@@ -82,7 +83,7 @@ def audit(row, revision):
         assert entry["source_line"] in selected
         for target in [entry, *entry.get("additional_targets", [])]:
             assert not target["file"].endswith("_test.v")
-            code = (ROOT / target["file"]).read_text()
+            code = (repo_path(ROOT, target["file"])).read_text()
             for symbol in target["symbols"]:
                 name = symbol.rsplit(".", 1)[-1]
                 pattern = r"\bfn\s+(?:\([^)]*\)\s*)?(?:\w+\.)?" + re.escape(name) + r"(?:\[|\s*\()"
@@ -90,7 +91,7 @@ def audit(row, revision):
     comments = {(c["line"], c["text"]) for c in actual["comments"]}
     recorded_comments = {(c["source_line"], c["text"]) for c in spec["comments"]}
     assert comments == recorded_comments, (module, "comment coverage", sorted(comments-recorded_comments), sorted(recorded_comments-comments))
-    corpus = "\n".join(p.read_text() for p in (ROOT / module).glob("*.v") if not p.name.endswith("_test.v"))
+    corpus = "\n".join(p.read_text() for p in (repo_path(ROOT, module)).glob("*.v") if not p.name.endswith("_test.v"))
     for line, comment in comments:
         for text in comment.splitlines():
             assert text.strip() in corpus, (module, "missing source comment", line)
@@ -109,11 +110,11 @@ def validate(row, revision, compiler):
         print(f"{module}: source and comment audit passed", flush=True)
         flags = [compiler, "-ownership", "-enable-globals", "-no-parallel", "-cc", "gcc",
                  "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules"]
-        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", module], out / "build.log", environment)
+        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", repo_path(ROOT, module).as_posix()], out / "build.log", environment)
         result["checks"].append({"name": "all_production_declarations", "passed": code == 0})
         if code:
             return result
-        tests = sorted((ROOT / module).glob("*_test.v"))
+        tests = sorted((repo_path(ROOT, module)).glob("*_test.v"))
         assert tests, (module, "missing behavior tests")
         result["behavior_groups"] = sum(
             len(re.findall(r"(?m)^fn test_\w+\(", test.read_text())) for test in tests)
@@ -123,7 +124,7 @@ def validate(row, revision, compiler):
             if code == 0:
                 code, _ = run([executable], out / f"{test.stem}_run.log", environment)
             result["checks"].append({"name": test.name, "passed": code == 0})
-        fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
+        fixtures = sorted((repo_path(ROOT, module) / "ownership_fixtures").glob("*.v.txt"))
         assert fixtures, (module, "missing ownership fixtures")
         result["positive_ownership_fixtures"] = sum(
             fixture.name.endswith("_positive.v.txt") for fixture in fixtures)
@@ -163,7 +164,7 @@ def main():
         parser.error("--jobs must be between 1 and 4")
     if args.require_complete and args.module:
         parser.error("--require-complete checks the entire batch; omit --module")
-    manifest = json.loads((ROOT / "docs/top400_batch4_selection.json").read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top400_batch4_selection.json').read_text())
     assert len(manifest["modules"]) == manifest["requested_source_count"]
     for key in ["module", "rank", "source_path"]:
         assert len({row[key] for row in manifest["modules"]}) == len(manifest["modules"]), ("duplicate selection", key)
@@ -192,7 +193,7 @@ def main():
     for row in manifest["modules"]:
         if args.module and row["module"] not in args.module:
             continue
-        if not (ROOT / "docs" / f"{row['module']}_translation.json").exists():
+        if not (repo_path(ROOT, Path("docs") / (f"{row['module']}_translation.json"))).exists():
             report["pending"].append(row["module"])
             print(f"{row['module']}: pending translation", flush=True)
             continue
@@ -204,7 +205,7 @@ def main():
         module_result["compiler_revision"] = revision
         module_result["files_sha256"] = {
             str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((ROOT / row["module"]).rglob("*")) if path.is_file()
+            for path in sorted((repo_path(ROOT, row["module"])).rglob("*")) if path.is_file()
         }
         (OUT / row["module"] / "validation.json").write_text(json.dumps(module_result, indent=2) + "\n")
         return module_result

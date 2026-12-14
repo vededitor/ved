@@ -2,17 +2,17 @@
 // Link all ten selected ports and exercise their actual owning APIs together.
 module main
 
-import agentsettings
-import agentskills
-import anthropiccompletion
-import devcontainerjson
-import keydispatch
-import languagesettings
-import readfiletool
-import settingsjson
+import modules.agent.agentsettings
+import modules.agent.agentskills
+import modules.llm.providers.anthropiccompletion
+import modules.project.devcontainerjson
+import modules.gpui.keydispatch
+import modules.language.languagesettings
+import modules.agent.readfiletool
+import modules.settings.settingsjson
 import sync.arc
-import tabmap
-import toolpermissions
+import modules.editor.tabmap
+import modules.agent.toolpermissions
 
 fn retained_tab_chunks() tabmap.TabChunks {
 	snapshot := tabmap.TabSnapshot{

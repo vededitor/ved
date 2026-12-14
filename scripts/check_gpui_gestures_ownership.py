@@ -8,7 +8,7 @@ BUILD.mkdir(parents=True,exist_ok=True)
 V=os.environ.get('V_COMPILER','v')
 FLAGS=['-ownership','-W','-gc','none','-cc','gcc','-cflags','-pipe','-nocache','-no-parallel','-no-skip-unused','-path',str(ROOT)+'|@vlib|@vmodules']
 CASES={
-'event_move':("""import gpuigestures
+'event_move':("""import modules.gpui.gpuigestures
 fn consume(value gpuigestures.TouchDragEvent) { _ = value.to_platform_input() }
 fn main() {
  event := gpuigestures.TouchDragEvent{phase:.started}
@@ -16,7 +16,7 @@ fn main() {
  assert event.position.x == 0 // expected ownership error
 }
 """,'use of moved value'),
-'recognizer_move':("""import gpuigestures
+'recognizer_move':("""import modules.gpui.gpuigestures
 fn consume(value gpuigestures.TouchGestureRecognizer) { assert !value.has_momentum() }
 fn main() {
  owner := gpuigestures.new_touch_gesture_recognizer(gpuigestures.default_gesture_tuning())
@@ -24,7 +24,7 @@ fn main() {
  assert !owner.has_momentum() // expected ownership error
 }
 """,'use of moved value'),
-'borrowed_recognizer_move':("""import gpuigestures
+'borrowed_recognizer_move':("""import modules.gpui.gpuigestures
 fn consume(value gpuigestures.TouchGestureRecognizer) { assert !value.has_momentum() }
 fn main() {
  owner := gpuigestures.new_touch_gesture_recognizer(gpuigestures.default_gesture_tuning())
@@ -33,7 +33,7 @@ fn main() {
  assert !borrowed.has_momentum()
 }
 """,r'cannot move .*borrowed'),
-'borrowed_recognizer_reassignment':("""import gpuigestures
+'borrowed_recognizer_reassignment':("""import modules.gpui.gpuigestures
 fn main() {
  mut owner := gpuigestures.new_touch_gesture_recognizer(gpuigestures.default_gesture_tuning())
  borrowed := &owner
@@ -41,7 +41,7 @@ fn main() {
  assert !borrowed.has_momentum()
 }
 """,r'cannot assign .*borrowed'),
-'tracker_move':("""import gpuigestures
+'tracker_move':("""import modules.gpui.gpuigestures
 fn consume(value gpuigestures.VelocityTracker) { assert value.latest_sample_time() != none }
 fn main() {
  mut tracker := gpuigestures.VelocityTracker{}
@@ -50,7 +50,7 @@ fn main() {
  assert tracker.latest_sample_time() != none // expected ownership error
 }
 """,'use of moved value'),
-'positive_borrow_mutation_and_transfer':("""import gpuigestures
+'positive_borrow_mutation_and_transfer':("""import modules.gpui.gpuigestures
 fn consume(events []gpuigestures.RecognizedTouchGesture) {
  assert events.len == 1 && events[0].kind == .tap
 }

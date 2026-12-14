@@ -3,16 +3,16 @@
 // their real owning APIs together without a live editor or network session.
 module main
 
-import agentconfigoptions
-import anthropicclient
-import callhierarchy
-import commitview
-import fswatcher
-import gpuiprofiler
-import llamacpp
-import openaisubscribed
-import splitcommit
-import vimnormal
+import modules.agent.agentconfigoptions
+import modules.llm.providers.anthropicclient
+import modules.lsp.callhierarchy
+import modules.git.commitview
+import modules.storage.fswatcher
+import modules.gpui.gpuiprofiler
+import modules.llm.providers.llamacpp
+import modules.llm.providers.openaisubscribed
+import modules.agent.edit_prediction.splitcommit
+import modules.vim.vimnormal
 
 fn retained_snapshot() vimnormal.Snapshot {
 	owner := vimnormal.new_snapshot(vimnormal.SnapshotData{

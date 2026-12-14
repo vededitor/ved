@@ -1,6 +1,6 @@
 module main
 
-import terminalcore as tc
+import modules.terminal.terminalcore as tc
 
 struct Mock {
 mut:

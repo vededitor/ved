@@ -8,6 +8,7 @@ No invalid fixture is executed and dependency placeholders are never invoked.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -18,7 +19,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / 'tests/top200_batch_ownership'
+FIXTURES = ROOT / 'tests/ownership/top200_batch_ownership'
 BUILD = ROOT / 'build/top200_batch_ownership'
 MODULES = ['golang', 'linewrapper', 'editreversal', 'typescriptlang', 'textline',
            'shellcommandparser', 'defaultcolors', 'acpmention', 'vscodeimport', 'formatprompt']
@@ -52,7 +53,7 @@ def invoke(command: list[str], env: dict[str, str], timeout: int) -> tuple[int, 
 
 def module_fingerprint(module: str) -> str:
     digest = hashlib.sha256()
-    for path in sorted((ROOT / module).glob('*.v')):
+    for path in sorted((repo_path(ROOT, module)).glob('*.v')):
         if path.name.endswith('_test.v'):
             continue
         digest.update(path.name.encode() + b'\0' + path.read_bytes() + b'\0')

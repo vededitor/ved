@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import editorgit
+import modules.editor.editorgit
 
 fn main() {
 	println(editorgit.example_summary())

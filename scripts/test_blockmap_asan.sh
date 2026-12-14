@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 OWNERSHIP_CC="${OWNERSHIP_CC:-gcc}"
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
-for test_source in blockmap/*_test.v; do
+for test_source in modules/editor/blockmap/*_test.v; do
     test_name="$(basename "$test_source" .v)"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -gc none \
         -cc "$OWNERSHIP_CC" -cflags '-fsanitize=address -fno-omit-frame-pointer -g' \

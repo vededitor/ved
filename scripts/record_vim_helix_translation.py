@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record every production body/comment/action in pinned rank 50 helix.rs."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -34,7 +35,7 @@ HELPERS = {
 }
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 def primary(function):
     owner, name = function['rust_owner'], function['rust_name']
@@ -64,7 +65,7 @@ def record(path):
         marker = f"helix.rs:L{comment['line']}:C{index:03d}"
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('vim_helix_comment_preservation.json', {'source': SOURCE, 'comments': comments})
     found = declarations('vimhelix')
     mapped = []
@@ -85,7 +86,7 @@ def record(path):
         macros.append({'source_line': line, 'rust_name': match[1] + '!', 'status': 'translated',
                        'v_symbols': symbols, 'v_files': sorted({found[s] for s in symbols})})
     assert len(macros) == 4
-    actions = re.findall(r"name:\s*'(vim::\w+)'", (ROOT / 'vimhelix/actions.v').read_text())
+    actions = re.findall(r"name:\s*'(vim::\w+)'", (ROOT / 'modules/vim/vimhelix/actions.v').read_text())
     bindings = list(re.finditer(r'Vim::action\s*\(', production))
     assert len(actions) == len(bindings) == 22
     callbacks = [{'source_line': production[:binding.start()].count('\n') + 1,

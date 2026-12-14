@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 source = Path(sys.argv[1])/'crates/editor/src/actions.rs'
 raw = source.read_bytes()
 blob = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
-assert blob == next(row['source_blob'] for row in json.loads((ROOT/'docs/top400_after300_batch2_selection.json').read_text())['modules'] if row['module']=='editoractions')
+assert blob == next(row['source_blob'] for row in json.loads((ROOT/'translations/reports/top400_after300_batch2_selection.json').read_text())['modules'] if row['module']=='editoractions')
 text = raw.decode()
 code, _ = mask_rust(text)
 data = inventory(source, True, True, True, True)
@@ -145,7 +145,7 @@ for action in actions:
         builders += f'\t\t{field["name"]}: {helpers[field["rust_type"]]}({value})'+("" if field["rust_type"].startswith("Option<") else "!")+"\n"
     builders += '\t}\n}\n\n'
 
-module = ROOT/'editoractions'; module.mkdir(exist_ok=True)
+module = ROOT/'modules/editor/editoractions'; module.mkdir(exist_ok=True)
 (module/'types.v').write_text(out)
 (module/'metadata.v').write_text(metadata)
 (module/'builders.v').write_text(builders)
@@ -153,5 +153,5 @@ comments = data['comments']
 (module/'source_comments.v').write_text(header+'// Original production comments retained by source line.\n'+''.join(f'// Rust line {c["line"]}\n'+c['text']+'\n' for c in comments))
 symbols = ['default_toggle_comments','default_find_all_references']
 spec = dict(rank=367,module='editoractions',source_path='crates/editor/src/actions.rs',source_revision='1ee5d079e0c70319134f3579db345be210b808bb',source_blob=blob,production_ranges=[[1,len(text.splitlines())]],excluded_inline_test_modules=[],functions=[dict(source_line=f['source_line'],rust=f['rust_name'],file='editoractions/types.v',symbols=[symbols[i]]) for i,f in enumerate(data['functions'])],comments=[dict(source_line=c['line'],text=c['text']) for c in comments],declarations=dict(actions=len(actions),unit_actions=sum(a['shape']=='unit' for a in actions),registered_actions=sum(a['registered'] for a in actions),aliases=sum(len(a['aliases']) for a in actions)))
-(ROOT/'docs/editoractions_translation.json').write_text(json.dumps(spec,indent=2)+'\n')
+(ROOT/'translations/mappings/editor/editoractions_translation.json').write_text(json.dumps(spec,indent=2)+'\n')
 print(spec['declarations'])

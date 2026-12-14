@@ -1,7 +1,7 @@
-// Public ownership integration control from rustanalyzerext/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/editor/rustanalyzerext/ownership_fixtures/positive.v.txt.
 module check_rustanalyzerext
-import rustanalyzerext
-#include "@VMODROOT/rustanalyzerext/ownership_checks/counters.h"
+import modules.editor.rustanalyzerext
+#include "@VMODROOT/modules/editor/rustanalyzerext/ownership_checks/counters.h"
 fn C.ra_ext_reset()
 fn C.ra_ext_release(u64)
 fn C.ra_ext_count(int) int

@@ -6,6 +6,7 @@ V_SOURCE_ROOT to the matching compiler checkout and ZED_SOURCE_DIR to the pinned
 Rust checkout. --plan performs no builds. Native fixtures exercise typed adapters;
 these gates do not claim live native GPUI, service or platform integration.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -27,7 +28,7 @@ FAILURE_PATTERN = re.compile(
     r"double string\.free\(\) detected|AddressSanitizer|UndefinedBehaviorSanitizer|"
     r"runtime error:|V panic:|FAIL\s+\[|(?m:^.*:\d+:\d+: (?:error|warning|notice):)"
 )
-SMOKE_SOURCE = "module main\nimport linuxsandbox\nimport predictioncli\nimport uiscrollbar\nimport acpconnection\nimport devcontainerclient\nimport vimsearch\nimport openairesponses\nimport threadworktreearchive\nimport commandpalette\nimport workspacedock\nfn main() {\n    absent := linuxsandbox.optional_field('-'.to_owned())\n    assert absent.len == 0\n    assert predictioncli.TeacherBackend.gpt55.model_name() == 'gpt-5.5'\n    assert uiscrollbar.visibility_for_autohide().set_delta(1, false).kind == .hidden\n    models := acpconnection.AgentModelList{}\n    assert models.is_empty()\n    content := devcontainerclient.SettingsContent{}\n    settings := devcontainerclient.settings_from_content(&content)\n    assert !settings.use_podman\n    assert vimsearch.Direction.next.opposite() == .previous\n    text := openairesponses.shared_text('owned'.to_owned())\n    assert *text.get() == 'owned'\n    drop_owned(text)\n    assert threadworktreearchive.archived_worktree_ref_name(7) == 'refs/archived-worktrees/7'\n    assert commandpalette.placeholder_text() == 'Execute a command...'\n    assert workspacedock.DockPosition.bottom.axis() == .vertical\n    assert workspacedock.DockPosition.bottom.label() == 'Bottom'\n    println('top400 batch1 smoke passed')\n}\n"
+SMOKE_SOURCE = "module main\nimport modules.sandbox.linuxsandbox\nimport modules.agent.edit_prediction.predictioncli\nimport modules.ui.uiscrollbar\nimport modules.agent.acp.acpconnection\nimport modules.project.devcontainerclient\nimport modules.vim.vimsearch\nimport modules.llm.providers.openairesponses\nimport modules.agent.threadworktreearchive\nimport modules.ui.commandpalette\nimport modules.workspace.workspacedock\nfn main() {\n    absent := linuxsandbox.optional_field('-'.to_owned())\n    assert absent.len == 0\n    assert predictioncli.TeacherBackend.gpt55.model_name() == 'gpt-5.5'\n    assert uiscrollbar.visibility_for_autohide().set_delta(1, false).kind == .hidden\n    models := acpconnection.AgentModelList{}\n    assert models.is_empty()\n    content := devcontainerclient.SettingsContent{}\n    settings := devcontainerclient.settings_from_content(&content)\n    assert !settings.use_podman\n    assert vimsearch.Direction.next.opposite() == .previous\n    text := openairesponses.shared_text('owned'.to_owned())\n    assert *text.get() == 'owned'\n    drop_owned(text)\n    assert threadworktreearchive.archived_worktree_ref_name(7) == 'refs/archived-worktrees/7'\n    assert commandpalette.placeholder_text() == 'Execute a command...'\n    assert workspacedock.DockPosition.bottom.axis() == .vertical\n    assert workspacedock.DockPosition.bottom.label() == 'Bottom'\n    println('top400 batch1 smoke passed')\n}\n"
 
 
 def selected_modules(values):
@@ -41,10 +42,10 @@ def selected_modules(values):
 
 
 def module_hashes(module, declared):
-    files = [path for path in (ROOT / module).rglob("*")
+    files = [path for path in (repo_path(ROOT, module)).rglob("*")
              if path.is_file() and path.suffix in SOURCE_SUFFIXES]
     for relative in declared:
-        path = (ROOT / relative).resolve()
+        path = (repo_path(ROOT, relative)).resolve()
         if not path.is_relative_to(ROOT):
             raise RuntimeError(f"Manifest path is outside repository: {relative}")
         files.append(path)
@@ -53,7 +54,7 @@ def module_hashes(module, declared):
 
 
 def frozen_module_snapshot(module):
-    metadata = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+    metadata = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
     if metadata["source_revision"] != SOURCE_REVISION:
         raise RuntimeError(f"Unexpected Rust revision for {module}")
     declared = metadata.get("validated_files_sha256", {})
@@ -188,7 +189,7 @@ def main():
     print(f"Compiler: {version} ({revision}), unmodified", flush=True)
     pending = []
     for module in selected:
-        metadata_path = ROOT / "docs" / f"{module}_translation.json"
+        metadata_path = repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))
         if args.allow_pending and (not metadata_path.is_file() or json.loads(metadata_path.read_text()).get("validation", {}).get("status") != "passed"):
             pending.append(module)
             print(f"PENDING {module}: no frozen passed module manifest", flush=True)
@@ -201,8 +202,8 @@ def main():
             save()
             print(f"REUSE {module}: native gates passed with identical source/compiler hashes", flush=True)
             continue
-        step(f"{module}_production", [str(compiler), *flags, "-no-skip-unused", "-shared", "-o", str(OUT / f"lib{module}.so"), module])
-        test_files = sorted((ROOT / module).glob("*_test.v"))
+        step(f"{module}_production", [str(compiler), *flags, "-no-skip-unused", "-shared", "-o", str(OUT / f"lib{module}.so"), repo_path(ROOT, module).as_posix()])
+        test_files = sorted((repo_path(ROOT, module)).glob("*_test.v"))
         if not test_files:
             raise RuntimeError(f"No focused behavior tests for {module}")
         tests = []

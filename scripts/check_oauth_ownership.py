@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile positive ownership controls and reject actual move/borrow misuse."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +17,7 @@ results = []
 for name, diagnostic in {'host_move': 'use of moved value', 'session_move': 'use of moved value',
                           'provider_move': 'use of moved value', 'callback_move': 'use of moved value',
                           'live_borrow': 'cannot move .*borrowed'}.items():
-    source = ROOT / 'contextserveroauth/ownership_fixtures' / (name+'.v.txt')
+    source = ROOT / 'modules/agent/contextserveroauth/ownership_fixtures' / (name+'.v.txt')
     target = BUILD / (name+'.v')
     target.write_bytes(source.read_bytes())
     line = next(n for n, text in enumerate(target.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -30,7 +31,7 @@ for name, diagnostic in {'host_move': 'use of moved value', 'session_move': 'use
                     'rejected': True, 'exit_code': run.returncode, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'log_sha256': hashlib.sha256(output.encode()).hexdigest()})
     print(name+': correctly rejected')
-source = ROOT / 'contextserveroauth/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/agent/contextserveroauth/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -42,5 +43,5 @@ output = run.stdout+run.stderr
 (BUILD / 'positive.log').write_text(output)
 assert run.returncode == 0 and not re.search(r'double .*free|AddressSanitizer|runtime error:', output), output
 report = {'flags': flags, 'negative_fixtures': results, 'positive_control': {'compiled': True, 'executed': True, 'exit_code': run.returncode, 'output': output.strip()}}
-(ROOT / 'docs/oauth_ownership_validation.json').write_text(json.dumps(report, indent=2)+'\n')
+(validation_output(ROOT, 'oauth_ownership_validation.json')).write_text(json.dumps(report, indent=2)+'\n')
 print(output, end='')

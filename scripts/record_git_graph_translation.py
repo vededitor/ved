@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the pinned rank-24 production translation; no tests are executed."""
+from repository_layout import repo_path
 from pathlib import Path
 import ast
 import hashlib
@@ -17,7 +18,7 @@ FUNCTION = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def symbol(match):
@@ -46,11 +47,11 @@ def record(path):
         comment_source.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         ledger.append({'source_line': comment['line'], 'text': comment['text'],
                        'marker': marker, 'v_files': ['gitgraph/source_comments.v']})
-    (ROOT / 'gitgraph/source_comments.v').write_text('\n'.join(comment_source))
+    (ROOT / 'modules/git/gitgraph/source_comments.v').write_text('\n'.join(comment_source))
     write('git_graph_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
 
     by_line = {}
-    for path in (ROOT / 'gitgraph').glob('*.v'):
+    for path in (ROOT / 'modules/git/gitgraph').glob('*.v'):
         if path.name == 'source_comments.v':
             continue
         text = path.read_text()
@@ -97,7 +98,7 @@ def record(path):
     sql_expected += [re.search(r'\n\s*(INSERT OR REPLACE INTO git_graphs.*?)\n\s*}\n', source, re.S)[1],
                      re.search(r'\n\s*(SELECT\n\s*repo_working_path,.*?)\n\s*}\n', source, re.S)[1]]
     v_sql = []
-    for text in re.findall(r"'((?:[^'\\]|\\.)*)'", (ROOT / 'gitgraph/persistence.v').read_text()):
+    for text in re.findall(r"'((?:[^'\\]|\\.)*)'", (ROOT / 'modules/git/gitgraph/persistence.v').read_text()):
         if text.startswith(('CREATE TABLE ', 'ALTER TABLE ', 'INSERT OR REPLACE ', 'SELECT\\n')):
             v_sql.append(ast.literal_eval("'" + text + "'"))
     normalize = lambda text: re.sub(r'\s+', ' ', text).strip()
@@ -144,8 +145,8 @@ def record(path):
         'source_comment_count': 109, 'excluded_test_helper_count': 7, 'excluded_test_modules': [[5440, 9133]],
         'action_declaration_count': 8, 'sql_migration_count': 4, 'query_macro_count': 2,
         'license': 'GPL-3.0-or-later', 'license_source': 'crates/git_ui/Cargo.toml',
-        'v_source_bytes': sum(p.stat().st_size for p in (ROOT / 'gitgraph').glob('*.v')),
-        'v_files_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT / 'gitgraph').glob('*.v'))},
+        'v_source_bytes': sum(p.stat().st_size for p in (ROOT / 'modules/git/gitgraph').glob('*.v')),
+        'v_files_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT / 'modules/git/gitgraph').glob('*.v'))},
     })
     print('Recorded 151 production bodies, 7 excluded test helpers, 109 comments, 8 actions, four SQL migrations and both query macros.')
     return True

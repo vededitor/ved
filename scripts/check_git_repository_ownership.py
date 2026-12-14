@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile and run rank-33 behavior/lifetime checks and reject real ownership misuse."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -26,7 +27,7 @@ def run_compile(source, target, check_only=False):
     return result, result.stdout + result.stderr
 
 
-source = ROOT / 'gitrepository/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/git/gitrepository/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -46,7 +47,7 @@ negative = []
 for name in ['host_move', 'path_move', 'command_move', 'git_binary_move',
              'commit_request_move', 'askpass_move', 'path_snapshot_move',
              'path_cursor_borrow', 'host_live_borrow']:
-    source = ROOT / 'gitrepository/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/git/gitrepository/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     expected_line = next(index for index, line in enumerate(target.read_text().splitlines(), 1)
@@ -67,7 +68,7 @@ for name in ['host_move', 'path_move', 'command_move', 'git_binary_move',
 
 gaps = []
 for name in ['path_borrow_gap']:
-    source = ROOT / 'gitrepository/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/git/gitrepository/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     result, output = run_compile(target, BUILD / name, True)
@@ -84,7 +85,7 @@ for name in ['path_borrow_gap']:
                  'public_api': 'RepoPath.deref returns an owned immutable snapshot; as_ref returns an owning Arc clone.'})
     print(name + ': ' + status + ' (compile-only rejected API design)')
 
-(ROOT / 'docs/git_repository_ownership_validation.json').write_text(json.dumps({
+(validation_output(ROOT, 'git_repository_ownership_validation.json')).write_text(json.dumps({
     'flags': flags, 'positive_control': positive, 'negative_fixtures': negative,
     'compiler_reference_probes': gaps,
     'scope': 'Actual translated data/handles, exact Arc/native release counts, batched object reads, '

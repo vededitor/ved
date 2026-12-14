@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check concrete consuming APIs, direct Arc-owner borrows and clone retention."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import re
@@ -16,7 +17,7 @@ EXPECTED_LINES = {'request_move': 8, 'mapper_move': 6, 'raw_arc_getter_removed':
                   'arc_move_while_borrowed': 7}
 CASES = {
     'request_move': ('''module main
-import openaicompletion as completion
+import modules.llm.providers.openaicompletion as completion
 fn main() {
  request := completion.LanguageModelRequest{}
  model := 'model'
@@ -26,7 +27,7 @@ fn main() {
 }
 ''', 'moved value'),
     'mapper_move': ('''module main
-import openaicompletion as completion
+import modules.llm.providers.openaicompletion as completion
 fn main() {
  mut mapper := completion.new_open_ai_response_event_mapper('openai')
  mut stream := completion.map_stream(mapper, completion.MissingResponseEventSource{})
@@ -35,14 +36,14 @@ fn main() {
 }
 ''', 'moved value'),
     'raw_arc_getter_removed': ('''module main
-import openaicompletion as completion
+import modules.llm.providers.openaicompletion as completion
 fn main() {
  owner := completion.shared_text('value'.to_owned())
  println(owner.get())
 }
 ''', 'unknown method'),
     'arc_move_while_borrowed': ('''module main
-import openaicompletion as completion
+import modules.llm.providers.openaicompletion as completion
 fn consume(owner completion.SharedText) { assert completion.shared_text_copy(&owner) == 'value' }
 fn main() {
  owner := completion.shared_text('value'.to_owned())
@@ -55,7 +56,7 @@ fn main() {
 
 positive_path = OUT / 'arc_borrow_clone_positive.v'
 positive_path.write_text('''module main
-import openaicompletion as completion
+import modules.llm.providers.openaicompletion as completion
 fn consume(owner completion.SharedText) { assert completion.shared_text_copy(&owner) == 'value' }
 fn main() {
  owner := completion.shared_text('value'.to_owned())
@@ -103,4 +104,4 @@ record = {'module': 'openaicompletion', 'mode': '-ownership',
           'additional_positive': 'scripts/test_openaicompletion.sh and examples/openaicompletion',
           'borrow_api': 'Direct &SharedText; nested raw Arc getters are intentionally not exposed because current V does not reject move-while-borrow-live through those methods.',
           'negative_compile_checks': results}
-(ROOT / 'docs' / 'open_ai_completion_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'open_ai_completion_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

@@ -1,0 +1,13 @@
+module main
+
+import tooling.xtaskworkflows
+
+fn inspect(args &xtaskworkflows.GenerateWorkflowArgs) {
+	assert args.sha == none
+}
+
+fn main() {
+	args := xtaskworkflows.parse_args(&[]string{})!
+	inspect(&args)
+	inspect(&args)
+}

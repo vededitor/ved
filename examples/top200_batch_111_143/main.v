@@ -2,20 +2,20 @@
 // Link all ten ports and check source-local policy plus actual retained owners.
 module main
 
-import benchmetrics
-import collabclient
-import editornavigation
-import foldmap
-import linuxplatform
-import multiworkspace
-import remoteclient
-import syntaxmap
-import textrope
-import workspacenotifications
+import modules.telemetry.benchmetrics
+import modules.collaboration.collabclient
+import modules.editor.editornavigation
+import modules.editor.foldmap
+import modules.platform.linux.linuxplatform
+import modules.workspace.multiworkspace
+import modules.remote.remoteclient
+import modules.language.syntaxmap
+import modules.text.textrope
+import modules.workspace.workspacenotifications
 
 // This fixture allocates real native handles, checks use/release validity, and
 // counts their final destruction. It is shared with the Linux behavior tests.
-#flag -I @VMODROOT/linuxplatform
+#flag -I @VMODROOT/modules/platform/linux/linuxplatform
 #include "test_counters.h"
 
 fn C.lp_native_new(int) u64

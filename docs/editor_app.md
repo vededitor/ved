@@ -59,7 +59,7 @@ and One Dark colors from Zed 1.31.0. The buffer uses Lilex at 15 points with
 opens on the right, with a default width of 240 points.
 [Zed 1.31.0 defaults](https://github.com/zed-industries/zed/blob/v1.31.0/assets/settings/default.json)
 [One theme colors](https://github.com/zed-industries/zed/blob/v1.31.0/assets/themes/one/one.json)
-[Font notices](../editorplatform/fonts/README.md)
+[Font notices](../assets/fonts/README.md)
 
 The macOS AppKit suite checks both appearances, text metrics, and window input.
 The editor integration suite covers nested project browsing, search, and
@@ -1398,7 +1398,7 @@ workspace, editor and project contracts remain available independently.
 | Text crossing the native event boundary | Owned copy made before releasing native event storage |
 | Snapshots / clipboard / prompt strings | Owned strings; borrowed `&string` arguments are temporary call views |
 
-The [platform notes](../editorplatform/README.md) describe native resource
+The [platform notes](../modules/platform/native/editorplatform/README.md) describe native resource
 lifetimes, text input, clipboard protocols, ABI provenance and retained licenses.
 The API supplies typed, explicit missing-adapter errors on other platforms.
 Headless rendering has real pixels but no OS clipboard or title operation.

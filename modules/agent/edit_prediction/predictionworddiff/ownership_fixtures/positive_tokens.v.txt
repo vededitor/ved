@@ -1,0 +1,17 @@
+module main
+
+import modules.agent.edit_prediction.predictionworddiff
+
+struct TokenBuffer implements Owned {
+	items []string
+}
+
+fn consume(tokens TokenBuffer) {
+	assert tokens.items == ['foo', '.', 'bar']
+}
+
+fn main() {
+	text := 'foo.bar'
+	tokens := TokenBuffer{items: predictionworddiff.tokenize(&text)}
+	consume(tokens)
+}

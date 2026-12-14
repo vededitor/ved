@@ -2,16 +2,16 @@
 // Combined ownership smoke for the fifth ten-file batch after rank 300.
 module main
 
-import manageprofiles
-import threaditem
-import cloudprovider
-import divinspector
-import quickactionbar
-import prettierstore
-import threadsearchbar
-import predictionsetup
-import memoryview
-import activityindicator
+import modules.agent.manageprofiles
+import modules.ui.threaditem
+import modules.llm.providers.cloudprovider
+import modules.ui.divinspector
+import modules.application.quickactionbar
+import modules.project.prettierstore
+import modules.agent.threadsearchbar
+import modules.settings.predictionsetup
+import modules.debugger.memoryview
+import modules.ui.activityindicator
 
 // These example handles have no associated native allocation. Production
 // adapters supply the release operation for their actual native resources.

@@ -262,7 +262,7 @@ def emit(source, root):
             return "\n".join(["action(ActionLink{", f"\t\tsource_line: {line}", f"\t\ttitle: {v_string(first_string(body, 'title'))}", f"\t\tdescription: {v_string(first_string(body, 'description'))}", f"\t\tbutton_text: {v_string(first_string(body, 'button_text'))}", f"\t\tfiles: {files_value(body)}", "\t\thandler: collaboration_test_audio", "\t})"])
         raise ValueError(kind)
 
-    root.joinpath("settingspage").mkdir(exist_ok=True)
+    root.joinpath('modules/settings/settingspage').mkdir(exist_ok=True)
     for page_name, (first, last, title) in PAGES.items():
         functions = [item for item in source_inventory["functions"] if first <= item["source_line"] <= last]
         page_function, sections = functions[0], functions[1:]
@@ -296,13 +296,13 @@ def emit(source, root):
         for item in settings.values():
             if first <= item["source_line"] <= last:
                 output.extend([setting_source(item), ""])
-        root.joinpath(f"settingspage/{page_name}.v").write_text("\n".join(output))
+        root.joinpath(f"modules/settings/settingspage/{page_name}.v").write_text("\n".join(output))
 
     comments = [c for c in source_inventory["comments"] if FIRST <= c["line"] <= LAST]
     comment_output = ["// SPDX-License-Identifier: GPL-3.0-or-later", "module settingspage", "", "// Verbatim source comments for the service-page translation.", "// Comment text is retained independently of generated descriptor formatting.", ""]
     for comment in comments:
         comment_output.extend([f"// page_data.rs:{comment['line']}", *["// " + line for line in comment["text"].splitlines()], ""])
-    root.joinpath("settingspage/services_comments.v").write_text("\n".join(comment_output))
+    root.joinpath('modules/settings/settingspage/services_comments.v').write_text("\n".join(comment_output))
     manifest = {
         "source": "crates/settings_ui/src/page_data.rs",
         "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -315,7 +315,7 @@ def emit(source, root):
         "source_local_dependencies": ["show_scrollbar_or_editor", "edit_prediction_language_settings_section"],
         "value_representation": "Rust-exact enum tags; tuple payload at fields.value; Audio{Input,Output}DeviceName wraps variant Some/None at fields.value",
     }
-    root.joinpath("docs/page_data_services_map.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+    root.joinpath('translations/mappings/settings/page_data_services_map.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     callbacks = []
     for match in re.finditer(r"\|(?:[A-Za-z_][A-Za-z0-9_, \t]*|)\|", masked[start:stop]):
         offset = start + match.start()
@@ -351,7 +351,7 @@ def emit(source, root):
         else:
             raise ValueError(f"Unmapped closure at {text.count(chr(10), 0, offset) + 1}: {prefix[-80:]}")
         callbacks.append({"source_line": text.count("\n", 0, offset) + 1, "source_signature": text[offset:start + match.end()], "role": role, "v_implementation": implementation, "setting_json_path": owner["json_path"] if owner else None})
-    root.joinpath("docs/page_data_services_fields.json").write_text(json.dumps({
+    root.joinpath('translations/reports/page_data_services_fields.json').write_text(json.dumps({
         "source": manifest["source"],
         "source_commit": manifest["source_commit"],
         "source_first_line": FIRST,

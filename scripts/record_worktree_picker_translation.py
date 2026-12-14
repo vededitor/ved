@@ -4,6 +4,7 @@
 Usage: python3 scripts/record_worktree_picker_translation.py /path/to/pinned/zed
 Inventories are coverage evidence; behavior and ownership checks are separate.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -46,7 +47,7 @@ COMMENTS={
 1790:('matches.v','WorktreePickerDelegate.poll_matches','L1790-L1790','Fuzzy hits arrive ranked: the first field hit fixes the row\'s rank.\nLater hits of the other field only add its independent highlights.'),
 }
 def write(stem,value):
- (ROOT/'docs'/f'worktree_picker_{stem}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'worktree_picker_{stem}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
 def record(source_root):
  source=source_root/SOURCE;raw=source.read_bytes()
@@ -95,7 +96,7 @@ def record(source_root):
   ledger+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
   filename,symbol,span,comment=COMMENTS[c['line']]
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':'worktreepicker/source_comments.v','v_files':['worktreepicker/source_comments.v'],'implementation_symbols':[symbol],'translated_v_file':'worktreepicker/'+filename,'translated_marker':'worktree_picker.rs adapted '+span,'translated_comment':comment})
- (ROOT/'worktreepicker/source_comments.v').write_text('\n'.join(ledger))
+ (ROOT/'modules/git/worktreepicker/source_comments.v').write_text('\n'.join(ledger))
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  cargo=(source_root/'crates/git_ui_core/Cargo.toml').read_bytes()
  assert b'license = "GPL-3.0-or-later"' in cargo

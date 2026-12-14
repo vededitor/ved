@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 69 provenance, coverage and adapted comments from pinned Rust."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib, json, re, sys
 from source_inventory import inventory, mask_rust
@@ -13,7 +14,7 @@ SHA='f3e4dd3ea6fbb101d1bd1a192345731629782cc42c91bae53caf99a0dc04d77f'
 LAST=1513
 
 def write(suffix, value):
-    (ROOT/'docs'/f'journal_{suffix}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'journal_{suffix}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def fn_symbol(header):
     m=re.search(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(',header,re.M)
@@ -29,7 +30,7 @@ def record(path):
     assert len(inv['comments'])==281 and sum(not f['test_only'] for f in inv['functions'])==93
     write('source_inventory',inv)
     texts={}
-    for file in (ROOT/'gpuijournal').glob('*.v'):
+    for file in (ROOT/'modules/gpui/gpuijournal').glob('*.v'):
         if file.name.endswith('_test.v') or file.name=='source_comments.v':continue
         text=re.sub(r'^// BEGIN journal adapted comments\n.*?^// END journal adapted comments\n','',file.read_text(),flags=re.M|re.S)
         file.write_text(text);texts[file.name]=text
@@ -148,8 +149,8 @@ def record(path):
         text=texts[file];at=text.find(anchor);assert at>=0,(file,anchor)
         at=text.rfind('\n',0,at)+1
         texts[file]=text[:at]+'// BEGIN journal adapted comments\n'+'\n'.join(lines)+'\n// END journal adapted comments\n'+text[at:]
-    for file,text in texts.items():(ROOT/'gpuijournal'/file).write_text(text)
-    (ROOT/'gpuijournal/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+    for file,text in texts.items():(ROOT/'modules/gpui/gpuijournal'/file).write_text(text)
+    (ROOT/'modules/gpui/gpuijournal/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     write('upstream',{'rank':69,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,
       'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','sha256':SHA,'git_blob':'4c810f86b3248f44b937ec6f63b828f24a39d139',

@@ -3,16 +3,16 @@
 // Live native services remain supplied by each module's typed contracts.
 module main
 
-import agentcontent
-import dockertransport
-import editfileeval
-import editormouse
-import gpuitaffy
-import languageregistry
-import projectsearchcore
-import skillcreatorpage
-import taskinventory
-import wasmwit
+import modules.settings.agentcontent
+import modules.remote.dockertransport
+import modules.agent.editfileeval
+import modules.editor.editormouse
+import modules.gpui.gpuitaffy
+import modules.language.languageregistry
+import modules.project.projectsearchcore
+import modules.settings.skillcreatorpage
+import modules.project.taskinventory
+import modules.extensions.wasmwit
 
 fn main() {
 	assert sizeof(agentcontent.AgentSettingsContent) > 0

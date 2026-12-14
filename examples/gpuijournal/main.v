@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import gpuijournal
+import modules.gpui.gpuijournal
 
 fn main() {
 	journal, mut publisher := gpuijournal.new_foreground_journal(8, 4)

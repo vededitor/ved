@@ -4,6 +4,7 @@
 Usage: python3 scripts/audit_ranks_51_53_55.py /path/to/pinned/zed
 This audits source coverage, declarations and comments, not behavioral equivalence.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -36,7 +37,7 @@ def audit(source_root):
         actual = inventory(source, include_production_suffix=True,
                            include_const_fns=True, classify_nested_test_cfg=True,
                            include_qualified_fns=qualified)
-        recorded = json.loads((ROOT / 'docs' / f'{prefix}_source_inventory.json').read_text())
+        recorded = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
         fields = ('rust_owner', 'rust_name', 'source_line', 'end_line', 'test_only', 'declaration_only')
         signature = lambda item: tuple(item.get(field) for field in fields)
         assert [signature(item) for item in actual['functions']] == [
@@ -50,7 +51,7 @@ def audit(source_root):
         assert len(actual['comments']) == comments
         assert sum(not item['test_only'] and bool(item.get('declaration_only'))
                    for item in actual['functions']) == 0
-        provenance = json.loads((ROOT / 'docs' / f'{prefix}_upstream.json').read_text())
+        provenance = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_upstream.json'))).read_text())
         assert provenance['commit'] == COMMIT and provenance['sha256'] == digest
         if qualified:
             assert recorded.get('includes_qualified_functions'), 'Native unsafe/extern callbacks must be inventoried'
@@ -65,7 +66,7 @@ def audit(source_root):
                 source_excluded_macros.append((line, match[1] + '!'))
                 continue
             source_macros.append((line, match[1] + '!'))
-        mapping = json.loads((ROOT / 'docs' / f'{prefix}_translation_map.json').read_text())
+        mapping = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_translation_map.json'))).read_text())
         macro_key = lambda item: (item['source_line'],
                                   (item.get('rust_name') or item['name']).rstrip('!') + '!')
         mapped_macros = [macro_key(item)

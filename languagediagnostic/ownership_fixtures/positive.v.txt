@@ -1,9 +1,0 @@
-module main
-import languagediagnostic
-fn main() {
-	message := languagediagnostic.plain('shared diagnostic'.to_owned())
-	borrow := message.as_str()
-	assert *borrow == 'shared diagnostic'
-	copy := message.clone()
-	assert copy.rendered_eq(&message)
-}

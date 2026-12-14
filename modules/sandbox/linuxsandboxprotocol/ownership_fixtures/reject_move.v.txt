@@ -1,0 +1,12 @@
+module main
+import modules.sandbox.linuxsandboxprotocol as protocol
+
+fn consume(packet protocol.Received[protocol.AttachInfo]) {
+	println(packet.descriptors.len)
+}
+
+fn main() {
+	packet := protocol.Received[protocol.AttachInfo]{}
+	consume(packet)
+	consume(packet)
+}

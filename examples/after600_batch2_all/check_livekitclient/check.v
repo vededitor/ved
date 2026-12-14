@@ -1,7 +1,7 @@
-// Public ownership integration control from livekitclient/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/collaboration/livekitclient/ownership_fixtures/positive.v.txt.
 module check_livekitclient
-import livekitclient
-#include "@VMODROOT/livekitclient/ownership_checks/counters.h"
+import modules.collaboration.livekitclient
+#include "@VMODROOT/modules/collaboration/livekitclient/ownership_checks/counters.h"
 fn C.lk_reset()
 fn C.lk_inc(int)
 fn C.lk_get(int) int

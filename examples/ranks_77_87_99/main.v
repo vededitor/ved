@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import agentserverstore
-import branchpicker
-import settingsstore
+import modules.project.agentserverstore
+import modules.git.branchpicker
+import modules.settings.settingsstore
 
 fn main() {
 	$if !ownership ? {

@@ -1,0 +1,14 @@
+module main
+
+import modules.workspace.workspacetoolbar
+
+fn display(layout workspacetoolbar.Layout) {
+	assert !layout.primary_row
+}
+
+fn main() {
+	bar := workspacetoolbar.new()
+	layout := bar.render(workspacetoolbar.Theme{})
+	display(layout)
+	display(layout)
+}

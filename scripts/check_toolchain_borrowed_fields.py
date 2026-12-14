@@ -8,6 +8,7 @@ guard ownership behavior when updating to the latest upstream V compiler.
 
 from __future__ import annotations
 
+from repository_layout import validation_output
 import concurrent.futures
 import json
 import os
@@ -119,7 +120,7 @@ def main() -> int:
         results = list(pool.map(check_case, CASES.items()))
     report = {"schema": 1, "compiler": Path(COMPILER).name, "cases": results,
               "passed": sum(result["passed"] for result in results), "total": len(results)}
-    (ROOT / "docs" / "toolchain_borrowed_fields_validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (validation_output(ROOT, 'toolchain_borrowed_fields_validation.json')).write_text(json.dumps(report, indent=2) + "\n")
     for result in results:
         print(f"{'PASS' if result['passed'] else 'FAIL'} {result['case']} ({result['expected']})")
         if result["diagnostic"]:

@@ -1,14 +1,14 @@
 module main
-import linuxsandbox
-import predictioncli
-import uiscrollbar
-import acpconnection
-import devcontainerclient
-import vimsearch
-import openairesponses
-import threadworktreearchive
-import commandpalette
-import workspacedock
+import modules.sandbox.linuxsandbox
+import modules.agent.edit_prediction.predictioncli
+import modules.ui.uiscrollbar
+import modules.agent.acp.acpconnection
+import modules.project.devcontainerclient
+import modules.vim.vimsearch
+import modules.llm.providers.openairesponses
+import modules.agent.threadworktreearchive
+import modules.ui.commandpalette
+import modules.workspace.workspacedock
 fn main() {
     absent := linuxsandbox.optional_field('-'.to_owned())
     assert absent.len == 0

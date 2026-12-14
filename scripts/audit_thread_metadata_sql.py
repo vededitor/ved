@@ -54,7 +54,7 @@ def audit_sql(source_root):
     assert hashlib.sha256(source.read_bytes()).hexdigest() == SOURCE_SHA256
     production = ''.join(source.read_text().splitlines(keepends=True)[:1865])
     expected_migrations = source_migrations(production)
-    schema = (ROOT / 'threadmetadatastore/schema.v').read_text()
+    schema = (ROOT / 'modules/agent/threadmetadatastore/schema.v').read_text()
     migration_block = schema.split('pub fn schema_migrations()', 1)[1].split('\n}', 1)[0]
     actual_migrations = [ast.literal_eval(item[0])
                          for item in re.finditer(V_STRING, migration_block, re.S)]

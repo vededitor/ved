@@ -1,0 +1,10 @@
+import modules.agent.edit_prediction.predictionopenaiclient as client
+import modules.llm.providers.openaiclient as wire
+fn main() {
+ model:='m'.to_owned()
+ messages:=[wire.RequestMessage{role:.user,content:wire.MessageContent{multipart:false,text:'hello'.to_owned()}}]
+ first:=client.request_hash(&model,20,&messages,none)
+ second:=client.request_hash(&model,20,&messages,none)
+ assert first==second
+ assert messages[0].role==.user
+}

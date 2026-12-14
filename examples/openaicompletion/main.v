@@ -1,6 +1,6 @@
 module main
 
-import openaicompletion
+import modules.llm.providers.openaicompletion
 
 fn main() {
 	println(openaicompletion.example_summary())

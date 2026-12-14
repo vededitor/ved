@@ -6,6 +6,7 @@ The source root may also contain ssh.rs and wgpu_renderer.rs directly.
 This establishes source identity and traceability; native builds, behavioral
 checks, and negative ownership fixtures are separate validation gates.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -29,16 +30,16 @@ PORTS = [
 
 
 def record(stem, suffix):
-    return json.loads((ROOT / 'docs' / f'{stem}_{suffix}.json').read_text())
+    return json.loads((repo_path(ROOT, Path("docs") / (f'{stem}_{suffix}.json'))).read_text())
 
 
 def audit(source_root, selected=None):
-    top = (ROOT / 'top 200.txt').read_text()
+    top = (ROOT / 'translations/rankings/top200.txt').read_text()
     totals = {'production_bodies': 0, 'comments': 0}
     # Each port is pushed separately. Default to the modules included in this
     # commit; a present module must still have every inventory and mapping.
     if selected is None:
-        selected = [port[1] for port in PORTS if (ROOT / port[1]).is_dir()]
+        selected = [port[1] for port in PORTS if (repo_path(ROOT, port[1])).is_dir()]
         assert selected, 'No rank 89/97 translation is present in this checkout'
     for rank, module, stem, relative, blob, last, bodies, count, license_id in PORTS:
         if module not in selected:
@@ -95,7 +96,7 @@ def audit(source_root, selected=None):
                 assert all(symbol in declared for symbol in item['v_symbols']), (
                     module, group, 'missing implementation', item)
                 assert item.get('v_files'), (module, group, 'missing files', item)
-                assert all((ROOT / name).is_file() and not name.endswith('_test.v')
+                assert all((repo_path(ROOT, name)).is_file() and not name.endswith('_test.v')
                            for name in item['v_files']), (module, group, item)
                 assert all(not declared[symbol].endswith('_test.v')
                            for symbol in item['v_symbols']), (module, group, item)
@@ -121,7 +122,7 @@ def audit(source_root, selected=None):
             module, 'derive coverage differs')
         for derive in mapping['derives']:
             assert derive.get('v_symbols') or derive.get('adaptation'), (module, derive)
-            assert all((ROOT / name).is_file() for name in derive['v_files'])
+            assert all((repo_path(ROOT, name)).is_file() for name in derive['v_files'])
         async_blocks = [line_at(m.start()) for m in re.finditer(
             r'\basync\s+(?:move\s+)?\{', masked)]
         assert async_blocks == [a['source_line'] for a in mapping['async_blocks']], (
@@ -139,14 +140,14 @@ def audit(source_root, selected=None):
         for comment in ledger['comments']:
             block = '// ' + comment['marker'] + '\n' + '\n'.join(
                 '// ' + line for line in comment['text'].splitlines())
-            assert block in (ROOT / comment['v_file']).read_text(), (
+            assert block in (repo_path(ROOT, comment['v_file'])).read_text(), (
                 module, 'missing source comment', comment['marker'])
             symbols = comment.get('implementation_symbols') or (
                 [comment['implementation_symbol']] if comment.get('implementation_symbol') else [])
             assert symbols and all(symbol in declared for symbol in symbols), (
                 module, 'comment lacks implementation mapping', comment['marker'])
             adapted = comment.get('translated_comment')
-            assert adapted and adapted in (ROOT / comment['translated_v_file']).read_text(), (
+            assert adapted and adapted in (repo_path(ROOT, comment['translated_v_file'])).read_text(), (
                 module, 'missing adapted comment', comment['marker'])
             assert comment['translated_v_file'] != comment['v_file'], (
                 module, 'adapted comment must accompany implementation', comment['marker'])

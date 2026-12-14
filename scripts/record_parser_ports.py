@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact source/function/comment coverage for three independent ports."""
+from repository_layout import repo_path
 import hashlib
 import json
 from pathlib import Path
@@ -39,7 +40,7 @@ def main():
         source = inventory(source_root / relative, True, True, True, True)
         source["file"] = relative
         functions = [f for f in source["functions"] if not f["test_only"]]
-        module_root = ROOT / module
+        module_root = repo_path(ROOT, module)
         declarations = {}
         for path in sorted(module_root.glob("*.v")):
             if path.name.endswith("_test.v") or path.name == "source_comments.v":
@@ -65,13 +66,13 @@ def main():
             ledger.append({"marker": marker, "source_line": comment["line"], "text": comment["text"],
                            "v_file": f"{module}/source_comments.v"})
         (module_root / "source_comments.v").write_text("\n".join(comments).rstrip("\n") + "\n")
-        write_json(ROOT / "docs" / (stem + "_source_inventory.json"), source)
-        write_json(ROOT / "docs" / (stem + "_translation_map.json"), {
+        write_json(repo_path(ROOT, Path("docs") / (stem + "_source_inventory.json")), source)
+        write_json(repo_path(ROOT, Path("docs") / (stem + "_translation_map.json")), {
             "commit": REVISION, "source": relative, "module": module, "rank": rank,
             "functions": mapped, "scope": "All production bodies; inline test modules excluded by the queue."})
-        write_json(ROOT / "docs" / (stem + "_comment_preservation.json"), {
+        write_json(repo_path(ROOT, Path("docs") / (stem + "_comment_preservation.json")), {
             "commit": REVISION, "source": relative, "comments": ledger})
-        write_json(ROOT / "docs" / (stem + "_upstream.json"), {
+        write_json(repo_path(ROOT, Path("docs") / (stem + "_upstream.json")), {
             "rank": rank, "commit": REVISION, "path": relative,
             "git_blob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
             "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "lines": raw.count(b"\n"),

@@ -1,7 +1,7 @@
-// Public ownership integration control from diagnosticset/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/language/diagnosticset/ownership_fixtures/positive.v.txt.
 module check_diagnosticset
-import diagnosticset
-import languagediagnostic
+import modules.language.diagnosticset
+import modules.language.languagediagnostic
 fn anchor_cmp(_ u64,a &diagnosticset.Anchor,b &diagnosticset.Anchor) int {
  if a.limit!=b.limit { if a.limit==.minimum || b.limit==.maximum { return -1 }; return 1 }
  if a.offset==b.offset { return int(a.bias)-int(b.bias) }

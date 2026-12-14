@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `tag`
+import modules.agent.edit_prediction.hashedregions
+fn main() {
+	id := 'aaaa'
+	tag := hashedregions.marker_tag(&id)
+	moved := tag
+	println(tag)
+	println(moved)
+}

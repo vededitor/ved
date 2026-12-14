@@ -15,7 +15,7 @@ flags=['-ownership','-enable-globals','-nocache','-no-parallel','-path',str(root
 cases={'guard_move':r'use of moved value','native_move':r'use of moved value','adapter_move':r'use of moved value','toolchain_move':r'use of moved value','native_borrow':r'cannot move .*borrowed','environment_move':r'use of moved value','environment_reassign':r'cannot assign .*borrowed'}
 results=[]
 for name,diagnostic in cases.items():
- source=root/'pythonlang/ownership_fixtures'/f'{name}.v.txt';target=build/f'{name}.v';target.write_bytes(source.read_bytes())
+ source=root/'modules/language/languages/pythonlang/ownership_fixtures'/f'{name}.v.txt';target=build/f'{name}.v';target.write_bytes(source.read_bytes())
  line=next(i for i,text in enumerate(target.read_text().splitlines(),1) if 'expected ownership error' in text)
  run=subprocess.run([compiler,*flags,'-check',str(target)],capture_output=True,text=True)
  output=run.stdout+run.stderr;(build/f'{name}.log').write_text(output)
@@ -25,11 +25,13 @@ for name,diagnostic in cases.items():
  columns=sorted({int(re.search(r':'+str(line)+r':(\d+): error:',e)[1]) for e in errors})
  results.append({'fixture':str(source.relative_to(root)),'line':line,'columns':columns,'expected':diagnostic,'exit_code':run.returncode,'verified':True,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest()})
  print(f'{name}: rejected at intended {line}:{columns}',flush=True)
-source=root/'pythonlang/ownership_fixtures/positive.v.txt';target=build/'positive.v';target.write_bytes(source.read_bytes());binary=build/'positive'
+source=root/'modules/language/languages/pythonlang/ownership_fixtures/positive.v.txt';target=build/'positive.v';target.write_bytes(source.read_bytes());binary=build/'positive'
 run=subprocess.run([compiler,*flags,'-o',str(binary),str(target)],capture_output=True,text=True);(build/'positive_build.log').write_text(run.stdout+run.stderr);assert run.returncode==0,run.stdout+run.stderr
 run=subprocess.run([str(binary)],capture_output=True,text=True);output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
 report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},'scope':'Actual ownership mode move and borrow rejection, with diagnostic matched to exact intended source line and no unrelated errors. Positive clone/borrow/Arc lifetime control.'}
-(root/'docs/python_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+report_path = root / "build/validation" / 'python_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

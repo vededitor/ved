@@ -1,6 +1,6 @@
-// Public ownership integration control from gpuitextexample/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/gpui/gpuitextexample/ownership_fixtures/positive.v.txt.
 module check_gpuitextexample
-import gpuitextexample as typography
+import modules.gpui.gpuitextexample as typography
 pub fn run() {
 	app := typography.new_app()
 	assert typography.get_global(&app).get().font_size == 16

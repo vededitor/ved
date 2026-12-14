@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the real public keymapeditor ownership API with exact diagnostic locations."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import json
 import os
@@ -10,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build'/'keymapeditor'
 COMPILER=os.environ.get('V_COMPILER','v')
 PREFIX='''module main
-import keymapeditor as ke
+import modules.settings.keymapeditor as ke
 fn release(_ ke.NativeKind, _ u64) {}
 fn consume(owner ke.NativeHandle) { println(owner.id) }
 '''
@@ -112,13 +113,13 @@ def run():
             for line in output.splitlines():
                 match=re.match(r'(.+\.v):(\d+):(\d+): error: (.+)$',line)
                 if match:
-                    path=Path(match[1]); path=path.resolve() if path.is_absolute() else (ROOT/path).resolve()
+                    path=Path(match[1]); path=path.resolve() if path.is_absolute() else (repo_path(ROOT, path)).resolve()
                     errors.append({'file':str(path),'line':int(match[2]),'column':int(match[3]),'message':match[4]})
             passed=completed.returncode==0 if diagnostic is None else completed.returncode!=0 and bool(errors) and all(e['file']==str(source.resolve()) and e['line'] in expected and re.search(diagnostic,e['message']) for e in errors)
             results.append({'case':name,'passed':bool(passed),'exit_code':completed.returncode,'expected_lines':expected,'expected_diagnostic':diagnostic,'diagnostics':errors,'diagnostic':output.strip()})
             if not passed:
                 print(output)
                 raise SystemExit(f'keymapeditor ownership gate failed: {name}')
-    (ROOT/'docs'/'keymap_editor_ownership_validation.json').write_text(json.dumps({'compiler':COMPILER,'flags':['-ownership','-enable-globals','-nocache','-no-parallel','-no-skip-unused','-check'],'cases':results},indent=2)+'\n')
+    (validation_output(ROOT, 'keymap_editor_ownership_validation.json')).write_text(json.dumps({'compiler':COMPILER,'flags':['-ownership','-enable-globals','-nocache','-no-parallel','-no-skip-unused','-check'],'cases':results},indent=2)+'\n')
     print('keymapeditor: positive control and ten public ownership rejection cases passed')
 if __name__=='__main__':run()

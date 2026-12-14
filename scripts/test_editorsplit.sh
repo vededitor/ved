@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/tmp
 export TMPDIR="$PWD/build/tmp"
-for test_source in editorsplit/*_test.v; do
+for test_source in modules/editor/editorsplit/*_test.v; do
     test_name="$(basename "$test_source" .v)"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
         -o "build/editorsplit_${test_name}" "$test_source"

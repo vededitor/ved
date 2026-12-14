@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import projectcore
+import modules.project.projectcore
 
 // A deterministic language-module fixture. These character predicates only
 // cover this fixture's characters; a native adapter must supply Unicode data.

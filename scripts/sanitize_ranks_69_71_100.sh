@@ -11,6 +11,7 @@ if [ "$#" -eq 0 ]; then
   set -- gpuijournal actionlog buffercodegen
 fi
 for module in "$@"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     gpuijournal|actionlog|buffercodegen) ;;
     *) printf 'Unknown module: %s\n' "$module" >&2; exit 2 ;;
@@ -20,7 +21,7 @@ for module in "$@"; do
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" \
     -cflags '-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie' \
     -ldflags '-fsanitize=address -no-pie' \
-    -o "$binary" "$module/behavior_test.v"
+    -o "$binary" "$module_path/behavior_test.v"
   runtime_status=0
   timeout 60s "$binary" > "${binary}.log" 2>&1 || runtime_status=$?
   cat "${binary}.log"

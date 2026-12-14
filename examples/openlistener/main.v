@@ -1,5 +1,5 @@
 module main
-import openlistener
+import modules.application.openlistener
 
 fn main() {
 	host := openlistener.disconnected_host()

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the pinned rank-22 ACP v2 production translation; never execute tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = 'b6057ac02dc72bee3fa28f8361ab88a086fad1fd8c71059e24ecec1a652db807'
 
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -54,7 +55,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_files': ['acpv2/source_comments.v']})
-    (ROOT / 'acpv2/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/agent/acp/acpv2/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('acpv2_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
 
     found = declarations('acpv2')

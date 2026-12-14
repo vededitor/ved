@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', nargs='?', type=Path, default=ROOT / 'build/upstream')
     args = parser.parse_args()
-    selection = json.loads((ROOT / 'docs/after800_batch2_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/after800_batch2_selection.json').read_text())
     if selection['requested_source_count'] != 20 or selection['selected_source_count'] != 20 or len(selection['modules']) != 20:
         raise SystemExit('This batch requires exactly twenty selected sources.')
     revision = selection['source_revision']

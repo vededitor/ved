@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import x11client
-import editfiletool
-import terminalelement
+import modules.platform.linux.x11.x11client
+import modules.agent.editfiletool
+import modules.terminal.terminalelement
 
 fn main() {
 	$if !ownership ? {

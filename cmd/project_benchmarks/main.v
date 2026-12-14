@@ -2,7 +2,7 @@
 module main
 
 import os
-import projectbenchmarks
+import modules.project.projectbenchmarks
 
 fn main() {
 	args := os.args[1..].clone()

@@ -1,0 +1,14 @@
+module main
+
+import modules.agent.acp.acpauthstatus as auth
+
+fn consume(status auth.ConnectionAuthStatus) {
+	status.disconnect()
+}
+
+fn main() {
+	status := auth.new()
+	ticket := status.query()
+	consume(status)
+	assert !ticket.complete(none)
+}

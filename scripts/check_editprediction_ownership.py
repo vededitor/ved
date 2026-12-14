@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exact-file/line ownership rejections and native Arc/Weak lifetime control."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -14,7 +15,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 CASES = {
     'native_owner_move': ('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 fn release(_ ep.NativeKind, _ u64) {}
 fn consume(value ep.NativeHandle) { drop_owned(value) }
 fn main() {
@@ -24,7 +25,7 @@ fn main() {
 }
 ''', 'moved value'),
     'event_move': ('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 fn main() {
  event := ep.Event{diff: 'owned'.to_owned()}
  shared := ep.share_event(event)
@@ -33,7 +34,7 @@ fn main() {
 }
 ''', 'moved value'),
     'task_capture_move': ('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 fn release(_ ep.NativeKind, _ u64) {}
 fn main() {
  ticket := ep.TaskTicket{id: 1, owners: ep.NativeOwners{values:[ep.native_handle(1,.task,release)]}}
@@ -43,7 +44,7 @@ fn main() {
 }
 ''', 'moved value'),
     'borrow_live_during_move': ('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 fn release(_ ep.NativeKind, _ u64) {}
 fn consume(value ep.NativeHandle) { drop_owned(value) }
 fn main() {
@@ -54,7 +55,7 @@ fn main() {
 }
 ''', 'because it is borrowed'),
     'borrow_live_during_assignment': ('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 fn release(_ ep.NativeKind, _ u64) {}
 fn main() {
  mut owner := ep.native_handle(1, .buffer, release)
@@ -66,7 +67,7 @@ fn main() {
 }
 positive = OUT / 'borrow_clone_release_positive.v'
 positive.write_text('''module main
-import editprediction as ep
+import modules.agent.edit_prediction.editprediction as ep
 __global released = 0
 fn release(_ ep.NativeKind, _ u64) { released++ }
 fn consume(value ep.NativeHandle) { assert ep.native_owner_count(&value) >= 1; drop_owned(value) }
@@ -119,7 +120,7 @@ for name, (source, expected) in CASES.items():
                     'exit_code': run.returncode, 'passed': True, 'diagnostics': diagnostics})
     print(f'editprediction ownership: {name} rejected at {path.name}:{line}')
 identity = compiler_identity(COMPILER)
-(ROOT / 'docs/edit_prediction_ownership_validation.json').write_text(json.dumps({
+(validation_output(ROOT, 'edit_prediction_ownership_validation.json')).write_text(json.dumps({
     'module': 'editprediction', 'mode': '-ownership', 'flags': FLAGS,
     **identity,
     'positive': {'fixture': positive.name, 'compiled': True, 'executed': True,

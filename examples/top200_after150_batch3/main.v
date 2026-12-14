@@ -1,15 +1,15 @@
 module main
 
-import sumtree
-import contextserverstore
-import directwrite
-import debuggerrunning
-import bufferstore
-import metalrenderer
-import windowsevents
-import vimstate
-import picker
-import callroom
+import modules.foundation.sumtree
+import modules.project.contextserverstore
+import modules.platform.windows.directwrite
+import modules.debugger.debuggerrunning
+import modules.project.bufferstore
+import modules.platform.macos.metalrenderer
+import modules.platform.windows.windowsevents
+import modules.vim.vimstate
+import modules.ui.picker
+import modules.collaboration.callroom
 
 fn clone_int(value &int) int { return *value }
 

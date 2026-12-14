@@ -8,9 +8,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Compile every translated declaration, including functions the example does
 # not call. Ownership and borrow checks remain enabled throughout compilation.
 for module in cloudmodels columnarselection editorselection; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
-    -shared -o "build/ranks_91_93_95/lib${module}.so" "$module"
+    -shared -o "build/ranks_91_93_95/lib${module}.so" "$module_path"
 done
 
 "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \

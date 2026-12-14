@@ -1,6 +1,6 @@
-// Public ownership integration control from spawnagenttool/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/agent/spawnagenttool/ownership_fixtures/positive.v.txt.
 module check_spawnagenttool
-import spawnagenttool
+import modules.agent.spawnagenttool
 import sync.arc
 pub fn run() {
  env := arc.new(spawnagenttool.Environment{})

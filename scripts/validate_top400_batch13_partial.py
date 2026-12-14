@@ -5,6 +5,7 @@ Passing this gate never marks the source map, source file or primary coverage
 complete. The full-source batch validator is separate and remains unchanged.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -20,7 +21,7 @@ from validate_top400_batch13 import (
 )
 
 MODULE = 'sandboxendtoend'
-MAP = ROOT / 'docs/sandboxendtoend_translation.json'
+MAP = ROOT / 'translations/mappings/sandbox/sandboxendtoend_translation.json'
 SUPPORT_FILES = ['scripts/validate_top400_batch13_partial.py',
                  'scripts/validate_top400_batch13.py', 'scripts/source_inventory.py',
                  'scripts/audit_top400_after300_batch9.py', 'top400.txt', 'v.mod']
@@ -35,8 +36,8 @@ def validation_inputs() -> dict:
     dependencies = local_dependencies(MODULE)
     return {'local_dependencies': dependencies,
             'local_dependency_files_sha256': {p: d for name in dependencies
-                                              for p, d in files_in(ROOT / name).items()},
-            'validation_support_sha256': {p: sha256(ROOT / p) for p in SUPPORT_FILES}}
+                                              for p, d in files_in(repo_path(ROOT, name)).items()},
+            'validation_support_sha256': {p: sha256(repo_path(ROOT, p)) for p in SUPPORT_FILES}}
 
 
 def v_literal(value: str) -> str:
@@ -99,8 +100,8 @@ def audit(row: dict, revision: str) -> dict:
         assert entry['status'] in ['translated', 'partial']
         if entry['status'] == 'partial':
             assert entry.get('note')
-        path = ROOT / entry['file']
-        assert path.parent == ROOT / MODULE and path.suffix == '.v'
+        path = repo_path(ROOT, entry['file'])
+        assert path.parent == repo_path(ROOT, MODULE) and path.suffix == '.v'
         assert not path.name.endswith('_test.v')
         assert entry['symbols'] and set(entry['symbols']) <= declared_symbols(path.read_text())
     assert all(entry.get('reason') for entry in omitted)
@@ -110,7 +111,7 @@ def audit(row: dict, revision: str) -> dict:
     comment_lines = [c['source_line'] for c in included + excluded]
     assert len(comment_lines) == len(set(comment_lines)) == len(source_comments) == 152
     assert set(comment_lines) == set(source_comments)
-    corpus = '\n'.join(p.read_text() for p in (ROOT / MODULE).glob('*.v') if not p.name.endswith('_test.v'))
+    corpus = '\n'.join(p.read_text() for p in (repo_path(ROOT, MODULE)).glob('*.v') if not p.name.endswith('_test.v'))
     for comment in included:
         assert comment['text'] == source_comments[comment['source_line']]
         assert all(line.strip() in corpus for line in comment['text'].splitlines())
@@ -123,7 +124,7 @@ def audit(row: dict, revision: str) -> dict:
     mapped_cases = {(r['source_line'], r['end_line'], r['name']) for r in recorded_cases}
     assert len(recorded_cases) == len(mapped_cases) == len(expected_cases) == 66
     assert mapped_cases == expected_cases
-    table = (ROOT / MODULE / 'scenarios.v').read_text()
+    table = (repo_path(ROOT, MODULE) / 'scenarios.v').read_text()
     included_cases = [r for r in recorded_cases if r['status'] == 'translated']
     excluded_cases = [r for r in recorded_cases if r['status'] == 'excluded']
     assert len(included_cases) + len(excluded_cases) == 66 and excluded_cases
@@ -159,7 +160,7 @@ def validate(row: dict, revision: str, compiler: Path, sanitizers: bool) -> dict
         identity = compiler_identity(compiler)
         assert identity['compiler_source_unmodified'], 'compiler must remain unmodified'
         result.update(identity)
-        before_files = files_in(ROOT / MODULE)
+        before_files = files_in(repo_path(ROOT, MODULE))
         before_map = sha256(MAP)
         before_inputs = validation_inputs()
         result.update(before_inputs)
@@ -171,7 +172,7 @@ def validate(row: dict, revision: str, compiler: Path, sanitizers: bool) -> dict
         result['checks'].append({'name': 'all_partial_production_declarations', 'passed': code == 0})
         if code:
             return result
-        tests = sorted((ROOT / MODULE).glob('*_test.v'))
+        tests = sorted((repo_path(ROOT, MODULE)).glob('*_test.v'))
         assert tests, 'missing behavior tests'
         result['behavior_groups'] = sum(len(re.findall(r'(?m)^fn test_\w+\(', p.read_text())) for p in tests)
         assert result['behavior_groups'] > 0
@@ -194,7 +195,7 @@ def validate(row: dict, revision: str, compiler: Path, sanitizers: bool) -> dict
                 result['checks'].append({'name': test.name + (':asan_ubsan' if sanitized else ''), 'passed': code == 0})
                 if sanitized and code == 0:
                     result['sanitized_behavior_groups'] += len(re.findall(r'(?m)^fn test_\w+\(', test.read_text()))
-        fixtures = sorted((ROOT / MODULE / 'ownership_fixtures').glob('*.v.txt'))
+        fixtures = sorted((repo_path(ROOT, MODULE) / 'ownership_fixtures').glob('*.v.txt'))
         result['positive_ownership_fixtures'] = sum(p.name.endswith('_positive.v.txt') for p in fixtures)
         result['negative_ownership_fixtures'] = len(fixtures) - result['positive_ownership_fixtures']
         result['sanitized_positive_ownership_fixtures'] = 0
@@ -226,7 +227,7 @@ def validate(row: dict, revision: str, compiler: Path, sanitizers: bool) -> dict
                 if code == 0:
                     result['sanitized_positive_ownership_fixtures'] += 1
         frozen = {
-            'unchanged_module_files_and_file_set': files_in(ROOT / MODULE) == before_files,
+            'unchanged_module_files_and_file_set': files_in(repo_path(ROOT, MODULE)) == before_files,
             'unchanged_source_map': sha256(MAP) == before_map,
             'unchanged_validation_inputs': validation_inputs() == before_inputs,
             'unchanged_unmodified_compiler': compiler_identity(compiler) == identity,
@@ -247,11 +248,11 @@ def main() -> None:
     parser.add_argument('--sanitizers', action='store_true')
     args = parser.parse_args()
     os.chdir(ROOT)
-    manifest = json.loads((ROOT / 'docs/top400_batch13_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top400_batch13_selection.json').read_text())
     selected = [row for row in manifest['partial_sources'] if row['module'] == MODULE]
     assert len(selected) == 1 and selected[0]['status'] == 'incomplete'
     row = selected[0]
-    ranking = (ROOT / 'top400.txt').read_text()
+    ranking = (ROOT / 'translations/rankings/top400.txt').read_text()
     assert f"Source commit: {manifest['source_revision']}" in ranking
     ranks = {int(rank): (int(size), int(lines), path) for rank, size, lines, path in re.findall(
         r'(?m)^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s*$', ranking)}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-29 provenance, function/site maps and production comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -60,12 +61,12 @@ GROUPS = [
 ]
 
 def write(stem,value):
-    (ROOT/'docs'/f'inlay_hints_{stem}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'inlay_hints_{stem}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def adapted_comments():
     result={}
     for filename in sorted({group[2] for group in GROUPS}):
-        path=ROOT/'inlayhints'/filename
+        path=ROOT/'modules/editor/inlayhints'/filename
         text=re.sub(r'^[ \t]*// inlay_hints\.rs adapted L\d+-L\d+\n.*?^[ \t]*// end inlay_hints\.rs adapted\n','',path.read_text(),flags=re.M|re.S)
         for start,end,_,anchor,symbol,comment in [g for g in GROUPS if g[2]==filename]:
             normalized=lambda s:re.sub(r'\s+','',s)
@@ -149,7 +150,7 @@ def record(path):
         ledger+=['// '+marker]+['// '+line for line in comment['text'].splitlines()]+['']
         comments.append({'source_line':comment['line'],'text':comment['text'],'marker':marker,
                          'v_file':'inlayhints/source_comments.v','v_files':['inlayhints/source_comments.v'],**translated[comment['line']]})
-    (ROOT/'inlayhints/source_comments.v').write_text('\n'.join(ledger))
+    (ROOT/'modules/editor/inlayhints/source_comments.v').write_text('\n'.join(ledger))
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     cargo=(path.parents[2]/'Cargo.toml').read_bytes()
     assert blob(cargo)=='4aeb91daea2fa983ff38c281d55885e783920ff9'

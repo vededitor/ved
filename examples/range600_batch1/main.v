@@ -1,18 +1,18 @@
 module main
 
-import gpuiutil
-import jsonlanguage
-import rodioext
-import bm25context
-import compliancegithub
-import etwtracing
-import dapprotoconversions as dap
-import predictionprogress
-import multibufferanchor
-import multibuffertransaction
-import terminalpersistence as terminal
-import pathbuilder
-import workspacepersistencemodel as workspace
+import modules.gpui.gpuiutil
+import modules.language.languages.jsonlanguage
+import modules.platform.common.rodioext
+import modules.agent.edit_prediction.bm25context
+import tooling.compliancegithub
+import modules.telemetry.etwtracing
+import modules.debugger.dapprotoconversions as dap
+import modules.agent.edit_prediction.predictionprogress
+import modules.text.multibufferanchor
+import modules.text.multibuffertransaction
+import modules.terminal.terminalpersistence as terminal
+import modules.gpui.pathbuilder
+import modules.workspace.workspacepersistencemodel as workspace
 
 // Each selected port has one executed public-API control. Native integration
 // remains in the typed adapters documented by the individual modules.

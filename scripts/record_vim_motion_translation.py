@@ -4,6 +4,7 @@
 python3 scripts/record_vim_motion_translation.py /path/to/motion.rs
 python3 scripts/record_vim_motion_translation.py --unicode /path/to/unicode_data.rs
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -19,7 +20,7 @@ SHA256 = '0e9e9d9f739fdc5652d69b7e418b46d79cd91e42edda2a5b1c4edba1b5020356'
 
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def primary(function):
@@ -34,7 +35,7 @@ def primary(function):
 def method_implementations(found):
     """Trace the method API and the free body used for reliable scope cleanup."""
     implementations = {}
-    for path in sorted((ROOT / 'vimmotion').glob('*.v')):
+    for path in sorted((ROOT / 'modules/vim/vimmotion').glob('*.v')):
         if path.name.endswith('_test.v'):
             continue
         text = path.read_text()
@@ -73,7 +74,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_files': [ledger_file]})
-    (ROOT / ledger_file).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger_file)).write_text('\n'.join(lines))
     write('vim_motion_comment_preservation.json', {'source': SOURCE, 'comments': comments})
 
     found = declarations('vimmotion')
@@ -114,7 +115,7 @@ def record(path):
         callbacks.append({'source_line': line, 'action': 'vim::' + action[1],
                           'v_symbols': with_implementations(['action_descriptors', 'Vim.dispatch_action']), 'status': 'translated'})
     assert len(callbacks) == 55
-    registry = (ROOT / 'vimmotion/action_registry.v').read_text()
+    registry = (ROOT / 'modules/vim/vimmotion/action_registry.v').read_text()
     for callback in callbacks:
         if "'" + callback['action'] + "'" not in registry: raise ValueError(callback['action'])
     write('vim_motion_translation_map.json', {
@@ -155,7 +156,7 @@ def unicode_tables(path):
     source = raw.decode()
     lower = bitset_points(source, 'lowercase') | set(range(97, 123))
     ranges = pack_ranges(lower)
-    base = (ROOT / 'languagebuffer/unicode_properties.v').read_text()
+    base = (ROOT / 'modules/language/languagebuffer/unicode_properties.v').read_text()
     base = base.split('const rust_lowercase_pairs')[0].replace('module languagebuffer', 'module vimmotion')
     base = base.replace('scripts/generate_language_buffer_unicode.py', 'scripts/record_vim_motion_translation.py --unicode')
     base = base.replace("// Property data are derived from Rust's Alphabetic and N tables.",
@@ -165,18 +166,18 @@ def unicode_tables(path):
         first = f'u32(0x{start:x})' if index == 0 else f'0x{start:x}'
         base += f'\t{first}, 0x{end + 1:x},\n'
     base += ']\n\n'
-    upper = (ROOT / 'projectsearch/unicode_uppercase.v').read_text()
+    upper = (ROOT / 'modules/search/projectsearch/unicode_uppercase.v').read_text()
     base += upper[upper.index('const uppercase_ranges'):upper.index('// Rust char::is_uppercase')]
-    current = (ROOT / 'vimmotion/unicode.v').read_text()
+    current = (ROOT / 'modules/vim/vimmotion/unicode.v').read_text()
     base += current[current.index('pub fn unicode_lowercase'):]
-    (ROOT / 'vimmotion/unicode.v').write_text(base)
+    (ROOT / 'modules/vim/vimmotion/unicode.v').write_text(base)
     write('vim_motion_unicode.json', {
         'source': 'https://github.com/rust-lang/rust/blob/1.100.0/library/core/src/unicode/unicode_data.rs',
         'sha256': SOURCE_SHA256, 'unicode_version': '18.0.0', 'lowercase_codepoints': len(lower),
         'lowercase_ranges': len(ranges), 'uppercase_codepoints': 2026,
         'alphanumeric_source': 'languagebuffer/unicode_properties.v',
         'uppercase_source': 'projectsearch/unicode_uppercase.v',
-        'license_notice': 'docs/rust_unicode_LICENSE-MIT',
+        'license_notice': 'LICENSES/rust_unicode_LICENSE-MIT.txt',
     })
     print('Reproduced exact Unicode 18 Lowercase, Uppercase, alphanumeric and White_Space tables.')
 

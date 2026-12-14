@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the actual public API: positive control and precise ownership rejections."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import json,os,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ EXPECTED={
  'callback_owner_borrow_move':'borrowed',
 }
 POSITIVE='''module main
-import gpuiplatform
+import modules.gpui.gpuiplatform
 fn release_native(_ u64){}
 fn dispatch(mut capture gpuiplatform.CallbackCapture,_ gpuiplatform.Unit) gpuiplatform.Unit {assert capture.leases[0].id==9;return gpuiplatform.Unit{}}
 fn main() {
@@ -45,7 +46,7 @@ def diagnostics(text):
  result=[]
  for path,line,message in re.findall(r'^(.+?\.v):(\d+):\d+: error: (.*)$',text,re.M):
   p=Path(path)
-  result.append(((p if p.is_absolute() else ROOT/p).resolve(),int(line),message))
+  result.append(((p if p.is_absolute() else repo_path(ROOT, p)).resolve(),int(line),message))
  return result
 
 def run(name,source):
@@ -78,5 +79,5 @@ for name in ['raw_dispatch_type_gate','borrowed_capture_type_gate']:
  assert result.returncode!=0 and errors and all(p==path.resolve() and n==line and ('cannot use' in message or 'expected' in message) for p,n,message in errors),name+' did not reject at its typed boundary:\n'+result.stdout
  type_gates.append(dict(case=name,status='rejected',source_line=line,diagnostics=[dict(line=n,message=m) for _,n,m in errors]))
  print(f'{name}: rejected by typed callback boundary',flush=True)
-(ROOT/'docs'/'gpui_platform_ownership_validation.json').write_text(json.dumps(dict(module='gpuiplatform',compiler=COMPILER,flags=FLAGS,cases=records,api_type_gates=type_gates,all_passed=True),indent=2)+'\n')
+(validation_output(ROOT, 'gpui_platform_ownership_validation.json')).write_text(json.dumps(dict(module='gpuiplatform',compiler=COMPILER,flags=FLAGS,cases=records,api_type_gates=type_gates,all_passed=True),indent=2)+'\n')
 print(f'gpuiplatform: positive control and {len(EXPECTED)} ownership-negative probes passed')

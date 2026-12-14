@@ -133,7 +133,7 @@ def main():
         "// SPDX-License-Identifier: GPL-3.0-or-later",
         "// Generated Unicode properties from the Rust toolchain pinned by Zed.",
         "// Source: " + SOURCE_URL,
-        "// Rust source license: docs/rust_unicode_LICENSE-MIT.",
+        "// Rust source license: LICENSES/rust_unicode_LICENSE-MIT.txt.",
         "// Unicode version: 18.0.0; see scripts/generate_language_buffer_unicode.py.",
         "// Property data are derived from Rust's Alphabetic and N tables.",
         "module languagebuffer",
@@ -209,13 +209,13 @@ def main():
         lowercase_sha.update(encoded)
         for byte in encoded:
             lowercase_digest = ((lowercase_digest ^ byte) * 16777619) & 0xffffffff
-    (ROOT / "languagebuffer/unicode_properties.v").write_text("\n".join(lines) + "\n")
+    (ROOT / 'modules/language/languagebuffer/unicode_properties.v').write_text("\n".join(lines) + "\n")
     record = {
         "rust_toolchain": "1.100.0",
         "zed_toolchain_source": TOOLCHAIN_URL,
         "source_url": SOURCE_URL,
         "source_sha256": hashlib.sha256(raw).hexdigest(),
-        "source_license_file": "docs/rust_unicode_LICENSE-MIT",
+        "source_license_file": "LICENSES/rust_unicode_LICENSE-MIT.txt",
         "unicode_version": list(version),
         "alphabetic_codepoints": alphabetic_count,
         "numeric_codepoints": numeric_count,
@@ -235,7 +235,7 @@ def main():
         "reference_algorithm": "Rust skip-list/cascading property lookup and two-level lowercase delta/expansion tables",
         "v_algorithm": "binary search of merged alphanumeric ranges and lowercase pairs; exact whitespace predicate and lowercase expansion",
     }
-    (ROOT / "docs/language_buffer_unicode.json").write_text(json.dumps(record, indent=2) + "\n")
+    (ROOT / 'translations/reports/language_buffer_unicode.json').write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record, indent=2))
 
 

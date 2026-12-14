@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require public API moves and borrows to be checked by V -ownership."""
+from repository_layout import validation_output
 import hashlib
 import json
 import os
@@ -30,7 +31,7 @@ fn make_editor() editorsplit.SplittableEditor {
 '''
 CASES = {
     'moved_native_handle': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn release(_ editorsplit.NativeKind, _ u64) {}
 fn consume(owner editorsplit.NativeHandle) { _ = owner.id }
 fn main() {
@@ -40,7 +41,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'moved_editor_state': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn consume(editor editorsplit.SplittableEditor) { _ = editor.is_split() }
 fn main() {
  editor := editorsplit.SplittableEditor{}
@@ -49,7 +50,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'escaped_editor_borrow': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn leak() editorsplit.EditorRef {
  editor := editorsplit.SplittableEditor{}
  return editor.rhs_editor()
@@ -57,7 +58,7 @@ fn leak() editorsplit.EditorRef {
 fn main() { _ = leak() }
 ''', 'local storage', 5),
     'move_editor_while_borrowed': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn consume(editor editorsplit.SplittableEditor) { _ = editor.is_split() }
 fn main() {
  editor := editorsplit.SplittableEditor{}
@@ -67,7 +68,7 @@ fn main() {
 }
 ''', 'borrowed', 7),
     'unsplit_while_left_view_borrows': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn main() {
  mut editor := make_editor()
  view := editor.lhs_editor()
@@ -76,7 +77,7 @@ fn main() {
 }
 ''', 'borrowed', 6),
     'move_editor_while_left_view_borrows': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn consume(editor editorsplit.SplittableEditor) { _ = editor.is_split() }
 fn main() {
  editor := make_editor()
@@ -86,7 +87,7 @@ fn main() {
 }
 ''', 'borrowed', 7),
     'unsplit_while_right_view_borrows': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 fn main() {
  mut editor := make_editor()
  view := editor.rhs_editor()
@@ -95,7 +96,7 @@ fn main() {
 }
 ''', 'borrowed', 6),
     'moved_search_query': ('''module main
-import editorsplit
+import modules.editor.editorsplit
 import sync.arc
 fn main() {
  editor := editorsplit.SplittableEditor{}
@@ -120,7 +121,7 @@ for name, (source, expected, expected_line) in CASES.items():
     print(name + ': ' + ('rejected as required' if okay else 'FAILED\n' + proc.stdout))
 
 positive_source = '''module main
-import editorsplit
+import modules.editor.editorsplit
 import sync.arc
 fn release(_ editorsplit.NativeKind, _ u64) {}
 fn read_editor(editor &editorsplit.SplittableEditor) { _ = editor.rhs_editor().id() }
@@ -152,4 +153,4 @@ record = {'compiler': compiler_path.name, 'compiler_sha256': hashlib.sha256(comp
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(item['passed'] for item in results):
     raise SystemExit(1)
-(ROOT / 'docs' / 'editor_split_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'editor_split_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

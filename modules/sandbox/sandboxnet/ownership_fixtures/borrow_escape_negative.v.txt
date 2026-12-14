@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import modules.sandbox.sandboxnet
+
+fn escape(socket sandboxnet.OwnedFd) &sandboxnet.OwnedFd {
+	return socket.borrow()
+}
+
+fn main() {}

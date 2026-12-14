@@ -3,16 +3,16 @@
 // Native services are represented by local release callbacks only.
 module main
 
-import x11clipboard
-import outlinepicker
-import gpuikeymap
-import listdirectorytool
-import vimrepeat
-import windowspsec
-import ioswindow
-import webwindow
-import rulesskillsmigration
-import lsplogstore as native
+import modules.platform.linux.x11.x11clipboard
+import modules.editor.outlinepicker
+import modules.gpui.gpuikeymap
+import modules.agent.listdirectorytool
+import modules.vim.vimrepeat
+import modules.sandbox.windowspsec
+import modules.platform.ios.ioswindow
+import modules.platform.web.webwindow
+import modules.agent.rulesskillsmigration
+import modules.project.lsplogstore as native
 
 fn release_smoke(id u64) {
 	assert id > 0

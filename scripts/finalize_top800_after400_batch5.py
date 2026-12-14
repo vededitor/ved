@@ -4,6 +4,7 @@
 Completed per-module tests remain distinct from this fresh integration run.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -28,7 +29,7 @@ def digest(path):
 
 
 def project_path(name):
-    path = (ROOT / name).resolve()
+    path = (repo_path(ROOT, name)).resolve()
     assert not Path(name).is_absolute() and path.is_relative_to(ROOT), name
     return path
 
@@ -48,7 +49,7 @@ def local_dependencies(module):
         for source in project_path(name).glob('*.v'):
             for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     pending.append(candidate)
     return sorted(found - {module})
 
@@ -59,7 +60,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
     parser.add_argument('--output', type=Path,
-                        default=ROOT / 'docs/top800_after400_batch5_validation.json')
+                        default=ROOT / 'translations/validation/top800_after400_batch5_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
     started = time.monotonic()
@@ -90,7 +91,7 @@ def main():
     embedded, bootstrap = subprocess.check_output([str(probe_program)], env=env, text=True).splitlines()
     assert embedded and revision.startswith(embedded) and revision[:7] in launcher_version
 
-    selection = json.loads((ROOT / SELECTION).read_text())
+    selection = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert selection['status'] == 'completed'
     assert selection['completed_source_count'] == selection['requested_source_count'] == 20
     identity = selection_identity()
@@ -141,14 +142,14 @@ def main():
         row = receipt['module']
         assert row['module'] == module and row['production_compile'] == 'passed'
         assert row['test_flags'] == FLAGS
-        tests = {str(p.relative_to(ROOT)) for p in (ROOT / module).glob('*_test.v')}
+        tests = {str(p.relative_to(ROOT)) for p in (repo_path(ROOT, module)).glob('*_test.v')}
         assert {test['file'] for test in row['tests']} == tests
         for test in row['tests']:
             assert test['compile'] == test['run'] == test['asan_ubsan'] == 'passed'
             count = len(re.findall(r'^fn test_\w+\(', project_path(test['file']).read_text(), re.M))
             assert test['behavior_groups'] == count and count > 0
         assert row['behavior_groups'] == sum(t['behavior_groups'] for t in row['tests'])
-        fixtures = {str(p.relative_to(ROOT)) for p in (ROOT / module / 'ownership_fixtures').glob('*.v.txt')}
+        fixtures = {str(p.relative_to(ROOT)) for p in (repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt')}
         negatives = row['ownership_rejections']
         positives = row['ownership_positive_controls']
         assert {t['fixture'] for t in [*negatives, *positives]} == fixtures

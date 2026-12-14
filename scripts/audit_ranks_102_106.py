@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify exact source/function/comment coverage for ranks 102–106 (never 101)."""
+from repository_layout import repo_path
 from pathlib import Path
 import argparse, hashlib, json, re
 from source_inventory import inventory, mask_rust
@@ -13,11 +14,11 @@ PORTS=[
  (104,'keymapfile','keymap_file','crates/settings/src/keymap_file.rs','bf504afa610894fd8b4b0dce52882f9235ddc7fc',54,2,98),
  (105,'elicitation','elicitation','crates/agent_ui/src/conversation_view/elicitation.rs','c28f68e8bcf499fc6c93cde3268af012aa823c5b',48,0,4),
  (106,'editoreditprediction','editor_edit_prediction','crates/editor/src/edit_prediction.rs','c30facdfe226c89bceaf222a47f1b77373b330a0',60,0,26)]
-def record(stem,suffix): return json.loads((ROOT/'docs'/f'{stem}_{suffix}.json').read_text())
+def record(stem,suffix): return json.loads((repo_path(ROOT, Path("docs") / (f'{stem}_{suffix}.json'))).read_text())
 def audit(source_root,selected=None):
- selected=selected or [p[1] for p in PORTS if (ROOT/p[1]).is_dir()]
+ selected=selected or [p[1] for p in PORTS if (repo_path(ROOT, p[1])).is_dir()]
  assert selected,'No rank 102–106 port is present'
- ranking=(ROOT/'top 200.txt').read_text(); totals={key:0 for key in ('bodies','declarations','comments','macros','closures','derives','async_blocks','async_closures','async_functions')}
+ ranking=(ROOT/'translations/rankings/top200.txt').read_text(); totals={key:0 for key in ('bodies','declarations','comments','macros','closures','derives','async_blocks','async_closures','async_functions')}
  for rank,module,stem,relative,blob,bodies,traits,comments in PORTS:
   if module not in selected: continue
   path=source_root/relative;raw=path.read_bytes()
@@ -47,7 +48,7 @@ def audit(source_root,selected=None):
      continue
     assert entry.get('status')=='translated' and entry.get('v_symbols'),(module,group,entry)
     assert all(s in declared and not declared[s].endswith('_test.v') for s in entry['v_symbols']),(module,group,entry)
-    assert all((ROOT/name).is_file() and not name.endswith('_test.v') for name in entry['v_files'])
+    assert all((repo_path(ROOT, name)).is_file() and not name.endswith('_test.v') for name in entry['v_files'])
   excluded=set()
   for block in actual['excluded_inline_test_modules']: excluded.update(range(block['start_line'],block['end_line']+1))
   for f in actual['functions']:
@@ -74,8 +75,8 @@ def audit(source_root,selected=None):
   assert [(c['line'],c['text']) for c in actual['comments']]==[(c['source_line'],c['text']) for c in ledger['comments']]
   for c in ledger['comments']:
    block='// '+c['marker']+'\n'+'\n'.join('// '+line for line in c['text'].splitlines())
-   assert block in (ROOT/c['v_file']).read_text(),(module,c['marker'])
-   assert c['translated_v_file']!=c['v_file'] and c['translated_comment'] in (ROOT/c['translated_v_file']).read_text(),(module,c['marker'],'adapted comment')
+   assert block in (repo_path(ROOT, c['v_file'])).read_text(),(module,c['marker'])
+   assert c['translated_v_file']!=c['v_file'] and c['translated_comment'] in (repo_path(ROOT, c['translated_v_file'])).read_text(),(module,c['marker'],'adapted comment')
    assert all(s in declared for s in c['implementation_symbols'])
   totals['bodies']+=bodies;totals['declarations']+=traits;totals['comments']+=comments
   for key,items in (('macros',macros),('closures',closures),('derives',derives),('async_blocks',asyncs),('async_closures',async_closures),('async_functions',async_functions)):totals[key]+=len(items)

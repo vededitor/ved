@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 OWNERSHIP_CC="${OWNERSHIP_CC:-gcc}"
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
-for source in languagebuffer/*_test.v; do
+for source in modules/language/languagebuffer/*_test.v; do
     name="$(basename "$source" .v)"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -gc none \
         -cc "$OWNERSHIP_CC" -cflags '-fsanitize=address -fno-omit-frame-pointer -g' \

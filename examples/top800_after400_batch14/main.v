@@ -1,28 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import buttonlike
-import channelmodal
-import contextmenupreview
-import editorsettingscontent
-import editorrewrap
-import editpredictionspec
-import gpuiactions
-import gitcommittooltip
-import gitstashpicker
-import jsonschemastore
-import languagemodelregistry
-import languagemodelselector
-import languageproto
-import predictionrepair
-import predictionscore
-import securitymodal
-import shadowexample
-import tabularheader
-import terminalthreadmetadata
-import togglebuttongroup
-import zedactions
-import welcomepage
+import modules.ui.buttonlike
+import modules.collaboration.channelmodal
+import modules.ui.contextmenupreview
+import modules.settings.editorsettingscontent
+import modules.editor.editorrewrap
+import modules.agent.edit_prediction.editpredictionspec
+import modules.gpui.gpuiactions
+import modules.git.gitcommittooltip
+import modules.git.gitstashpicker
+import modules.language.jsonschemastore
+import modules.llm.languagemodelregistry
+import modules.llm.languagemodelselector
+import modules.language.languageproto
+import modules.agent.edit_prediction.predictionrepair
+import modules.agent.edit_prediction.predictionscore
+import modules.workspace.securitymodal
+import modules.gpui.shadowexample
+import modules.ui.tabularheader
+import modules.agent.terminalthreadmetadata
+import modules.ui.togglebuttongroup
+import modules.application.zedactions
+import modules.workspace.welcomepage
 
 fn main() {
 	check_editor_settings_and_actions() or { panic(err) }

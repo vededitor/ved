@@ -6,7 +6,7 @@ mkdir -p build/editor_git build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 scripts/check_editor_git_comments.py
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/editor_git/behavior_test editorgit/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/editor_git/behavior_test modules/editor/editorgit/behavior_test.v
 status=0
 ./build/editor_git/behavior_test > build/editor_git/behavior.log 2>&1 || status=$?
 cat build/editor_git/behavior.log

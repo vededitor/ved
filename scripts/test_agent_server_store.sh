@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
   -o build/agentserverstore/libagentserverstore.so agentserverstore
 "$V_COMPILER" -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" -o build/agentserverstore/behavior \
-  agentserverstore/behavior_test.v
+  modules/project/agentserverstore/behavior_test.v
 if ! ./build/agentserverstore/behavior > build/agentserverstore/behavior.log 2>&1; then
   cat build/agentserverstore/behavior.log
   exit 1

@@ -2,27 +2,27 @@
 // Fresh combined execution of the twenty batch-eight ownership positive controls.
 module main
 
-import acpsessionupdates
-import agentconnections
-import apikeystate
-import applicationmenu
-import fallbackthemes
-import fetchtool
-import globalskillpaths
-import gpuianchored
-import gpuinativeview
-import iconthemeselector
-import languagemodelsinit
-import languagerunnable
-import mousecontextmenu
-import multidiffview
-import predictionudiff
-import splitdataset
-import sqlezstatement
-import subagentcard
+import modules.agent.acp.acpsessionupdates
+import modules.agent.agentconnections
+import modules.llm.apikeystate
+import modules.workspace.applicationmenu
+import modules.theme.fallbackthemes
+import modules.agent.fetchtool
+import modules.agent.globalskillpaths
+import modules.gpui.gpuianchored
+import modules.gpui.gpuinativeview
+import modules.theme.iconthemeselector
+import modules.llm.providers.languagemodelsinit
+import modules.language.languagerunnable
+import modules.editor.mousecontextmenu
+import modules.git.multidiffview
+import modules.agent.edit_prediction.predictionudiff
+import modules.agent.edit_prediction.splitdataset
+import modules.storage.sqlezstatement
+import modules.agent.subagentcard
 import sync.arc
-import vimmark
-import workspacetasks
+import modules.vim.vimmark
+import modules.workspace.workspacetasks
 
 // Ownership positive control: gpuinativeview/ownership_fixtures/positive_owned_window.v.txt
 fn gpuinativeview_into_id(window gpuinativeview.Window) u64 { return window.handle }

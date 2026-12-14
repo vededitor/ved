@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import buffersearch
-import vimmotion
-import openaicompletion
+import modules.search.buffersearch
+import modules.vim.vimmotion
+import modules.llm.providers.openaicompletion
 
 fn main() {
 	$if !ownership ? {

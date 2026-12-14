@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # release counts are asserted separately; this gate checks use-after-free and
 # double-free errors in every behavioral and ownership path exercised here.
 export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=1}"
-for test_source in bedrock/*_test.v; do
+for test_source in modules/llm/providers/bedrock/*_test.v; do
     test_name="$(basename "$test_source" .v)"
     test_binary="build/bedrock-asan/$test_name"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -gc none -cc "$OWNERSHIP_CC" \

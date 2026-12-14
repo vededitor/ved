@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check rank45 public owner moves and borrowed converter lifetimes."""
+from repository_layout import validation_output
 from pathlib import Path
 import json, os, re, subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ fn map_value() displaymap.DisplayMap {
 '''
 CASES={
 'moved_snapshot':('''module main
-import displaymap
+import modules.editor.displaymap
 fn consume(value displaymap.DisplaySnapshot) {println(value.display_map_id)}
 fn main() {
  value:=snapshot_value()
@@ -27,7 +28,7 @@ fn main() {
 }
 ''','use of moved value',7),
 'moved_native_handle':('''module main
-import displaymap
+import modules.editor.displaymap
 fn consume(value displaymap.NativeHandle) {println(value.id)}
 fn main() {
  value:=displaymap.new_native_handle(1,.buffer,release)
@@ -36,7 +37,7 @@ fn main() {
 }
 ''','use of moved value',7),
 'move_borrowed_snapshot':('''module main
-import displaymap
+import modules.editor.displaymap
 fn consume(value displaymap.DisplaySnapshot) {println(value.display_map_id)}
 fn main() {
  value:=snapshot_value()
@@ -48,7 +49,7 @@ fn main() {
 
 }
 CASES['moved_display_map']=('''module main
-import displaymap
+import modules.editor.displaymap
 fn consume(value displaymap.DisplayMap) {println(value.entity.id)}
 fn main() {
  value:=displaymap.DisplayMap{entity:displaymap.new_native_handle(1,.display_map,release),buffer:displaymap.new_native_handle(2,.buffer,release),subscription:displaymap.new_native_handle(3,.subscription,release),text_highlights:displaymap.empty_highlights(),semantic_token_highlights:displaymap.empty_semantic()}
@@ -57,7 +58,7 @@ fn main() {
 }
 ''','use of moved value',7)
 CASES['moved_snapshot_reused_by_converter']=('''module main
-import displaymap
+import modules.editor.displaymap
 fn consume(value displaymap.DisplaySnapshot) {println(value.display_map_id)}
 fn main() {
  value:=snapshot_value()
@@ -67,7 +68,7 @@ fn main() {
 }
 ''','use of moved value',8)
 CASES['moved_inserted_blocks']=('''module main
-import displaymap
+import modules.editor.displaymap
 fn main() {
  mut dm:=map_value()
  values:=displaymap.BlockBatch{values:[displaymap.BlockProperties{style:'owned'.clone(),renderer:[displaymap.new_native_handle(4,.renderer,release)]}]}
@@ -86,7 +87,7 @@ for name,(source,wanted,line) in CASES.items():
  results.append({'case':name,'passed':passed,'exit_code':proc.returncode,'expected_line':line,'expected_diagnostic':wanted,'diagnostics':[{'file':Path(p).name,'line':int(n),'message':m}for p,n,m in diagnostics]})
  print(name+': '+('rejected as required'if passed else 'FAILED\n'+proc.stdout))
 positive='''module main
-import displaymap
+import modules.editor.displaymap
 fn read(value &displaymap.DisplaySnapshot) {println(value.display_map_id)}
 fn consume(value displaymap.NativeHandle) {println(value.id)}
 fn main() {
@@ -107,5 +108,5 @@ proc=subprocess.run([COMPILER,*FLAGS,str(path)],cwd=ROOT,text=True,stdout=subpro
 (BUILD/'positive.log').write_text(proc.stdout)
 results.append({'case':'borrow_clone_positive','passed':proc.returncode==0,'exit_code':proc.returncode})
 print('borrow_clone_positive: '+('passed'if proc.returncode==0 else 'FAILED\n'+proc.stdout))
-(ROOT/'docs/display_map_ownership_validation.json').write_text(json.dumps({'module':'displaymap','flags':FLAGS[:5],'cases':results,'all_passed':all(r['passed']for r in results)},indent=2)+'\n')
+(validation_output(ROOT, 'display_map_ownership_validation.json')).write_text(json.dumps({'module':'displaymap','flags':FLAGS[:5],'cases':results,'all_passed':all(r['passed']for r in results)},indent=2)+'\n')
 raise SystemExit(0 if all(r['passed']for r in results) else 1)

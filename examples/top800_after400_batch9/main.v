@@ -1,26 +1,26 @@
 module main
 
-import aidiscovery
-import bedrockcapabilities
-import clangdadapter
-import codelldbadapter
-import editorconfigstore
-import editorpersistence
-import gpuianimationexample
-import gpuitestingexample
-import keptrate
-import languagetextdiff
-import licensedetection
-import lspdocumentsymbols
-import sweepprompt
+import tooling.aidiscovery
+import modules.llm.providers.bedrockcapabilities
+import modules.language.languages.clangdadapter
+import modules.debugger.codelldbadapter
+import modules.settings.editorconfigstore
+import modules.editor.editorpersistence
+import modules.gpui.gpuianimationexample
+import modules.gpui.gpuitestingexample
+import modules.agent.edit_prediction.keptrate
+import modules.language.languagetextdiff
+import modules.agent.edit_prediction.licensedetection
+import modules.project.lspdocumentsymbols
+import modules.agent.edit_prediction.sweepprompt
 import sync.arc
-import taskcore
-import terminaltoolheader
-import themepreview
-import uidropdownmenu
-import vimincrement
-import wgpuatlas
-import zlogfilter
+import modules.tasks.taskcore
+import modules.agent.terminaltoolheader
+import modules.workspace.themepreview
+import modules.ui.uidropdownmenu
+import modules.vim.vimincrement
+import modules.platform.graphics.wgpuatlas
+import modules.telemetry.zlogfilter
 
 fn check_text_algorithms() {
 	number := '009'.to_owned()

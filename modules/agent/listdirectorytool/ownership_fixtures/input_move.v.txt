@@ -1,0 +1,8 @@
+module main
+import modules.agent.listdirectorytool
+fn consume(input listdirectorytool.Input) { assert input.path.len > 0 }
+fn main() {
+	input := listdirectorytool.Input{path:'repo'.to_owned()}
+	consume(input)
+	consume(input) // expected: use of moved value: `input`
+}

@@ -1,15 +1,15 @@
 module main
 
-import agentserveracp
-import dapcommand
-import fakegitrepo
-import languagecore
-import lspcore
-import randomizedelementtreebench
-import waylandwindow
-import windowswindow
-import workspaceitem
-import worktreestore
+import modules.agent.agentserveracp
+import modules.project.dapcommand
+import modules.storage.fakegitrepo
+import modules.language.languagecore
+import modules.lsp.lspcore
+import modules.platform.common.randomizedelementtreebench
+import modules.platform.linux.wayland.waylandwindow
+import modules.platform.windows.windowswindow
+import modules.workspace.workspaceitem
+import modules.project.worktreestore
 
 // Link every production declaration from all ten modules. Native adapters are
 // exercised by each module's behavior tests; these checks use pure algorithms.

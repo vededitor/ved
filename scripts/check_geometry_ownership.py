@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify rejection at each intended owning-geometry operation, then run its control."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -23,7 +24,7 @@ cases = {
 }
 records = []
 for name, diagnostic in cases.items():
-    source = ROOT / 'geometry/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/gpui/geometry/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1)
@@ -43,7 +44,7 @@ for name, diagnostic in cases.items():
                     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
     print(f'geometry {name}: rejected at intended line {line}', flush=True)
 
-source = ROOT / 'geometry/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/gpui/geometry/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -70,5 +71,5 @@ report = {
         'log_sha256': hashlib.sha256(output.encode()).hexdigest(),
     },
 }
-(ROOT / 'docs/geometry_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'geometry_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
 print('geometry positive control: clone, borrow, generic map, and scalar Copy behavior passed')

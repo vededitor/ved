@@ -1,0 +1,7 @@
+module main
+import modules.platform.windows.windowskeyboard
+fn escaped() &string {
+ layout := windowskeyboard.unknown_layout()
+ return layout.id()
+}
+fn main() { println(escaped()) }

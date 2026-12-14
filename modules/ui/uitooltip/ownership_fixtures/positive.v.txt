@@ -1,0 +1,10 @@
+module main
+
+import modules.ui.uitooltip
+
+fn main() {
+	mut cx := uitooltip.Context{}
+	tip := uitooltip.simple('Hello')
+	assert tip.render(mut cx).column.children.len == 1
+	assert tip.render(mut cx).column.children.len == 1
+}

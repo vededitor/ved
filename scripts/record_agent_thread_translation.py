@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the pinned rank-17 thread source, comments, and native V symbols."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -40,7 +41,7 @@ CONTINUATIONS = {
 }
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 def symbol_for(item):
     line = item['source_line']
@@ -74,7 +75,7 @@ def record(path):
     assert inv['production_sections'] == [{'start_line': 1, 'end_line': 7345}]
     write('agent_thread_source_inventory.json', inv)
     found = declarations('agentthread')
-    partition = json.loads((ROOT / 'docs/agent_thread_permissions_map.json').read_text())
+    partition = json.loads((ROOT / 'translations/mappings/agent/agent_thread_permissions_map.json').read_text())
     permissions = {item['source_line']: item for item in partition['functions']}
     functions = []
     for item in inv['functions']:
@@ -116,7 +117,7 @@ def record(path):
         comments.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         ledger.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                        'v_file': 'agentthread/source_comments.v', 'v_files': ['agentthread/source_comments.v']})
-    (ROOT / 'agentthread/source_comments.v').write_text('\n'.join(comments))
+    (ROOT / 'modules/agent/agentthread/source_comments.v').write_text('\n'.join(comments))
     write('agent_thread_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     git_blob = hashlib.sha1(b'blob ' + str(len(source)).encode() + b'\0' + source).hexdigest()
     write('agent_thread_upstream.json', {

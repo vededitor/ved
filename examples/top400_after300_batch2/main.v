@@ -2,16 +2,16 @@
 // Combined ownership smoke for the ten second-batch ports after rank 300.
 module main
 
-import shellutil
-import foldingranges
-import editablecontext
-import ropechunk
-import themeschema
-import editoractions
-import macoskeyboard
-import linelayout
-import bracketranges
-import workspacecontent
+import modules.foundation.shellutil
+import modules.editor.foldingranges
+import modules.agent.edit_prediction.editablecontext
+import modules.text.ropechunk
+import modules.theme.themeschema
+import modules.editor.editoractions
+import modules.platform.macos.macoskeyboard
+import modules.gpui.linelayout
+import modules.language.bracketranges
+import modules.settings.workspacecontent
 
 struct FoldingHost {}
 

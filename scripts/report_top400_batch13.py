@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify a committed batch13 source tree and write coverage/publication proofs."""
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -14,7 +15,7 @@ def sha(data):
 
 
 def save(path, value):
-    (ROOT / path).write_text(json.dumps(value, indent=2) + '\n')
+    (repo_path(ROOT, path)).write_text(json.dumps(value, indent=2) + '\n')
 
 
 def main():
@@ -38,11 +39,11 @@ def main():
         for row in [*manifest['modules'], *manifest['partial_sources']]:
             path = f"docs/{row['module']}_adapters.md"
             if path in snapshot.entries:
-                assert snapshot.read(path) == (ROOT / path).read_bytes(), (path, 'changed adapter documentation')
+                assert snapshot.read(path) == (repo_path(ROOT, path)).read_bytes(), (path, 'changed adapter documentation')
                 expected[path] = sha(snapshot.read(path))
         for path in ['docs/top400_batch13_validation.json', 'docs/top400_batch13_toolchain_validation.json',
                      'scripts/audit_top400_coverage.py', 'scripts/report_top400_batch13.py']:
-            assert snapshot.read(path) == (ROOT / path).read_bytes(), (path, 'changed report input')
+            assert snapshot.read(path) == (repo_path(ROOT, path)).read_bytes(), (path, 'changed report input')
             expected[path] = sha(snapshot.read(path))
         verified = {}
         for path, digest in sorted(expected.items()):

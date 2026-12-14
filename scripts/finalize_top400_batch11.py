@@ -8,6 +8,7 @@ without comparing its complete inputs, source map, and compiler identity.
 """
 from __future__ import annotations
 
+from repository_layout import in_module, repo_path
 import hashlib
 import json
 import os
@@ -35,7 +36,7 @@ def verify_receipts(manifest: dict, compiler: dict) -> tuple[list[dict], dict[st
     all_inputs = {}
     for row in manifest["modules"]:
         name = row["module"]
-        receipt_path = ROOT / f"docs/top400_batch11_{name}_validation.json"
+        receipt_path = repo_path(ROOT, f"docs/top400_batch11_{name}_validation.json")
         receipt = json.loads(receipt_path.read_text())
         assert receipt["module"] == name and receipt["rank"] == row["rank"]
         assert receipt["passed"] and all(check["passed"] for check in receipt["checks"]), name
@@ -48,9 +49,9 @@ def verify_receipts(manifest: dict, compiler: dict) -> tuple[list[dict], dict[st
         assert receipt.get("sanitized_runtime_ownership_guards", 0) == receipt.get("runtime_ownership_guards", 0), name
         for key, value in compiler.items():
             assert receipt[key] == value, (name, key)
-        current = files_in(ROOT / name)
+        current = files_in(repo_path(ROOT, name))
         assert current == receipt["files_sha256"], (name, "module files changed after validation")
-        mapping = ROOT / f"docs/{name}_translation.json"
+        mapping = repo_path(ROOT, f"docs/{name}_translation.json")
         assert sha256(mapping) == receipt["source_map_sha256"], name
         spec = json.loads(mapping.read_text())
         assert spec["status"] == "completed", name
@@ -81,12 +82,12 @@ def combined_gate(compiler: Path, identity: dict, manifest: dict, input_hashes: 
     assert {row["module"] for row in manifest["modules"]} <= imports, "combined executable must import all ten ports"
     all_inputs = dict(input_hashes, **source_files)
     for path in ["docs/top400_batch11_selection.json", "scripts/finalize_top400_batch11.py"]:
-        all_inputs[path] = sha256(ROOT / path)
+        all_inputs[path] = sha256(repo_path(ROOT, path))
     directory_files = {
-        name: {path: digest for path, digest in all_inputs.items() if path.startswith(name + "/")}
+        name: {path: digest for path, digest in all_inputs.items() if in_module(path, name)}
         for name in input_directories | {"examples/top400_batch11"}
     }
-    assert all(files_in(ROOT / name) == files for name, files in directory_files.items()), \
+    assert all(files_in(repo_path(ROOT, name)) == files for name, files in directory_files.items()), \
         "input directory changed before combined compilation"
 
     out = OUT / "combined"
@@ -118,8 +119,8 @@ def combined_gate(compiler: Path, identity: dict, manifest: dict, input_hashes: 
         result["asan_ubsan_passed" if sanitized else "smoke_ran"] = code == 0
         if code:
             break
-    result["unchanged_validation_inputs"] = all(sha256(ROOT / path) == digest for path, digest in all_inputs.items())
-    result["unchanged_input_file_sets"] = all(files_in(ROOT / name) == files for name, files in directory_files.items())
+    result["unchanged_validation_inputs"] = all(sha256(repo_path(ROOT, path)) == digest for path, digest in all_inputs.items())
+    result["unchanged_input_file_sets"] = all(files_in(repo_path(ROOT, name)) == files for name, files in directory_files.items())
     result["unchanged_unmodified_compiler"] = compiler_identity(compiler) == identity
     result["passed"] = all(result[key] for key in [
         "all_production_declarations_linked", "smoke_ran", "asan_ubsan_passed",
@@ -134,7 +135,7 @@ def main() -> None:
     if not __debug__:
         raise RuntimeError("Validation requires Python assertions.")
     os.chdir(ROOT)
-    manifest = json.loads((ROOT / "docs/top400_batch11_selection.json").read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top400_batch11_selection.json').read_text())
     assert manifest["status"] == "completed"
     assert manifest["completed_source_count"] == manifest["requested_source_count"] == 10
     assert len(manifest["modules"]) == 10
@@ -170,7 +171,7 @@ def main() -> None:
         "totals": totals,
         "passed": True,
     }
-    target = ROOT / "docs/top400_batch11_validation.json"
+    target = ROOT / 'translations/validation/top400_batch11_validation.json'
     target.write_text(json.dumps(report, indent=2) + "\n")
     (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"passed": True, "totals": totals, "report": str(target.relative_to(ROOT))}, indent=2))

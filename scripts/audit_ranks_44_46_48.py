@@ -5,6 +5,7 @@ Usage: python3 scripts/audit_ranks_44_46_48.py /path/to/pinned/zed
 The input root must contain crates/search, crates/vim, and crates/open_ai.
 This is a source coverage audit, not a behavioral equivalence test.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -33,7 +34,7 @@ def audit(source_root):
             f'rank {rank}: expected {relative} from Zed {COMMIT}')
         actual = inventory(source, include_production_suffix=True,
                            include_const_fns=True, classify_nested_test_cfg=True)
-        recorded = json.loads((ROOT / 'docs' / f'{prefix}_source_inventory.json').read_text())
+        recorded = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
         fields = ('rust_owner', 'rust_name', 'source_line', 'end_line', 'test_only')
         signature = lambda item: tuple(item.get(field) for field in fields)
         assert [signature(item) for item in actual['functions']] == [

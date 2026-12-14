@@ -6,6 +6,7 @@ module test. Later --report arguments supersede earlier gates for a module.
 Every selected module, dependency and validation input must still match its
 gate, and all gates must identify the same unmodified ownership compiler.
 """
+from repository_layout import in_module, repo_path
 from pathlib import Path
 import argparse
 import copy
@@ -27,7 +28,7 @@ def digest(path):
 
 def fingerprints(module):
     return {str(p.relative_to(ROOT)): digest(p)
-            for p in sorted((ROOT / module).rglob('*')) if p.is_file()}
+            for p in sorted((repo_path(ROOT, module)).rglob('*')) if p.is_file()}
 
 
 def dependencies(module):
@@ -37,10 +38,10 @@ def dependencies(module):
         if name in found:
             continue
         found.add(name)
-        for source in (ROOT / name).glob('*.v'):
+        for source in (repo_path(ROOT, name)).glob('*.v'):
             for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     pending.append(candidate)
     return found - {module}
 
@@ -98,14 +99,14 @@ def main():
         assert row['tests'] and all(t['compile'] == t['run'] == t['asan_ubsan'] == 'passed' for t in row['tests'])
         assert row['ownership_rejections'] and all(t['passed'] for t in row['ownership_rejections'])
         assert row['ownership_positive_controls'] and all(t['passed'] and t['asan_ubsan'] == 'passed' for t in row['ownership_positive_controls'])
-        assert {t['file'] for t in row['tests']} == {str(p.relative_to(ROOT)) for p in (ROOT / module).glob('*_test.v')}
+        assert {t['file'] for t in row['tests']} == {str(p.relative_to(ROOT)) for p in (repo_path(ROOT, module)).glob('*_test.v')}
         for test in row['tests']:
-            assert test['behavior_groups'] == len(re.findall(r'^fn test_\w+\(', (ROOT / test['file']).read_text(), re.M)) > 0
-        fixtures = list((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+            assert test['behavior_groups'] == len(re.findall(r'^fn test_\w+\(', (repo_path(ROOT, test['file'])).read_text(), re.M)) > 0
+        fixtures = list((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt'))
         assert {t['fixture'] for t in row['ownership_rejections']} == {str(p.relative_to(ROOT)) for p in fixtures if 'positive' not in p.name}
         assert {t['fixture'] for t in row['ownership_positive_controls']} == {str(p.relative_to(ROOT)) for p in fixtures if 'positive' in p.name}
         assert row['behavior_groups'] == sum(t['behavior_groups'] for t in row['tests'])
-        expected = {p: h for p, h in gate['fingerprints'].items() if p.startswith(module + '/')}
+        expected = {p: h for p, h in gate['fingerprints'].items() if in_module(p, module)}
         assert expected == fingerprints(module), (module, 'module changed after validation')
         sources.update(expected)
         assert module not in all_scopes or all_scopes[module] == expected
@@ -118,7 +119,7 @@ def main():
         for name, value in gate['validation_input_fingerprints'].items():
             if name.startswith('docs/') and name != f'docs/{module}_translation.json':
                 continue
-            assert value == digest(ROOT / name), (module, name, 'validation input changed')
+            assert value == digest(repo_path(ROOT, name)), (module, name, 'validation input changed')
             assert name not in inputs or inputs[name] == value
             inputs[name] = value
         rows.append(copy.deepcopy(row))
@@ -134,16 +135,16 @@ def main():
         row = gates[audited['module']][0]
         assert all(row[key] == value for key, value in audited.items())
     proof_name = 'docs/top800_after400_batch10_selection_proof.json'
-    proof = json.loads((ROOT / proof_name).read_text())
-    manifest = json.loads((ROOT / 'docs/top800_after400_batch10_selection.json').read_text())
+    proof = json.loads((repo_path(ROOT, proof_name)).read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top800_after400_batch10_selection.json').read_text())
     expected_proof_identity = dict(selection, selection_baseline=manifest['selection_baseline'],
         skipped_ranks=[1, 400], requested_source_count=20)
     assert proof['selection_identity'] == expected_proof_identity
     assert proof['status'] == 'passed' and not any(proof['matches'].values())
     assert proof['inspected_repository']['revision'] == manifest['selection_baseline']
-    inputs[proof_name] = digest(ROOT / proof_name)
+    inputs[proof_name] = digest(repo_path(ROOT, proof_name))
     for name, expected in proof['proof_input_fingerprints'].items():
-        assert digest(ROOT / name) == expected
+        assert digest(repo_path(ROOT, name)) == expected
         assert name not in inputs or inputs[name] == expected
         inputs[name] = expected
     report = dict(status='in_progress',
@@ -194,7 +195,7 @@ def main():
         run([str(executable)], label + '_run')
         executable.unlink()
     assert selection == selection_identity(), 'selection changed during collection'
-    assert inputs == {name: digest(ROOT / name) for name in inputs}, 'validation inputs changed'
+    assert inputs == {name: digest(repo_path(ROOT, name)) for name in inputs}, 'validation inputs changed'
     assert all_scopes == {name: fingerprints(name) for name in all_scopes}, 'sources/dependencies changed'
     assert all(dependencies(row['module']) == set(row['local_dependency_fingerprints']) for row in rows)
     assert all(hashes == fingerprints(name) for row in rows for name, hashes in row['local_dependency_fingerprints'].items())

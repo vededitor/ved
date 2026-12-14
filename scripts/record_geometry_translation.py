@@ -4,6 +4,7 @@
 Run with the pinned crates/gpui/src/geometry.rs. This inventories code; it does
 not substitute for the behavior, documentation-example and ownership probes.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -73,7 +74,7 @@ def symbol_for(function):
 
 
 def write(stem, data):
-    (ROOT/'docs'/f'geometry_{stem}.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'geometry_{stem}.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 
 
 def record(path):

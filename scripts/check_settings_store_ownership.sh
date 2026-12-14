@@ -29,7 +29,7 @@ cases = {'moved_value': r'use of moved value', 'moved_update': r'use of moved va
          'escaped_update_wrapper': r'cannot return .*reference.*local|cannot return .*local storage|cannot return .*owned'}
 results = []
 for name, expected in cases.items():
-    source = root / 'tests/settings_store_ownership' / (name + '.vv')
+    source = root / 'tests/ownership/settings_store_ownership' / (name + '.vv')
     target = build / (name + '.v')
     target.write_bytes(source.read_bytes())
     lines = [index for index, text in enumerate(source.read_text().splitlines(), 1)
@@ -49,7 +49,7 @@ for name, expected in cases.items():
                         log_sha256=hashlib.sha256(output.encode()).hexdigest()))
     print(name + ': rejected at intended source lines ' + str(lines), flush=True)
 
-source = root / 'tests/settings_store_ownership/positive.vv'
+source = root / 'tests/ownership/settings_store_ownership/positive.vv'
 target = build / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = build / 'positive'
@@ -69,6 +69,8 @@ report = dict(compiler_version=version, compiler_source_commit=revision,
                                     exit_code=run.returncode, output=output.strip(),
                                     source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                                     binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest()))
-(root / 'docs/settings_store_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+report_path = root / "build/validation" / 'settings_store_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(report, indent=2) + '\n')
 print(output, end='')
 PY

@@ -7,11 +7,12 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Native platform services have typed host contracts. Compile every translated
 # production declaration, then import all three ports into one real example.
 for module in keymapeditor migrator collabpanel; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-    -path "$PWD|@vlib|@vmodules" -no-skip-unused -shared -check "$module"
+    -path "$PWD|@vlib|@vmodules" -no-skip-unused -shared -check "$module_path"
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
     -path "$PWD|@vlib|@vmodules" \
-    -no-skip-unused -shared -o "build/lib${module}.so" "$module"
+    -no-skip-unused -shared -o "build/lib${module}.so" "$module_path"
 done
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" \

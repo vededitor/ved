@@ -14,6 +14,8 @@ import os
 import re
 import subprocess
 
+from repository_layout import MANIFEST, historical_path, historical_paths, relocated_path
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REVISION = "1ee5d079e0c70319134f3579db345be210b808bb"
 BASELINE = "docs/top200_after150_batch4_coverage.json"
@@ -42,11 +44,19 @@ class Snapshot:
         self.objects = subprocess.Popen(["git", "-C", str(ROOT), "cat-file", "--batch"],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         env=self.environment)
+        self.aliases = {}
+        manifest = MANIFEST.as_posix()
+        self.layout = self.json(manifest) if manifest in self.entries else {}
+        self.aliases = historical_paths(self.layout)
+        # Selection proofs and source maps use the paths recorded when they
+        # were written. Resolve them within this exact Git snapshot.
+        self.entries = {historical_path(path, self.aliases): entry for path, entry in self.entries.items()}
 
     def git(self, *arguments):
         return subprocess.check_output(["git", "-C", str(ROOT), *arguments], env=self.environment)
 
     def read(self, path):
+        path = self.path_key(path)
         if path not in self.entries:
             raise RuntimeError(f"No committed file at {self.revision}: {path}")
         blob = self.entries[path]["blob"]
@@ -69,8 +79,11 @@ class Snapshot:
     def json(self, path):
         return json.loads(self.read(path))
 
+    def path_key(self, path):
+        return path if path in self.entries else historical_path(path, self.aliases)
+
     def provenance(self, path):
-        return {"path": path, "git_blob": self.entries[path]["blob"],
+        return {"path": relocated_path(path, self.layout), "git_blob": self.entries[self.path_key(path)]["blob"],
                 "sha256": hashlib.sha256(self.read(path)).hexdigest()}
 
     def close(self):
@@ -164,7 +177,8 @@ def inventory(snapshot, selection_path=SELECTION, ranking_limit=400):
     if baseline["source_revision"] != SOURCE_REVISION:
         raise RuntimeError("Unexpected historical baseline revision")
     selection = snapshot.json(selection_path)
-    metadata_paths = sorted(path for path in snapshot.entries if path.startswith("docs/") and path.endswith(".json"))
+    metadata_paths = sorted(path for path in snapshot.entries
+                            if path.startswith(("docs/", "translations/")) and path.endswith(".json"))
     manifests = [path for path in metadata_paths if path.endswith(("/source_manifest.json", "_selection.json"))]
     manifest_claims = {}
     embedded = []
@@ -227,7 +241,7 @@ def inventory(snapshot, selection_path=SELECTION, ranking_limit=400):
         if not functions:
             excluded.append({**rejection, "reason": "No primary production function mapping"})
             continue
-        targets = v_paths(functions) | v_paths(record.get("targets", []))
+        targets = {snapshot.path_key(path) for path in v_paths(functions) | v_paths(record.get("targets", []))}
         missing = sorted(target for target in targets if target not in snapshot.entries)
         if missing:
             excluded.append({**rejection, "reason": "Mapped production targets are not committed", "missing_targets": missing})
@@ -235,7 +249,10 @@ def inventory(snapshot, selection_path=SELECTION, ranking_limit=400):
         production = {target for target in targets if is_production_path(target)}
         if not production:
             module = record.get("module") or Path(source).stem.replace("_", "")
-            production = {target for target in snapshot.entries if target.startswith(module + "/") and is_production_path(target)}
+            module = snapshot.path_key(module) if "/" not in module else module
+            production = {target for target in snapshot.entries
+                          if (target.startswith(module + "/") or target.startswith(
+                              relocated_path(module, snapshot.layout) + "/")) and is_production_path(target)}
         if not production or not any(re.search(rb"(?m)^(?:pub\s+)?fn\s", snapshot.read(target)) for target in production):
             excluded.append({**rejection, "reason": "No committed V production function body"})
             continue
@@ -253,7 +270,7 @@ def inventory(snapshot, selection_path=SELECTION, ranking_limit=400):
             continue
         evidence = {**snapshot.provenance(path), "json_pointer": pointer, "completion_basis": basis,
                     "mapped_production_functions": len(functions), "production_file_count": len(production),
-                    "production_paths": sorted(production)}
+                    "production_paths": sorted(relocated_path(target, snapshot.layout) for target in production)}
         accepted.setdefault(source, []).append(evidence)
     covered = []
     for row in rows:

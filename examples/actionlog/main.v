@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import actionlog
+import modules.text.actionlog
 
 fn main() {
 	old_text := 'first\noriginal\nlast\n'.to_owned()

@@ -1,6 +1,6 @@
-// Public ownership integration control from agentregistrystore/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/project/agentregistrystore/ownership_fixtures/positive.v.txt.
 module check_agentregistrystore
-import agentregistrystore as registry
+import modules.project.agentregistrystore as registry
 import sync.arc
 
 pub fn run() {

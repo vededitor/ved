@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact pinned rank80 production bodies, comments, closures and derives."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -33,7 +34,7 @@ DERIVES={
 613:('ServerIndex',['server_index_clone','index_debug','index_eq','index_hash_words']),
 629:('ProjectEntry',['project_entry_clone']),634:('RemoteEntry',['remote_entry_clone']),
 686:('DefaultState',['default_state_clone']),773:('ViewServerOptionsState',['view_options_clone'])}
-def write(name,value): (ROOT/'docs'/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+def write(name,value): (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 def ownership(line,body):
  if 2982<=line<=3050:return 'Merged watch owns user/global stream receivers and BOTH background watcher leases. Modal target is weak. Task Drop releases native captures before Host context. User/global sets are owned independent strings.'
  if 2244<=line<=2329:return 'Detached Runtime Task owns context/config/environment/native receivers and Host service context; modal and AppState are Weak. Extension installation and modal dismissal precede the AppState upgrade. Error prompt is awaited before error-state update.'
@@ -56,7 +57,7 @@ def record(path):
  for i,c in enumerate(inv['comments'],1):
   marker=f"remote_servers.rs:L{c['line']}:C{i:03d}";lines+=['// '+marker]+['// '+s for s in c['text'].splitlines()]+['']
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
- (ROOT/ledger).write_text('\n'.join(lines))
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
  write('remote_servers_comment_preservation.json',{'source':SOURCE,'comments':comments})
  found=declarations('remoteservers');functions=[]
  for f in inv['functions']:

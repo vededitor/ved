@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run rank-40 final gates and record the exact compiler and tested source bytes."""
+from repository_layout import validation_output
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -25,7 +26,7 @@ def digest(path):
 
 
 def sources():
-    paths = sorted((ROOT / 'lspcommand').glob('*.v'))
+    paths = sorted((ROOT / 'modules/project/lspcommand').glob('*.v'))
     paths += [ROOT / 'scripts' / name for name in (
         'audit_lspcommand.py', 'test_lspcommand.sh', 'test_lspcommand_asan.sh',
         'check_lspcommand_ownership.py', 'validate_lspcommand.py', 'v_toolchain.py')]
@@ -42,9 +43,9 @@ if version.returncode != 0:
 gates = [
     ('source_inventory', [sys.executable, 'scripts/audit_lspcommand.py',
                           '../upstream/lsp_command.rs']),
-    ('whole_module_check', [str(COMPILER), *FLAGS, '-check', '-shared', 'lspcommand']),
+    ('whole_module_check', [str(COMPILER), *FLAGS, '-check', '-shared', 'modules/project/lspcommand']),
     ('native_shared_module', [str(COMPILER), *FLAGS, '-shared', '-o',
-                              'build/lspcommand.so', 'lspcommand']),
+                              'build/lspcommand.so', 'modules/project/lspcommand']),
     ('native_behavior', ['bash', 'scripts/test_lspcommand.sh']),
     ('public_ownership', [sys.executable, 'scripts/check_lspcommand_ownership.py']),
     ('address_sanitizer', ['bash', 'scripts/test_lspcommand_asan.sh']),
@@ -91,17 +92,17 @@ record = {
                            '-ldflags', '-fsanitize=address'],
     # Historical preparation evidence is tracked; a fresh checkout does not
     # need the ignored build log produced by the original formatter attempt.
-    'formatter_attempt': json.loads((ROOT / 'docs' / 'lsp_command_formatter_attempt.json').read_text()),
+    'formatter_attempt': json.loads((ROOT / 'translations/reports/lsp_command_formatter_attempt.json').read_text()),
     'gates': records,
     'source_and_test_sha256': before,
     'source_unchanged_during_validation': unchanged,
     'source_after_validation_sha256': after if not unchanged else None,
     'behavior_test_functions': sum(path.read_text().count('\nfn test_')
-                                   for path in (ROOT / 'lspcommand').glob('*_test.v')),
+                                   for path in (ROOT / 'modules/project/lspcommand').glob('*_test.v')),
     'all_passed': len(records) == len(gates) and all(item['passed'] for item in records) and unchanged,
     'scope': 'Module compilation, source inventory, behavioral tests, native-resource release counters, public ownership diagnostics, and AddressSanitizer. No native Zed application integration or leak-detector result is claimed.',
 }
-destination = ROOT / 'docs' / 'lsp_command_validation.json'
+destination = validation_output(ROOT, 'lsp_command_validation.json')
 destination.write_text(json.dumps(record, indent=2) + '\n')
 print('source bytes unchanged: ' + str(unchanged), flush=True)
 if not record['all_passed']:

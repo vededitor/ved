@@ -1,8 +1,0 @@
-module main
-import findpathtool
-fn consume(input findpathtool.Input) { assert input.glob.len > 0 }
-fn main() {
-	input := findpathtool.Input{glob:'repo'.to_owned()}
-	consume(input)
-	consume(input) // expected: use of moved value: `input`
-}

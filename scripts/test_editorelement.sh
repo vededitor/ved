@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Compile each suite directly so both the translated editor module and its
 # regressions are checked with ownership enabled. Prefix these executables to
 # keep their names distinct from other translated modules' regression suites.
-for test_file in editorelement/*_test.v; do
+for test_file in modules/editor/editorelement/*_test.v; do
     test_name="${test_file##*/}"
     test_binary="build/tests/editor_element_${test_name%.v}"
     printf 'Ownership-checking and running %s\n' "$test_file"

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import gpuidiv as d
+import modules.gpui.gpuidiv as d
 
 // Compiled with -no-skip-unused to instantiate every Stateful[Div] builder.
 // This catches native generation failures that checking generic declarations alone misses.

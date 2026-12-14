@@ -2,7 +2,7 @@
 module main
 
 import os
-import xtaskwebrtc
+import tooling.xtaskwebrtc
 
 fn main() {
 	args := os.args[1..].clone()

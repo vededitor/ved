@@ -7,6 +7,7 @@ The combined normal and sanitizer executables are always rebuilt and executed.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -24,7 +25,7 @@ def digest(path):
 
 def module_files(module):
     return {str(p.relative_to(ROOT)): digest(p)
-            for p in sorted((ROOT / module).rglob('*')) if p.is_file()}
+            for p in sorted((repo_path(ROOT, module)).rglob('*')) if p.is_file()}
 
 
 def main():
@@ -32,7 +33,7 @@ def main():
     parser.add_argument('--source-root', type=Path,
                         default=ROOT / 'build/upstream_top1000_remaining20')
     parser.add_argument('--output', type=Path,
-                        default=ROOT / 'docs/top1000_remaining20_validation.json')
+                        default=ROOT / 'translations/validation/top1000_remaining20_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
     collector_digest = digest(Path(__file__))
@@ -47,7 +48,7 @@ def main():
     compiler_digest = digest(compiler)
     assert revision[:7] in version
     candidates = []
-    for path in sorted((ROOT / 'docs').glob('top1000_remaining20_*validation.json'),
+    for path in sorted((ROOT / "translations").rglob('top1000_remaining20_*validation.json'),
                        key=lambda p: p.stat().st_mtime, reverse=True):
         if path.resolve() == args.output.resolve():
             continue
@@ -81,7 +82,7 @@ def main():
                     if name.startswith('docs/') and name.endswith('_translation.json') and name != row['translation_map']:
                         continue
                     relevant[name] = expected
-                if any(digest(ROOT / name) != expected for name, expected in relevant.items()):
+                if any(digest(repo_path(ROOT, name)) != expected for name, expected in relevant.items()):
                     continue
                 checks = receipt['checks']
                 assert all((c['exit_code'] != 0 if c.get('expected_ownership_diagnostic')
@@ -139,8 +140,8 @@ def main():
     for module in modules:
         assert module_files(module['module']) == module['file_sha256']
         assert dependency_fingerprints(module['module']) == module['local_dependency_sha256']
-        assert digest(ROOT / module['receipt']) == module['receipt_sha256']
-    assert validation_inputs == {name: digest(ROOT / name) for name in validation_inputs}, \
+        assert digest(repo_path(ROOT, module['receipt'])) == module['receipt_sha256']
+    assert validation_inputs == {name: digest(repo_path(ROOT, name)) for name in validation_inputs}, \
         'validation inputs changed during collection'
     assert source_file_sha256 == {name: digest(args.source_root / name) for name in source_file_sha256}, \
         'upstream source inputs changed during collection'

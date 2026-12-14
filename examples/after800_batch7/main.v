@@ -3,30 +3,30 @@
 // Imported ownership controls exercise all twenty modules together.
 module main
 
-import a11yexample
-import agentthreadstore
-import bashlanguage
-import diagnosticsitems
-import fuzzybenchmark
-import gitrepositoryselector
-import gpuicolor
-import gpuiimagecache
-import keymapmigration20250129
-import movetoapplications
+import modules.gpui.a11yexample
+import modules.agent.agentthreadstore
+import modules.language.languages.bashlanguage
+import modules.telemetry.diagnosticsitems
+import modules.search.fuzzybenchmark
+import modules.git.gitrepositoryselector
+import modules.gpui.gpuicolor
+import modules.gpui.gpuiimagecache
+import modules.settings.keymapmigration20250129
+import modules.application.movetoapplications
 import os
-import pinnedhost
-import sandboxresolve
-import streamingdiffbench
+import modules.network.pinnedhost
+import modules.sandbox.sandboxresolve
+import modules.text.streamingdiffbench
 import sync.arc
-import themecore
-import toggleheadless
-import uianimation
-import uicolor
-import uikeybinding
-import uikeybindinghint
-import uirightclickmenu
-import webhttpclient
-import zedbuild
+import modules.theme.themecore
+import modules.gpui.toggleheadless
+import modules.ui.uianimation
+import modules.ui.uicolor
+import modules.ui.uikeybinding
+import modules.ui.uikeybindinghint
+import modules.ui.uirightclickmenu
+import modules.platform.web.webhttpclient
+import modules.application.zedbuild
 
 // Rank 927: crates/gpui_web/src/http_client.rs
 // Control: ownership_positive.v.txt

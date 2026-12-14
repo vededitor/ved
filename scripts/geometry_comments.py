@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Translate rank-83 API prose and Rust examples to checked V examples."""
+from repository_layout import repo_path
 from pathlib import Path
 import re
 
@@ -146,7 +147,7 @@ def record_comments(inv,functions,found):
         if not groups or c['line']!=groups[-1][-1]['line']+1:groups.append([])
         groups[-1].append(c)
     clean={}
-    for path in (ROOT/'geometry').glob('*.v'):
+    for path in (ROOT/'modules/gpui/geometry').glob('*.v'):
         if path.name=='source_comments.v':continue
         text=path.read_text()
         if path.name in ['serde.v', 'serde_test.v', 'derives.v']:continue
@@ -177,13 +178,13 @@ def record_comments(inv,functions,found):
                 'implementation_symbols':[symbol],'translated_comment':block.strip(),'translated_v_file':file})
     for file,text in clean.items():
         for position,blocks in sorted(additions.get(file,{}).items(),reverse=True):text=text[:position]+''.join(blocks)+text[position:]
-        target=ROOT/file
+        target=repo_path(ROOT, file)
         if target.read_text()!=text:target.write_text(text)
-    (ROOT/'geometry/source_comments.v').write_text('\n'.join(ledger))
+    (ROOT/'modules/gpui/geometry/source_comments.v').write_text('\n'.join(ledger))
     # These are translated API examples, not the excluded upstream test module.
     test=['// SPDX-License-Identifier: Apache-2.0','// vtest vflags: -ownership','// Executable V translations of the production API documentation examples.','module geometry','']
     for index,(line,snippet) in enumerate(examples,1):
         test+= [f'// Upstream documentation starting at geometry.rs:{line}.',f'fn test_api_example_{index:02d}() {{']+['\t'+s if s else '' for s in snippet.splitlines()]+['}','']
-    (ROOT/'geometry/api_examples_test.v').write_text('\n'.join(test))
+    (ROOT/'modules/gpui/geometry/api_examples_test.v').write_text('\n'.join(test))
     print(f'Preserved {len(records)} comments and translated {len(examples)} API examples.')
     return records

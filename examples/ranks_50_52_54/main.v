@@ -1,8 +1,8 @@
 module main
 
-import vimhelix
-import macoswindow
-import threadmetadatastore
+import modules.vim.vimhelix
+import modules.platform.macos.macoswindow
+import modules.agent.threadmetadatastore
 
 fn main() {
 	$if !ownership ? {

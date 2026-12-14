@@ -2,16 +2,16 @@
 // Link smoke test for all ten ownership translations. Native adapters are not invoked.
 module main
 
-import emmetext
-import writefiletool
-import vimpaste
-import outlinepicker
-import gpuianimation
-import gpuikeymap
-import cursoranimation
-import listdirectorytool
-import jsxautoclose
-import rulesskillsmigration
+import modules.editor.emmetext
+import modules.agent.writefiletool
+import modules.vim.vimpaste
+import modules.editor.outlinepicker
+import modules.gpui.gpuianimation
+import modules.gpui.gpuikeymap
+import modules.editor.cursoranimation
+import modules.agent.listdirectorytool
+import modules.editor.jsxautoclose
+import modules.agent.rulesskillsmigration
 
 fn main() {
 	assert sizeof(emmetext.Editor) > 0

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile rank 37, run its behavioral probe, and reject ownership violations."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -30,7 +31,7 @@ def run(name, args, strict=True):
 
 
 result, output = run('whole_module', ['-no-skip-unused', '-shared', '-o',
-                                    str(BUILD / 'gpuidiv.so'), str(ROOT / 'gpuidiv')])
+                                    str(BUILD / 'gpuidiv.so'), str(ROOT / 'modules/gpui/gpuidiv')])
 assert result.returncode == 0, output
 print('gpuidiv: all declarations compiled with -ownership', flush=True)
 binary = BUILD / 'behavior'
@@ -78,7 +79,7 @@ assert tooltip_drop.count('array__free') >= 3 and 'WeakElementState__drop' in to
 assert 'array__free' in scroll_drop
 instantiated = set(re.findall(r'gpuidiv__Stateful_gpuidiv__Div__(\w+)\(', generated_c))
 builder_names = set(re.findall(r'pub fn \(element Stateful\[E\]\) (\w+)\(',
-                              (ROOT / 'gpuidiv/builders.v').read_text()))
+                              (ROOT / 'modules/gpui/gpuidiv/builders.v').read_text()))
 assert len(builder_names) == 88 and builder_names <= instantiated
 generated_cleanup = {
     'native_resource_release_text_and_bytes': True,
@@ -96,7 +97,7 @@ for name, expected in [('builder_move', 'use of moved value'),
                        ('scroll_move', 'use of moved value'),
                        ('resource_move', 'use of moved value'),
                        ('live_borrow', 'cannot move')]:
-    source = ROOT / 'gpuidiv/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/gpui/gpuidiv/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(number for number, text in enumerate(target.read_text().splitlines(), 1)
@@ -112,7 +113,7 @@ for name, expected in [('builder_move', 'use of moved value'),
                      'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
     print(name + ': rejected at expected line', flush=True)
 
-boundary_source = ROOT / 'gpuidiv/ownership_fixtures/unsafe_release.v.txt'
+boundary_source = ROOT / 'modules/gpui/gpuidiv/ownership_fixtures/unsafe_release.v.txt'
 boundary_target = BUILD / 'unsafe_release.v'
 boundary_target.write_bytes(boundary_source.read_bytes())
 boundary_line = next(number for number, text in enumerate(boundary_target.read_text().splitlines(), 1)
@@ -168,4 +169,4 @@ report = {
     ],
     'limitations': 'This validates the selected-file control flow and ownership boundaries. Native GPUI/Taffy layout, rendering, AccessKit conversion, arbitrary view/drag payloads, and image caches use injected typed adapters. The element arena uses an owning heap fallback. It is not a running Zed GUI.',
 }
-(ROOT / 'docs/gpui_div_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'gpui_div_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')

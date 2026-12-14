@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compose the twenty checked public ownership controls into one executable."""
+from repository_layout import repo_path
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ OUTPUT = ROOT / 'examples/after600_batch2_all'
 
 
 def render():
-    manifests = [json.loads((ROOT / path).read_text()) for path in (
+    manifests = [json.loads((repo_path(ROOT, path)).read_text()) for path in (
         'docs/after600_batch2_selection.json', 'docs/after800_batch1_selection.json')]
     modules = [row for manifest in manifests for row in manifest['modules']]
     assert len(modules) == len({row['module'] for row in modules}) == 20
@@ -20,7 +21,7 @@ def render():
     imports, calls = [], []
     for row in modules:
         module = row['module']
-        candidates = sorted((ROOT / module / 'ownership_fixtures').glob('*positive*.v.txt'))
+        candidates = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*positive*.v.txt'))
         assert len(candidates) == 1, (module, candidates)
         source = candidates[0]
         raw = source.read_text()
@@ -58,7 +59,7 @@ def render():
 def generate():
     output, entries = render()
     for filename, contents in output.items():
-        destination = ROOT / filename
+        destination = repo_path(ROOT, filename)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(contents)
     return entries

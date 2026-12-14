@@ -141,7 +141,7 @@ impl ProtectedFileName { fn as_str(&self) -> &str { &self.0 } }
     subprocess.run(["rustc", "--edition=2021", str(rust_path), "-o", str(BUILD / "reference")], check=True)
     subprocess.run([str(BUILD / "reference")], check=True)
 
-    v_source = "module main\nimport macosseatbelt\nimport os\nfn main() {\n"
+    v_source = "module main\nimport modules.sandbox.macosseatbelt\nimport os\nfn main() {\n"
     v_source += "".join(v_case(c, i) for i, c in enumerate(CASES)) + "\n}\n"
     v_path = BUILD / "policy_reference.v"
     v_path.write_text(v_source)

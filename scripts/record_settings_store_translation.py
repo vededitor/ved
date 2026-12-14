@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the pinned rank-87 production inventory and V ownership traceability."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -167,7 +168,7 @@ GROUPS = [
 
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'settings_store_{suffix}.json').write_text(
+    (repo_path(ROOT, Path("docs") / (f'settings_store_{suffix}.json'))).write_text(
         json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
@@ -204,13 +205,13 @@ def record(path):
         functions.append(item)
 
     for name in {g[2] for g in GROUPS}:
-        target = ROOT / 'settingsstore' / name
+        target = ROOT / 'modules/settings/settingsstore' / name
         target.write_text(re.sub(
             r'^[ \t]*// BEGIN settings_store source comments L\d+-L\d+\n.*?^[ \t]*// END settings_store source comments\n',
             '', target.read_text(), flags=re.M | re.S))
     adapted = {}
     for first, last, name, anchor, symbols, comment in GROUPS:
-        target = ROOT / 'settingsstore' / name
+        target = ROOT / 'modules/settings/settingsstore' / name
         text = target.read_text()
         offset = text.find(anchor)
         assert offset >= 0, (name, anchor)
@@ -236,7 +237,7 @@ def record(path):
         comments.append(dict(source_line=comment['line'], text=comment['text'], marker=marker,
                              v_file=ledger, v_files=[ledger, adapted[comment['line']]['translated_v_file']],
                              **adapted[comment['line']]))
-    (ROOT / ledger).write_text('\n'.join(lines).rstrip() + '\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip() + '\n')
     write('comment_preservation', dict(source=SOURCE, comments=comments))
 
     production = ''.join(raw.decode().splitlines(keepends=True)[:1707])

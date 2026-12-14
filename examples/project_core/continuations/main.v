@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import projectcore as pc
+import modules.project.projectcore as pc
 import sync
 import sync.stdatomic
 

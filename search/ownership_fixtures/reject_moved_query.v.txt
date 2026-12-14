@@ -1,9 +1,0 @@
-module main
-import search
-import projectsearchquery
-fn main() {
- query := search.no_options().build_query('needle'.to_owned(), projectsearchquery.PathMatcher{}, projectsearchquery.PathMatcher{}, false, none) or { panic(err) }
- replacement := query.with_replacement('new'.to_owned())
- println(replacement.is_empty())
- println(query.is_empty()) // expected: use of moved value
-}

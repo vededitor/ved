@@ -2,16 +2,16 @@
 // Combined ownership-checked exercise of all ten after-300 translations.
 module main
 
-import boundstree
-import patchmetrics
-import pathkey
-import reorderpatch
-import streamingdiff
-import streamingeditparser
-import streamingfuzzymatcher
-import tasktemplate
-import timeformat
-import unifieddiff
+import modules.gpui.boundstree
+import modules.agent.edit_prediction.patchmetrics
+import modules.text.pathkey
+import modules.agent.edit_prediction.reorderpatch
+import modules.text.streamingdiff
+import modules.agent.streamingeditparser
+import modules.agent.streamingfuzzymatcher
+import modules.tasks.tasktemplate
+import modules.foundation.timeformat
+import modules.agent.edit_prediction.unifieddiff
 
 fn main() {
 	before := 'one\nold\nthree\n'

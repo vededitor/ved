@@ -2,6 +2,7 @@
 """Audit the ten selected, pinned source identities and function/comment maps."""
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -23,13 +24,13 @@ def audit(source_root: Path) -> list[dict]:
         int(rank): path
         for rank, path in re.findall(
             r"^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$",
-            (ROOT / "top 200.txt").read_text(), re.M,
+            (ROOT / 'translations/rankings/top200.txt').read_text(), re.M,
         )
     }
     results = []
     for rank, module in MODULES.items():
         assert rank > 150
-        spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+        spec = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
         assert spec.get("rank", spec.get("top200_rank")) == rank, module
         path = spec.get("source_path", spec.get("path"))
         assert path == ranked[rank], (module, path)
@@ -56,7 +57,7 @@ def audit(source_root: Path) -> list[dict]:
             for destination in [target, *target.get("additional_targets", [])]:
                 filename = destination.get("file", destination.get("implementation"))
                 symbols = destination.get("symbols", [destination.get("v_symbol", "").split(".")[-1]])
-                code = (ROOT / filename).read_text()
+                code = (repo_path(ROOT, filename)).read_text()
                 for symbol in symbols:
                     assert re.search(r"\bfn\s*(?:\([^)]*\)\s*)?" + re.escape(symbol) + r"(?:\[|\s*\()", code), (filename, symbol)
         declared = {
@@ -69,7 +70,7 @@ def audit(source_root: Path) -> list[dict]:
             prefix = "\n".join(lines[max(0, line - 5):line - 1])
             assert "#[cfg(" in prefix and ("test" in prefix or "test-support" in prefix), (module, "unmapped production function", line)
         production = "\n".join(
-            p.read_text() for p in sorted((ROOT / module).glob("*.v"))
+            p.read_text() for p in sorted((repo_path(ROOT, module)).glob("*.v"))
             if not p.name.endswith("_test.v")
         )
         comment_spec = spec.get("comments")

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import terminalelement
+import modules.terminal.terminalelement
 
 fn main() {
 	println(terminalelement.example_summary())

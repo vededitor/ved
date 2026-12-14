@@ -1,9 +1,0 @@
-module main
-import snippetcore
-fn consume(value snippetcore.Snippet) int { return value.text.len }
-fn main() {
-	source := r'${1:owned}'.to_owned()
-	value := snippetcore.parse(&source) or { panic(err) }
-	assert consume(value) == 5
-	println(value.text)
-}

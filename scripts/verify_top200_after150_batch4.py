@@ -6,6 +6,7 @@ V_SOURCE_ROOT to the matching compiler checkout and ZED_SOURCE_DIR to the pinned
 Rust checkout. --plan performs no builds. Native fixtures exercise typed adapters;
 these gates do not claim live Windows/macOS/X11/GPU integration.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -28,10 +29,10 @@ FAILURE_PATTERN = re.compile(
     r"runtime error:|V panic:|FAIL\s+\["
 )
 SMOKE_SOURCE = """module main
-import windowsplatform
-import x11window
-import macosplatform
-import directxrenderer
+import modules.platform.windows.windowsplatform
+import modules.platform.linux.x11.x11window
+import modules.platform.macos.macosplatform
+import modules.platform.windows.directxrenderer
 fn main() {
     restart_values := []windowsplatform.NativeString{}
     encoded_restart := windowsplatform.encode_restart_arguments(&restart_values)
@@ -60,10 +61,10 @@ def selected_modules(values):
 
 
 def module_hashes(module, declared):
-    files = [path for path in (ROOT / module).rglob("*")
+    files = [path for path in (repo_path(ROOT, module)).rglob("*")
              if path.is_file() and path.suffix in SOURCE_SUFFIXES]
     for relative in declared:
-        path = (ROOT / relative).resolve()
+        path = (repo_path(ROOT, relative)).resolve()
         if not path.is_relative_to(ROOT):
             raise RuntimeError(f"Manifest path is outside repository: {relative}")
         files.append(path)
@@ -185,7 +186,7 @@ def main():
     print(f"Compiler: {version} ({revision}), unmodified", flush=True)
     frozen = {}
     for module in selected:
-        metadata = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+        metadata = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
         if metadata["source_revision"] != SOURCE_REVISION:
             raise RuntimeError(f"Unexpected Rust revision for {module}")
         declared = metadata.get("validated_files_sha256", {})
@@ -201,8 +202,8 @@ def main():
             save()
             print(f"REUSE {module}: native gates passed with identical source/compiler hashes", flush=True)
             continue
-        step(f"{module}_production", [str(compiler), *flags, "-no-skip-unused", "-shared", "-o", str(OUT / f"lib{module}.so"), module])
-        test_files = sorted((ROOT / module).glob("*_test.v"))
+        step(f"{module}_production", [str(compiler), *flags, "-no-skip-unused", "-shared", "-o", str(OUT / f"lib{module}.so"), repo_path(ROOT, module).as_posix()])
+        test_files = sorted((repo_path(ROOT, module)).glob("*_test.v"))
         if not test_files:
             raise RuntimeError(f"No focused behavior tests for {module}")
         tests = []

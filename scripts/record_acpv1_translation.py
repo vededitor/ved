@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact rank-15 source, both production sections and V mappings."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '13ad909cbb589290d0014f10bca3379d52f70e870e2b12afc5f99e1e58168406'
 
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -62,7 +63,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'marker': marker,
                          'text': comment['text'], 'v_file': 'acpv1/source_comments.v'})
-    (ROOT / 'acpv1/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/agent/acp/acpv1/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('acpv1_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT,
                                             'comments': comments})
 
@@ -70,7 +71,7 @@ def record(path):
     key = lambda item: (item['source_line'], item['rust_owner'], item['rust_name'])
     by_key = {}
     for part in ['sessions', 'config', 'handlers']:
-        data = json.loads((ROOT / f'docs/acpv1_{part}_map.json').read_text())
+        data = json.loads((repo_path(ROOT, f'docs/acpv1_{part}_map.json')).read_text())
         for entry in data['functions']:
             assert key(entry) not in by_key, key(entry)
             by_key[key(entry)] = entry

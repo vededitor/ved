@@ -1,15 +1,15 @@
 module main
 
-import debuggernewprocess
-import debuggervariablelist
-import editorcompletions
-import extensionsui
-import headlessproject
-import panegroup
-import remoteservercore
-import sandboxnet
-import settingscontent
-import textfinderdelegate
+import modules.debugger.debuggernewprocess
+import modules.debugger.debuggervariablelist
+import modules.editor.editorcompletions
+import modules.extensions.extensionsui
+import modules.remote.headlessproject
+import modules.workspace.panegroup
+import modules.remote.remoteservercore
+import modules.sandbox.sandboxnet
+import modules.settings.settingscontent
+import modules.search.textfinderdelegate
 
 struct SmokeClassifier {}
 

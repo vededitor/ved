@@ -1,5 +1,8 @@
 # Zed source files in V
 
+See the [repository architecture](docs/architecture.md) for module locations,
+test organization and translation provenance.
+
 ## Run the basic desktop editor
 
 The desktop editor runs on macOS and Linux X11/XWayland. It connects the
@@ -28,7 +31,7 @@ for V, Rust, and JSON. See the desktop editor guide for runtime libraries,
 shortcuts, ownership boundaries, and validation.
 [Desktop editor guide](docs/editor_app.md)
 
-Run `make native-demo` to build the root module's console demonstration at
+Run `make native-demo` to build the console demonstration in `cmd/native_demo` at
 `build/zed_acp_thread`. The staged build requires the `timeout` command.
 [Staged native build guide](docs/native_demo_build.md)
 
@@ -74,10 +77,10 @@ disabled; explicit release counters and Arc/Weak checks establish the tested
 resource lifetimes. Native desktop integration and current compiler adaptations
 are documented separately from these module gates.
 
-See the [batch guide and source table](docs/top1000_remaining20.md),
-[final validation report](docs/top1000_remaining20_validation.json),
-[selection proof](docs/top1000_remaining20_selection_proof.json),
-[toolchain record](docs/top1000_remaining20_toolchain.json), and
+See the [batch guide and source table](translations/reports/top1000_remaining20.md),
+[final validation report](translations/validation/top1000_remaining20_validation.json),
+[selection proof](translations/validation/top1000_remaining20_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top1000_remaining20_toolchain.json), and
 [combined example](examples/top1000_remaining20/main.v).
 The work was published incrementally to `main`.
 
@@ -100,10 +103,10 @@ explicit release counters and Arc/Weak checks cover selected final-owner paths.
 UI2 host contracts and typed placeholders identify missing native and sibling
 services. Ownership adaptations and compiler limitations are documented per module.
 
-See the [batch guide and source table](docs/top1000_next20.md),
-[final validation report](docs/top1000_next20_validation.json),
-[selection proof](docs/top1000_next20_selection_proof.json),
-[toolchain record](docs/top1000_next20_toolchain_build.json), and
+See the [batch guide and source table](translations/reports/top1000_next20.md),
+[final validation report](translations/validation/top1000_next20_validation.json),
+[selection proof](translations/validation/top1000_next20_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top1000_next20_toolchain_build.json), and
 [combined example](examples/top1000_next20/main.v).
 The work was published incrementally to `main`.
 
@@ -125,11 +128,11 @@ checks cover selected final-owner paths. Typed adapters identify the missing
 native/sibling services. Current compiler limitations require documented retained
 owners and explicit destruction at several boundaries.
 
-See the [batch guide and complete source table](docs/after800_batch7.md),
-[final validation report](docs/after800_batch7_validation.json),
-[selection proof](docs/after800_batch7_selection_proof.json),
-[toolchain record](docs/after800_batch7_toolchain.md),
-[publication proof](docs/after800_batch7_publication.json), and
+See the [batch guide and complete source table](translations/reports/after800_batch7.md),
+[final validation report](translations/validation/after800_batch7_validation.json),
+[selection proof](translations/validation/after800_batch7_selection_proof.json),
+[toolchain record](translations/compiler_limitations/after800_batch7_toolchain.md),
+[publication proof](translations/validation/after800_batch7_publication.json), and
 [combined example](examples/after800_batch7/main.v).
 
 ## Twenty-source ownership batch: ranks 907–926
@@ -151,11 +154,11 @@ explicit destruction counters and lifetime checks cover selected release paths.
 Missing native and sibling services have typed adapter contracts. Current compiler
 limitations require retained ownership and explicit cleanup in documented APIs.
 
-See the [batch guide and complete source table](docs/after800_batch6.md),
-[final validation report](docs/after800_batch6_validation.json),
-[selection proof](docs/after800_batch6_selection_proof.json),
-[toolchain record](docs/after800_batch6_toolchain.md),
-[publication proof](docs/after800_batch6_publication.json), and
+See the [batch guide and complete source table](translations/reports/after800_batch6.md),
+[final validation report](translations/validation/after800_batch6_validation.json),
+[selection proof](translations/validation/after800_batch6_selection_proof.json),
+[toolchain record](translations/compiler_limitations/after800_batch6_toolchain.md),
+[publication proof](translations/validation/after800_batch6_publication.json), and
 [combined example](examples/after800_batch6/main.v).
 
 ## Twenty-source ownership batch: ranks 883–906
@@ -179,11 +182,11 @@ and 22 expected ownership rejections**. Validation uses unmodified
 Sanitizer leak detection is disabled; explicit resource-release and Arc/Weak
 lifetime checks cover the selected paths.
 
-See the [complete batch guide](docs/after800_batch5.md),
-[final validation report](docs/after800_batch5_validation.json),
-[selection proof](docs/after800_batch5_selection_proof.json),
-[toolchain record](docs/after800_batch5_toolchain.md),
-[publication proof](docs/after800_batch5_publication.json), and
+See the [complete batch guide](translations/reports/after800_batch5.md),
+[final validation report](translations/validation/after800_batch5_validation.json),
+[selection proof](translations/validation/after800_batch5_selection_proof.json),
+[toolchain record](translations/compiler_limitations/after800_batch5_toolchain.md),
+[publication proof](translations/validation/after800_batch5_publication.json), and
 [combined example](examples/after800_batch5/main.v).
 Native service attachment remains described in the per-module adapter contracts;
 these checks do not establish full desktop integration or Rust borrow-checker equivalence.
@@ -210,11 +213,11 @@ Validation uses unmodified **V 0.5.3 cd4d5e1**. Leak detection is disabled;
 resource-release and Arc/Weak lifetime checks remain enabled. Native application
 attachment and full Rust borrow-checker equivalence remain outside these gates.
 
-See the [batch guide and complete source table](docs/after800_batch4.md),
-[final validation receipt](docs/after800_batch4_validation.json),
-[selection proof](docs/after800_batch4_selection_proof.json),
-[toolchain record](docs/after800_batch4_toolchain.md),
-[publication record](docs/after800_batch4_publication.json), and
+See the [batch guide and complete source table](translations/reports/after800_batch4.md),
+[final validation receipt](translations/validation/after800_batch4_validation.json),
+[selection proof](translations/validation/after800_batch4_selection_proof.json),
+[toolchain record](translations/compiler_limitations/after800_batch4_toolchain.md),
+[publication record](translations/validation/after800_batch4_publication.json), and
 [combined example](examples/after800_batch4/main.v).
 The work is published incrementally to `main`.
 
@@ -242,11 +245,11 @@ dependency closure and fresh combined execution. Full desktop-service attachment
 remains separate integration work. Translations were pushed incrementally to
 `main`.
 
-See the [batch guide and full source table](docs/after800_batch3.md),
-[aggregate receipt](docs/after800_batch3_validation.json),
-[selection proof](docs/after800_batch3_selection_proof.json),
-[toolchain record](docs/after800_batch3_toolchain.md),
-[publication proof](docs/after800_batch3_publication.json), and
+See the [batch guide and full source table](translations/reports/after800_batch3.md),
+[aggregate receipt](translations/validation/after800_batch3_validation.json),
+[selection proof](translations/validation/after800_batch3_selection_proof.json),
+[toolchain record](translations/compiler_limitations/after800_batch3_toolchain.md),
+[publication proof](translations/validation/after800_batch3_publication.json), and
 [combined example](examples/after800_batch3/main.v).
 
 ## Eighteen-source ownership batch after rank 400 (batch 19)
@@ -273,13 +276,13 @@ access with the current unmodified compiler. Explicit destruction handles observ
 cleanup gaps. Native feature integration and complete Rust borrow-checker
 equivalence are outside these validation claims.
 
-See the [batch guide and source table](docs/top800_after400_batch19.md),
-[aggregate receipt](docs/top800_after400_batch19_validation.json),
-[selection proof](docs/top800_after400_batch19_selection_proof.json),
-[toolchain record](docs/top800_after400_batch19_toolchain.md),
-[publication proof](docs/top800_after400_batch19_publication.json), and
+See the [batch guide and source table](translations/reports/top800_after400_batch19.md),
+[aggregate receipt](translations/validation/top800_after400_batch19_validation.json),
+[selection proof](translations/validation/top800_after400_batch19_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch19_toolchain.md),
+[publication proof](translations/validation/top800_after400_batch19_publication.json), and
 [combined example](examples/top800_after400_batch19/main.v).
-The [committed coverage report](docs/top800_after400_batch19_coverage.json)
+The [committed coverage report](translations/reports/top800_after400_batch19_coverage.json)
 reconciles **747 baseline + 18 this batch + 20 concurrent = 785/800 (98.125%)**.
 Translations and corrections were pushed incrementally to `main`.
 
@@ -303,13 +306,13 @@ returns independently owned text. These storage adaptations and the remaining
 native integration contracts are documented per module. No compiler patches or
 downgrades were used; this validation does not claim complete Rust borrow-checker equivalence.
 
-See the [batch guide and source table](docs/top800_after400_batch18.md),
-[aggregate receipt](docs/top800_after400_batch18_validation.json),
-[selection proof](docs/top800_after400_batch18_selection_proof.json),
-[toolchain record](docs/top800_after400_batch18_toolchain.md),
-[publication proof](docs/top800_after400_batch18_publication.json), and
+See the [batch guide and source table](translations/reports/top800_after400_batch18.md),
+[aggregate receipt](translations/validation/top800_after400_batch18_validation.json),
+[selection proof](translations/validation/top800_after400_batch18_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch18_toolchain.md),
+[publication proof](translations/validation/top800_after400_batch18_publication.json), and
 [combined example](examples/top800_after400_batch18/main.v).
-The [coverage report](docs/top800_after400_batch18_coverage.json) reconciles
+The [coverage report](translations/reports/top800_after400_batch18_coverage.json) reconciles
 **747 baseline + 20 this batch + 17 concurrent = 784/800 (98%)**.
 Validated translations and integration corrections were pushed incrementally to `main`.
 
@@ -334,13 +337,13 @@ scopes require named payload/job locals and captured owners that survive scope
 construction, start, wait, cancellation, and drop. Native desktop integration and
 full equivalence to Rust's borrow checker are outside these validation claims.
 
-See the [batch guide and source table](docs/top800_after400_batch16.md),
-[aggregate receipt](docs/top800_after400_batch16_validation.json),
-[selection proof](docs/top800_after400_batch16_selection_proof.json),
-[toolchain record](docs/top800_after400_batch16_toolchain.md),
-[publication proof](docs/top800_after400_batch16_publication.json), and
+See the [batch guide and source table](translations/reports/top800_after400_batch16.md),
+[aggregate receipt](translations/validation/top800_after400_batch16_validation.json),
+[selection proof](translations/validation/top800_after400_batch16_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch16_toolchain.md),
+[publication proof](translations/validation/top800_after400_batch16_publication.json), and
 [combined example](examples/top800_after400_batch16/main.v).
-The [coverage report](docs/top800_after400_batch16_coverage.json) reconciles
+The [coverage report](translations/reports/top800_after400_batch16_coverage.json) reconciles
 **707 baseline + 20 this batch + 20 concurrent = 747/800 (93.375%)**.
 Validated translations and corrections were pushed incrementally to `main`.
 
@@ -366,13 +369,13 @@ lifetimes. Native and missing sibling services have typed adapters. This batch
 validates these modules and their combined example; full native feature
 integration remains separate.
 
-See the [batch guide and source-by-source table](docs/top800_after400_batch17.md),
-[aggregate receipt](docs/top800_after400_batch17_validation.json),
-[selection proof](docs/top800_after400_batch17_selection_proof.json),
-[toolchain record](docs/top800_after400_batch17_toolchain.md),
-[publication proof](docs/top800_after400_batch17_publication.json), and
+See the [batch guide and source-by-source table](translations/reports/top800_after400_batch17.md),
+[aggregate receipt](translations/validation/top800_after400_batch17_validation.json),
+[selection proof](translations/validation/top800_after400_batch17_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch17_toolchain.md),
+[publication proof](translations/validation/top800_after400_batch17_publication.json), and
 [combined example](examples/top800_after400_batch17/main.v).
-The [coverage inventory](docs/top800_after400_batch17_coverage.json) records
+The [coverage inventory](translations/reports/top800_after400_batch17_coverage.json) records
 **746/800 (93.25%)**, including concurrent sessions' additions.
 Translations and corrections were pushed incrementally to `main`.
 
@@ -386,26 +389,26 @@ production comment tokens**, and **13,684 production-section Rust lines**.
 
 | Rank | V module and adapter guide |
 | ---: | --- |
-| 418 | [editorsettingscontent](docs/editorsettingscontent_adapters.md) |
-| 434 | [editorrewrap](docs/editorrewrap_adapters.md) |
-| 438 | [languagemodelregistry](docs/languagemodelregistry_adapters.md) |
-| 450 | [languagemodelselector](docs/languagemodelselector_adapters.md) |
-| 451 | [editpredictionspec](docs/editpredictionspec_adapters.md) |
-| 458 | [securitymodal](docs/securitymodal_adapters.md) |
-| 461 | [terminalthreadmetadata](docs/terminalthreadmetadata_adapters.md) |
-| 465 | [zedactions](docs/zedactions_adapters.md) |
-| 477 | [togglebuttongroup](docs/togglebuttongroup_adapters.md) |
-| 486 | [shadowexample](docs/shadowexample_adapters.md) |
-| 503 | [languageproto](docs/languageproto_adapters.md) |
-| 517 | [gitstashpicker](docs/gitstashpicker_adapters.md) |
-| 519 | [predictionscore](docs/predictionscore_adapters.md) |
-| 520 | [tabularheader](docs/tabularheader_adapters.md) |
-| 525 | [channelmodal](docs/channelmodal_adapters.md) |
-| 531 | [contextmenupreview](docs/contextmenupreview_adapters.md) |
-| 544 | [gitcommittooltip](docs/gitcommittooltip_adapters.md) |
-| 551 | [jsonschemastore](docs/jsonschemastore_adapters.md) |
-| 588 | [welcomepage](docs/welcomepage_adapters.md) |
-| 599 | [predictionrepair](docs/predictionrepair_adapters.md) |
+| 418 | [editorsettingscontent](translations/mappings/settings/editorsettingscontent_adapters.md) |
+| 434 | [editorrewrap](translations/mappings/editor/editorrewrap_adapters.md) |
+| 438 | [languagemodelregistry](translations/mappings/llm/languagemodelregistry_adapters.md) |
+| 450 | [languagemodelselector](translations/mappings/llm/languagemodelselector_adapters.md) |
+| 451 | [editpredictionspec](translations/mappings/agent/editpredictionspec_adapters.md) |
+| 458 | [securitymodal](translations/mappings/workspace/securitymodal_adapters.md) |
+| 461 | [terminalthreadmetadata](translations/mappings/agent/terminalthreadmetadata_adapters.md) |
+| 465 | [zedactions](translations/mappings/application/zedactions_adapters.md) |
+| 477 | [togglebuttongroup](translations/mappings/ui/togglebuttongroup_adapters.md) |
+| 486 | [shadowexample](translations/mappings/gpui/shadowexample_adapters.md) |
+| 503 | [languageproto](translations/mappings/language/languageproto_adapters.md) |
+| 517 | [gitstashpicker](translations/mappings/git/gitstashpicker_adapters.md) |
+| 519 | [predictionscore](translations/mappings/agent/predictionscore_adapters.md) |
+| 520 | [tabularheader](translations/mappings/ui/tabularheader_adapters.md) |
+| 525 | [channelmodal](translations/mappings/collaboration/channelmodal_adapters.md) |
+| 531 | [contextmenupreview](translations/mappings/ui/contextmenupreview_adapters.md) |
+| 544 | [gitcommittooltip](translations/mappings/git/gitcommittooltip_adapters.md) |
+| 551 | [jsonschemastore](translations/mappings/language/jsonschemastore_adapters.md) |
+| 588 | [welcomepage](translations/mappings/workspace/welcomepage_adapters.md) |
+| 599 | [predictionrepair](translations/mappings/agent/predictionrepair_adapters.md) |
 
 Production-built, unmodified **V 0.5.3 2ca397c**
 (`2ca397c45647f94f834dc5397c6f2c1c253552e0`) passes all twenty production builds
@@ -417,13 +420,13 @@ passes normal and sanitized builds and execution. The aggregate collector
 verified every source, mapping, dependency, validation-input and compiler
 fingerprint before that combined run.
 
-The [committed coverage inventory](docs/top800_after400_batch14_coverage.json)
+The [committed coverage inventory](translations/reports/top800_after400_batch14_coverage.json)
 records all twenty additions, increasing the completed ranked-source count from
 **667/800** at this batch's baseline to **687/800 (85.875%)**. The existing
 `buttonlike` module at rank **382** received one compiler-compatibility repair
 needed by the new toggle-button port. Its seven behavior groups passed normally
 and under ASAN/UBSAN, recorded separately in the
-[dependency regression receipt](docs/top800_after400_batch14_buttonlike_regression.json).
+[dependency regression receipt](translations/reports/top800_after400_batch14_buttonlike_regression.json).
 That repair is the only change to existing V production code in this batch and
 does not add another translated source.
 
@@ -437,12 +440,12 @@ APIs and compiler-promoted heap wrappers remains outside those guarantees.
 Missing native and sibling services retain typed adapter contracts; complete
 native editor integration remains separate.
 
-See the [batch guide and exact source mappings](docs/top800_after400_batch14.md),
-[aggregate receipt](docs/top800_after400_batch14_validation.json),
-[completed selection](docs/top800_after400_batch14_selection.json),
-[selection proof](docs/top800_after400_batch14_selection_proof.json),
-[toolchain record](docs/top800_after400_batch14_toolchain.md),
-[publication proof](docs/top800_after400_batch14_publication.json), and
+See the [batch guide and exact source mappings](translations/reports/top800_after400_batch14.md),
+[aggregate receipt](translations/validation/top800_after400_batch14_validation.json),
+[completed selection](translations/reports/top800_after400_batch14_selection.json),
+[selection proof](translations/validation/top800_after400_batch14_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch14_toolchain.md),
+[publication proof](translations/validation/top800_after400_batch14_publication.json), and
 [combined example](examples/top800_after400_batch14/main.v).
 Publication identity is verified separately from recorded execution.
 
@@ -453,11 +456,11 @@ recorded selection baselines**: ranks
 **617, 624 and 671**, plus **17 sources beyond rank 800** under the authorized
 ranking extension. The first 600 entries and all pre-existing production V files
 are unchanged. Existing partial ports at ranks 812, 815 and 818 were excluded.
-The original top800.txt is an exact byte prefix of [top1000.txt](top1000.txt).
+The original top800.txt is an exact byte prefix of [top1000.txt](translations/rankings/top1000.txt).
 
 The concurrent batch at [4aafd33](https://github.com/vlang/zed.v/commit/4aafd33702ff22283fa926bed3e01adb58e74db1) independently
-added the same pinned rank 624 source as [sandboxsettingspage](sandboxsettingspage/).
-Both [sandboxsettings](sandboxsettings/) and [sandboxsettingspage](sandboxsettingspage/)
+added the same pinned rank 624 source as [sandboxsettingspage](modules/settings/sandboxsettingspage).
+Both [sandboxsettings](modules/settings/sandboxsettings) and [sandboxsettingspage](modules/settings/sandboxsettingspage)
 are retained as separate modules. This batch completes **20 source translations**,
 contributing **19 additional unique Rust sources** relative to that concurrent batch.
 
@@ -471,8 +474,8 @@ Leak detection is disabled; targeted lifetime counters check native releases.
 
 Owned jobs, Arc/Weak handles, explicit lifetimes and retaining diagnostic guards
 preserve resource lifetimes. Missing native services have typed adapters.
-See the [source-by-source report](docs/after600_batch2_all_validation.md),
-[combined receipt](docs/after600_batch2_all_validation.json), and
+See the [source-by-source report](translations/validation/after600_batch2_all_validation.md),
+[combined receipt](translations/validation/after600_batch2_all_validation.json), and
 [combined example](examples/after600_batch2_all/main.v).
 These links report validation; publication status is recorded separately.
 
@@ -496,18 +499,18 @@ Native and missing sibling services have typed integration boundaries. The repor
 also records the accepted generic-lifetime probe in `projecttaskstore`, V's Unicode
 13 grapheme-table scope, and unavailable specialized TOML adapters.
 
-See the [source-by-source report](docs/top800_after700_batch1_validation.md),
-[collective receipt](docs/top800_after700_batch1_validation.json),
-[completed selection](docs/top800_after700_batch1_selection.json),
-[selection proof](docs/top800_after700_batch1_selection_proof.json),
-[publication proof](docs/top800_after700_batch1_publication.json), and
+See the [source-by-source report](translations/validation/top800_after700_batch1_validation.md),
+[collective receipt](translations/validation/top800_after700_batch1_validation.json),
+[completed selection](translations/reports/top800_after700_batch1_selection.json),
+[selection proof](translations/validation/top800_after700_batch1_selection_proof.json),
+[publication proof](translations/validation/top800_after700_batch1_publication.json), and
 [combined example](examples/top800_after700_batch1/main.v).
 Ports and corrections were pushed incrementally to `main`, preserving concurrent commits.
 
 ## Translation coverage
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top800_after400_batch16_coverage.json) records
+[committed coverage snapshot](translations/reports/top800_after400_batch16_coverage.json) records
 **747 of 800 ranked Rust sources (93.375%)**, including
 **399 of the first 400 (99.75%)**
 and **199 of the first 200 (99.5%)**.
@@ -516,12 +519,12 @@ and committed V production code. Relative to the immutable 707-source baseline,
 batch 16 contributes twenty unique translations and concurrent work contributes
 twenty more. All baseline covered sources remain covered.
 
-[top800.txt](top800.txt) extends the pinned ranking without changing any byte of
-its original [top400.txt](top400.txt) prefix. The ranking is based on Rust revision
-`1ee5d079e0c70319134f3579db345be210b808bb`; [provenance](docs/top800_ranking.json)
+[top800.txt](translations/rankings/top800.txt) extends the pinned ranking without changing any byte of
+its original [top400.txt](translations/rankings/top400.txt) prefix. The ranking is based on Rust revision
+`1ee5d079e0c70319134f3579db345be210b808bb`; [provenance](translations/reports/top800_ranking.json)
 verifies all 800 blob identities, byte sizes and line counts.
 
-The [project-wide LOC report](docs/top800_after400_batch1_progress_after.md)
+The [project-wide LOC report](translations/reports/top800_after400_batch1_progress_after.md)
 counts **1,887,166 Rust lines** and **1,151,715 V lines**
 at V source snapshot `722d11b05cf0dd6c7c10f12d30dd044e874a767f`. Of the V total,
 **851,778 lines** are production code and adapters;
@@ -551,11 +554,11 @@ but remains outside completed coverage. The combined five-module executable
 passes normally and sanitized using unmodified **V 0.5.3 a35accb**.
 Accepted top400 coverage is **399/400**; rank **128** remains incomplete.
 
-See the [report](docs/top400_batch13_validation.md),
-[aggregate receipt](docs/top400_batch13_validation.json),
-[publication proof](docs/top400_batch13_publication.json),
-[selection](docs/top400_batch13_selection.json), and
-[coverage audit](docs/top400_batch13_coverage.json). Native services use typed
+See the [report](translations/validation/top400_batch13_validation.md),
+[aggregate receipt](translations/validation/top400_batch13_validation.json),
+[publication proof](translations/validation/top400_batch13_publication.json),
+[selection](translations/reports/top400_batch13_selection.json), and
+[coverage audit](translations/reports/top400_batch13_coverage.json). Native services use typed
 adapter contracts; full platform integration remains separate.
 
 ## Twelfth ten-file ownership batch within ranks 1–300
@@ -578,12 +581,12 @@ compiler identities are rechecked; publication proof covers
 Moves, explicit lifetimes, retained native owners, weak references and concrete
 Drop cleanup preserve ownership. Typed adapters cover missing native services.
 The full editor's native platform integration is outside these module tests.
-See the [report](docs/top400_batch12_validation.md),
-[aggregate receipt](docs/top400_batch12_validation.json),
-[publication proof](docs/top400_batch12_publication.json),
-[selection](docs/top400_batch12_selection.json),
+See the [report](translations/validation/top400_batch12_validation.md),
+[aggregate receipt](translations/validation/top400_batch12_validation.json),
+[publication proof](translations/validation/top400_batch12_publication.json),
+[selection](translations/reports/top400_batch12_selection.json),
 [combined example](examples/top400_batch12/main.v) and
-[coverage audit](docs/top400_batch12_coverage.json).
+[coverage audit](translations/reports/top400_batch12_coverage.json).
 Ports were pushed incrementally to `main`, preserving concurrent work.
 
 ## Eleventh ten-file ownership batch within ranks 1–300
@@ -605,12 +608,12 @@ compiler identities are rechecked; publication proof covers
 Moves, explicit lifetimes, real Arc/Weak owners and custom Drop cleanup preserve
 ownership. Stable snapshots and retained render guards handle documented
 aggregate-borrow limitations. Typed adapters cover missing native services.
-See the [report](docs/top400_batch11_validation.md),
-[aggregate receipt](docs/top400_batch11_validation.json),
-[publication proof](docs/top400_batch11_publication.json),
-[selection](docs/top400_batch11_selection.json),
+See the [report](translations/validation/top400_batch11_validation.md),
+[aggregate receipt](translations/validation/top400_batch11_validation.json),
+[publication proof](translations/validation/top400_batch11_publication.json),
+[selection](translations/reports/top400_batch11_selection.json),
 [combined example](examples/top400_batch11/main.v) and
-[coverage audit](docs/top400_batch11_coverage.json).
+[coverage audit](translations/reports/top400_batch11_coverage.json).
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
@@ -637,10 +640,10 @@ request data, and native release counts. Global leak scanning is disabled;
 resource claims use the documented targeted lifetime checks. Missing native
 services have typed integration contracts.
 
-See the [source-by-source report](docs/top800_after400_batch10_validation.md),
-[aggregate receipt](docs/top800_after400_batch10_validation.json),
-[completed selection](docs/top800_after400_batch10_selection.json),
-[selection proof](docs/top800_after400_batch10_selection_proof.json), and
+See the [source-by-source report](translations/validation/top800_after400_batch10_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch10_validation.json),
+[completed selection](translations/reports/top800_after400_batch10_selection.json),
+[selection proof](translations/validation/top800_after400_batch10_selection_proof.json), and
 [combined example](examples/top800_after400_batch10/main.v).
 Ports and reviewed corrections were pushed incrementally to `main`.
 
@@ -667,12 +670,12 @@ documented owner-count and native-lifetime checks. Missing services have typed
 adapters, with Histogram, tokenizer and rectangle-packing boundaries stated
 explicitly in the module notes.
 
-See the [source-by-source report](docs/top800_after400_batch9_validation.md),
-[aggregate receipt](docs/top800_after400_batch9_validation.json),
-[completed selection](docs/top800_after400_batch9_selection.json),
-[selection proof](docs/top800_after400_batch9_selection_proof.json),
-[publication proof](docs/top800_after400_batch9_publication.json),
-[coverage snapshot](docs/top800_after400_batch9_top800_coverage.json) and
+See the [source-by-source report](translations/validation/top800_after400_batch9_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch9_validation.json),
+[completed selection](translations/reports/top800_after400_batch9_selection.json),
+[selection proof](translations/validation/top800_after400_batch9_selection_proof.json),
+[publication proof](translations/validation/top800_after400_batch9_publication.json),
+[coverage snapshot](translations/reports/top800_after400_batch9_top800_coverage.json) and
 [combined example](examples/top800_after400_batch9/main.v).
 Publication verification matches **153 files across 21 module/dependency scopes**
 to the validated source and input fingerprints. The coverage snapshot accepts
@@ -702,12 +705,12 @@ Global leak scanning is disabled; targeted lifetime checks cover native owners,
 subscriptions and callback guards. Missing native and sibling services have
 documented typed adapters.
 
-See the [source-by-source report](docs/top800_after400_batch8_validation.md),
-[aggregate receipt](docs/top800_after400_batch8_validation.json),
-[completed selection](docs/top800_after400_batch8_selection.json),
-[selection proof](docs/top800_after400_batch8_selection_proof.json),
-[publication proof](docs/top800_after400_batch8_publication.json),
-[coverage snapshot](docs/top800_after400_batch8_top800_coverage.json) and
+See the [source-by-source report](translations/validation/top800_after400_batch8_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch8_validation.json),
+[completed selection](translations/reports/top800_after400_batch8_selection.json),
+[selection proof](translations/validation/top800_after400_batch8_selection_proof.json),
+[publication proof](translations/validation/top800_after400_batch8_publication.json),
+[coverage snapshot](translations/reports/top800_after400_batch8_top800_coverage.json) and
 [combined example](examples/top800_after400_batch8/main.v).
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work. Full native application integration remains documented per module.
@@ -729,11 +732,11 @@ owned tasks, retained views and concrete cleanup preserve the covered lifetimes.
 Global leak scanning is disabled; targeted native-resource tests check release.
 Missing native/sibling dependencies have typed adapters.
 
-See the [source-by-source report](docs/top800_after400_batch7_validation.md),
-[aggregate receipt](docs/top800_after400_batch7_validation.json),
-[selection proof](docs/top800_after400_batch7_selection_proof.json),
-[publication proof](docs/top800_after400_batch7_publication.json),
-[completed selection](docs/top800_after400_batch7_selection.json) and
+See the [source-by-source report](translations/validation/top800_after400_batch7_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch7_validation.json),
+[selection proof](translations/validation/top800_after400_batch7_selection_proof.json),
+[publication proof](translations/validation/top800_after400_batch7_publication.json),
+[completed selection](translations/reports/top800_after400_batch7_selection.json) and
 [combined example](examples/top800_after400_batch7/main.v).
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work. Native application integration remains documented per module.
@@ -756,11 +759,11 @@ captures, explicit cleanup and retained immutable views handle the reviewed
 ownership paths. Leak scanning is disabled; targeted lifetime tests verify the
 affected native/shared owners. Missing native services have typed adapters.
 
-See the [source-by-source report](docs/top800_after400_batch6_validation.md),
-[aggregate receipt](docs/top800_after400_batch6_validation.json),
-[selection proof](docs/top800_after400_batch6_selection_proof.json),
-[publication proof](docs/top800_after400_batch6_publication.json),
-[completed selection](docs/top800_after400_batch6_selection.json) and
+See the [source-by-source report](translations/validation/top800_after400_batch6_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch6_validation.json),
+[selection proof](translations/validation/top800_after400_batch6_selection_proof.json),
+[publication proof](translations/validation/top800_after400_batch6_publication.json),
+[completed selection](translations/reports/top800_after400_batch6_selection.json) and
 [combined example](examples/top800_after400_batch6/main.v).
 Completed ports and reviewed fixes were pushed incrementally to `main`, preserving
 concurrent work. Native application integration remains documented per module.
@@ -780,10 +783,10 @@ normally and sanitized. Actual Arc/Weak owners, explicit borrowed lifetimes,
 owned deferred tasks, and concrete cleanup preserve the reviewed ownership paths.
 Typed adapters document missing native/editor services.
 
-See the [source-by-source report](docs/top800_after400_batch5_validation.md),
-[aggregate receipt](docs/top800_after400_batch5_validation.json),
-[publication proof](docs/top800_after400_batch5_publication.json),
-[completed selection](docs/top800_after400_batch5_selection.json), and
+See the [source-by-source report](translations/validation/top800_after400_batch5_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch5_validation.json),
+[publication proof](translations/validation/top800_after400_batch5_publication.json),
+[completed selection](translations/reports/top800_after400_batch5_selection.json), and
 [combined example](examples/top800_after400_batch5/main.v).
 The report records two Apache-2.0 source modules and eighteen GPL-3.0-or-later
 source modules. Completed ports and review fixes were pushed incrementally
@@ -805,10 +808,10 @@ normally and sanitized. Actual Arc/Weak ownership, checked borrowed getters,
 non-Copy scalar markers, and explicit generic cleanup preserve the reviewed
 ownership paths. Typed adapters document missing native/editor services.
 
-See the [source-by-source report](docs/top800_after400_batch4_validation.md),
-[aggregate receipt](docs/top800_after400_batch4_validation.json),
-[publication proof](docs/top800_after400_batch4_publication.json),
-[completed selection](docs/top800_after400_batch4_selection.json), and
+See the [source-by-source report](translations/validation/top800_after400_batch4_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch4_validation.json),
+[publication proof](translations/validation/top800_after400_batch4_publication.json),
+[completed selection](translations/reports/top800_after400_batch4_selection.json), and
 [combined example](examples/top800_after400_batch4/main.v).
 The report records the six Apache-2.0 source modules and fourteen GPL-3.0-or-later
 source modules. Completed ports and review corrections were pushed incrementally
@@ -838,10 +841,10 @@ Retained immutable storage handles current compiler borrow-checking gaps.
 Typed adapters document missing native/editor services. Linux native behavior
 is validated; other native targets remain documented integration boundaries.
 
-See the [source-by-source report](docs/top800_after400_batch3_validation.md),
-[aggregate receipt](docs/top800_after400_batch3_validation.json),
-[publication proof](docs/top800_after400_batch3_publication.json),
-[completed selection](docs/top800_after400_batch3_selection.json), and
+See the [source-by-source report](translations/validation/top800_after400_batch3_validation.md),
+[aggregate receipt](translations/validation/top800_after400_batch3_validation.json),
+[publication proof](translations/validation/top800_after400_batch3_publication.json),
+[completed selection](translations/reports/top800_after400_batch3_selection.json), and
 [combined example](examples/top800_after400_batch3/main.v).
 Completed modules were pushed incrementally to `main`, preserving concurrent work.
 
@@ -871,12 +874,12 @@ callbacks, database rollback/locks, loading contexts and image paste. Theme
 regressions cover shared-name consumption, rounding overflow, option omission
 and ignored JSON validation. Missing external services have typed adapters.
 
-See the [source-by-source report](docs/top400_batch10_validation.md),
-[aggregate receipt](docs/top400_batch10_validation.json),
-[publication proof](docs/top400_batch10_publication.json),
-[completed selection](docs/top400_batch10_selection.json),
+See the [source-by-source report](translations/validation/top400_batch10_validation.md),
+[aggregate receipt](translations/validation/top400_batch10_validation.json),
+[publication proof](translations/validation/top400_batch10_publication.json),
+[completed selection](translations/reports/top400_batch10_selection.json),
 [combined example](examples/top400_batch10/main.v), and
-[top400 coverage audit](docs/top400_batch10_coverage.json).
+[top400 coverage audit](translations/reports/top400_batch10_coverage.json).
 Completed modules were pushed incrementally to `main`, preserving concurrent work.
 
 
@@ -905,12 +908,12 @@ Resource counters and Weak-expiry tests cover native engine release, task
 cancellation, timer captures and archive cleanup. Typed adapters define missing
 native and sibling services; unconnected operations fail explicitly.
 
-See the [source-by-source report](docs/top800_after400_batch1_validation.md),
-[collective receipt](docs/top800_after400_batch1_validation.json),
-[publication proof](docs/top800_after400_batch1_publication.json),
-[completed selection](docs/top800_after400_batch1_selection.json),
+See the [source-by-source report](translations/validation/top800_after400_batch1_validation.md),
+[collective receipt](translations/validation/top800_after400_batch1_validation.json),
+[publication proof](translations/validation/top800_after400_batch1_publication.json),
+[completed selection](translations/reports/top800_after400_batch1_selection.json),
 [combined example](examples/top800_after400_batch1/main.v), and
-[project LOC and coverage](docs/top800_after400_batch1_progress_after.md).
+[project LOC and coverage](translations/reports/top800_after400_batch1_progress_after.md).
 Completed ports and review corrections were pushed incrementally to `main`,
 preserving the concurrent session's work within ranks 1–300.
 
@@ -934,12 +937,12 @@ lifetimes, native Arc/Weak owners, owned pending tasks and deterministic native
 cleanup preserve the reviewed ownership paths. Typed adapters cover missing
 native services; live editor integration remains separate.
 
-See the [source-by-source report](docs/top400_after300_batch9_validation.md),
-[collective receipt](docs/top400_after300_batch9_validation.json),
-[publication proof](docs/top400_after300_batch9_publication.json),
-[completed selection](docs/top400_after300_batch9_selection.json),
+See the [source-by-source report](translations/validation/top400_after300_batch9_validation.md),
+[collective receipt](translations/validation/top400_after300_batch9_validation.json),
+[publication proof](translations/validation/top400_after300_batch9_publication.json),
+[completed selection](translations/reports/top400_after300_batch9_selection.json),
 [combined example](examples/top400_after300_batch9/main.v), and
-[project LOC and coverage](docs/top400_after300_batch9_progress_after.md).
+[project LOC and coverage](translations/reports/top400_after300_batch9_progress_after.md).
 Ports and review corrections were pushed incrementally to `main`, preserving
 the concurrent session's work.
 
@@ -968,11 +971,11 @@ services. No compiler patch or historical pin was applied. Process-wide leak
 scanning is disabled; targeted release counters and Weak expiry checks remain
 enabled. Full editor integration requires the documented native adapters.
 
-See the [source-by-source validation report](docs/top400_after300_batch8_validation.md),
-[collective receipt and fingerprints](docs/top400_after300_batch8_validation.json),
-[completed selection](docs/top400_after300_batch8_selection.json),
+See the [source-by-source validation report](translations/validation/top400_after300_batch8_validation.md),
+[collective receipt and fingerprints](translations/validation/top400_after300_batch8_validation.json),
+[completed selection](translations/reports/top400_after300_batch8_selection.json),
 [combined example](examples/top400_after300_batch8/main.v), and
-[project-wide LOC and coverage snapshot](docs/top400_after300_batch8_progress_after.md).
+[project-wide LOC and coverage snapshot](translations/reports/top400_after300_batch8_progress_after.md).
 Completed ports and reviewed corrections were pushed incrementally to `main`,
 preserving the other session's work within ranks 1–300.
 
@@ -1002,9 +1005,9 @@ sibling services. Process-wide leak detection is disabled; exact native-release
 and weak-expiry assertions remain enabled. Live editor integration requires the
 corresponding native services.
 
-See the [source-by-source report](docs/top400_batch8_validation.md),
-[complete receipt and fingerprints](docs/top400_batch8_validation.json),
-[completed selection](docs/top400_batch8_selection.json), and
+See the [source-by-source report](translations/validation/top400_batch8_validation.md),
+[complete receipt and fingerprints](translations/validation/top400_batch8_validation.json),
+[completed selection](translations/reports/top400_batch8_selection.json), and
 [combined example](examples/top400_batch8/main.v). Completed ports were pushed
 incrementally to `main`, preserving concurrent work. Reproduce with
 `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch8.py --require-complete --sanitizers --jobs 2`
@@ -1036,10 +1039,10 @@ mouse-hint access and layout-cache ownership. The combined build exercises the
 translated modules; a complete native editor still requires the documented
 adapters.
 
-See the [source-by-source report](docs/top400_batch7_validation.md),
-[complete receipt and fingerprints](docs/top400_batch7_validation.json),
-[completed selection](docs/top400_batch7_selection.json),
-[coverage ledger](docs/top400_batch7_coverage.json), and
+See the [source-by-source report](translations/validation/top400_batch7_validation.md),
+[complete receipt and fingerprints](translations/validation/top400_batch7_validation.json),
+[completed selection](translations/reports/top400_batch7_selection.json),
+[coverage ledger](translations/reports/top400_batch7_coverage.json), and
 [combined example](examples/top400_batch7/main.v). Completed translations were
 pushed incrementally to `main`.
 
@@ -1065,9 +1068,9 @@ protocol peer identity, microphone sender reservations and EOF, native capture
 awaits, and cleanup on skipped or failed video frames. Typed host adapters define
 missing native and sibling dependencies; full editor integration remains separate.
 
-See the [source-by-source report](docs/top400_after300_batch7_validation.md),
-[complete receipt and fingerprints](docs/top400_after300_batch7_validation.json),
-[completed selection](docs/top400_after300_batch7_selection.json), and
+See the [source-by-source report](translations/validation/top400_after300_batch7_validation.md),
+[complete receipt and fingerprints](translations/validation/top400_after300_batch7_validation.json),
+[completed selection](translations/reports/top400_after300_batch7_selection.json), and
 [combined example](examples/top400_after300_batch7/main.v). The report includes
 reproduction commands and the tested workarounds for current compiler cleanup
 and borrow-checking limitations. Completed ports were pushed incrementally to
@@ -1081,7 +1084,7 @@ Unmodified **V 0.5.2 1bb7dc1** (`1bb7dc1e0159a18ec032dca0f11efe6f75504382`) pass
 
 Moves, explicit lifetimes, real Arc/Weak ownership, consuming asynchronous work and native Drop cleanup preserve ownership. Review verifies background-producer permit ownership, request metadata retention, timer wakes, borrowed-row escape rejection and exact native release. Required typed adapters define missing services. The report records the current compiler's mutable-iterator escape limitation and the remaining native integration work.
 
-See the [source-by-source report](docs/top400_batch6_validation.md), [complete execution receipt and fingerprints](docs/top400_batch6_validation.json), [completed selection](docs/top400_batch6_selection.json), and [combined example](examples/top400_batch6/main.v). Completed ports were pushed incrementally to `main`. Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch6.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
+See the [source-by-source report](translations/validation/top400_batch6_validation.md), [complete execution receipt and fingerprints](translations/validation/top400_batch6_validation.json), [completed selection](translations/reports/top400_batch6_selection.json), and [combined example](examples/top400_batch6/main.v). Completed ports were pushed incrementally to `main`. Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch6.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
 
 ## Sixth ten-file ownership batch after rank 300
 
@@ -1099,9 +1102,9 @@ executable normally and sanitized. Moves, explicit lifetimes, real Arc/Weak
 owners, native Drop cleanup and owned asynchronous/error captures preserve
 ownership. Required typed adapters define the missing native dependencies.
 
-See the [source-by-source report](docs/top400_after300_batch6_validation.md),
-[complete receipt and fingerprints](docs/top400_after300_batch6_validation.json),
-[selection manifest](docs/top400_after300_batch6_selection.json), and
+See the [source-by-source report](translations/validation/top400_after300_batch6_validation.md),
+[complete receipt and fingerprints](translations/validation/top400_after300_batch6_validation.json),
+[selection manifest](translations/reports/top400_after300_batch6_selection.json), and
 [combined example](examples/top400_after300_batch6/main.v). The report explains the concrete
 source-review corrections, compiler workarounds and native-integration limits,
 including disabled process-wide leak scanning and separate native release tests.
@@ -1112,7 +1115,7 @@ This parallel batch adds `manageprofiles`, `threaditem`, `cloudprovider`, `divin
 
 The collective gate passed with unmodified **V 0.5.2 ea59386** and `-ownership -nocache -b c -cc gcc -gc none -no-parallel -W -no-skip-unused`: ten full production builds, **118 behavior groups** normally and under **ASan/UBSan**, **23 intended ownership rejections**, **10 imported positive controls**, and the combined ten-module executable normally and sanitized. Real Arc/Weak owners, scoped borrows, consuming builders, owned asynchronous continuations and native Drop cleanup preserve ownership. Typed adapter contracts supply the missing native dependencies.
 
-See the [source-by-source report](docs/top400_after300_batch5_validation.md), [full validation receipt and fingerprints](docs/top400_after300_batch5_validation.json), [selection manifest](docs/top400_after300_batch5_selection.json), and [combined example](examples/top400_after300_batch5/main.v). The report records the compiler workarounds and native-integration limits, including disabled process-wide leak scanning and separate exact-release tests.
+See the [source-by-source report](translations/validation/top400_after300_batch5_validation.md), [full validation receipt and fingerprints](translations/validation/top400_after300_batch5_validation.json), [selection manifest](translations/reports/top400_after300_batch5_selection.json), and [combined example](examples/top400_after300_batch5/main.v). The report records the compiler workarounds and native-integration limits, including disabled process-wide leak scanning and separate exact-release tests.
 
 ## Ten top400 ownership translations, all within ranks 1–300
 
@@ -1122,7 +1125,7 @@ Unmodified **V 0.5.2 f0cb403** (`f0cb403042fcf845468cbe6e5d2a9af3573db761`) pass
 
 Moves, explicit lifetimes, real Arc/Weak owners, owned asynchronous captures and scoped native destruction preserve ownership. Required typed adapters define missing native and sibling services. The combined gate validates the translated modules; full editor and live native-service integration remain separate.
 
-See the [source-by-source report](docs/top400_batch5_validation.md), [complete receipt and file fingerprints](docs/top400_batch5_validation.json), [completed selection](docs/top400_batch5_selection.json), and [combined example](examples/top400_batch5/main.v). Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch5.py --require-complete --jobs 3` after refreshing the compiler with `scripts/update_v.sh`.
+See the [source-by-source report](translations/validation/top400_batch5_validation.md), [complete receipt and file fingerprints](translations/validation/top400_batch5_validation.json), [completed selection](translations/reports/top400_batch5_selection.json), and [combined example](examples/top400_batch5/main.v). Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch5.py --require-complete --jobs 3` after refreshing the compiler with `scripts/update_v.sh`.
 
 ## Ten more top400 ownership translations, ranks 235–395
 
@@ -1132,7 +1135,7 @@ Unmodified **V 0.5.2 03b6396**, revision `03b6396996becea6f8a2d9fbce698aa978dcd5
 
 Moves, explicit lifetimes, Arc/Weak identities, owning asynchronous captures and concrete destructors translate ownership. Regressions cover temporary guard cleanup, task cancellation, captured native owners, and debounce wake registration. Required typed adapters define the missing native and sibling services. This validates the ten translations and their combined executable; live service integration and the complete editor remain outside this batch.
 
-See the [source-by-source report](docs/top400_batch4_validation.md), [validation results and exact file fingerprints](docs/top400_batch4_validation.json), and [completed selection manifest](docs/top400_batch4_selection.json). Reproduce with `python3 scripts/validate_top400_batch4.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
+See the [source-by-source report](translations/validation/top400_batch4_validation.md), [validation results and exact file fingerprints](translations/validation/top400_batch4_validation.json), and [completed selection manifest](translations/reports/top400_batch4_selection.json). Reproduce with `python3 scripts/validate_top400_batch4.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
 
 ## Fourth ten-file translation batch after rank 300
 
@@ -1140,13 +1143,13 @@ This parallel batch adds `openaiclient`, `pythondap`, `lmstudioprovider`, `proto
 
 Unmodified **V 0.5.2 03b6396** (`03b6396996becea6f8a2d9fbce698aa978dcd54c`) passed all ten complete `-ownership -gc none -no-skip-unused` production builds, **145 behavior groups** normally and under ASan/UBSan, **24 intended ownership rejections**, **10 positive controls**, and the combined executable in both modes. Moves, lifetime-bound borrows, actual Arc/Weak owners, native release/cancellation hooks, and typed adapters preserve source ownership and missing-module boundaries. Native integration contracts remain explicit.
 
-See the [batch report and reproduction commands](docs/top400_after300_batch4_validation.md), [complete execution receipt](docs/top400_after300_batch4_validation.json), [completed selection manifest](docs/top400_after300_batch4_selection.json), and [combined example](examples/top400_after300_batch4/main.v). Completed ports were pushed incrementally to main.
+See the [batch report and reproduction commands](translations/validation/top400_after300_batch4_validation.md), [complete execution receipt](translations/validation/top400_after300_batch4_validation.json), [completed selection manifest](translations/reports/top400_after300_batch4_selection.json), and [combined example](examples/top400_after300_batch4/main.v). Completed ports were pushed incrementally to main.
 
 ## Third ten-file translation batch after rank 300
 
 This batch adds `projectcontent`, `copilotpredictiondelegate`, `googlecompletion`, `compliancechecks`, `mistralprovider`, `bufferdiagnostics`, `clienttelemetry`, `modelselector`, `uniformlist` and `watcherdebug` from previously untranslated ranks 309, 318, 324, 349, 354, 376, 384, 387, 393 and 399. All **217 production functions and 630 source comment tokens** are mapped and preserved. Ranks 1–300 are outside this batch.
 
-Unmodified **V 0.5.2 929a437** (`929a437f0278ec29a60348bfc04f629b09c28b30`) passed ten complete `-ownership -gc none -no-skip-unused` production builds, **103 behavior groups** normally and under ASan/UBSan, **24 intended ownership rejections**, **10 positive controls**, and the combined executable in both modes. Missing native services and sibling dependencies have typed adapters. See the [batch report](docs/top400_after300_batch3_validation.md), [execution receipt](docs/top400_after300_batch3_validation.json), and [selection manifest](docs/top400_after300_batch3_selection.json).
+Unmodified **V 0.5.2 929a437** (`929a437f0278ec29a60348bfc04f629b09c28b30`) passed ten complete `-ownership -gc none -no-skip-unused` production builds, **103 behavior groups** normally and under ASan/UBSan, **24 intended ownership rejections**, **10 positive controls**, and the combined executable in both modes. Missing native services and sibling dependencies have typed adapters. See the [batch report](translations/validation/top400_after300_batch3_validation.md), [execution receipt](translations/validation/top400_after300_batch3_validation.json), and [selection manifest](translations/reports/top400_after300_batch3_selection.json).
 
 ## Ten more top400 ownership translations, ranks 220–390
 
@@ -1154,7 +1157,7 @@ This parallel batch adds `multiregion`, `vimsurround`, `greptool`, `hashedregion
 
 The complete local gate passed with unmodified **V 0.5.2 5f62b50**, revision `5f62b5079ebf2dea05773c4f9a606dced7345d60`: every production declaration under `-ownership -no-skip-unused`, **166 behavior groups**, **25 intended ownership rejections**, **10 positive controls**, and a combined ten-module executable. Moves, lifetime-bound borrows, real Arc/Weak captures, owning task payloads and explicit Drop cleanup preserve ownership. Documented compiler borrow-tracking gaps are covered by retained text/display owners, an owned marker snapshot, and the file reader's exclusive runtime lease guard. Missing services have typed integration contracts.
 
-See the [source-by-source report](docs/top400_batch3_validation.md), [validation results and fingerprints](docs/top400_batch3_validation.json), and [selection manifest](docs/top400_batch3_selection.json). Reproduce with `python3 scripts/validate_top400_batch3.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
+See the [source-by-source report](translations/validation/top400_batch3_validation.md), [validation results and fingerprints](translations/validation/top400_batch3_validation.json), and [selection manifest](translations/reports/top400_batch3_selection.json). Reproduce with `python3 scripts/validate_top400_batch3.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
 
 ## Ten selected top400 ownership translations, ranks 238–375
 
@@ -1162,7 +1165,7 @@ This parallel batch adds `emmetext`, `writefiletool`, `vimpaste`, `outlinepicker
 
 The complete local gate passed with unmodified **V 0.5.2 d2f35cf**, revision `d2f35cf92381fa807eb2fb89546d975ba4397d34`: all production declarations under `-ownership -no-skip-unused`, **92 behavior groups**, **13 expected ownership rejections**, **10 positive controls**, and the combined ten-module executable. Moves, lifetime-bound borrows, real Arc/Weak captures, owned callable payloads and Drop cleanup preserve ownership. Missing native/sibling services have explicit typed adapter contracts.
 
-See the [source-by-source report](docs/top400_batch2_validation.md), [validation results and file fingerprints](docs/top400_batch2_validation.json), and [selection manifest](docs/top400_batch2_selection.json). Reproduce with `python3 scripts/validate_top400_batch2.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
+See the [source-by-source report](translations/validation/top400_batch2_validation.md), [validation results and file fingerprints](translations/validation/top400_batch2_validation.json), and [selection manifest](translations/reports/top400_batch2_selection.json). Reproduce with `python3 scripts/validate_top400_batch2.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
 
 ## Ten ownership translations from ranks 201–210
 
@@ -1187,11 +1190,11 @@ Each frozen manifest records a passing `-ownership -nocache -W -gc none -enable-
 
 **All collective gates passed:** ten full production builds, 143 normal behavior groups, 143 ASan/UBSan behavior groups, the combined ten-module executable in both modes, 20 intended ownership rejections, and 10 positive controls run both normally and sanitized. Tested module files match published commit `5017fd5bd5e2d69c4139763229d83f87500fd757`. The coverage ledger records **213/400 (53.25%)**, including **196/200 (98.0%)** from the original list.
 
-`top400.txt` extends the original size/path ranking at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. All 400 selected source blobs have verified bytes, lines and Git identities, and the first 200 rows plus header exactly preserve the unchanged `top 200.txt`. There were 1,921 eligible Rust files; the bounded fetch supplied 312 missing selected blobs, and ranks 201–210 were materialized for this batch. See [ranking provenance](docs/top400_ranking.json).
+`top400.txt` extends the original size/path ranking at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. All 400 selected source blobs have verified bytes, lines and Git identities, and the first 200 rows plus header exactly preserve the unchanged `top 200.txt`. There were 1,921 eligible Rust files; the bounded fetch supplied 312 missing selected blobs, and ranks 201–210 were materialized for this batch. See [ranking provenance](translations/reports/top400_ranking.json).
 
 Independent review corrected command-palette interception/link/action-clone callback order and added a regression. The verification tooling also distinguishes expected ownership-rejection JSON from runtime failures while requiring the intended fixture diagnostic, and runs positive controls under sanitizers.
 
-Run `bash scripts/build_top400_batch1.sh` for the current-upstream gate. See [build entry point](scripts/build_top400_batch1.sh), [batch verifier](scripts/verify_top400_batch1.py), [source audit](scripts/audit_top400_batch1.py), [ownership controls](scripts/check_top400_batch1_ownership.py), and [coverage inventory](scripts/audit_top400_coverage.py). See the [batch report](docs/top400_batch1_validation.md), [collective evidence](docs/top400_batch1_validation.json), and refreshed [coverage ledger](docs/top400_batch1_coverage.json). These results cover translated logic and adapter fixtures; live full-editor/native-service integration remains separate.
+Run `bash scripts/build_top400_batch1.sh` for the current-upstream gate. See [build entry point](scripts/build_top400_batch1.sh), [batch verifier](scripts/verify_top400_batch1.py), [source audit](scripts/audit_top400_batch1.py), [ownership controls](scripts/check_top400_batch1_ownership.py), and [coverage inventory](scripts/audit_top400_coverage.py). See the [batch report](translations/validation/top400_batch1_validation.md), [collective evidence](translations/validation/top400_batch1_validation.json), and refreshed [coverage ledger](translations/reports/top400_batch1_coverage.json). These results cover translated logic and adapter fixtures; live full-editor/native-service integration remains separate.
 
 ## Ten selected translations from ranks 111–143
 
@@ -1204,21 +1207,21 @@ GPL-3.0-or-later.
 
 | Rank | Rust source | V module and guide | Functions | Comments | Behavior groups | Negative / positive ownership |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 111 | `crates/editor/src/display_map/fold_map.rs` | [`foldmap`](docs/foldmap_adapters.md) | 86 | 53 | 16 | 2 / 1 |
-| 113 | `crates/editor/src/navigation.rs` | [`editornavigation`](docs/editornavigation_adapters.md) | 90 | 68 | 14 | 2 / 1 |
-| 121 | `crates/workspace/src/multi_workspace.rs` | [`multiworkspace`](docs/multiworkspace_adapters.md) | 124 | 155 | 15 | 2 / 1 |
-| 124 | `crates/remote/src/remote_client.rs` | [`remoteclient`](docs/remoteclient_adapters.md) | 107 | 83 | 11 | 2 / 1 |
-| 129 | `crates/client/src/client.rs` | [`collabclient`](docs/collabclient_adapters.md) | 83 | 63 | 17 | 3 / 1 |
-| 132 | `crates/rope/src/rope.rs` | [`textrope`](docs/textrope_adapters.md) | 137 | 65 | 13 | 2 / 1 |
-| 138 | `crates/gpui_linux/src/linux/platform.rs` | [`linuxplatform`](docs/linuxplatform_adapters.md) | 108 | 82 | 30 | 2 / 1 |
-| 141 | `crates/language/src/syntax_map.rs` | [`syntaxmap`](docs/syntaxmap_adapters.md) | 91 | 64 | 20 | 3 / 1 |
-| 142 | `crates/workspace/src/notifications.rs` | [`workspacenotifications`](docs/workspacenotifications_adapters.md) | 104 | 46 | 12 | 2 / 1 |
-| 143 | `crates/bench_metrics/src/bench_metrics.rs` | [`benchmetrics`](docs/benchmetrics_adapters.md) | 116 | 335 | 11 | 2 / 1 |
+| 111 | `crates/editor/src/display_map/fold_map.rs` | [`foldmap`](translations/mappings/editor/foldmap_adapters.md) | 86 | 53 | 16 | 2 / 1 |
+| 113 | `crates/editor/src/navigation.rs` | [`editornavigation`](translations/mappings/editor/editornavigation_adapters.md) | 90 | 68 | 14 | 2 / 1 |
+| 121 | `crates/workspace/src/multi_workspace.rs` | [`multiworkspace`](translations/mappings/workspace/multiworkspace_adapters.md) | 124 | 155 | 15 | 2 / 1 |
+| 124 | `crates/remote/src/remote_client.rs` | [`remoteclient`](translations/mappings/remote/remoteclient_adapters.md) | 107 | 83 | 11 | 2 / 1 |
+| 129 | `crates/client/src/client.rs` | [`collabclient`](translations/mappings/collaboration/collabclient_adapters.md) | 83 | 63 | 17 | 3 / 1 |
+| 132 | `crates/rope/src/rope.rs` | [`textrope`](translations/mappings/text/textrope_adapters.md) | 137 | 65 | 13 | 2 / 1 |
+| 138 | `crates/gpui_linux/src/linux/platform.rs` | [`linuxplatform`](translations/mappings/platform/linuxplatform_adapters.md) | 108 | 82 | 30 | 2 / 1 |
+| 141 | `crates/language/src/syntax_map.rs` | [`syntaxmap`](translations/mappings/language/syntaxmap_adapters.md) | 91 | 64 | 20 | 3 / 1 |
+| 142 | `crates/workspace/src/notifications.rs` | [`workspacenotifications`](translations/mappings/workspace/workspacenotifications_adapters.md) | 104 | 46 | 12 | 2 / 1 |
+| 143 | `crates/bench_metrics/src/bench_metrics.rs` | [`benchmetrics`](translations/mappings/telemetry/benchmetrics_adapters.md) | 116 | 335 | 11 | 2 / 1 |
 
-The [manifest](docs/top200_batch_111_143/source_manifest.json),
-[source audit](docs/top200_batch_111_143/source_audit.json),
-[batch report](docs/top200_batch_111_143/validation.md) and
-[validation record](docs/top200_batch_111_143/validation.json) record exact source
+The [manifest](translations/reports/top200_batch_111_143/source_manifest.json),
+[source audit](translations/reports/top200_batch_111_143/source_audit.json),
+[batch report](translations/validation/top200_batch_111_143/validation.md) and
+[validation record](translations/validation/top200_batch_111_143/validation.json) record exact source
 coverage, ownership adaptations, module fingerprints and publication commits.
 All production declarations compile with `-ownership -W -gc none -no-parallel`
 and `-no-skip-unused`, using GCC and unmodified **V 0.5.2 e35f54e** revision
@@ -1246,7 +1249,7 @@ python3 scripts/audit_top200_batch_111_143.py /path/to/pinned/zed
 python3 scripts/validate_top200_batch_111_143.py --sanitizers
 ```
 
-The [coverage ledger](docs/top200_batch_111_143/coverage.json) now records
+The [coverage ledger](translations/reports/top200_batch_111_143/coverage.json) now records
 **196 of the first 200 ranked sources (98.0%)**, preserving the previous
 186-source ledger and excluding unfinished reservations. Remaining first-200
 ranks are **101, 119, 128 and 134**. Concurrent work above rank 200 is preserved
@@ -1262,21 +1265,21 @@ to `main`. All ten source crates use GPL-3.0-or-later.
 
 | Rank | Rust source | V module and guide | Functions | Comments | Behavior groups | Negative / positive ownership |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 115 | `crates/zed/src/main.rs` | [`zedbootstrap`](docs/zedbootstrap_adapters.md) | 40 | 83 | 14 | 2 / 1 |
-| 116 | `crates/vim/src/vim.rs` | [`vimcore`](docs/vimcore_adapters.md) | 58 | 151 | 17 | 2 / 1 |
-| 120 | `crates/extension_host/src/extension_host.rs` | [`extensionhost`](docs/extensionhost_adapters.md) | 53 | 50 | 20 | 2 / 1 |
-| 123 | `crates/repl/src/notebook/notebook_ui.rs` | [`notebookui`](docs/notebookui_adapters.md) | 78 | 74 | 11 | 3 / 1 |
-| 127 | `crates/edit_prediction_ui/src/edit_prediction_button.rs` | [`editpredictionbutton`](docs/editpredictionbutton_adapters.md) | 24 | 4 | 8 | 2 / 1 |
-| 133 | `crates/agent_ui/src/agent_diff.rs` | [`agentdiff`](docs/agentdiff_adapters.md) | 73 | 13 | 9 | 2 / 1 |
-| 139 | `crates/editor/src/code_context_menus.rs` | [`codecontextmenus`](docs/codecontextmenus_adapters.md) | 66 | 80 | 28 | 2 / 1 |
-| 140 | `crates/debugger_ui/src/debugger_panel.rs` | [`debuggerpanel`](docs/debuggerpanel_adapters.md) | 54 | 8 | 9 | 2 / 1 |
-| 145 | `crates/editor/src/display_map/wrap_map.rs` | [`wrapmap`](docs/wrapmap_adapters.md) | 61 | 32 | 11 | 2 / 1 |
-| 149 | `crates/agent_ui/src/inline_assistant.rs` | [`inlineassistant`](docs/inlineassistant_adapters.md) | 37 | 12 | 13 | 2 / 1 |
+| 115 | `crates/zed/src/main.rs` | [`zedbootstrap`](translations/mappings/application/zedbootstrap_adapters.md) | 40 | 83 | 14 | 2 / 1 |
+| 116 | `crates/vim/src/vim.rs` | [`vimcore`](translations/mappings/vim/vimcore_adapters.md) | 58 | 151 | 17 | 2 / 1 |
+| 120 | `crates/extension_host/src/extension_host.rs` | [`extensionhost`](translations/mappings/extensions/extensionhost_adapters.md) | 53 | 50 | 20 | 2 / 1 |
+| 123 | `crates/repl/src/notebook/notebook_ui.rs` | [`notebookui`](translations/mappings/terminal/notebookui_adapters.md) | 78 | 74 | 11 | 3 / 1 |
+| 127 | `crates/edit_prediction_ui/src/edit_prediction_button.rs` | [`editpredictionbutton`](translations/mappings/agent/editpredictionbutton_adapters.md) | 24 | 4 | 8 | 2 / 1 |
+| 133 | `crates/agent_ui/src/agent_diff.rs` | [`agentdiff`](translations/mappings/agent/agentdiff_adapters.md) | 73 | 13 | 9 | 2 / 1 |
+| 139 | `crates/editor/src/code_context_menus.rs` | [`codecontextmenus`](translations/mappings/editor/codecontextmenus_adapters.md) | 66 | 80 | 28 | 2 / 1 |
+| 140 | `crates/debugger_ui/src/debugger_panel.rs` | [`debuggerpanel`](translations/mappings/debugger/debuggerpanel_adapters.md) | 54 | 8 | 9 | 2 / 1 |
+| 145 | `crates/editor/src/display_map/wrap_map.rs` | [`wrapmap`](translations/mappings/editor/wrapmap_adapters.md) | 61 | 32 | 11 | 2 / 1 |
+| 149 | `crates/agent_ui/src/inline_assistant.rs` | [`inlineassistant`](translations/mappings/agent/inlineassistant_adapters.md) | 37 | 12 | 13 | 2 / 1 |
 
-The [source manifest](docs/top200_batch_115_149/source_manifest.json),
-[source audit](docs/top200_batch_115_149/source_audit.json),
-[batch report](docs/top200_batch_115_149/validation.md) and
-[validation record](docs/top200_batch_115_149/validation.json) record exact source
+The [source manifest](translations/reports/top200_batch_115_149/source_manifest.json),
+[source audit](translations/reports/top200_batch_115_149/source_audit.json),
+[batch report](translations/validation/top200_batch_115_149/validation.md) and
+[validation record](translations/validation/top200_batch_115_149/validation.json) record exact source
 coverage, adapter contracts, tested fingerprints and compiler flags. All production
 declarations build with `-ownership -W -gc none -no-skip-unused` and GCC using
 unmodified V 0.5.2 revision `23293ee891d89a0355bf73c5c7255b38773e0be7`.
@@ -1301,7 +1304,7 @@ python3 scripts/audit_top200_batch_115_149.py /path/to/pinned/zed
 python3 scripts/validate_top200_batch_115_149.py --sanitizers
 ```
 
-The [coverage snapshot](docs/top200_batch_115_149/coverage.json) records
+The [coverage snapshot](translations/reports/top200_batch_115_149/coverage.json) records
 **186 of 200 sources (93.0%)** at reviewed remote
 revision `dc3fac8d58b11d1cac5bc6f096b3c0ca3f7d9c1b`, preserving prior snapshots and excluding unfinished
 reservations.
@@ -1316,16 +1319,16 @@ incrementally to `main`.
 
 | Rank | Rust source | V module and guide | Functions | Comment tokens |
 | ---: | --- | --- | ---: | ---: |
-| 157 | `crates/sum_tree/src/sum_tree.rs` | [`sumtree`](docs/sumtree_adapters.md) | 81 | 76 |
-| 160 | `crates/project/src/context_server_store.rs` | [`contextserverstore`](docs/contextserverstore_adapters.md) | 55 | 132 |
-| 162 | `crates/gpui_windows/src/direct_write.rs` | [`directwrite`](docs/directwrite_adapters.md) | 71 | 37 |
-| 166 | `crates/debugger_ui/src/session/running.rs` | [`debuggerrunning`](docs/debuggerrunning_adapters.md) | 70 | 12 |
-| 168 | `crates/picker/src/picker.rs` | [`picker`](docs/picker_adapters.md) | 112 | 184 |
-| 176 | `crates/project/src/buffer_store.rs` | [`bufferstore`](docs/bufferstore_adapters.md) | 74 | 23 |
-| 182 | `crates/gpui_apple/src/metal_renderer.rs` | [`metalrenderer`](docs/metalrenderer_adapters.md) | 52 | 116 |
-| 187 | `crates/call/src/call_impl/room.rs` | [`callroom`](docs/callroom_adapters.md) | 66 | 28 |
-| 189 | `crates/gpui_windows/src/events.rs` | [`windowsevents`](docs/windowsevents_adapters.md) | 75 | 108 |
-| 191 | `crates/vim/src/state.rs` | [`vimstate`](docs/vimstate_adapters.md) | 70 | 14 |
+| 157 | `crates/sum_tree/src/sum_tree.rs` | [`sumtree`](translations/mappings/foundation/sumtree_adapters.md) | 81 | 76 |
+| 160 | `crates/project/src/context_server_store.rs` | [`contextserverstore`](translations/mappings/project/contextserverstore_adapters.md) | 55 | 132 |
+| 162 | `crates/gpui_windows/src/direct_write.rs` | [`directwrite`](translations/mappings/platform/directwrite_adapters.md) | 71 | 37 |
+| 166 | `crates/debugger_ui/src/session/running.rs` | [`debuggerrunning`](translations/mappings/debugger/debuggerrunning_adapters.md) | 70 | 12 |
+| 168 | `crates/picker/src/picker.rs` | [`picker`](translations/mappings/ui/picker_adapters.md) | 112 | 184 |
+| 176 | `crates/project/src/buffer_store.rs` | [`bufferstore`](translations/mappings/project/bufferstore_adapters.md) | 74 | 23 |
+| 182 | `crates/gpui_apple/src/metal_renderer.rs` | [`metalrenderer`](translations/mappings/platform/metalrenderer_adapters.md) | 52 | 116 |
+| 187 | `crates/call/src/call_impl/room.rs` | [`callroom`](translations/mappings/collaboration/callroom_adapters.md) | 66 | 28 |
+| 189 | `crates/gpui_windows/src/events.rs` | [`windowsevents`](translations/mappings/platform/windowsevents_adapters.md) | 75 | 108 |
+| 191 | `crates/vim/src/state.rs` | [`vimstate`](translations/mappings/vim/vimstate_adapters.md) | 70 | 14 |
 
 All ten production modules compile with `-ownership -no-skip-unused -W -gc none`
 and GCC. **107 behavior groups, four ownership rejection cases and one positive
@@ -1345,9 +1348,9 @@ Ownership uses explicit apostrophe lifetimes, real `sync.arc.Arc`/`Weak` owners,
 consumed task and action payloads, and concrete destructors. `sumtree` retains
 persistent copy-on-write nodes. Missing sibling and native functions have typed
 adapters; native GPUI, Windows, Apple Metal, filesystem, network and media
-integration remains separate. The [batch report](docs/top200_after150_batch3.md),
-[source audit](docs/top200_after150_batch3_source_audit.json) and
-[validation record](docs/top200_after150_batch3_validation.json) document the
+integration remains separate. The [batch report](translations/reports/top200_after150_batch3.md),
+[source audit](translations/reports/top200_after150_batch3_source_audit.json) and
+[validation record](translations/validation/top200_after150_batch3_validation.json) document the
 contracts, compiler adaptations, commands and 122 verified file hashes.
 
 Reproduce the production, behavior, ownership and source-audit gates with:
@@ -1357,7 +1360,7 @@ ZED_SOURCE_DIR=/path/to/pinned/zed bash scripts/build_top200_after150_batch3.sh
 ```
 
 The script refreshes unmodified upstream V when `V_COMPILER` is unset. The
-[coverage snapshot](docs/top200_after150_batch3_coverage.json) preserves the
+[coverage snapshot](translations/reports/top200_after150_batch3_coverage.json) preserves the
 152-source baseline, adds these ten distinct sources, and incorporates ten
 completed concurrent translations: **172 of 200 sources (86.0%)**. Ranks
 170, 175, 196 and 199 are the remaining uncovered sources after rank 150 in
@@ -1372,21 +1375,21 @@ comment entries**. All code was published incrementally to `main`.
 
 | Rank | Rust source | V module and guide | Functions | Comments |
 | ---: | --- | --- | ---: | ---: |
-| 110 | `crates/call_hierarchy/src/call_hierarchy.rs` | [`callhierarchy`](docs/callhierarchy_adapters.md) | 49 | 1 |
-| 112 | `crates/fs/src/fs_watcher.rs` | [`fswatcher`](docs/fswatcher_adapters.md) | 61 | 134 |
-| 117 | `crates/openai_subscribed/src/openai_subscribed.rs` | [`openaisubscribed`](docs/openaisubscribed_adapters.md) | 47 | 63 |
-| 118 | `crates/language_models/src/provider/llama_cpp.rs` | [`llamacpp`](docs/llamacpp_adapters.md) | 53 | 72 |
-| 125 | `crates/vim/src/normal.rs` | [`vimnormal`](docs/vimnormal_adapters.md) | 23 | 50 |
-| 126 | `crates/agent_ui/src/config_options.rs` | [`agentconfigoptions`](docs/agentconfigoptions_adapters.md) | 46 | 7 |
-| 130 | `crates/edit_prediction_cli/src/split_commit.rs` | [`splitcommit`](docs/splitcommit_adapters.md) | 33 | 141 |
-| 131 | `crates/git_ui/src/commit_view.rs` | [`commitview`](docs/commitview_adapters.md) | 58 | 41 |
-| 146 | `crates/gpui/src/profiler.rs` | [`gpuiprofiler`](docs/gpuiprofiler_adapters.md) | 79 | 233 |
-| 165 | `crates/anthropic/src/anthropic.rs` | [`anthropicclient`](docs/anthropicclient_adapters.md) | 39 | 126 |
+| 110 | `crates/call_hierarchy/src/call_hierarchy.rs` | [`callhierarchy`](translations/mappings/lsp/callhierarchy_adapters.md) | 49 | 1 |
+| 112 | `crates/fs/src/fs_watcher.rs` | [`fswatcher`](translations/mappings/storage/fswatcher_adapters.md) | 61 | 134 |
+| 117 | `crates/openai_subscribed/src/openai_subscribed.rs` | [`openaisubscribed`](translations/mappings/llm/openaisubscribed_adapters.md) | 47 | 63 |
+| 118 | `crates/language_models/src/provider/llama_cpp.rs` | [`llamacpp`](translations/mappings/llm/llamacpp_adapters.md) | 53 | 72 |
+| 125 | `crates/vim/src/normal.rs` | [`vimnormal`](translations/mappings/vim/vimnormal_adapters.md) | 23 | 50 |
+| 126 | `crates/agent_ui/src/config_options.rs` | [`agentconfigoptions`](translations/mappings/agent/agentconfigoptions_adapters.md) | 46 | 7 |
+| 130 | `crates/edit_prediction_cli/src/split_commit.rs` | [`splitcommit`](translations/mappings/agent/splitcommit_adapters.md) | 33 | 141 |
+| 131 | `crates/git_ui/src/commit_view.rs` | [`commitview`](translations/mappings/git/commitview_adapters.md) | 58 | 41 |
+| 146 | `crates/gpui/src/profiler.rs` | [`gpuiprofiler`](translations/mappings/gpui/gpuiprofiler_adapters.md) | 79 | 233 |
+| 165 | `crates/anthropic/src/anthropic.rs` | [`anthropicclient`](translations/mappings/llm/anthropicclient_adapters.md) | 39 | 126 |
 
-The [source manifest](docs/top200_batch_110_165/source_manifest.json),
-[source audit](docs/top200_batch_110_165/source_audit.json),
-[validation report](docs/top200_batch_110_165/validation.md) and
-[machine-readable results](docs/top200_batch_110_165/validation.json) record exact
+The [source manifest](translations/reports/top200_batch_110_165/source_manifest.json),
+[source audit](translations/reports/top200_batch_110_165/source_audit.json),
+[validation report](translations/validation/top200_batch_110_165/validation.md) and
+[machine-readable results](translations/validation/top200_batch_110_165/validation.json) record exact
 source coverage and tested files. All ten production modules build with every
 declaration enabled. **96 behavior groups, 18 ownership rejection fixtures and
 10 native positive controls pass**, using unmodified V 0.5.2 revision `369a19248be1d70ae9f36d0c5473496f9df6024f`
@@ -1412,7 +1415,7 @@ python3 scripts/audit_top200_batch_110_165.py /path/to/pinned/zed
 python3 scripts/validate_top200_batch_110_165.py --sanitizers
 ```
 
-The [new coverage snapshot](docs/top200_batch_110_165/coverage.json) preserves the
+The [new coverage snapshot](translations/reports/top200_batch_110_165/coverage.json) preserves the
 152 baseline sources, adds these ten, and includes 8 completed concurrent
 translations, giving **170 of 200 sources (85.0%)** at the recorded revision.
 
@@ -1421,22 +1424,22 @@ translations, giving **170 of 200 sources (85.0%)** at the recorded revision.
 Ten more sources from Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb` add **508 production functions and
 528 real comment tokens**. Selection excluded the first 150 ranks. The
-[batch report](docs/top200_after150_batch2.md) and
-[validation record](docs/top200_after150_batch2_validation.json) describe the
+[batch report](translations/reports/top200_after150_batch2.md) and
+[validation record](translations/validation/top200_after150_batch2_validation.json) describe the
 source mappings, executable local behavior, ownership and imported adapters.
 
 | Rank | V module | Ownership and source records | Functions | Comment tokens |
 | ---: | --- | --- | ---: | ---: |
-| 158 | [`copilotchat`](copilotchat) | [Guide](docs/copilotchat_adapters.md) · [Map](docs/copilotchat_translation.json) | 62 | 23 |
-| 164 | [`threadsarchive`](threadsarchive) | [Guide](docs/threadsarchive_adapters.md) · [Map](docs/threadsarchive_translation.json) | 62 | 7 |
-| 169 | [`inlineprompt`](inlineprompt) | [Guide](docs/inlineprompt_adapters.md) · [Map](docs/inlineprompt_translation.json) | 57 | 10 |
-| 171 | [`selectionscollection`](selectionscollection) | [Guide](docs/selectionscollection_adapters.md) · [Map](docs/selectionscollection_translation.json) | 78 | 51 |
-| 172 | [`pullexamples`](pullexamples) | [Guide](docs/pullexamples_adapters.md) · [Map](docs/pullexamples_translation.json) | 37 | 14 |
-| 180 | [`noderuntime`](noderuntime) | [Guide](docs/noderuntime_adapters.md) · [Map](docs/noderuntime_translation.json) | 56 | 76 |
-| 183 | [`copilotclient`](copilotclient) | [Guide](docs/copilotclient_adapters.md) · [Map](docs/copilotclient_translation.json) | 32 | 6 |
-| 188 | [`titlebar`](titlebar) | [Guide](docs/titlebar_adapters.md) · [Map](docs/titlebar_translation.json) | 25 | 16 |
-| 194 | [`nativeviews`](nativeviews) | [Guide](docs/nativeviews_adapters.md) · [Map](docs/nativeviews_translation.json) | 50 | 285 |
-| 195 | [`cosmictext`](cosmictext) | [Guide](docs/cosmictext_adapters.md) · [Map](docs/cosmictext_translation.json) | 49 | 40 |
+| 158 | [`copilotchat`](modules/agent/copilotchat) | [Guide](translations/mappings/agent/copilotchat_adapters.md) · [Map](translations/mappings/agent/copilotchat_translation.json) | 62 | 23 |
+| 164 | [`threadsarchive`](modules/agent/threadsarchive) | [Guide](translations/mappings/agent/threadsarchive_adapters.md) · [Map](translations/mappings/agent/threadsarchive_translation.json) | 62 | 7 |
+| 169 | [`inlineprompt`](modules/agent/inlineprompt) | [Guide](translations/mappings/agent/inlineprompt_adapters.md) · [Map](translations/mappings/agent/inlineprompt_translation.json) | 57 | 10 |
+| 171 | [`selectionscollection`](modules/editor/selectionscollection) | [Guide](translations/mappings/editor/selectionscollection_adapters.md) · [Map](translations/mappings/editor/selectionscollection_translation.json) | 78 | 51 |
+| 172 | [`pullexamples`](modules/agent/edit_prediction/pullexamples) | [Guide](translations/mappings/agent/pullexamples_adapters.md) · [Map](translations/mappings/agent/pullexamples_translation.json) | 37 | 14 |
+| 180 | [`noderuntime`](modules/runtime/noderuntime) | [Guide](translations/mappings/runtime/noderuntime_adapters.md) · [Map](translations/mappings/runtime/noderuntime_translation.json) | 56 | 76 |
+| 183 | [`copilotclient`](modules/agent/edit_prediction/copilotclient) | [Guide](translations/mappings/agent/copilotclient_adapters.md) · [Map](translations/mappings/agent/copilotclient_translation.json) | 32 | 6 |
+| 188 | [`titlebar`](modules/workspace/titlebar) | [Guide](translations/mappings/workspace/titlebar_adapters.md) · [Map](translations/mappings/workspace/titlebar_translation.json) | 25 | 16 |
+| 194 | [`nativeviews`](modules/platform/macos/nativeviews) | [Guide](translations/mappings/platform/nativeviews_adapters.md) · [Map](translations/mappings/platform/nativeviews_translation.json) | 50 | 285 |
+| 195 | [`cosmictext`](modules/platform/graphics/cosmictext) | [Guide](translations/mappings/platform/cosmictext_adapters.md) · [Map](translations/mappings/platform/cosmictext_translation.json) | 49 | 40 |
 
 All ten production modules and **82 focused behavior groups passed** using
 unmodified upstream V **0.5.2**, revision
@@ -1461,7 +1464,7 @@ from the repository root; it refreshes upstream V when `V_COMPILER` is unset.
 The [source audit](scripts/audit_top200_after150_batch2.py) checks pinned blobs,
 function mappings and real Rust comment tokens, excluding inline tests.
 
-The [new coverage ledger](docs/top200_after150_batch2_coverage.json) preserves
+The [new coverage ledger](translations/reports/top200_after150_batch2_coverage.json) preserves
 the earlier 142 covered ranks and adds these ten distinct sources, giving
 **152 of 200 files (76.0%)**. This measures translated ranked source files;
 typed native-service adapters and complete editor integration remain separate.
@@ -1474,19 +1477,19 @@ reviews used Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`.
 
 | Rank | Rust source | V module and guide | Translated behavior | Production functions | Comment entries |
 | ---: | --- | --- | --- | ---: | ---: |
-| 114 | `crates/anthropic/src/completion.rs` | [`anthropiccompletion`](docs/anthropiccompletion_adapters.md) | Request conversion, prompt caching, event mapping and compaction | 12 | 50 |
-| 122 | `crates/agent_skills/agent_skills.rs` | [`agentskills`](docs/agentskills_adapters.md) | Skill loading, discovery, watches, built-ins, metadata and share URLs | 39 | 267 |
-| 135 | `crates/editor/src/display_map/tab_map.rs` | [`tabmap`](docs/tabmap_adapters.md) | Tab expansion, coordinates, chunks, cursors and incremental edits | 40 | 60 |
-| 136 | `crates/agent_settings/src/agent_settings.rs` | [`agentsettings`](docs/agentsettings_adapters.md) | Models, profiles, prompts, regex rules and permission settings | 38 | 70 |
-| 137 | `crates/agent/src/tool_permissions.rs` | [`toolpermissions`](docs/toolpermissions_adapters.md) | Command/path normalization, rules and decision precedence | 13 | 116 |
-| 144 | `crates/agent/src/tools/read_file_tool.rs` | [`readfiletool`](docs/readfiletool_adapters.md) | Permission flow, text/image/PDF handling and bounded file results | 11 | 92 |
-| 147 | `crates/gpui/src/key_dispatch.rs` | [`keydispatch`](docs/keydispatch_adapters.md) | Dispatch trees, node reuse, key sequences, replay and listeners | 36 | 76 |
-| 148 | `crates/language/src/language_settings.rs` | [`languagesettings`](docs/languagesettings_adapters.md) | Global/local resolution, overrides, merges and file-type globs | 22 | 246 |
-| 150 | `crates/settings_json/src/settings_json.rs` | [`settingsjson`](docs/settingsjson_adapters.md) | JSONC edits, key ranges, arrays, indentation and duplicate keys | 13 | 31 |
-| 163 | `crates/dev_container/src/devcontainer_json.rs` | [`devcontainerjson`](docs/devcontainerjson_adapters.md) | Configuration decoding, merges, substitution and lifecycle commands | 27 | 15 |
+| 114 | `crates/anthropic/src/completion.rs` | [`anthropiccompletion`](translations/mappings/llm/anthropiccompletion_adapters.md) | Request conversion, prompt caching, event mapping and compaction | 12 | 50 |
+| 122 | `crates/agent_skills/agent_skills.rs` | [`agentskills`](translations/mappings/agent/agentskills_adapters.md) | Skill loading, discovery, watches, built-ins, metadata and share URLs | 39 | 267 |
+| 135 | `crates/editor/src/display_map/tab_map.rs` | [`tabmap`](translations/mappings/editor/tabmap_adapters.md) | Tab expansion, coordinates, chunks, cursors and incremental edits | 40 | 60 |
+| 136 | `crates/agent_settings/src/agent_settings.rs` | [`agentsettings`](translations/mappings/agent/agentsettings_adapters.md) | Models, profiles, prompts, regex rules and permission settings | 38 | 70 |
+| 137 | `crates/agent/src/tool_permissions.rs` | [`toolpermissions`](translations/mappings/agent/toolpermissions_adapters.md) | Command/path normalization, rules and decision precedence | 13 | 116 |
+| 144 | `crates/agent/src/tools/read_file_tool.rs` | [`readfiletool`](translations/mappings/agent/readfiletool_adapters.md) | Permission flow, text/image/PDF handling and bounded file results | 11 | 92 |
+| 147 | `crates/gpui/src/key_dispatch.rs` | [`keydispatch`](translations/mappings/gpui/keydispatch_adapters.md) | Dispatch trees, node reuse, key sequences, replay and listeners | 36 | 76 |
+| 148 | `crates/language/src/language_settings.rs` | [`languagesettings`](translations/mappings/language/languagesettings_adapters.md) | Global/local resolution, overrides, merges and file-type globs | 22 | 246 |
+| 150 | `crates/settings_json/src/settings_json.rs` | [`settingsjson`](translations/mappings/settings/settingsjson_adapters.md) | JSONC edits, key ranges, arrays, indentation and duplicate keys | 13 | 31 |
+| 163 | `crates/dev_container/src/devcontainer_json.rs` | [`devcontainerjson`](translations/mappings/project/devcontainerjson_adapters.md) | Configuration decoding, merges, substitution and lifecycle commands | 27 | 15 |
 
-The [exact-source manifest](docs/top200_batch_114_163/source_manifest.json) and
-[source audit](docs/top200_batch_114_163/source_audit.json) account for all
+The [exact-source manifest](translations/reports/top200_batch_114_163/source_manifest.json) and
+[source audit](translations/reports/top200_batch_114_163/source_audit.json) account for all
 **251 production functions and 1,023 production comment entries**. Inline Rust
 test modules are excluded consistently with the ranking. Focused V behavior
 tests and ownership rejection fixtures are included separately.
@@ -1502,7 +1505,7 @@ positive controls check explicit clones and retained owners.
 All ten production modules compile with every declaration enabled. The
 [combined executable](examples/top200_batch_114_163/main.v) imports all ten,
 checks retained owners and releases, and exercises the typed missing-service
-boundary. The [validation report](docs/top200_batch_114_163/validation.md)
+boundary. The [validation report](translations/validation/top200_batch_114_163/validation.md)
 records native builds, behavior groups, ownership diagnostics, sanitizer scope,
 and compiler adaptations. Missing sibling/native functions have typed adapters;
 complete GPUI, filesystem, protocol and parser integration remains separate.
@@ -1527,28 +1530,28 @@ a separate temporary directory to avoid malformed cached generic headers.
 The **142-source coverage snapshot** also incorporates the separately published
 ranks 167 (`copilotmodel`), 186 (`lspbutton`), 190 (`worktreeservice`) and 197
 (`projectsettings`), which were absent from the older 128-source ledger. The
-[snapshot ledger](docs/top200_batch_114_163/coverage.json) counts each ranked
+[snapshot ledger](translations/reports/top200_batch_114_163/coverage.json) counts each ranked
 Rust source once, including rank 200's overlapping V ports.
 
 ## Ownership translations after rank 150
 
 This batch covers ten sources from the pinned Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb`, with the first 150 ranks excluded.
-The [batch report](docs/top200_after150_batch.md) links the source mappings,
+The [batch report](translations/reports/top200_after150_batch.md) links the source mappings,
 ownership and adapter contracts, and validation records.
 
 | Rank | V module |
 | ---: | --- |
-| 156 | [`hangdetector`](hangdetector) |
-| 159 | [`bracketcolorization`](bracketcolorization) |
-| 167 | [`copilotmodel`](copilotmodel) |
-| 177 | [`mermaid`](mermaid) |
-| 184 | [`chatcompletion`](chatcompletion) |
-| 186 | [`lspbutton`](lspbutton) |
-| 190 | [`worktreeservice`](worktreeservice) |
-| 197 | [`projectsettings`](projectsettings) |
-| 198 | [`pendingkeystrokes`](pendingkeystrokes) |
-| 200 | [`promptformat`](promptformat) |
+| 156 | [`hangdetector`](modules/gpui/hangdetector) |
+| 159 | [`bracketcolorization`](modules/editor/bracketcolorization) |
+| 167 | [`copilotmodel`](modules/agent/copilotmodel) |
+| 177 | [`mermaid`](modules/ui/mermaid) |
+| 184 | [`chatcompletion`](modules/llm/chatcompletion) |
+| 186 | [`lspbutton`](modules/language/lspbutton) |
+| 190 | [`worktreeservice`](modules/git/worktreeservice) |
+| 197 | [`projectsettings`](modules/project/projectsettings) |
+| 198 | [`pendingkeystrokes`](modules/vim/pendingkeystrokes) |
+| 200 | [`promptformat`](modules/agent/edit_prediction/promptformat) |
 
 Run the [production and behavior build script](scripts/build_top200_after150.sh)
 with `bash scripts/build_top200_after150.sh`. It refreshes upstream V when
@@ -1559,9 +1562,9 @@ Run the [source audit](scripts/audit_top200_after150.py) with
 identity, production function coverage, and preserved comments.
 
 Ranks **167, 186, 190 and 197** add four unique Rust sources to the historical
-[128-source coverage ledger](docs/top200_batch_161_200/coverage.json).
+[128-source coverage ledger](translations/reports/top200_batch_161_200/coverage.json).
 Concurrent publications add ranks **114, 122, 135–137, 144, 147, 150 and 163**.
-The [coverage snapshot](docs/top200_after150_coverage.json) records the resulting
+The [coverage snapshot](translations/reports/top200_after150_coverage.json) records the resulting
 **141 unique sources** at the reviewed commit. Rank 200 is counted once across
 its two V modules. Validation in this batch report covers the ten modules above.
 
@@ -1573,23 +1576,23 @@ The module links describe ownership, external adapters and validation scope.
 
 | Rank | Rust source | V module and guide | Translated behavior | Production functions | Comment entries |
 | ---: | --- | --- | --- | ---: | ---: |
-| 161 | `crates/languages/src/go.rs` | [`golang`](docs/golang_adapters.md) | gopls discovery/install, labels, diagnostics and Go tasks | 23 | 15 |
-| 173 | `crates/gpui/src/text_system/line_wrapper.rs` | [`linewrapper`](docs/line_wrapper_validation.md) | Wrapping, indentation, truncation and text-run splicing | 18 | 64 |
-| 174 | `crates/edit_prediction_metrics/src/reversal.rs` | [`editreversal`](docs/edit_reversal_validation.md) | Edit normalization, history filtering and reversal metrics | 26 | 13 |
-| 178 | `crates/languages/src/typescript.rs` | [`typescriptlang`](docs/typescriptlang_adapters.md) | Language-server discovery/install, labels, settings and package tasks | 23 | 3 |
-| 179 | `crates/gpui/src/text_system/line.rs` | [`textline`](docs/text_line_validation.md) | Shaped-line splitting, cursors, backgrounds and decorations | 19 | 67 |
-| 181 | `crates/shell_command_parser/src/shell_command_parser.rs` | [`shellcommandparser`](docs/shell_command_parser_adapters.md) | AST traversal, normalization, prefixes and expansion classification | 51 | 31 |
-| 185 | `crates/theme/src/default_colors.rs` | [`defaultcolors`](docs/default_colors_adapters.md) | All 33 palettes and light/dark theme assignments | 39 | 10 |
-| 192 | `crates/acp_thread/src/mention.rs` | [`acpmention`](docs/acp_mention_adapters.md) | Mention URIs, path/URL handling, labels, links and JSON | 28 | 47 |
-| 193 | `crates/settings/src/vscode_import.rs` | [`vscodeimport`](docs/vscodeimport_adapters.md) | JSONC settings parsing, typed conversion and default filtering | 46 | 25 |
-| 200 | `crates/edit_prediction_cli/src/format_prompt.rs` | [`formatprompt`](docs/format_prompt_adapters.md) | Prompt/response formatting, excerpts, history and context budgets | 18 | 50 |
+| 161 | `crates/languages/src/go.rs` | [`golang`](translations/mappings/language/golang_adapters.md) | gopls discovery/install, labels, diagnostics and Go tasks | 23 | 15 |
+| 173 | `crates/gpui/src/text_system/line_wrapper.rs` | [`linewrapper`](translations/validation/line_wrapper_validation.md) | Wrapping, indentation, truncation and text-run splicing | 18 | 64 |
+| 174 | `crates/edit_prediction_metrics/src/reversal.rs` | [`editreversal`](translations/validation/edit_reversal_validation.md) | Edit normalization, history filtering and reversal metrics | 26 | 13 |
+| 178 | `crates/languages/src/typescript.rs` | [`typescriptlang`](translations/mappings/language/typescriptlang_adapters.md) | Language-server discovery/install, labels, settings and package tasks | 23 | 3 |
+| 179 | `crates/gpui/src/text_system/line.rs` | [`textline`](translations/validation/text_line_validation.md) | Shaped-line splitting, cursors, backgrounds and decorations | 19 | 67 |
+| 181 | `crates/shell_command_parser/src/shell_command_parser.rs` | [`shellcommandparser`](translations/mappings/tasks/shell_command_parser_adapters.md) | AST traversal, normalization, prefixes and expansion classification | 51 | 31 |
+| 185 | `crates/theme/src/default_colors.rs` | [`defaultcolors`](translations/mappings/theme/default_colors_adapters.md) | All 33 palettes and light/dark theme assignments | 39 | 10 |
+| 192 | `crates/acp_thread/src/mention.rs` | [`acpmention`](translations/mappings/agent/acp_mention_adapters.md) | Mention URIs, path/URL handling, labels, links and JSON | 28 | 47 |
+| 193 | `crates/settings/src/vscode_import.rs` | [`vscodeimport`](translations/mappings/settings/vscodeimport_adapters.md) | JSONC settings parsing, typed conversion and default filtering | 46 | 25 |
+| 200 | `crates/edit_prediction_cli/src/format_prompt.rs` | [`formatprompt`](translations/mappings/agent/format_prompt_adapters.md) | Prompt/response formatting, excerpts, history and context budgets | 18 | 50 |
 
-The [exact-source manifest](docs/top200_batch_161_200/source_manifest.json)
+The [exact-source manifest](translations/reports/top200_batch_161_200/source_manifest.json)
 records **291 production functions and 325 production comment entries**, their
 source blobs, translated function mappings and excluded inline test ranges.
 The source audit checks every function mapping against production V code and
 checks preserved or V-adapted comment text. All ten production builds and
-**67 behavior groups passed**; the [validation report](docs/top200_batch_161_200/validation.md)
+**67 behavior groups passed**; the [validation report](translations/validation/top200_batch_161_200/validation.md)
 records compiler flags, ownership results, sanitizer scope and adapter limits.
 Focused behavior suites exercise local algorithms and adapter contracts. The **13 ownership rejection cases
 with paired positive controls** cover real module APIs, including use after
@@ -1631,13 +1634,13 @@ reason. Results are written to `build/top200_batch/` and
 
 At this earlier batch's publication, five additional sources had been
 published concurrently: rank **156**
-([`hangdetector`](docs/hangdetector_adapters.md)), rank **159**
-([`bracketcolorization`](docs/bracketcolorization_adapters.md)), rank **177**
-([`mermaid`](docs/mermaid_adapters.md)), rank **184**
-([`chatcompletion`](docs/chatcompletion_adapters.md)), and rank **198**
-([`pendingkeystrokes`](docs/pendingkeystrokes_adapters.md)). They were included in
+([`hangdetector`](translations/mappings/gpui/hangdetector_adapters.md)), rank **159**
+([`bracketcolorization`](translations/mappings/editor/bracketcolorization_adapters.md)), rank **177**
+([`mermaid`](translations/mappings/ui/mermaid_adapters.md)), rank **184**
+([`chatcompletion`](translations/mappings/llm/chatcompletion_adapters.md)), and rank **198**
+([`pendingkeystrokes`](translations/mappings/vim/pendingkeystrokes_adapters.md)). They were included in
 that **128-source historical snapshot** and have separate module validation
-records. The [coverage ledger](docs/top200_batch_161_200/coverage.json) preserves
+records. The [coverage ledger](translations/reports/top200_batch_161_200/coverage.json) preserves
 the counted ranks and reviewed remote revision for that snapshot. A concurrently
 published `promptformat` module also translated rank 200; that source was counted
 once. The current total above includes the four later sources.
@@ -1649,11 +1652,11 @@ They use the pinned Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`.
 
 | Rank | Rust source | V module | Production functions | Rust comment lines |
 | --- | --- | --- | ---: | ---: |
-| 151 | `crates/editor/src/code_lens.rs` | [`codelens`](codelens) | 17 | 15 |
-| 152 | `crates/git_ui/src/project_diff.rs` | [`projectdiff`](projectdiff) | 57 | 18 |
-| 153 | `crates/markdown/src/parser.rs` | [`markdownparser`](markdownparser) | 12 | 59 |
-| 154 | `crates/sandbox/src/macos_seatbelt.rs` | [`macosseatbelt`](macosseatbelt) | 6 | 206 |
-| 155 | `crates/vim/src/visual.rs` | [`vimvisual`](vimvisual) | 15 | 58 |
+| 151 | `crates/editor/src/code_lens.rs` | [`codelens`](modules/editor/codelens) | 17 | 15 |
+| 152 | `crates/git_ui/src/project_diff.rs` | [`projectdiff`](modules/git/projectdiff) | 57 | 18 |
+| 153 | `crates/markdown/src/parser.rs` | [`markdownparser`](modules/ui/markdownparser) | 12 | 59 |
+| 154 | `crates/sandbox/src/macos_seatbelt.rs` | [`macosseatbelt`](modules/sandbox/macosseatbelt) | 6 | 206 |
+| 155 | `crates/vim/src/visual.rs` | [`vimvisual`](modules/vim/vimvisual) | 15 | 58 |
 
 The batch translates **107 production function bodies and 356 Rust comment lines**.
 The source-local Seatbelt directory closure and all 19 policy string blocks are
@@ -1667,13 +1670,13 @@ owner that closes and removes its temporary file. Missing native and sibling
 services use typed placeholders with explicit dependency failures. The ports
 are not yet wired into a complete native editor.
 
-See the [source manifest](docs/ranks_151_155/source_manifest.json), the
-[publication and validation status](docs/ranks_151_155/validation.md), and the
-module guides for [code lenses](docs/code_lens_adapters.md),
-[project diff](docs/project_diff_adapters.md),
-[Markdown parsing](docs/markdown_parser_adapters.md),
-[Seatbelt](docs/macos_seatbelt_adapters.md), and
-[Vim visual mode](docs/vim_visual_adapters.md).
+See the [source manifest](translations/reports/ranks_151_155/source_manifest.json), the
+[publication and validation status](translations/validation/ranks_151_155/validation.md), and the
+module guides for [code lenses](translations/mappings/editor/code_lens_adapters.md),
+[project diff](translations/mappings/git/project_diff_adapters.md),
+[Markdown parsing](translations/mappings/ui/markdown_parser_adapters.md),
+[Seatbelt](translations/mappings/sandbox/macos_seatbelt_adapters.md), and
+[Vim visual mode](translations/mappings/vim/vim_visual_adapters.md).
 
 The translations were pushed at the user's direction without waiting for CI
 or test completion. A successful final compile or test run is not claimed.
@@ -1688,26 +1691,26 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_ranks_151_155.sh
 
 | Rank | Rust source | V module | Production bodies | Interface declarations | Comments |
 | --- | --- | --- | ---: | ---: | ---: |
-| 102 | `crates/editor/src/display_map/inlay_map.rs` | [`inlaymap`](inlaymap) | 57 | 0 | 42 |
-| 103 | `crates/file_finder/src/file_finder.rs` | [`filefinder`](filefinder) | 86 | 0 | 83 |
-| 104 | `crates/settings/src/keymap_file.rs` | [`keymapfile`](keymapfile) | 54 | 2 | 98 |
-| 105 | `crates/agent_ui/src/conversation_view/elicitation.rs` | [`elicitation`](elicitation) | 48 | 0 | 4 |
-| 106 | `crates/editor/src/edit_prediction.rs` | [`editoreditprediction`](editoreditprediction) | 60 | 0 | 26 |
-| 107 | `crates/sandbox/src/sandbox.rs` | [`sandbox`](sandbox) | 52 | 0 | 355 |
-| 108 | `crates/languages/src/rust.rs` | [`rustlang`](rustlang) | 35 | 0 | 36 |
-| 109 | `crates/gpui/src/gestures.rs` | [`gpuigestures`](gpuigestures) | 36 | 0 | 221 |
+| 102 | `crates/editor/src/display_map/inlay_map.rs` | [`inlaymap`](modules/editor/inlaymap) | 57 | 0 | 42 |
+| 103 | `crates/file_finder/src/file_finder.rs` | [`filefinder`](modules/search/filefinder) | 86 | 0 | 83 |
+| 104 | `crates/settings/src/keymap_file.rs` | [`keymapfile`](modules/settings/keymapfile) | 54 | 2 | 98 |
+| 105 | `crates/agent_ui/src/conversation_view/elicitation.rs` | [`elicitation`](modules/agent/elicitation) | 48 | 0 | 4 |
+| 106 | `crates/editor/src/edit_prediction.rs` | [`editoreditprediction`](modules/editor/editoreditprediction) | 60 | 0 | 26 |
+| 107 | `crates/sandbox/src/sandbox.rs` | [`sandbox`](modules/sandbox/sandbox) | 52 | 0 | 355 |
+| 108 | `crates/languages/src/rust.rs` | [`rustlang`](modules/language/languages/rustlang) | 35 | 0 | 36 |
+| 109 | `crates/gpui/src/gestures.rs` | [`gpuigestures`](modules/gpui/gpuigestures) | 36 | 0 | 221 |
 
-The keymap translation includes JSONC parsing, partial-load error handling, action sequences, schema construction, binding edits, and filesystem fallback tasks. All source-local logic and production comments have indexed mappings; missing GPUI, settings text-editing, asset, and filesystem services have typed adapters. See the [adapter and ownership guide](docs/keymap_file_adapters.md) and [executed validation record](docs/keymap_file_validation.json).
+The keymap translation includes JSONC parsing, partial-load error handling, action sequences, schema construction, binding edits, and filesystem fallback tasks. All source-local logic and production comments have indexed mappings; missing GPUI, settings text-editing, asset, and filesystem services have typed adapters. See the [adapter and ownership guide](translations/mappings/settings/keymap_file_adapters.md) and [executed validation record](translations/validation/keymap_file_validation.json).
 
-The inlay-map translation implements incremental synchronization, UTF-8/UTF-16 coordinate mapping and clipping, biased inlays, transform patches, rows, styled chunks, and REPL/color rendering decisions. Immutable views retain real shared owners so they remain valid after their source scope ends. See the [adapter and ownership guide](docs/inlay_map_adapters.md), including the compiler restriction on discarded owning tuple slots, and the [executed validation record](docs/inlay_map_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_inlay_map.sh`, `V_COMPILER=/path/to/v python3 scripts/check_inlay_map_ownership.py`, and `V_COMPILER=/path/to/v bash scripts/sanitize_inlay_map.sh` for this port.
+The inlay-map translation implements incremental synchronization, UTF-8/UTF-16 coordinate mapping and clipping, biased inlays, transform patches, rows, styled chunks, and REPL/color rendering decisions. Immutable views retain real shared owners so they remain valid after their source scope ends. See the [adapter and ownership guide](translations/mappings/editor/inlay_map_adapters.md), including the compiler restriction on discarded owning tuple slots, and the [executed validation record](translations/validation/inlay_map_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_inlay_map.sh`, `V_COMPILER=/path/to/v python3 scripts/check_inlay_map_ownership.py`, and `V_COMPILER=/path/to/v bash scripts/sanitize_inlay_map.sh` for this port.
 
-The elicitation translation preserves ordered form defaults, snapshot/stale-submission handling, aggregate field validation, Unicode numeric trimming, card render decisions, URL/event ordering, and the full preview catalogue. Retained cards own immutable snapshots and real Arc editor/handler identities. See the [adapter and ownership guide](docs/elicitation_adapters.md) and [validation record](docs/elicitation_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_elicitation.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_elicitation.sh`.
+The elicitation translation preserves ordered form defaults, snapshot/stale-submission handling, aggregate field validation, Unicode numeric trimming, card render decisions, URL/event ordering, and the full preview catalogue. Retained cards own immutable snapshots and real Arc editor/handler identities. See the [adapter and ownership guide](translations/mappings/agent/elicitation_adapters.md) and [validation record](translations/validation/elicitation_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_elicitation.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_elicitation.sh`.
 
-The file-finder translation implements query parsing and Unicode normalization, history and search ranking, cancellation and stale-result checks, exact-path resolution, multi-selection, opening/split/preview policies, and render/action descriptions. Retained views own snapshots; native hosts, targets, weak identities, atomic flags, and resolution tickets use real ownership. See the [adapter guide](docs/file_finder_adapters.md) and [22-group validation record](docs/file_finder_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_file_finder.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_file_finder.sh`.
+The file-finder translation implements query parsing and Unicode normalization, history and search ranking, cancellation and stale-result checks, exact-path resolution, multi-selection, opening/split/preview policies, and render/action descriptions. Retained views own snapshots; native hosts, targets, weak identities, atomic flags, and resolution tickets use real ownership. See the [adapter guide](translations/mappings/search/file_finder_adapters.md) and [22-group validation record](translations/validation/file_finder_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_file_finder.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_file_finder.sh`.
 
-The editor-prediction translation covers provider settings and subscriptions, context and selection gates, full/word/line acceptance, cursor jumps and scroll restoration, inlay/highlight state, popover layout and rendering, and owned file-open continuations. See the [adapter and ownership guide](docs/editor_edit_prediction_adapters.md) and [validation record](docs/editor_edit_prediction_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_editor_edit_prediction.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_editor_edit_prediction.sh`.
+The editor-prediction translation covers provider settings and subscriptions, context and selection gates, full/word/line acceptance, cursor jumps and scroll restoration, inlay/highlight state, popover layout and rendering, and owned file-open continuations. See the [adapter and ownership guide](translations/mappings/editor/editor_edit_prediction_adapters.md) and [validation record](translations/validation/editor_edit_prediction_validation.json). Run `V_COMPILER=/path/to/v bash scripts/test_editor_edit_prediction.sh` and `V_COMPILER=/path/to/v bash scripts/sanitize_editor_edit_prediction.sh`.
 
-Across these five sources, the exact-source audit covers **305 function bodies, two interface declarations, 253 comments, 155 macros, 340 closures, 31 derives, seven async blocks, ten async closures, and one async function**. Each retained public view owns its data or uses a directly checked owner borrow; native resources use real Arc/Weak ownership and consuming tasks. [Batch validation](docs/ranks_102_106_validation.json) records the focused results and the [combined executable](examples/ranks_102_106/main.v). To run the focused suites together:
+Across these five sources, the exact-source audit covers **305 function bodies, two interface declarations, 253 comments, 155 macros, 340 closures, 31 derives, seven async blocks, ten async closures, and one async function**. Each retained public view owns its data or uses a directly checked owner borrow; native resources use real Arc/Weak ownership and consuming tasks. [Batch validation](translations/validation/ranks_102_106_validation.json) records the focused results and the [combined executable](examples/ranks_102_106/main.v). To run the focused suites together:
 
 ```sh
 bash scripts/update_v.sh
@@ -1716,19 +1719,19 @@ bash scripts/test_ranks_102_106.sh --sanitizers
 python3 scripts/audit_ranks_102_106.py /path/to/pinned/zed
 ```
 
-Validation used the latest unmodified upstream V, `bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365`, with `-ownership -W -gc none`. Refresh V with `bash scripts/update_v.sh` for new builds; the shared-library gate includes `-no-skip-unused` so every production declaration is compiled. [Toolchain provenance](docs/ranks_102_106_toolchain.json) records the compiler and ownership-document revisions. Run `V_COMPILER=/path/to/v bash scripts/build_ranks_102_106.sh` for all present modules in this batch, `V_COMPILER=/path/to/v bash scripts/test_keymap_file.sh` for the focused keymap suite, and `python3 scripts/audit_ranks_102_106.py /path/to/zed --module keymapfile` to compare the complete function, comment, macro, closure, and derive inventories against the pinned source. The tests check behavior and real owner lifetimes; native editor integration still requires the documented adapters.
+Validation used the latest unmodified upstream V, `bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365`, with `-ownership -W -gc none`. Refresh V with `bash scripts/update_v.sh` for new builds; the shared-library gate includes `-no-skip-unused` so every production declaration is compiled. [Toolchain provenance](translations/compiler_limitations/ranks_102_106_toolchain.json) records the compiler and ownership-document revisions. Run `V_COMPILER=/path/to/v bash scripts/build_ranks_102_106.sh` for all present modules in this batch, `V_COMPILER=/path/to/v bash scripts/test_keymap_file.sh` for the focused keymap suite, and `python3 scripts/audit_ranks_102_106.py /path/to/zed --module keymapfile` to compare the complete function, comment, macro, closure, and derive inventories against the pinned source. The tests check behavior and real owner lifetimes; native editor integration still requires the documented adapters.
 
 ### Additional ports at ranks 107–109
 
-**Rank 107 — `sandbox`.** Filesystem and network policy merging, captured-location validation, platform command wrapping, proxy lifetime and event handling, and write-grant preparation, rollback and finalization. Both production sections are included, covering 52 bodies and all 355 preserved and V-adapted comments. Captured locations share real Arc owners; native descriptors, validators, proxy listeners and Seatbelt resources have explicit destruction. See the [ownership and adapter guide](docs/sandbox_adapters.md) and [executed validation record](docs/sandbox_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_sandbox.sh`, `V_COMPILER=/path/to/latest/v python3 scripts/check_sandbox_ownership.py`, and `V_COMPILER=/path/to/latest/v bash scripts/sanitize_sandbox.sh`.
+**Rank 107 — `sandbox`.** Filesystem and network policy merging, captured-location validation, platform command wrapping, proxy lifetime and event handling, and write-grant preparation, rollback and finalization. Both production sections are included, covering 52 bodies and all 355 preserved and V-adapted comments. Captured locations share real Arc owners; native descriptors, validators, proxy listeners and Seatbelt resources have explicit destruction. See the [ownership and adapter guide](translations/mappings/sandbox/sandbox_adapters.md) and [executed validation record](translations/validation/sandbox_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_sandbox.sh`, `V_COMPILER=/path/to/latest/v python3 scripts/check_sandbox_ownership.py`, and `V_COMPILER=/path/to/latest/v bash scripts/sanitize_sandbox.sh`.
 
-**Rank 108 — `rustlang`.** Rust-analyzer discovery and installation, completion and symbol labels, diagnostic rewriting, JSON settings, Cargo context and task construction. The exact-source audit covers 35 production bodies and all 36 preserved and V-adapted comments. The Host uses real shared ownership, and package names returned from borrowed input own their selected text. See the [adapter guide](docs/rust_language_adapters.md), [compiler limitation and ownership adaptation](docs/rust_language_compiler_limitations.md), and [executed validation record](docs/rust_language_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_rust_language.sh` and `V_COMPILER=/path/to/latest/v bash scripts/sanitize_rust_language.sh`.
+**Rank 108 — `rustlang`.** Rust-analyzer discovery and installation, completion and symbol labels, diagnostic rewriting, JSON settings, Cargo context and task construction. The exact-source audit covers 35 production bodies and all 36 preserved and V-adapted comments. The Host uses real shared ownership, and package names returned from borrowed input own their selected text. See the [adapter guide](translations/mappings/shared/rust_language_adapters.md), [compiler limitation and ownership adaptation](translations/compiler_limitations/rust_language_compiler_limitations.md), and [executed validation record](translations/validation/rust_language_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_rust_language.sh` and `V_COMPILER=/path/to/latest/v bash scripts/sanitize_rust_language.sh`.
 
-**Rank 109 — `gpuigestures`.** Scroll-axis filtering, touch gesture recognition, velocity estimation, and iOS/Android fling physics. The exact-source audit covers 36 production bodies and 221 preserved and V-adapted comments. See the [ownership and adapter guide](docs/gpui_gestures_adapters.md) and [executed validation record](docs/gpui_gestures_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_gpui_gestures.sh`.
+**Rank 109 — `gpuigestures`.** Scroll-axis filtering, touch gesture recognition, velocity estimation, and iOS/Android fling physics. The exact-source audit covers 36 production bodies and 221 preserved and V-adapted comments. See the [ownership and adapter guide](translations/mappings/gpui/gpui_gestures_adapters.md) and [executed validation record](translations/validation/gpui_gestures_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_gpui_gestures.sh`.
 
 Together these three ports cover **123 production function bodies and 612 preserved and V-adapted comments**. Validation on the latest unmodified upstream V, `bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365`, passed **59 behavior groups, 13 ownership rejection fixtures, and three positive ownership fixtures**. Every production declaration compiled to native code with `-ownership -W -gc none -no-skip-unused`. All three focused suites passed AddressSanitizer; the language and gesture suites also passed UndefinedBehaviorSanitizer. Leak detection was disabled as documented in the individual records, with native resource release counts checked explicitly in the sandbox suite.
 
-The [combined executable](examples/ranks_107_109/main.v) links all three modules and exercises retained owners and borrowed views. Its native and ASan/UBSan runs passed. The [batch validation record](docs/ranks_107_109_validation.json) records the executed gates, publication commits, compiler adaptations, and the two unrelated failures observed in the pre-existing repository-wide ownership baseline. [Toolchain provenance](docs/ranks_107_109_toolchain.json) records the compiler and ownership-document revisions; it is not a compiler pin. These results were executed locally. Native OS enforcement, language services and GPUI integration require the documented typed adapters.
+The [combined executable](examples/ranks_107_109/main.v) links all three modules and exercises retained owners and borrowed views. Its native and ASan/UBSan runs passed. The [batch validation record](translations/validation/ranks_107_109_validation.json) records the executed gates, publication commits, compiler adaptations, and the two unrelated failures observed in the pre-existing repository-wide ownership baseline. [Toolchain provenance](translations/compiler_limitations/ranks_107_109_toolchain.json) records the compiler and ownership-document revisions; it is not a compiler pin. These results were executed locally. Native OS enforcement, language services and GPUI integration require the documented typed adapters.
 
 To reproduce the focused gates and combined executable:
 
@@ -1744,7 +1747,7 @@ python3 scripts/audit_ranks_107_109.py /path/to/pinned/zed
 
 At the **100-file milestone**, the selected files contain **44.01% of all ranking-eligible Rust bytes**; completing the top **200** would cover **57.87%**. These full-file shares include inline tests. Removing the inline test modules recognized by the repository scanner gives approximate production-source shares of **38.33%** and **52.04%**, respectively. Neither measure is a percentage of a fully working editor: standalone test helpers, native adapters and integration still affect the work remaining.
 
-See the [coverage measurements and definitions](docs/source_coverage.md) and [reproducible data](docs/source_coverage.json) for the pinned revision, byte/line totals and denominator choices.
+See the [coverage measurements and definitions](translations/reports/source_coverage.md) and [reproducible data](translations/reports/source_coverage.json) for the pinned revision, byte/line totals and denominator choices.
 
 ## Source and scope
 
@@ -1752,105 +1755,105 @@ The upstream repository was cloned with `git clone --depth 1 https://github.com/
 
 The complete file is **1,049,386 bytes and 26,643 lines**. Its prefix before the test module is **326,159 bytes and 8,867 lines**. Dedicated test files, test directories and fixtures were excluded from selection. Inline tests count toward a file's size when ranking, then are omitted from the translation. The larger `editor_tests.rs` is excluded.
 
-The test module, three test-only content inspection helpers, and `send_raw` under `test-support` are excluded. No upstream tests are ported. See [ACP source provenance](docs/upstream.json), [source function/comment inventory](docs/source_inventory.json), and the [431-function translation map](docs/translation_map.json).
+The test module, three test-only content inspection helpers, and `send_raw` under `test-support` are excluded. No upstream tests are ported. See [ACP source provenance](translations/reports/upstream.json), [source function/comment inventory](translations/inventories/source_inventory.json), and the [431-function translation map](translations/mappings/agent/translation_map.json).
 
-The second source is [`crates/agent_ui/src/conversation_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view.rs): **883,145 bytes and 22,512 lines**. Its production prefix is **169,343 bytes and 4,459 lines**, with **140 production functions** and three excluded test-only helpers. The `conversation` module translates conversation registration and permission selection, server startup and authentication, thread events, request elicitations, UI render decisions, notifications, Markdown path resolution, and plan labels. See [conversation provenance](docs/conversation_upstream.json), [inventory](docs/conversation_source_inventory.json), and [translation map](docs/conversation_translation_map.json).
+The second source is [`crates/agent_ui/src/conversation_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view.rs): **883,145 bytes and 22,512 lines**. Its production prefix is **169,343 bytes and 4,459 lines**, with **140 production functions** and three excluded test-only helpers. The `conversation` module translates conversation registration and permission selection, server startup and authentication, thread events, request elicitations, UI render decisions, notifications, Markdown path resolution, and plan labels. See [conversation provenance](translations/upstream/conversation_upstream.json), [inventory](translations/inventories/conversation_source_inventory.json), and [translation map](translations/mappings/agent/conversation_translation_map.json).
 
-The third source is [`crates/workspace/src/workspace.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs): **817,102 bytes and 21,569 lines**. Its production prefix is **493,795 bytes and 13,158 lines**, containing **393 function bodies**, **30 interface declarations**, and five excluded test-only helpers. The `workspace` module translates workspace creation, file and pane operations, navigation history, docking, collaboration/following, serialization, restoration, remote opening, shutdown, window titles, accessibility, rendering decisions, and window decorations. All **544 production-prefix comment entries** are preserved in indexed V comment ledgers, with explanations beside the translated logic. See [workspace provenance](docs/workspace_upstream.json), [inventory](docs/workspace_source_inventory.json), [translation map](docs/workspace_translation_map.json), and [adapter/continuation guide](docs/workspace_adapters.md).
+The third source is [`crates/workspace/src/workspace.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs): **817,102 bytes and 21,569 lines**. Its production prefix is **493,795 bytes and 13,158 lines**, containing **393 function bodies**, **30 interface declarations**, and five excluded test-only helpers. The `workspace` module translates workspace creation, file and pane operations, navigation history, docking, collaboration/following, serialization, restoration, remote opening, shutdown, window titles, accessibility, rendering decisions, and window decorations. All **544 production-prefix comment entries** are preserved in indexed V comment ledgers, with explanations beside the translated logic. See [workspace provenance](translations/upstream/workspace_upstream.json), [inventory](translations/inventories/workspace_source_inventory.json), [translation map](translations/mappings/workspace/workspace_translation_map.json), and [adapter/continuation guide](translations/mappings/workspace/workspace_adapters.md).
 
-The fourth source is [`crates/project/src/lsp_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_store.rs): **761,332 bytes and 18,864 lines**. Its prefix before the test module is **709,381 bytes and 17,600 lines**, with **383 production function bodies** and eight excluded test/test-support helpers. The `lspstore` module translates local and remote routing, language-server startup and shutdown, buffer registration, dynamic capabilities and document selectors, formatting and code actions, diagnostics and progress, request caches, completions, inlay hints, navigation, symbol labels, filesystem watchers, and RPC handlers. All **421 source-prefix comment entries** are retained in indexed V ledgers. See [LSP provenance](docs/lsp_store_upstream.json), [inventory](docs/lsp_store_source_inventory.json), [translation map](docs/lsp_store_translation_map.json), and [adapter/continuation guide](docs/lsp_store_adapters.md).
+The fourth source is [`crates/project/src/lsp_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_store.rs): **761,332 bytes and 18,864 lines**. Its prefix before the test module is **709,381 bytes and 17,600 lines**, with **383 production function bodies** and eight excluded test/test-support helpers. The `lspstore` module translates local and remote routing, language-server startup and shutdown, buffer registration, dynamic capabilities and document selectors, formatting and code actions, diagnostics and progress, request caches, completions, inlay hints, navigation, symbol labels, filesystem watchers, and RPC handlers. All **421 source-prefix comment entries** are retained in indexed V ledgers. See [LSP provenance](translations/upstream/lsp_store_upstream.json), [inventory](translations/inventories/lsp_store_source_inventory.json), [translation map](translations/mappings/project/lsp_store_translation_map.json), and [adapter/continuation guide](translations/mappings/project/lsp_store_adapters.md).
 
-The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_panel.rs): **711,559 bytes and 18,797 lines**. Its production prefix is **418,077 bytes and 10,837 lines**, containing **329 production function entries** and four excluded test-only helpers. Both conditional implementations of `potential_co_authors` are represented by one feature-aware V method. The `gitpanel` module translates selection and tree layout, staging and discard, commit/amend/stash operations, remote operations, commit-message generation, draft persistence, history, rendering decisions, and event callbacks. All **280 production-prefix comments** are retained in an indexed V ledger, with adapted comments beside the corresponding logic. See [Git panel provenance](docs/gitpanel_upstream.json), [inventory](docs/gitpanel_source_inventory.json), [translation map](docs/gitpanel_translation_map.json), and [adapter guide](docs/gitpanel_adapters.md).
+The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_panel.rs): **711,559 bytes and 18,797 lines**. Its production prefix is **418,077 bytes and 10,837 lines**, containing **329 production function entries** and four excluded test-only helpers. Both conditional implementations of `potential_co_authors` are represented by one feature-aware V method. The `gitpanel` module translates selection and tree layout, staging and discard, commit/amend/stash operations, remote operations, commit-message generation, draft persistence, history, rendering decisions, and event callbacks. All **280 production-prefix comments** are retained in an indexed V ledger, with adapted comments beside the corresponding logic. See [Git panel provenance](translations/upstream/gitpanel_upstream.json), [inventory](translations/inventories/gitpanel_source_inventory.json), [translation map](translations/mappings/git/gitpanel_translation_map.json), and [adapter guide](translations/mappings/git/gitpanel_adapters.md).
 
-The sixth source is [`crates/agent_ui/src/conversation_view/thread_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view/thread_view.rs): **666,096 bytes and 16,230 lines**. Its prefix through line **14,888** is **613,498 bytes**. The inventory contains **315 production function entries and seven excluded test-only entries**, for **322 entries** total. The embedded numbered-code tests at lines 578–680, the trailing test module at lines 14,889–16,230, and the separate test-only helper are omitted from the V implementation. All **376 source-prefix comment entries** are preserved in indexed V ledgers. The `conversation` module now also translates thread construction and recovery, submission and queue state, turn tracking, activity and permission controls, plan and compaction rendering, transcript entries and subagent cards, tools and terminal output, sandbox details, thinking and speed controls, errors and notices, feedback, and link-opening continuations. See [ThreadView provenance](docs/thread_view_upstream.json), [inventory](docs/thread_view_source_inventory.json), [translation map](docs/thread_view_translation_map.json), and [adapter guide](docs/thread_view_adapters.md).
+The sixth source is [`crates/agent_ui/src/conversation_view/thread_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view/thread_view.rs): **666,096 bytes and 16,230 lines**. Its prefix through line **14,888** is **613,498 bytes**. The inventory contains **315 production function entries and seven excluded test-only entries**, for **322 entries** total. The embedded numbered-code tests at lines 578–680, the trailing test module at lines 14,889–16,230, and the separate test-only helper are omitted from the V implementation. All **376 source-prefix comment entries** are preserved in indexed V ledgers. The `conversation` module now also translates thread construction and recovery, submission and queue state, turn tracking, activity and permission controls, plan and compaction rendering, transcript entries and subagent cards, tools and terminal output, sandbox details, thinking and speed controls, errors and notices, feedback, and link-opening continuations. See [ThreadView provenance](translations/upstream/thread_view_upstream.json), [inventory](translations/inventories/thread_view_source_inventory.json), [translation map](translations/mappings/agent/thread_view_translation_map.json), and [adapter guide](translations/mappings/shared/thread_view_adapters.md).
 
-The seventh source is [`crates/editor/src/element.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/element.rs): **586,974 bytes and 14,365 lines**. Its production prefix is **473,022 bytes and 11,440 lines**, containing **168 production function entries**. The `editorelement` module translates the element lifecycle, action registration, selection and text layout, UTF-8 hit testing, diagnostics, blocks and gutters, popovers, cursors, minimap and scrollbars, and paint ordering. All **262 production-prefix comments** are preserved in an indexed V ledger, alongside adapted comments in the implementation. Missing GPUI, editor/display-map, native font and sibling-module APIs are explicit typed adapter contracts. See [editor provenance](docs/editor_element_upstream.json), [inventory](docs/editor_element_source_inventory.json), [translation map](docs/editor_element_translation_map.json), and [adapter guide](docs/editor_element_adapters.md).
+The seventh source is [`crates/editor/src/element.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/element.rs): **586,974 bytes and 14,365 lines**. Its production prefix is **473,022 bytes and 11,440 lines**, containing **168 production function entries**. The `editorelement` module translates the element lifecycle, action registration, selection and text layout, UTF-8 hit testing, diagnostics, blocks and gutters, popovers, cursors, minimap and scrollbars, and paint ordering. All **262 production-prefix comments** are preserved in an indexed V ledger, alongside adapted comments in the implementation. Missing GPUI, editor/display-map, native font and sibling-module APIs are explicit typed adapter contracts. See [editor provenance](translations/upstream/editor_element_upstream.json), [inventory](translations/inventories/editor_element_source_inventory.json), [translation map](translations/mappings/editor/editor_element_translation_map.json), and [adapter guide](translations/mappings/editor/editor_element_adapters.md).
 
-The eighth source is [`crates/agent_ui/src/agent_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/agent_panel.rs): **582,478 bytes and 15,254 lines**. Its prefix through line **7,113** is **272,232 bytes**, with **238 production function entries** and **14 excluded test-only helpers**. The `agentpanel` module translates workspace action registration, saved panel restoration, draft and running-thread retention, agent selection, terminal startup and restoration, notifications, sibling worktree threads, clipboard import/export, menus, onboarding, drag/drop, and rendering. All **233 source-prefix comment entries** are preserved in indexed V ledgers. The trailing test module and test-only helpers are omitted; no tests were written or run for this port. See [AgentPanel provenance](docs/agent_panel_upstream.json), [inventory](docs/agent_panel_source_inventory.json), [translation map](docs/agent_panel_translation_map.json), and [adapter guide](docs/agent_panel_adapters.md), and [validation record](docs/agent_panel_validation.md).
+The eighth source is [`crates/agent_ui/src/agent_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/agent_panel.rs): **582,478 bytes and 15,254 lines**. Its prefix through line **7,113** is **272,232 bytes**, with **238 production function entries** and **14 excluded test-only helpers**. The `agentpanel` module translates workspace action registration, saved panel restoration, draft and running-thread retention, agent selection, terminal startup and restoration, notifications, sibling worktree threads, clipboard import/export, menus, onboarding, drag/drop, and rendering. All **233 source-prefix comment entries** are preserved in indexed V ledgers. The trailing test module and test-only helpers are omitted; no tests were written or run for this port. See [AgentPanel provenance](translations/upstream/agent_panel_upstream.json), [inventory](translations/inventories/agent_panel_source_inventory.json), [translation map](translations/mappings/agent/agent_panel_translation_map.json), and [adapter guide](translations/mappings/agent/agent_panel_adapters.md), and [validation record](translations/validation/agent_panel_validation.md).
 
-The ninth source is [`crates/project/src/git_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/git_store.rs): **548,039 bytes and 14,193 lines**. Production code appears both before and after the inline test module: lines **1–11,861** and **13,864–14,193**. The `gitstore` module translates all **386 production function entries**, including the final repository scan worker and status conversions, with six test-only helpers excluded. Its logic covers repository discovery and parking, local/remote routing, serial Git jobs, bounded object reads, snapshots and status deltas, optimistic index patches, diff recalculation, conflict parsing, blame and permalinks, graph and commit streams, sharing, trust, and all **58 RPC registrations**. All **304 production comments** are preserved in an indexed V ledger. See [Git store provenance](docs/git_store_upstream.json), [inventory](docs/git_store_source_inventory.json), [translation map](docs/git_store_translation_map.json), [adapter guide](docs/git_store_adapters.md), and [validation](docs/git_store_validation.md).
+The ninth source is [`crates/project/src/git_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/git_store.rs): **548,039 bytes and 14,193 lines**. Production code appears both before and after the inline test module: lines **1–11,861** and **13,864–14,193**. The `gitstore` module translates all **386 production function entries**, including the final repository scan worker and status conversions, with six test-only helpers excluded. Its logic covers repository discovery and parking, local/remote routing, serial Git jobs, bounded object reads, snapshots and status deltas, optimistic index patches, diff recalculation, conflict parsing, blame and permalinks, graph and commit streams, sharing, trust, and all **58 RPC registrations**. All **304 production comments** are preserved in an indexed V ledger. See [Git store provenance](translations/upstream/git_store_upstream.json), [inventory](translations/inventories/git_store_source_inventory.json), [translation map](translations/mappings/project/git_store_translation_map.json), [adapter guide](translations/mappings/project/git_store_adapters.md), and [validation](translations/validation/git_store_validation.md).
 
-The tenth source is [`crates/settings_ui/src/page_data.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/page_data.rs): **544,887 bytes and 11,892 lines**. Its production prefix ends at line **11,847** and occupies **543,049 bytes**. The `settingspage` module translates the complete 15-page catalogue, **124 named functions**, **481 settings**, **14 dynamic groups**, **nine subpage links**, **two action links**, **97 section headers**, and **1,178 anonymous closures**. All **24 production-prefix comments** are retained in indexed V ledgers. Language inheritance, field writes, enum payload transitions, organization policy overrides, defaults, metadata, file scopes, and local rendering/action callbacks execute in V. The trailing test module is excluded, and no tests were written or run for this port. See [settings provenance](docs/page_data_upstream.json), [function map](docs/page_data_translation_map.json), [item and closure inventory](docs/page_data_items.json), [adapter guide](docs/page_data_adapters.md), and [validation record](docs/page_data_validation.md).
+The tenth source is [`crates/settings_ui/src/page_data.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/page_data.rs): **544,887 bytes and 11,892 lines**. Its production prefix ends at line **11,847** and occupies **543,049 bytes**. The `settingspage` module translates the complete 15-page catalogue, **124 named functions**, **481 settings**, **14 dynamic groups**, **nine subpage links**, **two action links**, **97 section headers**, and **1,178 anonymous closures**. All **24 production-prefix comments** are retained in indexed V ledgers. Language inheritance, field writes, enum payload transitions, organization policy overrides, defaults, metadata, file scopes, and local rendering/action callbacks execute in V. The trailing test module is excluded, and no tests were written or run for this port. See [settings provenance](translations/upstream/page_data_upstream.json), [function map](translations/mappings/shared/page_data_translation_map.json), [item and closure inventory](translations/reports/page_data_items.json), [adapter guide](translations/mappings/shared/page_data_adapters.md), and [validation record](translations/validation/page_data_validation.md).
 
-The eleventh source is [`crates/outline_panel/src/outline_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/outline_panel/src/outline_panel.rs): **517,342 bytes and 13,497 lines**. Its production prefix ends at line **5,985** and occupies **244,134 bytes**. The `outlinepanel` module translates all **143 production function entries**, the **18-action registration macro**, and all **31 production comments**. It includes filesystem sections and directory folding, nested and overlapping outline collection, excerpt and symbol selection, search context and highlights, fuzzy-result application, asynchronous updates, editor/settings events, persistence, navigation, menus, rendering, and Panel traits. Native editor/GPUI, language-outline, fuzzy-matcher, icon and persistence calls have typed adapter contracts. See [outline-panel provenance](docs/outline_panel_upstream.json), [inventory](docs/outline_panel_source_inventory.json), [translation map](docs/outline_panel_translation_map.json), [adapter guide](docs/outline_panel_adapters.md), and [validation](docs/outline_panel_validation.md).
+The eleventh source is [`crates/outline_panel/src/outline_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/outline_panel/src/outline_panel.rs): **517,342 bytes and 13,497 lines**. Its production prefix ends at line **5,985** and occupies **244,134 bytes**. The `outlinepanel` module translates all **143 production function entries**, the **18-action registration macro**, and all **31 production comments**. It includes filesystem sections and directory folding, nested and overlapping outline collection, excerpt and symbol selection, search context and highlights, fuzzy-result application, asynchronous updates, editor/settings events, persistence, navigation, menus, rendering, and Panel traits. Native editor/GPUI, language-outline, fuzzy-matcher, icon and persistence calls have typed adapter contracts. See [outline-panel provenance](translations/upstream/outline_panel_upstream.json), [inventory](translations/inventories/outline_panel_source_inventory.json), [translation map](translations/mappings/editor/outline_panel_translation_map.json), [adapter guide](translations/mappings/editor/outline_panel_adapters.md), and [validation](translations/validation/outline_panel_validation.md).
 
-The twelfth source is [`crates/editor/src/editor.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/editor.rs): **495,956 bytes and 13,476 lines**. The `editorcore` module maps **491 production function bodies**, **26 trait declarations**, and all **349 source comments**. Six test-only helpers and the inline tooltip test instrumentation are excluded. Its editor construction, text editing, transaction/selection history, completion replacement, snippet state, highlighting, buffer events, settings, LSP lifecycle, persistence continuations, gutter calculations, relative line numbers, and prompt UI logic execute in V. Its renderer creates the existing `editorelement.EditorElement`. The buffer adapter uses UTF-8 byte positions and versioned anchors, including undo/redo restoration; external GPUI, project, debugger, parser, filesystem, and database APIs use explicit host contracts. See [editor-core provenance](docs/editor_upstream.json), [function map](docs/editor_translation_map.json), [constructor field map](docs/editor_constructor_fields.json), [adapter guide](docs/editor_adapters.md), and [validation record](docs/editor_validation.md). **No tests were added or run for rank 12.**
+The twelfth source is [`crates/editor/src/editor.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/editor.rs): **495,956 bytes and 13,476 lines**. The `editorcore` module maps **491 production function bodies**, **26 trait declarations**, and all **349 source comments**. Six test-only helpers and the inline tooltip test instrumentation are excluded. Its editor construction, text editing, transaction/selection history, completion replacement, snippet state, highlighting, buffer events, settings, LSP lifecycle, persistence continuations, gutter calculations, relative line numbers, and prompt UI logic execute in V. Its renderer creates the existing `editorelement.EditorElement`. The buffer adapter uses UTF-8 byte positions and versioned anchors, including undo/redo restoration; external GPUI, project, debugger, parser, filesystem, and database APIs use explicit host contracts. See [editor-core provenance](translations/upstream/editor_upstream.json), [function map](translations/mappings/editor/editor_translation_map.json), [constructor field map](translations/reports/editor_constructor_fields.json), [adapter guide](translations/mappings/shared/editor_adapters.md), and [validation record](translations/validation/editor_validation.md). **No tests were added or run for rank 12.**
 
-The thirteenth source is [`crates/gpui/src/window.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/window.rs): **445,145 bytes and 11,357 lines**. Its production prefix is **331,934 bytes through line 8,521**. The `gpuiwindow` module maps **432 production function bodies**, **one Focusable interface declaration**, and all **1,124 production-prefix comments**. Fifteen test/test-support helpers and the two trailing inline test modules are excluded. Window construction, placement, frame pacing, invalidation, focus and arena ownership, rendering scopes, keyed state, layout and painting, input propagation, key chords, touch gestures, actions, native window callbacks, accessibility and inspector control flow execute in V. Missing platform, GPU, font, Taffy, keymap and sibling-module services have typed adapters and actual callback/result boundaries. This GPUI source and its V port are **Apache-2.0** licensed. See [window provenance](docs/window_upstream.json), [function map](docs/window_translation_map.json), [adapter guide](docs/window_adapters.md), and [validation record](docs/window_validation.md).
+The thirteenth source is [`crates/gpui/src/window.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/window.rs): **445,145 bytes and 11,357 lines**. Its production prefix is **331,934 bytes through line 8,521**. The `gpuiwindow` module maps **432 production function bodies**, **one Focusable interface declaration**, and all **1,124 production-prefix comments**. Fifteen test/test-support helpers and the two trailing inline test modules are excluded. Window construction, placement, frame pacing, invalidation, focus and arena ownership, rendering scopes, keyed state, layout and painting, input propagation, key chords, touch gestures, actions, native window callbacks, accessibility and inspector control flow execute in V. Missing platform, GPU, font, Taffy, keymap and sibling-module services have typed adapters and actual callback/result boundaries. This GPUI source and its V port are **Apache-2.0** licensed. See [window provenance](translations/upstream/window_upstream.json), [function map](translations/mappings/gpui/window_translation_map.json), [adapter guide](translations/mappings/shared/window_adapters.md), and [validation record](translations/validation/window_validation.md).
 
-The fourteenth source is [`crates/agent/src/agent.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/agent.rs): **438,224 bytes and 11,014 lines**. Its production sections are lines **1–4,441** and **10,957–11,014**, including the MCP conversion helpers after the inline test module. The `nativeagent` module maps **143 production function bodies**, **two trait declarations**, and all **342 production comments**. It implements project context and skill discovery, trust checks, slash-command precedence, skill catalogs and body resolvers, native sessions and persistence, submission receipts, cancellation and retries, model selection, MCP dispatch, subagents, sibling threads, terminal ownership, and protocol conversions. Missing filesystem, database, language-model, GPUI, native-thread and terminal services use typed adapters and explicit completions. See [native-agent provenance](docs/native_agent_upstream.json), [function map](docs/native_agent_translation_map.json), [adapter guide](docs/native_agent_adapters.md), and [validation record](docs/native_agent_validation.md). **No tests were added, ported, or run for rank 14.**
+The fourteenth source is [`crates/agent/src/agent.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/agent.rs): **438,224 bytes and 11,014 lines**. Its production sections are lines **1–4,441** and **10,957–11,014**, including the MCP conversion helpers after the inline test module. The `nativeagent` module maps **143 production function bodies**, **two trait declarations**, and all **342 production comments**. It implements project context and skill discovery, trust checks, slash-command precedence, skill catalogs and body resolvers, native sessions and persistence, submission receipts, cancellation and retries, model selection, MCP dispatch, subagents, sibling threads, terminal ownership, and protocol conversions. Missing filesystem, database, language-model, GPUI, native-thread and terminal services use typed adapters and explicit completions. See [native-agent provenance](translations/upstream/native_agent_upstream.json), [function map](translations/mappings/agent/native_agent_translation_map.json), [adapter guide](translations/mappings/agent/native_agent_adapters.md), and [validation record](translations/validation/native_agent_validation.md). **No tests were added, ported, or run for rank 14.**
 
-The fifteenth source is [`crates/agent_servers/src/acp/v1.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_servers/src/acp/v1.rs): **432,393 bytes and 10,973 lines**. The `acpv1` module translates all **93 production functions**, including the client handlers after both inline test modules, and preserves all **55 source comments**. It includes process startup and shutdown, capability negotiation, settings/defaults, session sharing and abandonment, replay ordering, configuration and mode updates, session lists, authentication, prompts and cancellation, permissions, files, elicitations, subagents, and terminal handling. The inline `test_support` and `tests` modules and the `new_for_test` constructor are excluded under the ranking file's scope policy. Native SDK transport, GPUI and sibling services have typed, externally completed adapters. See [ACP v1 provenance](docs/acpv1_upstream.json), [function map](docs/acpv1_translation_map.json), [adapter guide](docs/acpv1_adapters.md), and [validation record](docs/acpv1_validation.md).
+The fifteenth source is [`crates/agent_servers/src/acp/v1.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_servers/src/acp/v1.rs): **432,393 bytes and 10,973 lines**. The `acpv1` module translates all **93 production functions**, including the client handlers after both inline test modules, and preserves all **55 source comments**. It includes process startup and shutdown, capability negotiation, settings/defaults, session sharing and abandonment, replay ordering, configuration and mode updates, session lists, authentication, prompts and cancellation, permissions, files, elicitations, subagents, and terminal handling. The inline `test_support` and `tests` modules and the `new_for_test` constructor are excluded under the ranking file's scope policy. Native SDK transport, GPUI and sibling services have typed, externally completed adapters. See [ACP v1 provenance](translations/upstream/acpv1_upstream.json), [function map](translations/mappings/agent/acpv1_translation_map.json), [adapter guide](translations/mappings/agent/acpv1_adapters.md), and [validation record](translations/validation/acpv1_validation.md).
 
-The sixteenth source is [`crates/dev_container/src/devcontainer_manifest.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/dev_container/src/devcontainer_manifest.rs): **420,622 bytes and 9,865 lines**. Its production prefix is **131,648 bytes and 3,438 lines**. The `devcontainer` module translates all **80 production entries** (78 distinct functions, including both platform branches for two UID methods) and preserves all **158 production comments**. Configuration substitution, image and Compose selection, local and OCI features, Dockerfile generation, metadata merges, build/run commands, UID updates, existing-container reuse, project naming, lifecycle scripts, and post-start markers execute in V. Missing filesystem, Docker/Podman, OCI, command runner, schema decoder, YAML, and Regex dependencies use explicit typed host adapters. See [provenance](docs/devcontainer_upstream.json), [function map](docs/devcontainer_translation_map.json), [adapter guide](docs/devcontainer_adapters.md), and [validation record](docs/devcontainer_validation.md). **No tests were added, ported, or run for rank 16.**
+The sixteenth source is [`crates/dev_container/src/devcontainer_manifest.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/dev_container/src/devcontainer_manifest.rs): **420,622 bytes and 9,865 lines**. Its production prefix is **131,648 bytes and 3,438 lines**. The `devcontainer` module translates all **80 production entries** (78 distinct functions, including both platform branches for two UID methods) and preserves all **158 production comments**. Configuration substitution, image and Compose selection, local and OCI features, Dockerfile generation, metadata merges, build/run commands, UID updates, existing-container reuse, project naming, lifecycle scripts, and post-start markers execute in V. Missing filesystem, Docker/Podman, OCI, command runner, schema decoder, YAML, and Regex dependencies use explicit typed host adapters. See [provenance](translations/upstream/devcontainer_upstream.json), [function map](translations/mappings/project/devcontainer_translation_map.json), [adapter guide](translations/mappings/project/devcontainer_adapters.md), and [validation record](translations/validation/devcontainer_validation.md). **No tests were added, ported, or run for rank 16.**
 
-Rank 17 is [`crates/agent/src/thread.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/thread.rs): **409,350 bytes and 10,577 lines**. The production prefix is **283,863 bytes through line 7,345**. The `agentthread` module maps **271 production function bodies and 20 interface declarations** and preserves **569 source comments**, with 18 test/test-support helpers excluded. It implements message and request conversion, thread models and persistence, completion and compaction continuations, tool dispatch, retry and cancellation, permissions, shared sandbox grants, and settings-driven authorization. Native language-model, GPUI, filesystem, sandboxing and sibling services have typed adapter contracts. See [provenance](docs/agent_thread_upstream.json), [function map](docs/agent_thread_translation_map.json), [adapter guide](docs/agent_thread_adapters.md), and [validation](docs/agent_thread_validation.md).
+Rank 17 is [`crates/agent/src/thread.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/thread.rs): **409,350 bytes and 10,577 lines**. The production prefix is **283,863 bytes through line 7,345**. The `agentthread` module maps **271 production function bodies and 20 interface declarations** and preserves **569 source comments**, with 18 test/test-support helpers excluded. It implements message and request conversion, thread models and persistence, completion and compaction continuations, tool dispatch, retry and cancellation, permissions, shared sandbox grants, and settings-driven authorization. Native language-model, GPUI, filesystem, sandboxing and sibling services have typed adapter contracts. See [provenance](translations/upstream/agent_thread_upstream.json), [function map](translations/mappings/agent/agent_thread_translation_map.json), [adapter guide](translations/mappings/agent/agent_thread_adapters.md), and [validation](translations/validation/agent_thread_validation.md).
 
-The eighteenth source is [`crates/zed/src/zed.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/zed.rs): **385,331 bytes and 10,686 lines**. Its production prefix is **112,258 bytes and 2,884 lines**. The `zedapp` module translates all **58 production function bodies**, represents the **one external declaration** through a native adapter, and preserves **89 production comments** and **17 action declarations** from three macros. Global and workspace initialization, window options, concurrent panels, action callbacks, the About window, quit confirmation, log loading, settings and keymap watchers, theme loading, project configuration, and bundled-file opening execute in V. Missing GPUI, project, filesystem, parser, image, process and platform dependencies use typed pending requests and ordered native effects. See [provenance](docs/zed_app_upstream.json), [function map](docs/zed_app_translation_map.json), [adapter guide](docs/zed_app_adapters.md), and [validation record](docs/zed_app_validation.md). **No tests were added, ported, or run for rank 18.**
+The eighteenth source is [`crates/zed/src/zed.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/zed.rs): **385,331 bytes and 10,686 lines**. Its production prefix is **112,258 bytes and 2,884 lines**. The `zedapp` module translates all **58 production function bodies**, represents the **one external declaration** through a native adapter, and preserves **89 production comments** and **17 action declarations** from three macros. Global and workspace initialization, window options, concurrent panels, action callbacks, the About window, quit confirmation, log loading, settings and keymap watchers, theme loading, project configuration, and bundled-file opening execute in V. Missing GPUI, project, filesystem, parser, image, process and platform dependencies use typed pending requests and ordered native effects. See [provenance](translations/upstream/zed_app_upstream.json), [function map](translations/mappings/application/zed_app_translation_map.json), [adapter guide](translations/mappings/application/zed_app_adapters.md), and [validation record](translations/validation/zed_app_validation.md). **No tests were added, ported, or run for rank 18.**
 
-Rank 19 is [`crates/markdown/src/markdown.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown/src/markdown.rs): **379,368 bytes and 9,844 lines**. The production prefix is **207,737 bytes through line 5,422**. The `markdownview` module maps **210 production functions** and preserves **176 source comments**, with three test-only helpers excluded. It implements Markdown parse continuations, event-to-element rendering, styles and layout, UTF-8 source mapping and UTF-16 platform input ranges, selection and mouse handling, links and images, and Mermaid state. Parser, language, native text shaping, HTML and Mermaid dependencies use typed results and explicit completion boundaries. See [provenance](docs/markdown_upstream.json), [function map](docs/markdown_translation_map.json), [adapter guide](docs/markdown_adapters.md), and [validation](docs/markdown_validation.md).
+Rank 19 is [`crates/markdown/src/markdown.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown/src/markdown.rs): **379,368 bytes and 9,844 lines**. The production prefix is **207,737 bytes through line 5,422**. The `markdownview` module maps **210 production functions** and preserves **176 source comments**, with three test-only helpers excluded. It implements Markdown parse continuations, event-to-element rendering, styles and layout, UTF-8 source mapping and UTF-16 platform input ranges, selection and mouse handling, links and images, and Mermaid state. Parser, language, native text shaping, HTML and Mermaid dependencies use typed results and explicit completion boundaries. See [provenance](translations/upstream/markdown_upstream.json), [function map](translations/mappings/ui/markdown_translation_map.json), [adapter guide](translations/mappings/shared/markdown_adapters.md), and [validation](translations/validation/markdown_validation.md).
 
-The twentieth source is [`crates/workspace/src/pane.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/pane.rs): **377,300 bytes and 9,963 lines**. Its production prefix is **198,276 bytes through line 5,112**. The `workspacepane` module translates all **165 production functions** and preserves all **148 source comments**, including pane action and split-action declarations. Pane construction, item activation and ordering, pinned and preview tabs, saving and closing, navigation history, drag/drop, tab rendering and UI callbacks execute in V. Native item, project, filesystem, prompt and GPUI services have explicit adapters. See [provenance](docs/workspace_pane_upstream.json), [function map](docs/workspace_pane_translation_map.json), [adapter guide](docs/workspace_pane_adapters.md), and [batch validation](docs/ranks_20_22_24_validation.md).
+The twentieth source is [`crates/workspace/src/pane.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/pane.rs): **377,300 bytes and 9,963 lines**. Its production prefix is **198,276 bytes through line 5,112**. The `workspacepane` module translates all **165 production functions** and preserves all **148 source comments**, including pane action and split-action declarations. Pane construction, item activation and ordering, pinned and preview tabs, saving and closing, navigation history, drag/drop, tab rendering and UI callbacks execute in V. Native item, project, filesystem, prompt and GPUI services have explicit adapters. See [provenance](translations/upstream/workspace_pane_upstream.json), [function map](translations/mappings/workspace/workspace_pane_translation_map.json), [adapter guide](translations/mappings/workspace/workspace_pane_adapters.md), and [batch validation](translations/validation/ranks_20_22_24_validation.md).
 
-Rank 21 is [`crates/search/src/project_search.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/project_search.rs): **370,962 bytes and 9,727 lines**. The production prefix is **132,773 bytes through line 3,547**. The `projectsearch` module maps **127 production functions** and preserves **63 source comments**, with two test-only helpers excluded. It implements search preparation, debounce, streamed result reuse and anchoring, path filters, history, replacement, result navigation, view observers and toolbar actions. Smart-case checks use the exact Unicode uppercase data from Zed's pinned Rust toolchain. Native search, query compilation, editor mutations and GUI services have typed request/result contracts. See [provenance](docs/project_search_upstream.json), [function map](docs/project_search_translation_map.json), [adapter guide](docs/project_search_adapters.md), and [validation](docs/project_search_validation.md).
+Rank 21 is [`crates/search/src/project_search.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/project_search.rs): **370,962 bytes and 9,727 lines**. The production prefix is **132,773 bytes through line 3,547**. The `projectsearch` module maps **127 production functions** and preserves **63 source comments**, with two test-only helpers excluded. It implements search preparation, debounce, streamed result reuse and anchoring, path filters, history, replacement, result navigation, view observers and toolbar actions. Smart-case checks use the exact Unicode uppercase data from Zed's pinned Rust toolchain. Native search, query compilation, editor mutations and GUI services have typed request/result contracts. See [provenance](translations/upstream/project_search_upstream.json), [function map](translations/mappings/search/project_search_translation_map.json), [adapter guide](translations/mappings/search/project_search_adapters.md), and [validation](translations/validation/project_search_validation.md).
 
-The twenty-second source is [`crates/agent_servers/src/acp/v2.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_servers/src/acp/v2.rs): **348,526 bytes and 8,606 lines**. Its production prefix is **81,631 bytes through line 2,118**. The `acpv2` module translates all **84 production functions** and preserves all **30 source comments**. Connection negotiation, scoped and ordered requests, authentication, session ownership and initialization, defaults and configuration, prompt receipts, cancellation, session closing and capability decisions execute in V. Native SDK transport and sibling services remain typed adapters with explicit completion. See [provenance](docs/acpv2_upstream.json), [function map](docs/acpv2_translation_map.json), [adapter guide](docs/acpv2_adapters.md), and [batch validation](docs/ranks_20_22_24_validation.md).
+The twenty-second source is [`crates/agent_servers/src/acp/v2.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_servers/src/acp/v2.rs): **348,526 bytes and 8,606 lines**. Its production prefix is **81,631 bytes through line 2,118**. The `acpv2` module translates all **84 production functions** and preserves all **30 source comments**. Connection negotiation, scoped and ordered requests, authentication, session ownership and initialization, defaults and configuration, prompt receipts, cancellation, session closing and capability decisions execute in V. Native SDK transport and sibling services remain typed adapters with explicit completion. See [provenance](translations/upstream/acpv2_upstream.json), [function map](translations/mappings/agent/acpv2_translation_map.json), [adapter guide](translations/mappings/agent/acpv2_adapters.md), and [batch validation](translations/validation/ranks_20_22_24_validation.md).
 
-Rank 23 is [`crates/project_panel/src/project_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project_panel/src/project_panel.rs): **347,068 bytes and 8,461 lines**. The `projectpanel` module translates all **198 production functions** and preserves **249 source comments**. It covers directory visibility and folding, selection and navigation, diagnostics, file operations, drag/drop, menus, rendering decisions, callbacks, and pending native operations. The unguarded `select_path_for_test` method is retained because it is part of the production source. GPUI, project/worktree, filesystem, icons, and other sibling services use typed adapters. See [provenance](docs/project_panel_upstream.json), [function map](docs/project_panel_translation_map.json), [adapter guide](docs/project_panel_adapters.md), and [validation](docs/project_panel_validation.json).
+Rank 23 is [`crates/project_panel/src/project_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project_panel/src/project_panel.rs): **347,068 bytes and 8,461 lines**. The `projectpanel` module translates all **198 production functions** and preserves **249 source comments**. It covers directory visibility and folding, selection and navigation, diagnostics, file operations, drag/drop, menus, rendering decisions, callbacks, and pending native operations. The unguarded `select_path_for_test` method is retained because it is part of the production source. GPUI, project/worktree, filesystem, icons, and other sibling services use typed adapters. See [provenance](translations/upstream/project_panel_upstream.json), [function map](translations/mappings/project/project_panel_translation_map.json), [adapter guide](translations/mappings/project/project_panel_adapters.md), and [validation](translations/validation/project_panel_validation.json).
 
-The twenty-fourth source is [`crates/git_ui/src/git_graph.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_graph.rs): **343,580 bytes and 9,133 lines**. Its production prefix is **213,310 bytes through line 5,439**. The `gitgraph` module translates all **151 production functions**; seven test-only helpers and the trailing inline test module are excluded. All **109 source comments** are preserved. Graph lanes and connectors, changed-file trees, commit selection and search, reference menus, UI rendering and callbacks, loading continuations and persistence decisions execute in V. Native Git, database, timestamp, image, project and GPUI APIs use explicit adapters. See [provenance](docs/git_graph_upstream.json), [function map](docs/git_graph_translation_map.json), [adapter guide](docs/git_graph_adapters.md), and [batch validation](docs/ranks_20_22_24_validation.md). **No tests were written, ported, or run for ranks 20, 22 or 24.**
+The twenty-fourth source is [`crates/git_ui/src/git_graph.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_graph.rs): **343,580 bytes and 9,133 lines**. Its production prefix is **213,310 bytes through line 5,439**. The `gitgraph` module translates all **151 production functions**; seven test-only helpers and the trailing inline test module are excluded. All **109 source comments** are preserved. Graph lanes and connectors, changed-file trees, commit selection and search, reference menus, UI rendering and callbacks, loading continuations and persistence decisions execute in V. Native Git, database, timestamp, image, project and GPUI APIs use explicit adapters. See [provenance](translations/upstream/git_graph_upstream.json), [function map](translations/mappings/git/git_graph_translation_map.json), [adapter guide](translations/mappings/git/git_graph_adapters.md), and [batch validation](translations/validation/ranks_20_22_24_validation.md). **No tests were written, ported, or run for ranks 20, 22 or 24.**
 
-Rank 25 is [`crates/sidebar/src/sidebar.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/sidebar/src/sidebar.rs): **340,717 bytes and 8,692 lines**. The `sidebar` module translates all **204 production functions** and preserves **260 comments**; two test-only helpers are excluded. It covers row rebuilding, workspace and thread state, navigation and activation, renaming, MRU switching, archive/restore sequencing, cancellation, rendering decisions, and callbacks. Native workspace, thread, persistence, and GPUI calls use typed contracts and explicit continuations. See [provenance](docs/sidebar_upstream.json), [function map](docs/sidebar_translation_map.json), [adapter guide](docs/sidebar_adapters.md), and [validation](docs/ranks_23_25_27_validation.md).
+Rank 25 is [`crates/sidebar/src/sidebar.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/sidebar/src/sidebar.rs): **340,717 bytes and 8,692 lines**. The `sidebar` module translates all **204 production functions** and preserves **260 comments**; two test-only helpers are excluded. It covers row rebuilding, workspace and thread state, navigation and activation, renaming, MRU switching, archive/restore sequencing, cancellation, rendering decisions, and callbacks. Native workspace, thread, persistence, and GPUI calls use typed contracts and explicit continuations. See [provenance](translations/upstream/sidebar_upstream.json), [function map](translations/mappings/workspace/sidebar_translation_map.json), [adapter guide](translations/mappings/workspace/sidebar_adapters.md), and [validation](translations/validation/ranks_23_25_27_validation.md).
 
-Rank 26 is [`crates/worktree/src/worktree.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/worktree/src/worktree.rs): **315,980 bytes and 8,482 lines**. Its production prefix is **294,495 bytes through line 7,915**. The `worktree` module maps **304 production function bodies** and preserves **450 comments**; fourteen test/test-support entries and the trailing test module are excluded. It implements local and remote worktree state, snapshots and traversal, scanning and filesystem event processing, entry identities, ignore rules, Git discovery and watches, update serialization, file operations and text decoding. Native filesystem, Git, glob/ignore matching, encoding and GPUI services use typed adapters. See [provenance](docs/worktree_upstream.json), [function map](docs/worktree_translation_map.json), [adapter guide](docs/worktree_adapters.md), and [batch validation](docs/ranks_26_28_30_validation.md).
+Rank 26 is [`crates/worktree/src/worktree.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/worktree/src/worktree.rs): **315,980 bytes and 8,482 lines**. Its production prefix is **294,495 bytes through line 7,915**. The `worktree` module maps **304 production function bodies** and preserves **450 comments**; fourteen test/test-support entries and the trailing test module are excluded. It implements local and remote worktree state, snapshots and traversal, scanning and filesystem event processing, entry identities, ignore rules, Git discovery and watches, update serialization, file operations and text decoding. Native filesystem, Git, glob/ignore matching, encoding and GPUI services use typed adapters. See [provenance](translations/upstream/worktree_upstream.json), [function map](translations/mappings/project/worktree_translation_map.json), [adapter guide](translations/mappings/project/worktree_adapters.md), and [batch validation](translations/validation/ranks_26_28_30_validation.md).
 
-Rank 27 is [`crates/multi_buffer/src/multi_buffer.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/multi_buffer/src/multi_buffer.rs): **315,775 bytes and 8,564 lines**. The `multibuffer` module maps **413 production function bodies and eight interface declarations**, preserves **187 comments**, and excludes 11 test-support helpers. It implements excerpt and buffer ownership, byte/UTF-16/point coordinates, anchors and cursor traversal, text and diff transforms, edit grouping, metadata projection, diagnostics, selections, brackets and outlines, lazy indentation iterators, and resumable enclosing-indent scans. Native text buffers, language/parser metadata, grapheme segmentation, and language-aware chunks use typed sibling-module contracts. Missing native adapters fail explicitly. See [provenance](docs/multi_buffer_upstream.json), [function map](docs/multi_buffer_translation_map.json), [adapter guide](docs/multi_buffer_adapters.md), and [validation](docs/ranks_23_25_27_validation.md).
+Rank 27 is [`crates/multi_buffer/src/multi_buffer.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/multi_buffer/src/multi_buffer.rs): **315,775 bytes and 8,564 lines**. The `multibuffer` module maps **413 production function bodies and eight interface declarations**, preserves **187 comments**, and excludes 11 test-support helpers. It implements excerpt and buffer ownership, byte/UTF-16/point coordinates, anchors and cursor traversal, text and diff transforms, edit grouping, metadata projection, diagnostics, selections, brackets and outlines, lazy indentation iterators, and resumable enclosing-indent scans. Native text buffers, language/parser metadata, grapheme segmentation, and language-aware chunks use typed sibling-module contracts. Missing native adapters fail explicitly. See [provenance](translations/upstream/multi_buffer_upstream.json), [function map](translations/mappings/text/multi_buffer_translation_map.json), [adapter guide](translations/mappings/text/multi_buffer_adapters.md), and [validation](translations/validation/ranks_23_25_27_validation.md).
 
-Rank 28 is [`crates/settings_ui/src/settings_ui.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/settings_ui.rs): **313,579 bytes and 8,162 lines**. Production occupies **213,177 bytes**, comprising lines 1–5,448 and the blank separator at line 7,796 between excluded test modules. The `settingsui` module maps **137 production function bodies and seven interface declarations** and preserves **189 comments**. It implements settings search and navigation, page and field rendering, value conversion, control callbacks, project-settings update queues and opening flows, reusing the existing `settingspage` catalogue. Native fuzzy matching, JSONC rewriting, editors and windows use explicit adapters. See [provenance](docs/settings_ui_upstream.json), [function map](docs/settings_ui_translation_map.json), [adapter guide](docs/settings_ui_adapters.md), and [batch validation](docs/ranks_26_28_30_validation.md).
+Rank 28 is [`crates/settings_ui/src/settings_ui.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/settings_ui.rs): **313,579 bytes and 8,162 lines**. Production occupies **213,177 bytes**, comprising lines 1–5,448 and the blank separator at line 7,796 between excluded test modules. The `settingsui` module maps **137 production function bodies and seven interface declarations** and preserves **189 comments**. It implements settings search and navigation, page and field rendering, value conversion, control callbacks, project-settings update queues and opening flows, reusing the existing `settingspage` catalogue. Native fuzzy matching, JSONC rewriting, editors and windows use explicit adapters. See [provenance](translations/upstream/settings_ui_upstream.json), [function map](translations/mappings/settings/settings_ui_translation_map.json), [adapter guide](translations/mappings/settings/settings_ui_adapters.md), and [batch validation](translations/validation/ranks_26_28_30_validation.md).
 
-Rank 30 is [`crates/workspace/src/persistence.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/persistence.rs): **286,225 bytes and 7,742 lines**. Its production prefix is **110,928 bytes through line 3,044**. The `workspacepersistence` module maps **92 production function bodies**, excludes one helper inside a test-only query macro, and preserves **97 comments**. It translates database migrations and queries, workspace/remote identity, recursive pane persistence, nested transaction ordering, window state, recent workspaces, trust data and filesystem cleanup decisions. Native SQL, filesystem and GPUI access use typed adapters. See [provenance](docs/workspace_persistence_upstream.json), [function map](docs/workspace_persistence_translation_map.json), [adapter guide](docs/workspace_persistence_adapters.md), and [batch validation](docs/ranks_26_28_30_validation.md). **No tests were written, ported, or run for ranks 26, 28 or 30.**
+Rank 30 is [`crates/workspace/src/persistence.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/persistence.rs): **286,225 bytes and 7,742 lines**. Its production prefix is **110,928 bytes through line 3,044**. The `workspacepersistence` module maps **92 production function bodies**, excludes one helper inside a test-only query macro, and preserves **97 comments**. It translates database migrations and queries, workspace/remote identity, recursive pane persistence, nested transaction ordering, window state, recent workspaces, trust data and filesystem cleanup decisions. Native SQL, filesystem and GPUI access use typed adapters. See [provenance](translations/upstream/workspace_persistence_upstream.json), [function map](translations/mappings/workspace/workspace_persistence_translation_map.json), [adapter guide](translations/mappings/workspace/workspace_persistence_adapters.md), and [batch validation](translations/validation/ranks_26_28_30_validation.md). **No tests were written, ported, or run for ranks 26, 28 or 30.**
 
-Rank 32 is [`crates/language_models/src/provider/bedrock.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models/src/provider/bedrock.rs): **264,266 bytes and 6,684 lines**. The `bedrock` module translates its **101 production functions** through line **3,620** and preserves all **190 production comments**. Its scope includes authentication and credential caching, model discovery and settings, Converse requests and streaming, Mantle requests and cumulative response snapshots, and configuration controls. Missing AWS, HTTP, credential-store, model-catalogue and GUI dependencies use typed adapters. See [provenance](docs/bedrock_upstream.json), [function map](docs/bedrock_translation_map.json), and [adapter guide](docs/bedrock_adapters.md).
+Rank 32 is [`crates/language_models/src/provider/bedrock.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models/src/provider/bedrock.rs): **264,266 bytes and 6,684 lines**. The `bedrock` module translates its **101 production functions** through line **3,620** and preserves all **190 production comments**. Its scope includes authentication and credential caching, model discovery and settings, Converse requests and streaming, Mantle requests and cumulative response snapshots, and configuration controls. Missing AWS, HTTP, credential-store, model-catalogue and GUI dependencies use typed adapters. See [provenance](translations/upstream/bedrock_upstream.json), [function map](translations/mappings/llm/bedrock_translation_map.json), and [adapter guide](translations/mappings/llm/bedrock_adapters.md).
 
-Rank 34 is [`crates/zeta_prompt/src/zeta_prompt.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zeta_prompt/src/zeta_prompt.rs): **243,327 bytes and 7,141 lines**. The `zetaprompt` module translates **104 production functions** and preserves **284 production comments** across lines **1–3,149**, **4,038–4,663**, and **5,316–5,521**. Those sections include production code after two embedded test modules. Its scope includes format selection, prompt budgets, event and related-file rendering, cursor regions, hashline commands, variable edits, FIM assembly and Zeta 1 compatibility. The separate excerpt-range, multi-region, hashed-region and unified-diff modules have typed adapter contracts. See [provenance](docs/zeta_prompt_upstream.json), [function map](docs/zeta_prompt_translation_map.json), and [adapter guide](docs/zeta_prompt_adapters.md).
+Rank 34 is [`crates/zeta_prompt/src/zeta_prompt.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zeta_prompt/src/zeta_prompt.rs): **243,327 bytes and 7,141 lines**. The `zetaprompt` module translates **104 production functions** and preserves **284 production comments** across lines **1–3,149**, **4,038–4,663**, and **5,316–5,521**. Those sections include production code after two embedded test modules. Its scope includes format selection, prompt budgets, event and related-file rendering, cursor regions, hashline commands, variable edits, FIM assembly and Zeta 1 compatibility. The separate excerpt-range, multi-region, hashed-region and unified-diff modules have typed adapter contracts. See [provenance](translations/upstream/zeta_prompt_upstream.json), [function map](translations/mappings/agent/zeta_prompt_translation_map.json), and [adapter guide](translations/mappings/agent/zeta_prompt_adapters.md).
 
-Rank 35 is [`crates/terminal/src/terminal.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal/src/terminal.rs): **240,723 bytes and 6,510 lines**. The `terminalcore` module translates **161 production function bodies** across lines **1–554 and 609–3,673**, retaining the production code after the embedded domain tests, and preserves **255 comments**. Its scope includes terminal construction, local/remote process state, PTY events, input and mouse translation, selections and hyperlinks, shell integration, completion tracking, task exit policy and delayed cleanup. Missing Alacritty, PTY, process, filesystem and GPUI APIs have typed host contracts with owned resources and explicit completions. See [provenance](docs/terminal_core_upstream.json), [function map](docs/terminal_core_translation_map.json), [adapter guide](docs/terminal_core_adapters.md), and [ownership validation](docs/terminal_core_ownership_validation.json).
+Rank 35 is [`crates/terminal/src/terminal.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal/src/terminal.rs): **240,723 bytes and 6,510 lines**. The `terminalcore` module translates **161 production function bodies** across lines **1–554 and 609–3,673**, retaining the production code after the embedded domain tests, and preserves **255 comments**. Its scope includes terminal construction, local/remote process state, PTY events, input and mouse translation, selections and hyperlinks, shell integration, completion tracking, task exit policy and delayed cleanup. Missing Alacritty, PTY, process, filesystem and GPUI APIs have typed host contracts with owned resources and explicit completions. See [provenance](translations/upstream/terminal_core_upstream.json), [function map](translations/mappings/terminal/terminal_core_translation_map.json), [adapter guide](translations/mappings/terminal/terminal_core_adapters.md), and [ownership validation](translations/validation/terminal_core_ownership_validation.json).
 
-Rank 36 is [`crates/editor/src/display_map/block_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map/block_map.rs): **235,425 bytes and 5,819 lines**. The `blockmap` module translates **97 production functions** through line **2,948**, excluding the test-only `BlockSnapshot::text` helper, and preserves **83 production comments**. Its scope includes custom blocks, placements and transforms, display-coordinate mapping, snapshot cursors, block edits, excerpt headers and companion spacers. The module uses the existing `multibuffer` translation and typed wrap-map, GUI and companion contracts. See [provenance](docs/block_map_upstream.json), [function map](docs/block_map_translation_map.json), and [adapter guide](docs/block_map_adapters.md).
+Rank 36 is [`crates/editor/src/display_map/block_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map/block_map.rs): **235,425 bytes and 5,819 lines**. The `blockmap` module translates **97 production functions** through line **2,948**, excluding the test-only `BlockSnapshot::text` helper, and preserves **83 production comments**. Its scope includes custom blocks, placements and transforms, display-coordinate mapping, snapshot cursors, block edits, excerpt headers and companion spacers. The module uses the existing `multibuffer` translation and typed wrap-map, GUI and companion contracts. See [provenance](translations/upstream/block_map_upstream.json), [function map](translations/mappings/editor/block_map_translation_map.json), and [adapter guide](translations/mappings/editor/block_map_adapters.md).
 
-Rank 37 is [`crates/gpui/src/elements/div.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/elements/div.rs): **233,887 bytes and 5,865 lines**. The `gpuidiv` module translates **210 production function bodies and one interface declaration** through line **4,538**, preserving **688 comments**. It includes consuming element builders, style refinement, layout/prepaint/paint, scroll handles, focus and accessibility, event propagation, click/hover/drag/drop state and tooltip continuations. Native layout, rendering, platform events and application services have typed contracts. The source and translation are **Apache-2.0** licensed. See [provenance](docs/gpui_div_upstream.json), [function map](docs/gpui_div_translation_map.json), [adapter guide](docs/gpui_div_adapters.md), and [ownership validation](docs/gpui_div_ownership_validation.json).
+Rank 37 is [`crates/gpui/src/elements/div.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/elements/div.rs): **233,887 bytes and 5,865 lines**. The `gpuidiv` module translates **210 production function bodies and one interface declaration** through line **4,538**, preserving **688 comments**. It includes consuming element builders, style refinement, layout/prepaint/paint, scroll handles, focus and accessibility, event propagation, click/hover/drag/drop state and tooltip continuations. Native layout, rendering, platform events and application services have typed contracts. The source and translation are **Apache-2.0** licensed. See [provenance](translations/upstream/gpui_div_upstream.json), [function map](translations/mappings/gpui/gpui_div_translation_map.json), [adapter guide](translations/mappings/gpui/gpui_div_adapters.md), and [ownership validation](translations/validation/gpui_div_ownership_validation.json).
 
-Rank 38 is [`crates/language/src/buffer.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language/src/buffer.rs): **232,250 bytes and 6,282 lines**. The `languagebuffer` module covers **251 production function bodies and 12 File/LocalFile trait declarations**, excludes 17 test-support helpers, and preserves all **535 source-prefix comments** through line **6,237**. Its scope includes buffer state, edits and transactions, parsing and reload continuations, autoindentation, snapshots, diagnostics, highlighting, outline queries and text helpers. Lower text/CRDT, syntax, file and GPUI dependencies have typed adapters. See [provenance](docs/language_buffer_upstream.json), [function map](docs/language_buffer_translation_map.json), and [adapter guide](docs/language_buffer_adapters.md).
+Rank 38 is [`crates/language/src/buffer.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language/src/buffer.rs): **232,250 bytes and 6,282 lines**. The `languagebuffer` module covers **251 production function bodies and 12 File/LocalFile trait declarations**, excludes 17 test-support helpers, and preserves all **535 source-prefix comments** through line **6,237**. Its scope includes buffer state, edits and transactions, parsing and reload continuations, autoindentation, snapshots, diagnostics, highlighting, outline queries and text helpers. Lower text/CRDT, syntax, file and GPUI dependencies have typed adapters. See [provenance](translations/upstream/language_buffer_upstream.json), [function map](translations/mappings/language/language_buffer_translation_map.json), and [adapter guide](translations/mappings/language/language_buffer_adapters.md).
 
-Rank 40 is [`crates/project/src/lsp_command.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_command.rs): **226,028 bytes and 6,376 lines**, all within the production scope. The `lspcommand` module covers **319 function bodies, 9 LspCommand trait declarations and 40 comments**. It translates capability checks, request construction, LSP/protobuf conversions, buffer/version readiness, completions, locations and call hierarchy, inlay hints, diagnostics, formatting and semantic-token command families. Native server, project, buffer and sibling signature-help operations retain typed contracts. See [provenance](docs/lsp_command_upstream.json), [function map](docs/lsp_command_translation_map.json), and [adapter guide](docs/lsp_command_adapters.md).
+Rank 40 is [`crates/project/src/lsp_command.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_command.rs): **226,028 bytes and 6,376 lines**, all within the production scope. The `lspcommand` module covers **319 function bodies, 9 LspCommand trait declarations and 40 comments**. It translates capability checks, request construction, LSP/protobuf conversions, buffer/version readiness, completions, locations and call hierarchy, inlay hints, diagnostics, formatting and semantic-token command families. Native server, project, buffer and sibling signature-help operations retain typed contracts. See [provenance](translations/upstream/lsp_command_upstream.json), [function map](translations/mappings/project/lsp_command_translation_map.json), and [adapter guide](translations/mappings/project/lsp_command_adapters.md).
 
-Rank 42 is [`crates/editor/src/split.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/split.rs): **205,899 bytes and 6,631 lines**. The `editorsplit` module covers **79 production function bodies** through line **2,350**, excludes eight test-only helpers, and preserves all **40 prefix comments**, including comments within those excluded helpers. It translates patch/range projection, excerpt synchronization, split lifecycle, width/focus decisions, search routing, Item forwarding and toolbar/render descriptions. It reuses the existing `multibuffer` and `blockmap` types with native Editor, diff and GPUI adapters. See [provenance](docs/editor_split_upstream.json), [function map](docs/editor_split_translation_map.json), and [adapter guide](docs/editor_split_adapters.md).
+Rank 42 is [`crates/editor/src/split.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/split.rs): **205,899 bytes and 6,631 lines**. The `editorsplit` module covers **79 production function bodies** through line **2,350**, excludes eight test-only helpers, and preserves all **40 prefix comments**, including comments within those excluded helpers. It translates patch/range projection, excerpt synchronization, split lifecycle, width/focus decisions, search routing, Item forwarding and toolbar/render descriptions. It reuses the existing `multibuffer` and `blockmap` types with native Editor, diff and GPUI adapters. See [provenance](translations/upstream/editor_split_upstream.json), [function map](translations/mappings/editor/editor_split_translation_map.json), and [adapter guide](translations/mappings/editor/editor_split_adapters.md).
 
-Rank 44 is [`crates/search/src/buffer_search.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/buffer_search.rs): **189,164 bytes and 4,919 lines**. The `buffersearch` module translates **71 production function bodies and 24 comments** through line **1,914**. Its scope includes search-bar lifecycle, settings and smart case, search and replacement continuations, match navigation, selection search, history, split-editor routing and toolbar rendering. Native searchable items, query compilation, editors and GPUI use typed adapters. See [provenance](docs/buffer_search_upstream.json), [function map](docs/buffer_search_translation_map.json), and [adapter guide](docs/buffer_search_adapters.md).
+Rank 44 is [`crates/search/src/buffer_search.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/buffer_search.rs): **189,164 bytes and 4,919 lines**. The `buffersearch` module translates **71 production function bodies and 24 comments** through line **1,914**. Its scope includes search-bar lifecycle, settings and smart case, search and replacement continuations, match navigation, selection search, history, split-editor routing and toolbar rendering. Native searchable items, query compilation, editors and GPUI use typed adapters. See [provenance](translations/upstream/buffer_search_upstream.json), [function map](translations/mappings/search/buffer_search_translation_map.json), and [adapter guide](translations/mappings/search/buffer_search_adapters.md).
 
-Rank 45 is [`crates/editor/src/display_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map.rs): **187,040 bytes and 4,963 lines**. The `displaymap` module translates **146 production function bodies and one trait declaration**, with **159 comments**, through line **2,772**; four test-only helpers are excluded. Its scope includes display-map synchronization and companions, folding and creases, inlays and blocks, highlights and diagnostics, text/point projection, layout and indentation. Missing sibling transform stages and native services have typed adapters. See [provenance](docs/display_map_upstream.json), [function map](docs/display_map_translation_map.json), and [adapter guide](docs/display_map_adapters.md).
+Rank 45 is [`crates/editor/src/display_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map.rs): **187,040 bytes and 4,963 lines**. The `displaymap` module translates **146 production function bodies and one trait declaration**, with **159 comments**, through line **2,772**; four test-only helpers are excluded. Its scope includes display-map synchronization and companions, folding and creases, inlays and blocks, highlights and diagnostics, text/point projection, layout and indentation. Missing sibling transform stages and native services have typed adapters. See [provenance](translations/upstream/display_map_upstream.json), [function map](translations/mappings/editor/display_map_translation_map.json), and [adapter guide](translations/mappings/editor/display_map_adapters.md).
 
-Rank 46 is [`crates/vim/src/motion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/motion.rs): **186,828 bytes and 5,689 lines**. The `vimmotion` module translates **72 production function bodies and 149 comments** through line **3,398**. Its scope includes motion dispatch and selection expansion, word and subword movement, character searches, sentences, paragraphs, brackets, document and screen movement, text objects, operators and action registration. Text positions retain UTF-8 byte coordinates; native display projection, syntax and editor operations have explicit contracts. See [provenance](docs/vim_motion_upstream.json), [function map](docs/vim_motion_translation_map.json), and [adapter guide](docs/vim_motion_adapters.md).
+Rank 46 is [`crates/vim/src/motion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/motion.rs): **186,828 bytes and 5,689 lines**. The `vimmotion` module translates **72 production function bodies and 149 comments** through line **3,398**. Its scope includes motion dispatch and selection expansion, word and subword movement, character searches, sentences, paragraphs, brackets, document and screen movement, text objects, operators and action registration. Text positions retain UTF-8 byte coordinates; native display projection, syntax and editor operations have explicit contracts. See [provenance](translations/upstream/vim_motion_upstream.json), [function map](translations/mappings/vim/vim_motion_translation_map.json), and [adapter guide](translations/mappings/vim/vim_motion_adapters.md).
 
-Rank 47 is [`crates/markdown_preview/src/markdown_preview_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown_preview/src/markdown_preview_view.rs): **182,055 bytes and 5,031 lines**. The `markdownpreview` module translates **97 production functions and 38 comments** through line **2,357**. It covers preview creation and following, editor synchronization, source navigation, font and scroll behavior, local and external links, image resolution, search filtering, Item behavior and preview persistence. Native Markdown, editor, workspace, filesystem and database services have typed adapters. See [provenance](docs/markdown_preview_upstream.json), [function map](docs/markdown_preview_translation_map.json), and [adapter guide](docs/markdown_preview_adapters.md).
+Rank 47 is [`crates/markdown_preview/src/markdown_preview_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown_preview/src/markdown_preview_view.rs): **182,055 bytes and 5,031 lines**. The `markdownpreview` module translates **97 production functions and 38 comments** through line **2,357**. It covers preview creation and following, editor synchronization, source navigation, font and scroll behavior, local and external links, image resolution, search filtering, Item behavior and preview persistence. Native Markdown, editor, workspace, filesystem and database services have typed adapters. See [provenance](translations/upstream/markdown_preview_upstream.json), [function map](translations/mappings/ui/markdown_preview_translation_map.json), and [adapter guide](translations/mappings/ui/markdown_preview_adapters.md).
 
-Rank 48 is [`crates/open_ai/src/completion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/open_ai/src/completion.rs): **181,931 bytes and 4,995 lines**. The `openaicompletion` module translates **37 production function bodies and 29 comments** through line **1,547**. It covers Chat Completions and Responses request conversion, reasoning and compaction metadata, function/custom tool streams, refusals, provider-error classification and token usage. Owned streams and messages move in V; shared text and JSON use `sync.arc`, with direct owner borrows and explicit independent copies. See [provenance](docs/open_ai_completion_upstream.json), [function map](docs/open_ai_completion_translation_map.json), and [adapter guide](docs/open_ai_completion_adapters.md).
+Rank 48 is [`crates/open_ai/src/completion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/open_ai/src/completion.rs): **181,931 bytes and 4,995 lines**. The `openaicompletion` module translates **37 production function bodies and 29 comments** through line **1,547**. It covers Chat Completions and Responses request conversion, reasoning and compaction metadata, function/custom tool streams, refusals, provider-error classification and token usage. Owned streams and messages move in V; shared text and JSON use `sync.arc`, with direct owner borrows and explicit independent copies. See [provenance](translations/upstream/open_ai_completion_upstream.json), [function map](translations/mappings/llm/open_ai_completion_translation_map.json), and [adapter guide](translations/mappings/llm/open_ai_completion_adapters.md).
 
-Rank 49 is [`crates/editor/src/hover_popover.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/hover_popover.rs): **181,591 bytes and 4,710 lines**. The `hoverpopover` module translates **43 production functions and 35 comments** through line **1,837**. It covers hover scheduling and cancellation, semantic and debugger hover results, fallback ranges, bounded Markdown assembly and balanced code fences, diagnostic popovers, mouse-distance tracking and debugger navigation. Native project, editor, Markdown and GPUI services have typed adapters. See [provenance](docs/hover_popover_upstream.json), [function map](docs/hover_popover_translation_map.json), and [adapter guide](docs/hover_popover_adapters.md).
+Rank 49 is [`crates/editor/src/hover_popover.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/hover_popover.rs): **181,591 bytes and 4,710 lines**. The `hoverpopover` module translates **43 production functions and 35 comments** through line **1,837**. It covers hover scheduling and cancellation, semantic and debugger hover results, fallback ranges, bounded Markdown assembly and balanced code fences, diagnostic popovers, mouse-distance tracking and debugger navigation. Native project, editor, Markdown and GPUI services have typed adapters. See [provenance](translations/upstream/hover_popover_upstream.json), [function map](translations/mappings/editor/hover_popover_translation_map.json), and [adapter guide](translations/mappings/editor/hover_popover_adapters.md).
 
-Rank 50 is [`crates/vim/src/helix.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/helix.rs): **176,341 bytes and 4,959 lines**. The `vimhelix` module translates **50 production functions and 117 comments** through line **1,936**. It includes Helix selections, motions, editing and search continuations, jump labels and label fitting. Native editor and rendering operations use typed adapters. See [provenance](docs/vim_helix_upstream.json), [function map](docs/vim_helix_translation_map.json), and [adapter guide](docs/vim_helix_adapters.md).
+Rank 50 is [`crates/vim/src/helix.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/helix.rs): **176,341 bytes and 4,959 lines**. The `vimhelix` module translates **50 production functions and 117 comments** through line **1,936**. It includes Helix selections, motions, editing and search continuations, jump labels and label fitting. Native editor and rendering operations use typed adapters. See [provenance](translations/upstream/vim_helix_upstream.json), [function map](translations/mappings/vim/vim_helix_translation_map.json), and [adapter guide](translations/mappings/vim/vim_helix_adapters.md).
 
-Rank 51 is [`crates/keymap_editor/src/keymap_editor.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/keymap_editor/src/keymap_editor.rs): **173,913 bytes and 4,539 lines**. The `keymapeditor` module translates **146 production function bodies and 57 comments** through line **4,054**. Its scope includes keybinding discovery and filtering, editing and recording, context predicates and completions, conflicts, rendering decisions, workspace Item behavior and persistence. Missing editor, action registry, syntax, filesystem, database and GPUI services have typed adapters. See [provenance](docs/keymap_editor_upstream.json), [function map](docs/keymap_editor_translation_map.json), and [adapter guide](docs/keymap_editor_adapters.md).
+Rank 51 is [`crates/keymap_editor/src/keymap_editor.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/keymap_editor/src/keymap_editor.rs): **173,913 bytes and 4,539 lines**. The `keymapeditor` module translates **146 production function bodies and 57 comments** through line **4,054**. Its scope includes keybinding discovery and filtering, editing and recording, context predicates and completions, conflicts, rendering decisions, workspace Item behavior and persistence. Missing editor, action registry, syntax, filesystem, database and GPUI services have typed adapters. See [provenance](translations/upstream/keymap_editor_upstream.json), [function map](translations/mappings/settings/keymap_editor_translation_map.json), and [adapter guide](translations/mappings/settings/keymap_editor_adapters.md).
 
-Rank 52 is [`crates/gpui_macos/src/window.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_macos/src/window.rs): **173,156 bytes and 4,389 lines**. The `macoswindow` module translates **206 production functions and 289 comments** through line **4,337**, excluding one test-support method. The inventory includes native `unsafe` and `extern "C"` callbacks. Its scope covers native window lifecycle, geometry and titlebars, frame scheduling, input and IME, drag operations, tabs, rendering and accessibility. Cocoa, renderer and platform calls use typed host adapters so the translated logic compiles independently of the native macOS frameworks. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/macos_window_upstream.json), [function map](docs/macos_window_translation_map.json), and [adapter guide](docs/macos_window_adapters.md).
+Rank 52 is [`crates/gpui_macos/src/window.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_macos/src/window.rs): **173,156 bytes and 4,389 lines**. The `macoswindow` module translates **206 production functions and 289 comments** through line **4,337**, excluding one test-support method. The inventory includes native `unsafe` and `extern "C"` callbacks. Its scope covers native window lifecycle, geometry and titlebars, frame scheduling, input and IME, drag operations, tabs, rendering and accessibility. Cocoa, renderer and platform calls use typed host adapters so the translated logic compiles independently of the native macOS frameworks. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/macos_window_upstream.json), [function map](translations/mappings/platform/macos_window_translation_map.json), and [adapter guide](translations/mappings/platform/macos_window_adapters.md).
 
-Rank 53 is [`crates/migrator/src/migrator.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/migrator/src/migrator.rs): **166,662 bytes and 5,423 lines**. Its production prefix is lines **1–390**; the remainder is an inline test module. The `migrator` module translates all **four production function bodies and 19 comments**, including ordered keymap/settings migration dispatch, lazy query construction, overlapping-edit selection and application, JSON updates and unchanged-result filtering. Dated migration callbacks and patterns, Tree-sitter and JSON text-editing services are typed sibling contracts. See [provenance](docs/migrator_upstream.json), [function map](docs/migrator_translation_map.json), and [adapter guide](docs/migrator_adapters.md).
+Rank 53 is [`crates/migrator/src/migrator.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/migrator/src/migrator.rs): **166,662 bytes and 5,423 lines**. Its production prefix is lines **1–390**; the remainder is an inline test module. The `migrator` module translates all **four production function bodies and 19 comments**, including ordered keymap/settings migration dispatch, lazy query construction, overlapping-edit selection and application, JSON updates and unchanged-result filtering. Dated migration callbacks and patterns, Tree-sitter and JSON text-editing services are typed sibling contracts. See [provenance](translations/upstream/migrator_upstream.json), [function map](translations/mappings/settings/migrator_translation_map.json), and [adapter guide](translations/mappings/settings/migrator_adapters.md).
 
-Rank 54 is [`crates/agent_ui/src/thread_metadata_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/thread_metadata_store.rs): **164,904 bytes and 4,476 lines**. The `threadmetadatastore` module translates **78 production functions and 144 comments** through line **1,865**, excluding three test-only helpers. It covers thread identity and metadata, migrations, database queries and writes, reload ordering, operation batching, archive lifecycle, worktree and remote-connection metadata, and store events. Native database, filesystem, thread-store and GPUI operations have typed adapters. See [provenance](docs/thread_metadata_store_upstream.json), [function map](docs/thread_metadata_store_translation_map.json), and [adapter guide](docs/thread_metadata_store_adapters.md).
+Rank 54 is [`crates/agent_ui/src/thread_metadata_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/thread_metadata_store.rs): **164,904 bytes and 4,476 lines**. The `threadmetadatastore` module translates **78 production functions and 144 comments** through line **1,865**, excluding three test-only helpers. It covers thread identity and metadata, migrations, database queries and writes, reload ordering, operation batching, archive lifecycle, worktree and remote-connection metadata, and store events. Native database, filesystem, thread-store and GPUI operations have typed adapters. See [provenance](translations/upstream/thread_metadata_store_upstream.json), [function map](translations/mappings/agent/thread_metadata_store_translation_map.json), and [adapter guide](translations/mappings/agent/thread_metadata_store_adapters.md).
 
-Rank 55 is [`crates/collab_ui/src/collab_panel.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/collab_ui/src/collab_panel.rs): **164,693 bytes and 4,346 lines**. The `collabpanel` module translates **118 production function bodies and 27 comments** across the full file, excluding one guarded test-support helper. It covers channel/contact entries and filtering, selection and tree navigation, favorites, channel mutations and call continuations, context menus, notifications, panel persistence and rendering decisions. Native collaboration, channel/user stores, workspace, filesystem and GPUI operations have typed host contracts. See [provenance](docs/collab_panel_upstream.json), [function map](docs/collab_panel_translation_map.json), and [adapter guide](docs/collab_panel_adapters.md).
+Rank 55 is [`crates/collab_ui/src/collab_panel.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/collab_ui/src/collab_panel.rs): **164,693 bytes and 4,346 lines**. The `collabpanel` module translates **118 production function bodies and 27 comments** across the full file, excluding one guarded test-support helper. It covers channel/contact entries and filtering, selection and tree navigation, favorites, channel mutations and call continuations, context menus, notifications, panel persistence and rendering decisions. Native collaboration, channel/user stores, workspace, filesystem and GPUI operations have typed host contracts. See [provenance](translations/upstream/collab_panel_upstream.json), [function map](translations/mappings/collaboration/collab_panel_translation_map.json), and [adapter guide](translations/mappings/collaboration/collab_panel_adapters.md).
 
-Rank 56 is [`crates/buffer_diff/src/buffer_diff.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/buffer_diff/src/buffer_diff.rs): **154,639 bytes and 4,390 lines**. The `bufferdiff` module covers **86 production function bodies, three interface declarations and 105 source comments** through line **2,455**, excluding eleven test/test-support helpers. Its scope includes diff snapshots, hunk queries and summaries, patch projection, secondary and pending hunk state, base-text changes, word-diff selection and staging continuations. Missing text, language, diff-engine and GPUI services use typed adapters. See [provenance](docs/buffer_diff_upstream.json), [function map](docs/buffer_diff_translation_map.json), and [adapter guide](docs/buffer_diff_adapters.md).
+Rank 56 is [`crates/buffer_diff/src/buffer_diff.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/buffer_diff/src/buffer_diff.rs): **154,639 bytes and 4,390 lines**. The `bufferdiff` module covers **86 production function bodies, three interface declarations and 105 source comments** through line **2,455**, excluding eleven test/test-support helpers. Its scope includes diff snapshots, hunk queries and summaries, patch projection, secondary and pending hunk state, base-text changes, word-diff selection and staging continuations. Missing text, language, diff-engine and GPUI services use typed adapters. See [provenance](translations/upstream/buffer_diff_upstream.json), [function map](translations/mappings/text/buffer_diff_translation_map.json), and [adapter guide](translations/mappings/text/buffer_diff_adapters.md).
 
 Rank 57 is [`crates/gpui/src/app.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/app.rs):
 **150,159 bytes and 4,044 lines**. The `gpuiapp` module covers **266 production function
@@ -1858,10 +1861,10 @@ bodies and 585 comments** through line **3,836**, excluding three guarded test h
 Its scope includes application borrowing and lifecycle, system-window tabs, effects and
 observers, entity/window/global leases, input and action dispatch, assets and drag/drop.
 Missing native and sibling services have typed contracts. This translation is **Apache-2.0**.
-See [provenance](docs/gpui_app_upstream.json), [function map](docs/gpui_app_translation_map.json),
-and [adapter guide](docs/gpui_app_adapters.md).
+See [provenance](translations/upstream/gpui_app_upstream.json), [function map](translations/mappings/gpui/gpui_app_translation_map.json),
+and [adapter guide](translations/mappings/gpui/gpui_app_adapters.md).
 
-Rank 58 is [`crates/ui/src/components/context_menu.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/ui/src/components/context_menu.rs): **146,798 bytes and 3,742 lines**. The `contextmenu` module covers **93 production functions and 67 comments** through line **2,546**. It includes menu builders and entries, selection and action dispatch, focus and dismissal, submenu opening and navigation, pointer timing, persistent-menu rebuilding, documentation asides and rendering decisions. Native elements, actions, focus and event scheduling have typed host contracts. See [provenance](docs/context_menu_upstream.json), [function map](docs/context_menu_translation_map.json), and [adapter guide](docs/context_menu_adapters.md).
+Rank 58 is [`crates/ui/src/components/context_menu.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/ui/src/components/context_menu.rs): **146,798 bytes and 3,742 lines**. The `contextmenu` module covers **93 production functions and 67 comments** through line **2,546**. It includes menu builders and entries, selection and action dispatch, focus and dismissal, submenu opening and navigation, pointer timing, persistent-menu rebuilding, documentation asides and rendering decisions. Native elements, actions, focus and event scheduling have typed host contracts. See [provenance](translations/upstream/context_menu_upstream.json), [function map](translations/mappings/ui/context_menu_translation_map.json), and [adapter guide](translations/mappings/ui/context_menu_adapters.md).
 
 Rank 59 is [`crates/collab/src/rpc.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/collab/src/rpc.rs):
 **146,620 bytes and 4,256 lines**. The `collabrpc` module covers **134 production function
@@ -1869,10 +1872,10 @@ bodies, two interface declarations and 112 comments**, excluding two guarded tes
 Its scope includes server and connection lifecycle, handler registration, request and stream
 responses, protocol validation, project/room/channel/contact routing and notifications.
 Database, protocol transport, executor and sibling services have typed contracts.
-See [provenance](docs/collab_rpc_upstream.json),
-[function map](docs/collab_rpc_translation_map.json), and [adapter guide](docs/collab_rpc_adapters.md).
+See [provenance](translations/upstream/collab_rpc_upstream.json),
+[function map](translations/mappings/collaboration/collab_rpc_translation_map.json), and [adapter guide](translations/mappings/collaboration/collab_rpc_adapters.md).
 
-Rank 60 is [`crates/gpui/src/elements/list.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/elements/list.rs): **146,386 bytes and 3,884 lines**. The `gpuilist` module covers **75 production functions and 184 comments** through line **1,747**. It includes variable-height list layout and measurement, item caches and splices, scroll anchors and bounds, tail following, visible-range selection, focus retention, prepaint and paint. External GPUI elements and window operations use typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/gpui_list_upstream.json), [function map](docs/gpui_list_translation_map.json), and [adapter guide](docs/gpui_list_adapters.md).
+Rank 60 is [`crates/gpui/src/elements/list.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/elements/list.rs): **146,386 bytes and 3,884 lines**. The `gpuilist` module covers **75 production functions and 184 comments** through line **1,747**. It includes variable-height list layout and measurement, item caches and splices, scroll anchors and bounds, tail following, visible-range selection, focus retention, prepaint and paint. External GPUI elements and window operations use typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/gpui_list_upstream.json), [function map](translations/mappings/gpui/gpui_list_translation_map.json), and [adapter guide](translations/mappings/gpui/gpui_list_adapters.md).
 
 Rank 61 is [`crates/gpui/src/platform.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/platform.rs):
 **146,277 bytes and 4,116 lines**. The `gpuiplatform` module covers **261 production function
@@ -1881,77 +1884,77 @@ test-only helpers, including a nested helper, are excluded. Its scope includes p
 window, display, dispatcher and text-system contracts; frame timing, window defaults,
 atlases, input forwarding, clipboard entries and image processing decisions. Native codecs
 and operating-system primitives have typed contracts. This translation is **Apache-2.0**.
-See [provenance](docs/gpui_platform_upstream.json),
-[function map](docs/gpui_platform_translation_map.json), and
-[adapter guide](docs/gpui_platform_adapters.md).
+See [provenance](translations/upstream/gpui_platform_upstream.json),
+[function map](translations/mappings/gpui/gpui_platform_translation_map.json), and
+[adapter guide](translations/mappings/gpui/gpui_platform_adapters.md).
 
-Rank 62 is [`crates/fs/src/fs.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/fs/src/fs.rs): **144,177 bytes and 4,124 lines**. The `zedfs` module covers **85 production function bodies, 42 interface declarations and 212 comments** through line **4,037**, explicitly excluding 125 test/test-support helpers. It includes filesystem contracts, real filesystem operation sequencing, file locks and ownership, job tracking, trash restoration, metadata and platform decisions, watchers, Git operations, and recursive copy/read helpers. Native operating-system and sibling services have typed boundaries. See [provenance](docs/fs_upstream.json), [function map](docs/fs_translation_map.json), and [adapter guide](docs/fs_adapters.md).
+Rank 62 is [`crates/fs/src/fs.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/fs/src/fs.rs): **144,177 bytes and 4,124 lines**. The `zedfs` module covers **85 production function bodies, 42 interface declarations and 212 comments** through line **4,037**, explicitly excluding 125 test/test-support helpers. It includes filesystem contracts, real filesystem operation sequencing, file locks and ownership, job tracking, trash restoration, metadata and platform decisions, watchers, Git operations, and recursive copy/read helpers. Native operating-system and sibling services have typed boundaries. See [provenance](translations/upstream/fs_upstream.json), [function map](translations/mappings/storage/fs_translation_map.json), and [adapter guide](translations/mappings/shared/fs_adapters.md).
 
-Rank 63 is [`crates/agent/src/tools/terminal_tool.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/tools/terminal_tool.rs): **139,881 bytes and 3,527 lines**. The `terminaltool` module covers **23 production function bodies and 206 comments** through line **1,108**. It translates input normalization, command authorization, sandbox setup and retries, terminal execution and cancellation, output truncation and completion messages. Native project, terminal, permission and sandbox services have typed owning contracts. See [provenance](docs/terminal_tool_upstream.json), [function map](docs/terminal_tool_translation_map.json), and [adapter guide](docs/terminal_tool_adapters.md).
+Rank 63 is [`crates/agent/src/tools/terminal_tool.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/tools/terminal_tool.rs): **139,881 bytes and 3,527 lines**. The `terminaltool` module covers **23 production function bodies and 206 comments** through line **1,108**. It translates input normalization, command authorization, sandbox setup and retries, terminal execution and cancellation, output truncation and completion messages. Native project, terminal, permission and sandbox services have typed owning contracts. See [provenance](translations/upstream/terminal_tool_upstream.json), [function map](translations/mappings/agent/terminal_tool_translation_map.json), and [adapter guide](translations/mappings/agent/terminal_tool_adapters.md).
 
-Rank 64 is [`crates/edit_prediction/src/edit_prediction.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/edit_prediction/src/edit_prediction.rs): **137,054 bytes and 3,640 lines**. The `editprediction` module covers **100 production function bodies and 66 comments** throughout the file, excluding one test-only helper. It includes edit/event history, project and buffer registration, provider selection, prediction refresh and cancellation, request/response handling, feedback and settled-prediction batching, consent/settings decisions, and upsell state. External model, HTTP, editor, account and GPUI services have typed adapters. See [provenance](docs/edit_prediction_upstream.json), [function map](docs/edit_prediction_translation_map.json), and [adapter guide](docs/edit_prediction_adapters.md).
+Rank 64 is [`crates/edit_prediction/src/edit_prediction.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/edit_prediction/src/edit_prediction.rs): **137,054 bytes and 3,640 lines**. The `editprediction` module covers **100 production function bodies and 66 comments** throughout the file, excluding one test-only helper. It includes edit/event history, project and buffer registration, provider selection, prediction refresh and cancellation, request/response handling, feedback and settled-prediction batching, consent/settings decisions, and upsell state. External model, HTTP, editor, account and GPUI services have typed adapters. See [provenance](translations/upstream/edit_prediction_upstream.json), [function map](translations/mappings/agent/edit_prediction_translation_map.json), and [adapter guide](translations/mappings/agent/edit_prediction_adapters.md).
 
-Rank 65 is [`crates/languages/src/python.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/languages/src/python.rs): **137,043 bytes and 3,810 lines**. The `pythonlang` module covers **108 production function bodies and 77 comments** through line **3,023**. It translates Python server installation and launch decisions, configuration, completion and symbol labels, task templates, toolchain discovery and resolution, environment activation and error propagation. Filesystem, process, Node, PET discovery and syntax-highlighting services have typed contracts. See [provenance](docs/python_upstream.json), [function map](docs/python_translation_map.json), and [adapter guide](docs/python_adapters.md).
+Rank 65 is [`crates/languages/src/python.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/languages/src/python.rs): **137,043 bytes and 3,810 lines**. The `pythonlang` module covers **108 production function bodies and 77 comments** through line **3,023**. It translates Python server installation and launch decisions, configuration, completion and symbol labels, task templates, toolchain discovery and resolution, environment activation and error propagation. Filesystem, process, Node, PET discovery and syntax-highlighting services have typed contracts. See [provenance](translations/upstream/python_upstream.json), [function map](translations/mappings/language/python_translation_map.json), and [adapter guide](translations/mappings/shared/python_adapters.md).
 
-Rank 66 is [`crates/terminal_view/src/terminal_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_view.rs): **136,680 bytes and 3,771 lines**. The `terminalview` module covers **107 production function bodies and 84 comments** through line **2,302**. It includes terminal actions and input, selection and search, embedded sizing and scroll behavior, focus/cursor/rename handling, menus and rendering decisions, terminal event routing, workspace integration, splitting, persistence and working-directory selection. Native terminal, project, editor, database and GPUI operations have typed adapters. See [provenance](docs/terminal_view_upstream.json), [function map](docs/terminal_view_translation_map.json), and [adapter guide](docs/terminal_view_adapters.md).
+Rank 66 is [`crates/terminal_view/src/terminal_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_view.rs): **136,680 bytes and 3,771 lines**. The `terminalview` module covers **107 production function bodies and 84 comments** through line **2,302**. It includes terminal actions and input, selection and search, embedded sizing and scroll behavior, focus/cursor/rename handling, menus and rendering decisions, terminal event routing, workspace integration, splitting, persistence and working-directory selection. Native terminal, project, editor, database and GPUI operations have typed adapters. See [provenance](translations/upstream/terminal_view_upstream.json), [function map](translations/mappings/terminal/terminal_view_translation_map.json), and [adapter guide](translations/mappings/terminal/terminal_view_adapters.md).
 
-Rank 67 is [`crates/vim/src/object.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/object.rs): **136,366 bytes and 4,113 lines**. The `vimobject` module covers **44 production function bodies and 100 comments** through line **1,944**. It translates object actions and selection updates, word and sentence boundaries, paragraphs and indentation, surrounding delimiters, HTML tags and syntax-aware argument objects. It reuses the existing Vim motion UTF-8 and Unicode primitives; editor and syntax snapshots remain typed integration boundaries. See [provenance](docs/vim_object_upstream.json), [function map](docs/vim_object_translation_map.json), and [adapter guide](docs/vim_object_adapters.md).
+Rank 67 is [`crates/vim/src/object.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/object.rs): **136,366 bytes and 4,113 lines**. The `vimobject` module covers **44 production function bodies and 100 comments** through line **1,944**. It translates object actions and selection updates, word and sentence boundaries, paragraphs and indentation, surrounding delimiters, HTML tags and syntax-aware argument objects. It reuses the existing Vim motion UTF-8 and Unicode primitives; editor and syntax snapshots remain typed integration boundaries. See [provenance](translations/upstream/vim_object_upstream.json), [function map](translations/mappings/vim/vim_object_translation_map.json), and [adapter guide](translations/mappings/vim/vim_object_adapters.md).
 
-Rank 68 is [`crates/util/src/paths.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/util/src/paths.rs): **135,488 bytes and 3,716 lines**. The `utilpaths` module covers **68 production function bodies, six interface declarations and 294 comments** through line **1,604**. Its scope includes path normalization and subtree grants, sanitized and shared paths, line/column parsing and canonicalization, glob matching decisions, natural and hierarchical sorting, WSL paths and URL conversions. External filesystem, glob, Unicode and platform primitives have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/util_paths_upstream.json), [function map](docs/util_paths_translation_map.json), and [adapter guide](docs/util_paths_adapters.md).
+Rank 68 is [`crates/util/src/paths.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/util/src/paths.rs): **135,488 bytes and 3,716 lines**. The `utilpaths` module covers **68 production function bodies, six interface declarations and 294 comments** through line **1,604**. Its scope includes path normalization and subtree grants, sanitized and shared paths, line/column parsing and canonicalization, glob matching decisions, natural and hierarchical sorting, WSL paths and URL conversions. External filesystem, glob, Unicode and platform primitives have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/util_paths_upstream.json), [function map](translations/mappings/foundation/util_paths_translation_map.json), and [adapter guide](translations/mappings/foundation/util_paths_adapters.md).
 
-Rank 70 is [`crates/vim/src/command.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/command.rs): **132,894 bytes and 3,790 lines**. The `vimcommand` module covers **43 production function bodies and 46 comments** through line **2,620**, together with the registered actions and nested continuations. It includes command and range parsing, the ordered command registry, option and filename completions, save/read/split/edit operations, marks, selections, global commands and shell execution/cancellation. Editor, project, workspace, search, process and executor primitives use typed sibling contracts. See [provenance](docs/vim_command_upstream.json), [function map](docs/vim_command_translation_map.json), and [adapter guide](docs/vim_command_adapters.md).
+Rank 70 is [`crates/vim/src/command.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/command.rs): **132,894 bytes and 3,790 lines**. The `vimcommand` module covers **43 production function bodies and 46 comments** through line **2,620**, together with the registered actions and nested continuations. It includes command and range parsing, the ordered command registry, option and filename completions, save/read/split/edit operations, marks, selections, global commands and shell execution/cancellation. Editor, project, workspace, search, process and executor primitives use typed sibling contracts. See [provenance](translations/upstream/vim_command_upstream.json), [function map](translations/mappings/vim/vim_command_translation_map.json), and [adapter guide](translations/mappings/vim/vim_command_adapters.md).
 
-Rank 72 is [`crates/gpui_linux/src/linux/wayland/client.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_linux/src/linux/wayland/client.rs): **130,610 bytes and 3,454 lines**. The `waylandclient` module covers **97 production function bodies, four interface declarations and 86 comments** through line **3,199**. Its scope includes connection setup and teardown, global/protocol dispatch, output and window state, activation, frame retries, keyboard repeat and composition, IME, pointer/scroll/pinch events, clipboard and drag/drop continuations. Native Wayland, keymap, event-loop, window and portal services have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/wayland_client_upstream.json), [function map](docs/wayland_client_translation_map.json), and [adapter guide](docs/wayland_client_adapters.md).
+Rank 72 is [`crates/gpui_linux/src/linux/wayland/client.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_linux/src/linux/wayland/client.rs): **130,610 bytes and 3,454 lines**. The `waylandclient` module covers **97 production function bodies, four interface declarations and 86 comments** through line **3,199**. Its scope includes connection setup and teardown, global/protocol dispatch, output and window state, activation, frame retries, keyboard repeat and composition, IME, pointer/scroll/pinch events, clipboard and drag/drop continuations. Native Wayland, keymap, event-loop, window and portal services have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/wayland_client_upstream.json), [function map](translations/mappings/platform/wayland_client_translation_map.json), and [adapter guide](translations/mappings/platform/wayland_client_adapters.md).
 
-Rank 73 is [`crates/text/src/text.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/text/src/text.rs): **130,237 bytes and 3,885 lines**. The `textbuffer` module translates **268 production function bodies and six interface declarations**, excluding seven test-support helpers, and preserves **95 comments**. It includes CRDT edits and deferred operations, replicated undo/redo, transaction history, snapshots and anchors, text/UTF-16 coordinates, chunk iteration, line endings, indentation, subscriptions and wait continuations. External Rope, SumTree, clock and executor dependencies have explicit V adapters; ordered-array storage has different complexity and sharing from the original persistent trees. See [provenance](docs/text_buffer_upstream.json), [function map](docs/text_buffer_translation_map.json), [adapter guide](docs/text_buffer_adapters.md), [compiler limitations](docs/text_buffer_compiler_limitations.md), and [ownership validation](docs/text_buffer_ownership_validation.json).
+Rank 73 is [`crates/text/src/text.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/text/src/text.rs): **130,237 bytes and 3,885 lines**. The `textbuffer` module translates **268 production function bodies and six interface declarations**, excluding seven test-support helpers, and preserves **95 comments**. It includes CRDT edits and deferred operations, replicated undo/redo, transaction history, snapshots and anchors, text/UTF-16 coordinates, chunk iteration, line endings, indentation, subscriptions and wait continuations. External Rope, SumTree, clock and executor dependencies have explicit V adapters; ordered-array storage has different complexity and sharing from the original persistent trees. See [provenance](translations/upstream/text_buffer_upstream.json), [function map](translations/mappings/text/text_buffer_translation_map.json), [adapter guide](translations/mappings/text/text_buffer_adapters.md), [compiler limitations](translations/compiler_limitations/text_buffer_compiler_limitations.md), and [ownership validation](translations/validation/text_buffer_ownership_validation.json).
 
-Rank 74 is [`crates/terminal_view/src/terminal_panel.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_panel.rs): **130,140 bytes and 3,446 lines**. The `terminalpanel` module covers **63 production function bodies and 18 comments** through line **1,887**. It includes pane creation and splitting, restoration and serialization, task scheduling and replacement, terminal selection, focus and reveal decisions, panel settings, rendering and terminal-provider continuations. Missing workspace, terminal, persistence, shell and GPUI services have typed adapters. See [provenance](docs/terminal_panel_upstream.json), [function map](docs/terminal_panel_translation_map.json), and [adapter guide](docs/terminal_panel_adapters.md).
+Rank 74 is [`crates/terminal_view/src/terminal_panel.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_panel.rs): **130,140 bytes and 3,446 lines**. The `terminalpanel` module covers **63 production function bodies and 18 comments** through line **1,887**. It includes pane creation and splitting, restoration and serialization, task scheduling and replacement, terminal selection, focus and reveal decisions, panel settings, rendering and terminal-provider continuations. Missing workspace, terminal, persistence, shell and GPUI services have typed adapters. See [provenance](translations/upstream/terminal_panel_upstream.json), [function map](translations/mappings/terminal/terminal_panel_translation_map.json), and [adapter guide](translations/mappings/terminal/terminal_panel_adapters.md).
 
-Rank 75 is [`crates/editor/src/items.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/items.rs): **129,446 bytes and 3,555 lines**. The `editoritems` module translates **98 production function bodies and 62 comments** through line **2,604**. It covers editor follow protocol, workspace item lifecycle, persistence, search and replacement, tab rendering, and format-on-save decisions. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](docs/editor_items_upstream.json), [function map](docs/editor_items_translation_map.json), [comment mapping](docs/editor_items_comment_preservation.json), and [adapter guide](docs/editor_items_adapters.md).
+Rank 75 is [`crates/editor/src/items.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/items.rs): **129,446 bytes and 3,555 lines**. The `editoritems` module translates **98 production function bodies and 62 comments** through line **2,604**. It covers editor follow protocol, workspace item lifecycle, persistence, search and replacement, tab rendering, and format-on-save decisions. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](translations/upstream/editor_items_upstream.json), [function map](translations/mappings/editor/editor_items_translation_map.json), [comment mapping](translations/mappings/editor/editor_items_comment_preservation.json), and [adapter guide](translations/mappings/editor/editor_items_adapters.md).
 
-Rank 76 is [`crates/gpui/src/randomized_element_tree.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/randomized_element_tree.rs): **129,316 bytes and 3,495 lines**. The `randomizedelementtree` module covers **113 production function bodies and 206 comments** through line **2,979**, excluding nine explicitly test-only helper functions. The benchmark-support production code remains in scope: seeded generation, four topologies, all 24 mutation kinds, snapshots, entity synchronization and notifications, layout and text styles, measured leaves, list state, popups, paths and rendering callbacks. GPUI and exact random-distribution primitives have typed contracts. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/randomized_element_tree_upstream.json), [function map](docs/randomized_element_tree_translation_map.json), and [adapter guide](docs/randomized_element_tree_adapters.md).
+Rank 76 is [`crates/gpui/src/randomized_element_tree.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/randomized_element_tree.rs): **129,316 bytes and 3,495 lines**. The `randomizedelementtree` module covers **113 production function bodies and 206 comments** through line **2,979**, excluding nine explicitly test-only helper functions. The benchmark-support production code remains in scope: seeded generation, four topologies, all 24 mutation kinds, snapshots, entity synchronization and notifications, layout and text styles, measured leaves, list state, popups, paths and rendering callbacks. GPUI and exact random-distribution primitives have typed contracts. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/randomized_element_tree_upstream.json), [function map](translations/mappings/gpui/randomized_element_tree_translation_map.json), and [adapter guide](translations/mappings/gpui/randomized_element_tree_adapters.md).
 
-Rank 77 is [`crates/git_ui/src/branch_picker.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/branch_picker.rs): **128,613 bytes and 3,506 lines**. The `branchpicker` module translates **67 production function bodies and 31 comments** through line **2,187**, including **29 production macros, 188 closures, five derives and two async blocks**. It preserves branch ordering and tracked-remote filtering, fuzzy-match snapshots, creation and remote-name transitions, deletion and force-delete prompts, checkout/diff-base decisions, subscriptions and render callbacks. Unique tasks cancel or transfer once; shared entities retain real Arc owners; weak UI references preserve native identity and generation. Missing repository, GPUI, fuzzy-match and executor primitives have typed adapters. The inline tests and two test-only inspection helpers are excluded under the existing ranking policy. See [provenance](docs/branch_picker_upstream.json), [function map](docs/branch_picker_translation_map.json), [comment mapping](docs/branch_picker_comment_preservation.json) and [adapter guide](docs/branch_picker_adapters.md).
+Rank 77 is [`crates/git_ui/src/branch_picker.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/branch_picker.rs): **128,613 bytes and 3,506 lines**. The `branchpicker` module translates **67 production function bodies and 31 comments** through line **2,187**, including **29 production macros, 188 closures, five derives and two async blocks**. It preserves branch ordering and tracked-remote filtering, fuzzy-match snapshots, creation and remote-name transitions, deletion and force-delete prompts, checkout/diff-base decisions, subscriptions and render callbacks. Unique tasks cancel or transfer once; shared entities retain real Arc owners; weak UI references preserve native identity and generation. Missing repository, GPUI, fuzzy-match and executor primitives have typed adapters. The inline tests and two test-only inspection helpers are excluded under the existing ranking policy. See [provenance](translations/upstream/branch_picker_upstream.json), [function map](translations/mappings/git/branch_picker_translation_map.json), [comment mapping](translations/mappings/git/branch_picker_comment_preservation.json) and [adapter guide](translations/mappings/git/branch_picker_adapters.md).
 
-Rank 78 is [`crates/recent_projects/src/recent_projects.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/recent_projects/src/recent_projects.rs): **127,920 bytes and 3,285 lines**. The `recentprojects` module translates **49 production function bodies and 43 comments** through line **2,424**. It covers recent-project and folder filtering, section-aware selection, deletion, local and remote opening, WSL actions, menus, and render callbacks. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](docs/recent_projects_upstream.json), [function map](docs/recent_projects_translation_map.json), [comment mapping](docs/recent_projects_comment_preservation.json), and [adapter guide](docs/recent_projects_adapters.md).
+Rank 78 is [`crates/recent_projects/src/recent_projects.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/recent_projects/src/recent_projects.rs): **127,920 bytes and 3,285 lines**. The `recentprojects` module translates **49 production function bodies and 43 comments** through line **2,424**. It covers recent-project and folder filtering, section-aware selection, deletion, local and remote opening, WSL actions, menus, and render callbacks. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](translations/upstream/recent_projects_upstream.json), [function map](translations/mappings/project/recent_projects_translation_map.json), [comment mapping](translations/mappings/project/recent_projects_comment_preservation.json), and [adapter guide](translations/mappings/project/recent_projects_adapters.md).
 
-Rank 79 is [`crates/editor/src/input.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/input.rs): **127,553 bytes and 3,134 lines**. The `editorinput` module translates **52 production function bodies and 116 comments** through line **3,134**. It covers text insertion, autoclose and surround, linked edits, newline and list continuation, comment toggling, snippets, syntax unwrapping, and UTF-16 IME operations. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](docs/editor_input_upstream.json), [function map](docs/editor_input_translation_map.json), [comment mapping](docs/editor_input_comment_preservation.json), and [adapter guide](docs/editor_input_adapters.md).
+Rank 79 is [`crates/editor/src/input.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/input.rs): **127,553 bytes and 3,134 lines**. The `editorinput` module translates **52 production function bodies and 116 comments** through line **3,134**. It covers text insertion, autoclose and surround, linked edits, newline and list continuation, comment toggling, snippets, syntax unwrapping, and UTF-16 IME operations. Borrowed access uses `&`/`mut`, independent values clone explicitly, and retained tasks and shared handles preserve ownership in V `-ownership` mode. Missing sibling and native APIs have typed contracts. See [provenance](translations/upstream/editor_input_upstream.json), [function map](translations/mappings/editor/editor_input_translation_map.json), [comment mapping](translations/mappings/editor/editor_input_comment_preservation.json), and [adapter guide](translations/mappings/editor/editor_input_adapters.md).
 
-Rank 80 is [`crates/recent_projects/src/remote_servers.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/recent_projects/src/remote_servers.rs): **126,624 bytes and 3,376 lines**. The `remoteservers` module covers **92 production function bodies and 38 comments** in production sections **1–3,116** and **3,152–3,152** (the latter is a separating blank line). Both inline test modules are excluded. It includes SSH/WSL and dev-container mode transitions, server/project picker ordering, filtered-result application and cancellation, settings updates, remote path selection, connection continuations, config watchers, focus and rendering. Missing filter, connection, filesystem, project and GPUI services have typed adapters. See [provenance](docs/remote_servers_upstream.json), [function map](docs/remote_servers_translation_map.json), and [adapter guide](docs/remote_servers_adapters.md).
+Rank 80 is [`crates/recent_projects/src/remote_servers.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/recent_projects/src/remote_servers.rs): **126,624 bytes and 3,376 lines**. The `remoteservers` module covers **92 production function bodies and 38 comments** in production sections **1–3,116** and **3,152–3,152** (the latter is a separating blank line). Both inline test modules are excluded. It includes SSH/WSL and dev-container mode transitions, server/project picker ordering, filtered-result application and cancellation, settings updates, remote path selection, connection continuations, config watchers, focus and rendering. Missing filter, connection, filesystem, project and GPUI services have typed adapters. See [provenance](translations/upstream/remote_servers_upstream.json), [function map](translations/mappings/project/remote_servers_translation_map.json), and [adapter guide](translations/mappings/project/remote_servers_adapters.md).
 
-Rank 81 is [`crates/agent_ui/src/completion_provider.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/completion_provider.rs): **126,434 bytes and 3,430 lines**. The `completionprovider` module translates **75 production function bodies, four interface declarations and 87 comments** through line **2,843**. It covers slash and mention parsing, context selection, file/symbol/session/skill searches, relevance grouping, completion labels and confirmation callbacks. Search tasks own their captures; shared handles use real Arc owners, native weak leases preserve generation identity, and deferred callbacks are consumed once. Missing editor, project, fuzzy-match, mention and GPUI operations have typed adapters. See [provenance](docs/completion_provider_upstream.json), [function map](docs/completion_provider_translation_map.json), [comment mapping](docs/completion_provider_comment_preservation.json), and [adapter guide](docs/completion_provider_adapters.md).
+Rank 81 is [`crates/agent_ui/src/completion_provider.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/completion_provider.rs): **126,434 bytes and 3,430 lines**. The `completionprovider` module translates **75 production function bodies, four interface declarations and 87 comments** through line **2,843**. It covers slash and mention parsing, context selection, file/symbol/session/skill searches, relevance grouping, completion labels and confirmation callbacks. Search tasks own their captures; shared handles use real Arc owners, native weak leases preserve generation identity, and deferred callbacks are consumed once. Missing editor, project, fuzzy-match, mention and GPUI operations have typed adapters. See [provenance](translations/upstream/completion_provider_upstream.json), [function map](translations/mappings/agent/completion_provider_translation_map.json), [comment mapping](translations/mappings/agent/completion_provider_comment_preservation.json), and [adapter guide](translations/mappings/agent/completion_provider_adapters.md).
 
-Rank 82 is [`crates/gpui_linux/src/linux/x11/client.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_linux/src/linux/x11/client.rs): **125,513 bytes and 3,221 lines**. The `x11client` module covers **79 production function bodies and 92 comments** through line **2,902**. It includes connection setup and teardown, event batching and key-repeat filtering, keyboard composition and XIM, mouse and pinch events, clipboard and drag/drop, cursor state, refresh scheduling, XInput scroll state and display scaling. Native X11, XKB, XIM, window, event-loop and portal services have typed owning adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/x11_client_upstream.json), [function map](docs/x11_client_translation_map.json), and [adapter guide](docs/x11_client_adapters.md).
+Rank 82 is [`crates/gpui_linux/src/linux/x11/client.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_linux/src/linux/x11/client.rs): **125,513 bytes and 3,221 lines**. The `x11client` module covers **79 production function bodies and 92 comments** through line **2,902**. It includes connection setup and teardown, event batching and key-repeat filtering, keyboard composition and XIM, mouse and pinch events, clipboard and drag/drop, cursor state, refresh scheduling, XInput scroll state and display scaling. Native X11, XKB, XIM, window, event-loop and portal services have typed owning adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/x11_client_upstream.json), [function map](translations/mappings/platform/x11_client_translation_map.json), and [adapter guide](translations/mappings/platform/x11_client_adapters.md).
 
-Rank 83 is [`crates/gpui/src/geometry.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/geometry.rs): **124,501 bytes and 4,165 lines**. The `geometry` module translates **263 production function bodies, four interface declarations and 1,555 comments** through line **4,081**. It retains generic points, sizes, bounds, edges and corners; distinct pixel/rem/angle units; conversions, numeric ordering and rounding; CSS lengths, refinements, serialization and grid placement. Owning generic coordinates clone explicitly while scalar geometry remains copyable. Decimal parsing rounds directly to single precision. Display, window and layout primitives have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/geometry_upstream.json), [function map](docs/geometry_translation_map.json), [comment mapping](docs/geometry_comment_preservation.json), and [adapter guide](docs/geometry_adapters.md).
+Rank 83 is [`crates/gpui/src/geometry.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/geometry.rs): **124,501 bytes and 4,165 lines**. The `geometry` module translates **263 production function bodies, four interface declarations and 1,555 comments** through line **4,081**. It retains generic points, sizes, bounds, edges and corners; distinct pixel/rem/angle units; conversions, numeric ordering and rounding; CSS lengths, refinements, serialization and grid placement. Owning generic coordinates clone explicitly while scalar geometry remains copyable. Decimal parsing rounds directly to single precision. Display, window and layout primitives have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](translations/upstream/geometry_upstream.json), [function map](translations/mappings/gpui/geometry_translation_map.json), [comment mapping](translations/mappings/gpui/geometry_comment_preservation.json), and [adapter guide](translations/mappings/gpui/geometry_adapters.md).
 
-Rank 84 is [`crates/agent/src/tools/edit_file_tool.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/tools/edit_file_tool.rs): **123,713 bytes and 3,302 lines**. The `editfiletool` module covers **seven production function bodies and 35 comments** through line **285**, excluding one test-only helper. It translates streamed input selection, stable-path detection, session creation and reuse, partial and final edit processing, failure and cancellation retention, tool metadata, input serialization/schema, execution and replay. Missing session, tool-input and executor operations, plus exact Rust string/path Debug primitives, have typed contracts. See [provenance](docs/edit_file_tool_upstream.json), [function map](docs/edit_file_tool_translation_map.json), and [adapter guide](docs/edit_file_tool_adapters.md).
+Rank 84 is [`crates/agent/src/tools/edit_file_tool.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/tools/edit_file_tool.rs): **123,713 bytes and 3,302 lines**. The `editfiletool` module covers **seven production function bodies and 35 comments** through line **285**, excluding one test-only helper. It translates streamed input selection, stable-path detection, session creation and reuse, partial and final edit processing, failure and cancellation retention, tool metadata, input serialization/schema, execution and replay. Missing session, tool-input and executor operations, plus exact Rust string/path Debug primitives, have typed contracts. See [provenance](translations/upstream/edit_file_tool_upstream.json), [function map](translations/mappings/agent/edit_file_tool_translation_map.json), and [adapter guide](translations/mappings/agent/edit_file_tool_adapters.md).
 
-Rank 85 is [`crates/zed/src/visual_test_runner.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/visual_test_runner.rs): **120,556 bytes and 3,601 lines**. The `visualtestrunner` module translates **all 30 production function bodies and 352 comments**. The runner scenarios are production code and remain in scope: initialization, fixture creation, screenshot and baseline decisions, RGBA comparison, breakpoint/settings/diff/agent/sidebar scenarios, render descriptions and cleanup. Native application contexts, window constructors, resources and tasks have owning contracts. Real macOS screenshot capture still requires the native GPUI renderer adapter. See [provenance](docs/visual_test_runner_upstream.json), [function map](docs/visual_test_runner_translation_map.json), [comment mapping](docs/visual_test_runner_comment_preservation.json), and [adapter guide](docs/visual_test_runner_adapters.md).
+Rank 85 is [`crates/zed/src/visual_test_runner.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/visual_test_runner.rs): **120,556 bytes and 3,601 lines**. The `visualtestrunner` module translates **all 30 production function bodies and 352 comments**. The runner scenarios are production code and remain in scope: initialization, fixture creation, screenshot and baseline decisions, RGBA comparison, breakpoint/settings/diff/agent/sidebar scenarios, render descriptions and cleanup. Native application contexts, window constructors, resources and tasks have owning contracts. Real macOS screenshot capture still requires the native GPUI renderer adapter. See [provenance](translations/upstream/visual_test_runner_upstream.json), [function map](translations/mappings/application/visual_test_runner_translation_map.json), [comment mapping](translations/mappings/application/visual_test_runner_comment_preservation.json), and [adapter guide](translations/mappings/application/visual_test_runner_adapters.md).
 
-Rank 86 is [`crates/terminal_view/src/terminal_element.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_element.rs): **119,808 bytes and 3,127 lines**. The `terminalelement` module covers **59 production function bodies, two interface declarations and 163 comments** through line **2,019**. It includes cell and background batching, block/quadrant/sextant geometry, colors and contrast, viewport clipping and device-pixel alignment, terminal layout and painting, cursor and IME behavior, highlights and mouse/key handlers. Native text shaping, terminal models, theme and GPUI operations have typed owning adapters. See [provenance](docs/terminal_element_upstream.json), [function map](docs/terminal_element_translation_map.json), and [adapter guide](docs/terminal_element_adapters.md).
+Rank 86 is [`crates/terminal_view/src/terminal_element.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_element.rs): **119,808 bytes and 3,127 lines**. The `terminalelement` module covers **59 production function bodies, two interface declarations and 163 comments** through line **2,019**. It includes cell and background batching, block/quadrant/sextant geometry, colors and contrast, viewport clipping and device-pixel alignment, terminal layout and painting, cursor and IME behavior, highlights and mouse/key handlers. Native text shaping, terminal models, theme and GPUI operations have typed owning adapters. See [provenance](translations/upstream/terminal_element_upstream.json), [function map](translations/mappings/terminal/terminal_element_translation_map.json), and [adapter guide](translations/mappings/terminal/terminal_element_adapters.md).
 
-Rank 87 is [`crates/settings/src/settings_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings/src/settings_store.rs): **118,575 bytes and 3,486 lines**. The `settingsstore` module translates **81 production function bodies, nine interface declarations and 114 comments** through line **1,707**, including **29 macros, 65 closures, nine derives and two async blocks**. It implements settings registration, typed value retention, default/global/user/profile/server precedence, path-specific caches, migration and parse status, file queries, schema changes, file watching and FIFO atomic updates. Stateful updates own concrete callback payloads; typed values and shared content retain actual Arc allocations. Missing JSON/settings types, filesystem, oneshot, schema and GPUI primitives use typed contracts. Inline tests and three test-only functions, including a nested helper, are excluded. See [provenance](docs/settings_store_upstream.json), [function map](docs/settings_store_translation_map.json), [comment mapping](docs/settings_store_comment_preservation.json) and [adapter guide](docs/settings_store_adapters.md).
+Rank 87 is [`crates/settings/src/settings_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings/src/settings_store.rs): **118,575 bytes and 3,486 lines**. The `settingsstore` module translates **81 production function bodies, nine interface declarations and 114 comments** through line **1,707**, including **29 macros, 65 closures, nine derives and two async blocks**. It implements settings registration, typed value retention, default/global/user/profile/server precedence, path-specific caches, migration and parse status, file queries, schema changes, file watching and FIFO atomic updates. Stateful updates own concrete callback payloads; typed values and shared content retain actual Arc allocations. Missing JSON/settings types, filesystem, oneshot, schema and GPUI primitives use typed contracts. Inline tests and three test-only functions, including a nested helper, are excluded. See [provenance](translations/upstream/settings_store_upstream.json), [function map](translations/mappings/settings/settings_store_translation_map.json), [comment mapping](translations/mappings/settings/settings_store_comment_preservation.json) and [adapter guide](translations/mappings/settings/settings_store_adapters.md).
 
-Rank 88 is [`crates/project/src/debugger/session.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/debugger/session.rs): **117,273 bytes and 3,381 lines**, all in production scope. The `debuggersession` module covers **144 production function bodies, three interface declarations and 44 comments**. It translates session boot and initialization, breakpoint configuration, request caching, event and thread state, snapshots and history, stack frames and variables, memory requests, restart/shutdown and remote browser/companion continuations. Native DAP, process, filesystem, networking and GPUI services have typed owning adapters. See [provenance](docs/debugger_session_upstream.json), [function map](docs/debugger_session_translation_map.json), and [adapter guide](docs/debugger_session_adapters.md).
+Rank 88 is [`crates/project/src/debugger/session.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/debugger/session.rs): **117,273 bytes and 3,381 lines**, all in production scope. The `debuggersession` module covers **144 production function bodies, three interface declarations and 44 comments**. It translates session boot and initialization, breakpoint configuration, request caching, event and thread state, snapshots and history, stack frames and variables, memory requests, restart/shutdown and remote browser/companion continuations. Native DAP, process, filesystem, networking and GPUI services have typed owning adapters. See [provenance](translations/upstream/debugger_session_upstream.json), [function map](translations/mappings/project/debugger_session_translation_map.json), and [adapter guide](translations/mappings/project/debugger_session_adapters.md).
 
-Rank 90 is [`crates/editor/src/git.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/git.rs): **116,366 bytes and 3,255 lines**. The `editorgit` module covers **117 production function bodies, one interface declaration and 146 comments**, excluding two explicitly test-only helpers and retaining the production suffix. It translates hunk selection/resolution, stage/unstage/restore decisions, diff-review comments and overlays, blame display and navigation, permalink actions and owning UI callbacks. Missing editor, Git, project and GPUI services have typed adapters. See [provenance](docs/editor_git_upstream.json), [function map](docs/editor_git_translation_map.json), and [adapter guide](docs/editor_git_adapters.md).
+Rank 90 is [`crates/editor/src/git.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/git.rs): **116,366 bytes and 3,255 lines**. The `editorgit` module covers **117 production function bodies, one interface declaration and 146 comments**, excluding two explicitly test-only helpers and retaining the production suffix. It translates hunk selection/resolution, stage/unstage/restore decisions, diff-review comments and overlays, blame display and navigation, permalink actions and owning UI callbacks. Missing editor, Git, project and GPUI services have typed adapters. See [provenance](translations/upstream/editor_git_upstream.json), [function map](translations/mappings/editor/editor_git_translation_map.json), and [adapter guide](translations/mappings/editor/editor_git_adapters.md).
 
-Rank 92 is [`crates/editor/src/semantic_tokens.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/semantic_tokens.rs): **115,615 bytes and 2,942 lines**. The `semantictokens` module covers **13 production function bodies and three comments** through line **507**, excluding one test-only task accessor and the inline test module. It translates refresh scheduling/cancellation, buffer/version filtering, highlight invalidation, server precedence, visible-anchor conversion, style rules, interning and stable highlight ordering. Missing LSP, buffer, theme and GPUI operations have typed owning contracts. See [provenance](docs/semantic_tokens_upstream.json), [function map](docs/semantic_tokens_translation_map.json), and [adapter guide](docs/semantic_tokens_adapters.md).
+Rank 92 is [`crates/editor/src/semantic_tokens.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/semantic_tokens.rs): **115,615 bytes and 2,942 lines**. The `semantictokens` module covers **13 production function bodies and three comments** through line **507**, excluding one test-only task accessor and the inline test module. It translates refresh scheduling/cancellation, buffer/version filtering, highlight invalidation, server precedence, visible-anchor conversion, style rules, interning and stable highlight ordering. Missing LSP, buffer, theme and GPUI operations have typed owning contracts. See [provenance](translations/upstream/semantic_tokens_upstream.json), [function map](translations/mappings/editor/semantic_tokens_translation_map.json), and [adapter guide](translations/mappings/editor/semantic_tokens_adapters.md).
 
-Rank 94 is [`crates/zed/src/zed/open_listener.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/zed/open_listener.rs): **111,377 bytes and 3,319 lines**. The `openlistener` module translates **25 production function bodies and 43 comments** through line **1,163**. It covers URL routing, SSH/WSL options, CLI connections, the unbounded request queue, path canonicalization, workspace matching and opening, diff views, release waits and CLI responses. Unique receivers move into their consumers; shared native services retain Arc/Weak identity. Missing filesystem, IPC, GPUI and sibling-module operations have typed adapters. See [provenance](docs/open_listener_upstream.json), [function map](docs/open_listener_translation_map.json), and [adapter guide](docs/open_listener_adapters.md).
+Rank 94 is [`crates/zed/src/zed/open_listener.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/zed/open_listener.rs): **111,377 bytes and 3,319 lines**. The `openlistener` module translates **25 production function bodies and 43 comments** through line **1,163**. It covers URL routing, SSH/WSL options, CLI connections, the unbounded request queue, path canonicalization, workspace matching and opening, diff views, release waits and CLI responses. Unique receivers move into their consumers; shared native services retain Arc/Weak identity. Missing filesystem, IPC, GPUI and sibling-module operations have typed adapters. See [provenance](translations/upstream/open_listener_upstream.json), [function map](translations/mappings/application/open_listener_translation_map.json), and [adapter guide](translations/mappings/application/open_listener_adapters.md).
 
-Rank 96 is [`crates/terminal/src/alacritty/hyperlinks.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal/src/alacritty/hyperlinks.rs): **107,961 bytes and 2,010 lines**. The `hyperlinks` module translates **11 production function bodies and 28 comments** through line **481**. It preserves OSC8 adjacency, URL parentheses handling and normalization, logical terminal-line traversal, UTF-8 byte-to-cell mapping, named path captures, regex precedence and timeout ordering. Native terminal, regex and URL primitives use typed adapters whose owned handles retain their host until release. See [provenance](docs/hyperlinks_upstream.json), [function map](docs/hyperlinks_translation_map.json), and [adapter guide](docs/hyperlinks_adapters.md).
+Rank 96 is [`crates/terminal/src/alacritty/hyperlinks.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal/src/alacritty/hyperlinks.rs): **107,961 bytes and 2,010 lines**. The `hyperlinks` module translates **11 production function bodies and 28 comments** through line **481**. It preserves OSC8 adjacency, URL parentheses handling and normalization, logical terminal-line traversal, UTF-8 byte-to-cell mapping, named path captures, regex precedence and timeout ordering. Native terminal, regex and URL primitives use typed adapters whose owned handles retain their host until release. See [provenance](translations/upstream/hyperlinks_upstream.json), [function map](translations/mappings/terminal/hyperlinks_translation_map.json), and [adapter guide](translations/mappings/terminal/hyperlinks_adapters.md).
 
-Rank 98 is [`crates/context_server/src/oauth.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/context_server/src/oauth.rs): **106,376 bytes and 2,896 lines**. The `contextserveroauth` module translates **38 production function bodies, two interface declarations and 201 comments** through line **1,294**. It includes OAuth endpoint validation, authentication-header parsing, metadata discovery and issuer checks, CIMD/DCR selection, PKCE, authorization URLs, token exchange and refresh, callback cancellation, shared provider state and secret-redacted formatting. Native URL/JSON/HTTP and callback-server dependencies have typed placeholders. See [provenance](docs/oauth_upstream.json), [function map](docs/oauth_translation_map.json), and [adapter guide](docs/oauth_adapters.md).
+Rank 98 is [`crates/context_server/src/oauth.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/context_server/src/oauth.rs): **106,376 bytes and 2,896 lines**. The `contextserveroauth` module translates **38 production function bodies, two interface declarations and 201 comments** through line **1,294**. It includes OAuth endpoint validation, authentication-header parsing, metadata discovery and issuer checks, CIMD/DCR selection, PKCE, authorization URLs, token exchange and refresh, callback cancellation, shared provider state and secret-redacted formatting. Native URL/JSON/HTTP and callback-server dependencies have typed placeholders. See [provenance](translations/upstream/oauth_upstream.json), [function map](translations/mappings/agent/oauth_translation_map.json), and [adapter guide](translations/mappings/shared/oauth_adapters.md).
 
-Rank 99 is [`crates/project/src/agent_server_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/agent_server_store.rs): **105,429 bytes and 2,892 lines**. The `agentserverstore` module translates **93 production function bodies, three interface declarations and 123 comments** through line **2,032**, including **46 macros, 79 closures, nine derives and one async block**. It implements agent registration and migration, custom/archive/NPX/remote command resolution, environment precedence, installation leases, stale-cache cleanup, partial npm repair, remote command handling and watch forwarding. Native resources use real shared ownership; weak references preserve generation identity; install locks remain owned across the corresponding operations. Filesystem streams, processes, HTTP, RPC, native URL/path primitives and executors are explicit missing-module adapters. Inline tests and one test-support helper are excluded. See [provenance](docs/agent_server_store_upstream.json), [function map](docs/agent_server_store_translation_map.json), [comment mapping](docs/agent_server_store_comment_preservation.json) and [adapter guide](docs/agent_server_store_adapters.md).
+Rank 99 is [`crates/project/src/agent_server_store.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/agent_server_store.rs): **105,429 bytes and 2,892 lines**. The `agentserverstore` module translates **93 production function bodies, three interface declarations and 123 comments** through line **2,032**, including **46 macros, 79 closures, nine derives and one async block**. It implements agent registration and migration, custom/archive/NPX/remote command resolution, environment precedence, installation leases, stale-cache cleanup, partial npm repair, remote command handling and watch forwarding. Native resources use real shared ownership; weak references preserve generation identity; install locks remain owned across the corresponding operations. Filesystem streams, processes, HTTP, RPC, native URL/path primitives and executors are explicit missing-module adapters. Inline tests and one test-support helper are excluded. See [provenance](translations/upstream/agent_server_store_upstream.json), [function map](translations/mappings/project/agent_server_store_translation_map.json), [comment mapping](translations/mappings/project/agent_server_store_comment_preservation.json) and [adapter guide](translations/mappings/project/agent_server_store_adapters.md).
 
-Rank 91 is [`crates/language_models_cloud/src/language_models_cloud.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models_cloud/src/language_models_cloud.rs): **115,787 bytes and 2,908 lines**. The `cloudmodels` module covers **35 production function bodies, four interface declarations and 51 comments** through line **1,399**. It translates authenticated requests and the single token-refresh retry, cloud error classification, model capabilities and catalog updates, provider request construction, token counts, both compaction paths, and incremental completion/status streams. Native HTTP, tokens, serialization, provider conversions, executors and rate limiters have typed adapters. See [provenance](docs/cloud_models_upstream.json), [function map](docs/cloud_models_translation_map.json), and [adapter guide](docs/cloud_models_adapters.md).
+Rank 91 is [`crates/language_models_cloud/src/language_models_cloud.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models_cloud/src/language_models_cloud.rs): **115,787 bytes and 2,908 lines**. The `cloudmodels` module covers **35 production function bodies, four interface declarations and 51 comments** through line **1,399**. It translates authenticated requests and the single token-refresh retry, cloud error classification, model capabilities and catalog updates, provider request construction, token counts, both compaction paths, and incremental completion/status streams. Native HTTP, tokens, serialization, provider conversions, executors and rate limiters have typed adapters. See [provenance](translations/upstream/cloud_models_upstream.json), [function map](translations/mappings/llm/cloud_models_translation_map.json), and [adapter guide](translations/mappings/llm/cloud_models_adapters.md).
 
-Rank 93 is [`crates/editor/src/columnar_selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/columnar_selection.rs): **113,955 bytes and 2,852 lines**. The `columnarselection` module covers **22 production function bodies** through line **600**; that prefix contains **zero source comments**. Three test helpers and the inline test module are excluded. Its V logic batches endpoints, calculates grapheme columns, resolves folds and hidden rows, caches chunks lazily, and preserves the cross-chunk grapheme/pre-context protocol. Snapshot projection and Unicode segmentation use explicit external contracts. Public batch calls borrow snapshots for the duration of the calculation and return explicit owning result containers. See [provenance](docs/columnar_selection_upstream.json), [function map](docs/columnar_selection_translation_map.json), and [adapter guide](docs/columnar_selection_adapters.md).
+Rank 93 is [`crates/editor/src/columnar_selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/columnar_selection.rs): **113,955 bytes and 2,852 lines**. The `columnarselection` module covers **22 production function bodies** through line **600**; that prefix contains **zero source comments**. Three test helpers and the inline test module are excluded. Its V logic batches endpoints, calculates grapheme columns, resolves folds and hidden rows, caches chunks lazily, and preserves the cross-chunk grapheme/pre-context protocol. Snapshot projection and Unicode segmentation use explicit external contracts. Public batch calls borrow snapshots for the duration of the calculation and return explicit owning result containers. See [provenance](translations/upstream/columnar_selection_upstream.json), [function map](translations/mappings/editor/columnar_selection_translation_map.json), and [adapter guide](translations/mappings/editor/columnar_selection_adapters.md).
 
-Rank 95 is [`crates/editor/src/selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/selection.rs): **109,171 bytes and 2,822 lines**, all in production scope. The `editorselection` module covers **67 function bodies and 73 comments**. It translates deferred selection effects and history, remote synchronization, selection gestures, occurrence matching, syntax/bracket navigation, and logical/display cursor groups. Logical column selection calls the rank-93 implementation. Missing GPUI, CRDT, display and persistence services use typed snapshots, requests and completion boundaries. See [provenance](docs/editor_selection_upstream.json), [function map](docs/editor_selection_translation_map.json), and [adapter guide](docs/editor_selection_adapters.md).
+Rank 95 is [`crates/editor/src/selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/selection.rs): **109,171 bytes and 2,822 lines**, all in production scope. The `editorselection` module covers **67 function bodies and 73 comments**. It translates deferred selection effects and history, remote synchronization, selection gestures, occurrence matching, syntax/bracket navigation, and logical/display cursor groups. Logical column selection calls the rank-93 implementation. Missing GPUI, CRDT, display and persistence services use typed snapshots, requests and completion boundaries. See [provenance](translations/upstream/editor_selection_upstream.json), [function map](translations/mappings/editor/editor_selection_translation_map.json), and [adapter guide](translations/mappings/editor/editor_selection_adapters.md).
 
 Ranks 69, 71 and 100 add three previously untranslated sources from the same pinned revision:
 
@@ -1961,13 +1964,13 @@ Ranks 69, 71 and 100 add three previously untranslated sources from the same pin
 | 71 | `crates/action_log/src/action_log.rs` | `actionlog` | 43 / 0 | 56 |
 | 100 | `crates/agent_ui/src/buffer_codegen.rs` | `buffercodegen` | 43 / 0 | 26 |
 
-Their production sections end at Rust lines **1,513**, **1,305** and **1,640** respectively. The trailing inline test modules and eight test-only helpers are excluded under the ranking policy. The function, macro, closure, derive and async mappings identify the translated implementations; original indexed comment ledgers are accompanied by adapted explanations in V. See the [journal source record](docs/journal_upstream.json), [action-log source record](docs/action_log_upstream.json), [buffer-codegen source record](docs/buffer_codegen_upstream.json), and [batch validation record](docs/ranks_69_71_100_validation.json).
+Their production sections end at Rust lines **1,513**, **1,305** and **1,640** respectively. The trailing inline test modules and eight test-only helpers are excluded under the ranking policy. The function, macro, closure, derive and async mappings identify the translated implementations; original indexed comment ledgers are accompanied by adapted explanations in V. See the [journal source record](translations/upstream/journal_upstream.json), [action-log source record](translations/upstream/action_log_upstream.json), [buffer-codegen source record](translations/upstream/buffer_codegen_upstream.json), and [batch validation record](translations/validation/ranks_69_71_100_validation.json).
 
-Rank 29 is [`crates/editor/src/inlays/inlay_hints.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/inlays/inlay_hints.rs): **310,265 bytes and 7,424 lines**. The `inlayhints` module translates **39 production function bodies and 55 comments** through line **1,723**. It covers settings and modifier overrides, hint caching, refresh debouncing and cancellation, ordered async results, version checks, bias normalization and cross-server deduplication, hint acceptance, text edits and hover/link/command decisions. Native editor, CRDT, LSP, timers and GPUI services have typed adapters. See [provenance](docs/inlay_hints_upstream.json), [function map](docs/inlay_hints_translation_map.json), and [adapter guide](docs/inlay_hints_adapters.md).
+Rank 29 is [`crates/editor/src/inlays/inlay_hints.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/inlays/inlay_hints.rs): **310,265 bytes and 7,424 lines**. The `inlayhints` module translates **39 production function bodies and 55 comments** through line **1,723**. It covers settings and modifier overrides, hint caching, refresh debouncing and cancellation, ordered async results, version checks, bias normalization and cross-server deduplication, hint acceptance, text edits and hover/link/command decisions. Native editor, CRDT, LSP, timers and GPUI services have typed adapters. See [provenance](translations/upstream/inlay_hints_upstream.json), [function map](translations/mappings/editor/inlay_hints_translation_map.json), and [adapter guide](translations/mappings/editor/inlay_hints_adapters.md).
 
-Rank 31 is [`crates/project/src/project.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/project.rs): **265,745 bytes and 7,524 lines**. The `projectcore` module translates **342 production function bodies, four interface declarations and 244 comments** through line **7,483**, excluding **12 test-support helpers**. It includes local, remote and collaborative project construction, store routing, worktree and path decisions, collaborator and buffer ordering, file transfers, completion metadata, debugger hover/inline values, and release/retention behavior. Native models use explicit owned leases with Arc/Weak sharing; mutable state uses exclusive borrows. Missing sibling stores, transport, filesystem, syntax/Unicode primitives and GPUI services have typed contracts. See [provenance](docs/project_core_upstream.json), [function map](docs/project_core_translation_map.json), and [adapter guide](docs/project_core_adapters.md).
+Rank 31 is [`crates/project/src/project.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/project.rs): **265,745 bytes and 7,524 lines**. The `projectcore` module translates **342 production function bodies, four interface declarations and 244 comments** through line **7,483**, excluding **12 test-support helpers**. It includes local, remote and collaborative project construction, store routing, worktree and path decisions, collaborator and buffer ordering, file transfers, completion metadata, debugger hover/inline values, and release/retention behavior. Native models use explicit owned leases with Arc/Weak sharing; mutable state uses exclusive borrows. Missing sibling stores, transport, filesystem, syntax/Unicode primitives and GPUI services have typed contracts. See [provenance](translations/upstream/project_core_upstream.json), [function map](translations/mappings/project/project_core_translation_map.json), and [adapter guide](translations/mappings/project/project_core_adapters.md).
 
-Rank 33 is [`crates/git/src/repository.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git/src/repository.rs): **249,671 bytes and 7,183 lines**. The `gitrepository` module translates **152 production function bodies, 62 trait declarations and 222 comments** through line **4,275**, excluding **two test-support helpers**. It covers repository/worktree discovery, command and environment construction, trust and credential prompting rules, branch/remote/status parsing, index and checkpoint operations, graph/history streams and batched commit reads. Shared paths and host handles use Arc ownership; process, channel, task and askpass handles have explicit cleanup. Process/filesystem/executor and sibling Git primitives are injected dependencies. See [provenance](docs/git_repository_upstream.json), [function map](docs/git_repository_translation_map.json), and [adapter guide](docs/git_repository_adapters.md).
+Rank 33 is [`crates/git/src/repository.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git/src/repository.rs): **249,671 bytes and 7,183 lines**. The `gitrepository` module translates **152 production function bodies, 62 trait declarations and 222 comments** through line **4,275**, excluding **two test-support helpers**. It covers repository/worktree discovery, command and environment construction, trust and credential prompting rules, branch/remote/status parsing, index and checkpoint operations, graph/history streams and batched commit reads. Shared paths and host handles use Arc ownership; process, channel, task and askpass handles have explicit cleanup. Process/filesystem/executor and sibling Git primitives are injected dependencies. See [provenance](translations/upstream/git_repository_upstream.json), [function map](translations/mappings/git/git_repository_translation_map.json), and [adapter guide](translations/mappings/git/git_repository_adapters.md).
 
 Ranks 39, 41 and 43 add three previously untranslated sources at the same pinned revision:
 
@@ -1977,11 +1980,11 @@ Ranks 39, 41 and 43 add three previously untranslated sources at the same pinned
 | 41 | `crates/git_ui_core/src/worktree_picker.rs` | `worktreepicker` | 67 | 8 |
 | 43 | `crates/editor/src/hover_links.rs` | `hoverlinks` | 21 | 84 |
 
-`messageeditor` translates shared session capabilities and completion delegates, slash-command validation, draft/content assembly, mention parsing and serialization, clipboard precedence, image and selection insertion, message editing and render decisions. It preserves the distinction between validation snapshots taken before awaiting and editor snapshots read after mention resolution. Native editor, mention-store, clipboard, project and UI calls have typed placeholders. See [provenance](docs/message_editor_upstream.json), [function map](docs/message_editor_translation_map.json) and [adapter guide](docs/message_editor_adapters.md).
+`messageeditor` translates shared session capabilities and completion delegates, slash-command validation, draft/content assembly, mention parsing and serialization, clipboard precedence, image and selection insertion, message editing and render decisions. It preserves the distinction between validation snapshots taken before awaiting and editor snapshots read after mention resolution. Native editor, mention-store, clipboard, project and UI calls have typed placeholders. See [provenance](translations/upstream/message_editor_upstream.json), [function map](translations/mappings/agent/message_editor_translation_map.json) and [adapter guide](translations/mappings/agent/message_editor_adapters.md).
 
-`worktreepicker` translates worktree discovery, source-checkout validation, bounded branch lookups, fuzzy filtering, selection retention, deletion and force-delete prompts, local and remote opening, subscriptions and render/action plans. Native resources have owning leases, and detached work can transfer to the foreground executor before the picker is destroyed. See [provenance](docs/worktree_picker_upstream.json), [function map](docs/worktree_picker_translation_map.json) and [adapter guide](docs/worktree_picker_adapters.md).
+`worktreepicker` translates worktree discovery, source-checkout validation, bounded branch lookups, fuzzy filtering, selection retention, deletion and force-delete prompts, local and remote opening, subscriptions and render/action plans. Native resources have owning leases, and detached work can transfer to the foreground executor before the picker is destroyed. See [provenance](translations/upstream/worktree_picker_upstream.json), [function map](translations/mappings/git/worktree_picker_translation_map.json) and [adapter guide](translations/mappings/git/worktree_picker_adapters.md).
 
-`hoverlinks` translates hover caching and request precedence, definition actions, click and navigation continuations, URL and filename scanning, punctuation candidates, lazy file resolution and row/column routing. Definition actions preserve Arc pointer identity; detached operations belong to an owning foreground executor and retain weak editor targets. Native CRDT, linkify, URI, LSP, project and GPUI primitives have explicit typed placeholders. See [provenance](docs/hover_links_upstream.json), [function map](docs/hover_links_translation_map.json) and [adapter guide](docs/hover_links_adapters.md).
+`hoverlinks` translates hover caching and request precedence, definition actions, click and navigation continuations, URL and filename scanning, punctuation candidates, lazy file resolution and row/column routing. Definition actions preserve Arc pointer identity; detached operations belong to an owning foreground executor and retain weak editor targets. Native CRDT, linkify, URI, LSP, project and GPUI primitives have explicit typed placeholders. See [provenance](translations/upstream/hover_links_upstream.json), [function map](translations/mappings/editor/hover_links_translation_map.json) and [adapter guide](translations/mappings/editor/hover_links_adapters.md).
 
 All **173 production function bodies and 166 comments** are mapped to V. The production sections end at lines **2,344**, **2,820** and **1,199** respectively. The trailing inline test modules and two rank-39 test-only helpers are excluded under `top 200.txt`'s scope policy. Original comments remain in indexed V ledgers, with adapted explanations beside the translated logic.
 
@@ -2022,7 +2025,7 @@ on pushes to `main` and pull requests. The focused ownership workflows also
 fetch the latest compiler on every run. None restore a compiler pinned to an old
 revision.
 
-The [latest-V migration validation](docs/latest_v_validation.md) records 277
+The [latest-V migration validation](translations/validation/latest_v_validation.md) records 277
 passing native tests and all nine successful module checks. It also records two
 borrow-escape probes accepted by that upstream compiler and the local memory
 limit encountered by the combined application check. The strict ownership probes
@@ -2033,13 +2036,13 @@ compiler records. Compiler hashes, patches and toolchain manifests in those
 records describe historical runs; they do not select the compiler for current
 builds. Rust source revisions remain pinned for translation provenance.
 
-Ranks 89 and 97 completed the first **100 sources**. Their [combined validation record](docs/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only those two ranks were untranslated when that batch began; the ranking has since been expanded to 200 entries.
+Ranks 89 and 97 completed the first **100 sources**. Their [combined validation record](translations/validation/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only those two ranks were untranslated when that batch began; the ranking has since been expanded to 200 entries.
 
 ### Rank 89: SSH transport
 
 The `remotessh` module translates **75 production function bodies and 108 comments** from [`crates/remote/src/transport/ssh.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/remote/src/transport/ssh.rs). Its source audit also maps **115 macros, 17 closures, two derives and three separate async blocks**. Host parsing, SSH/SCP/SFTP command construction, platform probes, ControlMaster reuse, authentication/cancellation, server download and installation, proxy startup and task lifetime execute in V. Missing process, filesystem, password, executor and RPC services have typed placeholders with explicit errors.
 
-The original validation used the same unmodified V `58cece9` ownership compiler as rank 97. Options, commands, processes and channels have explicit move ownership; receiver and string loans use `&` and `mut`; independent values clone explicitly; shared contexts use `sync.arc.Arc`. `to_cow()` returns a direct named-lifetime host reference so the compiler rejects both moving a host with a live view and returning a view of a local host. The [adapter guide](docs/ssh_adapters.md) explains the canonical IP text representation, transfer contracts and source adaptations for compiler cleanup limitations.
+The original validation used the same unmodified V `58cece9` ownership compiler as rank 97. Options, commands, processes and channels have explicit move ownership; receiver and string loans use `&` and `mut`; independent values clone explicitly; shared contexts use `sync.arc.Arc`. `to_cow()` returns a direct named-lifetime host reference so the compiler rejects both moving a host with a live view and returning a view of a local host. The [adapter guide](translations/mappings/shared/ssh_adapters.md) explains the canonical IP text representation, transfer contracts and source adaptations for compiler cleanup limitations.
 
 ```sh
 export V_COMPILER=/absolute/path/to/latest/v
@@ -2052,13 +2055,13 @@ python3 scripts/check_ssh_ownership.py
 bash scripts/sanitize_ranks_89_97.sh remotessh
 ```
 
-The full build checks every production declaration with `-ownership -W -gc none -no-skip-unused`. Behavior checks cover parsing, shell construction, fallback/error ordering, constructor teardown, cancellation, shared-context destruction and process/channel cleanup. Seven negative fixtures require the intended ownership diagnostic; a positive clone/borrow control compiles and runs. AddressSanitizer and explicit destructor counters check the native-owner lifetime paths. These deterministic adapter tests do not establish a live SSH connection. See the [source map](docs/ssh_translation_map.json), [ownership checks](docs/ssh_ownership_validation.json) and [validation record](docs/ssh_validation.json).
+The full build checks every production declaration with `-ownership -W -gc none -no-skip-unused`. Behavior checks cover parsing, shell construction, fallback/error ordering, constructor teardown, cancellation, shared-context destruction and process/channel cleanup. Seven negative fixtures require the intended ownership diagnostic; a positive clone/borrow control compiles and runs. AddressSanitizer and explicit destructor counters check the native-owner lifetime paths. These deterministic adapter tests do not establish a live SSH connection. See the [source map](translations/mappings/remote/ssh_translation_map.json), [ownership checks](translations/validation/ssh_ownership_validation.json) and [validation record](translations/validation/ssh_validation.json).
 
 ### Rank 97: WGPU renderer
 
 The `wgpurenderer` module translates **61 production function bodies and 141 comments** from [`crates/gpui_wgpu/src/wgpu_renderer.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_wgpu/src/wgpu_renderer.rs), including the headless renderer enabled by `bench-support`. Its source audit also maps **62 macros, 41 closures and four derives**. Surface selection and recovery, pipeline descriptors, both instance transports, atlas generations, render ordering and image readback execute in V. Missing GPU, native-window, atlas and primitive services have typed placeholders. The four WGSL assets retain their exact pinned source bytes.
 
-The original validation used unmodified V [`58cece9`](https://github.com/vlang/v/commit/58cece9a8099580f3df35101b5d5208a4a884497) with `-ownership`. The [toolchain manifest](docs/ranks_89_97_toolchain.json) records the compiler and bootstrap sources. Thirty public methods forward to private free-function bodies to preserve automatic cleanup on this compiler; the [cleanup explanation](docs/ranks_89_97_ownership_cleanup.md) includes a minimal reproducer. Scalar Rust owners use `Owned`, shared native resources use `sync.arc.Arc`, and dependencies keep buffers, textures and devices alive until their last owner is released.
+The original validation used unmodified V [`58cece9`](https://github.com/vlang/v/commit/58cece9a8099580f3df35101b5d5208a4a884497) with `-ownership`. The [toolchain manifest](translations/compiler_limitations/ranks_89_97_toolchain.json) records the compiler and bootstrap sources. Thirty public methods forward to private free-function bodies to preserve automatic cleanup on this compiler; the [cleanup explanation](translations/validation/ranks_89_97_ownership_cleanup.md) includes a minimal reproducer. Scalar Rust owners use `Owned`, shared native resources use `sync.arc.Arc`, and dependencies keep buffers, textures and devices alive until their last owner is released.
 
 ```sh
 export V_COMPILER=/absolute/path/to/latest/v
@@ -2071,13 +2074,13 @@ python3 scripts/check_wgpu_renderer_ownership.py
 bash scripts/sanitize_ranks_89_97.sh wgpurenderer
 ```
 
-The full build checks every production declaration with `-ownership -W -gc none -no-skip-unused`. Nine behavior groups, four compiler rejection fixtures and a positive borrow/clone control pass. AddressSanitizer checks invalid memory access and frees; explicit counters require every native reference to return to zero after each scenario. Validation uses a recording backend, with native GPU integration remaining an adapter boundary. See the [source map](docs/wgpu_renderer_translation_map.json), [adapter guide](docs/wgpu_renderer_adapters.md) and [validation record](docs/wgpu_renderer_validation.json).
+The full build checks every production declaration with `-ownership -W -gc none -no-skip-unused`. Nine behavior groups, four compiler rejection fixtures and a positive borrow/clone control pass. AddressSanitizer checks invalid memory access and frees; explicit counters require every native reference to return to zero after each scenario. Validation uses a recording backend, with native GPU integration remaining an adapter boundary. See the [source map](translations/mappings/platform/wgpu_renderer_translation_map.json), [adapter guide](translations/mappings/platform/wgpu_renderer_adapters.md) and [validation record](translations/validation/wgpu_renderer_validation.json).
 
 ### Ranks 81, 83 and 85
 
-The `completionprovider`, `geometry` and `visualtestrunner` modules translate **368 production function bodies, eight interface declarations and 1,994 comments** from the pinned Zed revision. That batch brought the repository to **98 source inventories in 97 modules**. Ranks **89** and **97** are now included above, bringing coverage to all of the first 100 entries. See the [batch validation record](docs/ranks_81_83_85_validation.json) for the incremental main commits and observed checks.
+The `completionprovider`, `geometry` and `visualtestrunner` modules translate **368 production function bodies, eight interface declarations and 1,994 comments** from the pinned Zed revision. That batch brought the repository to **98 source inventories in 97 modules**. Ranks **89** and **97** are now included above, bringing coverage to all of the first 100 entries. See the [batch validation record](translations/validation/ranks_81_83_85_validation.json) for the incremental main commits and observed checks.
 
-The original validation used unmodified V [`746c313`](https://github.com/vlang/v/commit/746c313888017163e002437f9982744d1e89bb7e). The [toolchain manifest](docs/ranks_81_83_85_toolchain.json) pins the compiler, bootstrap sources and ownership documentation, with a reproducible build recipe for `v_ownership`. All production declarations compile with `-ownership -W -gc none -no-skip-unused`; the combined example imports and exercises all three ports.
+The original validation used unmodified V [`746c313`](https://github.com/vlang/v/commit/746c313888017163e002437f9982744d1e89bb7e). The [toolchain manifest](translations/compiler_limitations/ranks_81_83_85_toolchain.json) pins the compiler, bootstrap sources and ownership documentation, with a reproducible build recipe for `v_ownership`. All production declarations compile with `-ownership -W -gc none -no-skip-unused`; the combined example imports and exercises all three ports.
 
 ```sh
 export V_COMPILER=/absolute/path/to/latest/v
@@ -2104,9 +2107,9 @@ Missing editor, project, GPUI, fuzzy-match, image-codec and native rendering ser
 
 ### Ranks 75, 78 and 79
 
-The `editoritems`, `recentprojects` and `editorinput` modules translate **199 production function bodies and 221 comments** from the pinned source revision. The [batch validation record](docs/ranks_75_78_79_validation.json) records the three incremental main commits, source audits, behavior results and compiler checks. That batch brought the repository to 95 translated source inventories in 94 modules.
+The `editoritems`, `recentprojects` and `editorinput` modules translate **199 production function bodies and 221 comments** from the pinned source revision. The [batch validation record](translations/validation/ranks_75_78_79_validation.json) records the three incremental main commits, source audits, behavior results and compiler checks. That batch brought the repository to 95 translated source inventories in 94 modules.
 
-The original validation used unmodified V [`4309b14`](https://github.com/vlang/v/commit/4309b14acf57bfd2acbff8e1329acf11a3ee33f0). The [toolchain manifest](docs/ranks_75_78_79_toolchain.json) pins V, its bootstrap sources and the ownership documentation, and includes the command for building the ownership-enabled compiler. Every production declaration is compiled with `-ownership -W -gc none -no-skip-unused`; the combined example imports and executes decisions from all three modules.
+The original validation used unmodified V [`4309b14`](https://github.com/vlang/v/commit/4309b14acf57bfd2acbff8e1329acf11a3ee33f0). The [toolchain manifest](translations/compiler_limitations/ranks_75_78_79_toolchain.json) pins V, its bootstrap sources and the ownership documentation, and includes the command for building the ownership-enabled compiler. Every production declaration is compiled with `-ownership -W -gc none -no-skip-unused`; the combined example imports and executes decisions from all three modules.
 
 ```sh
 export V_COMPILER=/absolute/path/to/latest/v
@@ -2120,13 +2123,13 @@ python3 scripts/check_translation.py
 
 The build script accepts individual module names for incremental verification. With no arguments it builds all three shared libraries and runs `examples/ranks_75_78_79`. The ownership scripts check **49 behavioral groups**, require **13 negative fixtures** to fail at their intended ownership violations, and execute three valid ownership controls. Tests include task completion and abandonment, native resource release, deferred workspace selection, search ordering, restoration failures, repeated linked editing and IME updates.
 
-Actual `sync.arc` allocations retain shared text, queries, host contexts and native entity leases. Unique continuations own their captures, and native weak leases must preserve generation identity. The current compiler accepts a method-returned-borrow pattern that should constrain a later owner move, so public shared text/query getters return independently owned snapshots. These accepted probes are documented separately in the [editor-item](docs/editor_items_compiler_limitations.md) and [editor-input](docs/editor_input_compiler_limitations.md) notes; they are not counted as successful negative checks.
+Actual `sync.arc` allocations retain shared text, queries, host contexts and native entity leases. Unique continuations own their captures, and native weak leases must preserve generation identity. The current compiler accepts a method-returned-borrow pattern that should constrain a later owner move, so public shared text/query getters return independently owned snapshots. These accepted probes are documented separately in the [editor-item](translations/compiler_limitations/editor_items_compiler_limitations.md) and [editor-input](translations/compiler_limitations/editor_input_compiler_limitations.md) notes; they are not counted as successful negative checks.
 
-Native GPUI, project, database, filesystem, CRDT and executor services remain typed external contracts whose missing defaults fail explicitly. The [editor-item](docs/editor_items_adapters.md), [recent-project](docs/recent_projects_adapters.md) and [editor-input](docs/editor_input_adapters.md) guides describe the required host behavior. This batch verifies the translated production modules and their contracts; it does not establish a complete graphical-editor integration. Inline Rust tests and two test-only helpers remain excluded under the existing ranking policy.
+Native GPUI, project, database, filesystem, CRDT and executor services remain typed external contracts whose missing defaults fail explicitly. The [editor-item](translations/mappings/editor/editor_items_adapters.md), [recent-project](translations/mappings/project/recent_projects_adapters.md) and [editor-input](translations/mappings/editor/editor_input_adapters.md) guides describe the required host behavior. This batch verifies the translated production modules and their contracts; it does not establish a complete graphical-editor integration. Inline Rust tests and two test-only helpers remain excluded under the existing ranking policy.
 
 ### Ranks 77, 87 and 99
 
-The original validation used unmodified V [`1c628f9`](https://github.com/vlang/v/commit/1c628f974fe710dfee5afe7712f96834e50b2dfe) with `-ownership` and `-gc none`; the [toolchain manifest](docs/ranks_77_87_99_toolchain.json) pins its compiler, bootstrap and ownership documentation. Each module's standalone script compiles every production declaration with `-no-skip-unused -shared` before running behavior checks. Separate ownership scripts require every negative diagnostic to match the intended source line and also execute valid controls.
+The original validation used unmodified V [`1c628f9`](https://github.com/vlang/v/commit/1c628f974fe710dfee5afe7712f96834e50b2dfe) with `-ownership` and `-gc none`; the [toolchain manifest](translations/compiler_limitations/ranks_77_87_99_toolchain.json) pins its compiler, bootstrap and ownership documentation. Each module's standalone script compiles every production declaration with `-no-skip-unused -shared` before running behavior checks. Separate ownership scripts require every negative diagnostic to match the intended source line and also execute valid controls.
 
 ```sh
 export V_COMPILER=/absolute/path/to/v/v
@@ -2143,13 +2146,13 @@ bash scripts/sanitize_ranks_77_87_99.sh
 
 For the standalone shared-library builds and a combined example importing all three modules, run `bash scripts/build_ranks_77_87_99.sh`. The batch build and sanitizer scripts accept individual module names; the combined example runs when the build script receives no arguments.
 
-`Entry.as_branch` returns an owning snapshot because this compiler accepts an escaping optional field reference even with an explicit lifetime; the [measured compiler gap](docs/branch_picker_ownership_gap.md) is recorded separately from passing rejection checks.
+`Entry.as_branch` returns an owning snapshot because this compiler accepts an escaping optional field reference even with an explicit lifetime; the [measured compiler gap](translations/validation/branch_picker_ownership_gap.md) is recorded separately from passing rejection checks.
 
-Settings readers consume retained value owners, and update callbacks consume the unique store and return it together with their result; the [documented callback probes](docs/settings_store_adapters.md) show why generic borrowed-result APIs were replaced. Agent IDs expose owned strings instead of a raw borrowed field. This compiler erases named lifetime annotations before checking, so these adaptations use measured ownership behavior.
+Settings readers consume retained value owners, and update callbacks consume the unique store and return it together with their result; the [documented callback probes](translations/mappings/settings/settings_store_adapters.md) show why generic borrowed-result APIs were replaced. Agent IDs expose owned strings instead of a raw borrowed field. This compiler erases named lifetime annotations before checking, so these adaptations use measured ownership behavior.
 
 Stateful callback captures are concrete owners. Native callback tables use capture-free function pointers whose state belongs to an explicitly retained host context. Custom destructors dispose all owning fields, and task/lock cleanup stays explicit on cancellation and error paths. None of these translations patches the compiler or disables ownership checking.
 
-The sanitizer suite checks invalid accesses and frees with leak detection disabled. Native resource lifetimes have separate balance assertions; these results do not claim general leak freedom or a complete graphical Zed host. See the [batch validation record](docs/ranks_77_87_99_validation.json), the [branch-picker](docs/branch_picker_validation.json), [settings-store](docs/settings_store_validation.json) and [agent-server-store](docs/agent_server_store_validation.json) records, and the module adapter guides for exact coverage and integration contracts.
+The sanitizer suite checks invalid accesses and frees with leak detection disabled. Native resource lifetimes have separate balance assertions; these results do not claim general leak freedom or a complete graphical Zed host. See the [batch validation record](translations/validation/ranks_77_87_99_validation.json), the [branch-picker](translations/validation/branch_picker_validation.json), [settings-store](translations/validation/settings_store_validation.json) and [agent-server-store](translations/validation/agent_server_store_validation.json) records, and the module adapter guides for exact coverage and integration contracts.
 
 ### Ranks 35, 37 and 73
 
@@ -2167,13 +2170,13 @@ python3 scripts/check_translation.py
 
 The build compiles every declaration in `terminalcore`, `gpuidiv` and `textbuffer` with `-ownership -W -gc none -no-skip-unused`. Warnings are errors in the supported build because the originally validated compiler diagnosed unchecked static-trampoline registration only as a warning. The checks execute behavior fixtures and require negative ownership fixtures to fail at their intended source lines. Source audits independently verify the pinned Rust and Cargo hashes, **639 function bodies, seven interface declarations, 1,038 comments, 112 macro sites, 265 closures, 69 derive attributes and nine separate async blocks**. These coverage counts do not establish full behavioral equivalence by themselves.
 
-Ownership is explicit in consuming builders, cloned Arc/Weak resources, retained asynchronous state and destructor paths. Borrow-return and closure-capture cases accepted incorrectly by that checker are documented; the public adapters use owned snapshots and explicit static callback registrations to avoid relying on those gaps. Missing native dependencies are typed integration boundaries. The text port's Rope/SumTree substitutes preserve ordered content operations using UTF-8 strings and arrays, with different allocation sharing and complexity. See the per-module adapter guides, [toolchain record](docs/ranks_35_37_73_toolchain.json), [validation record](docs/ranks_35_37_73_validation.json), and [CI workflow](.github/workflows/ownership-ranks-35-37-73.yml).
+Ownership is explicit in consuming builders, cloned Arc/Weak resources, retained asynchronous state and destructor paths. Borrow-return and closure-capture cases accepted incorrectly by that checker are documented; the public adapters use owned snapshots and explicit static callback registrations to avoid relying on those gaps. Missing native dependencies are typed integration boundaries. The text port's Rope/SumTree substitutes preserve ordered content operations using UTF-8 strings and arrays, with different allocation sharing and complexity. See the per-module adapter guides, [toolchain record](translations/compiler_limitations/ranks_35_37_73_toolchain.json), [validation record](translations/validation/ranks_35_37_73_validation.json), and [CI workflow](.github/workflows/ownership-ranks-35-37-73.yml).
 
 Remaining allocation limits under `-gc none` are internal `shared` lock wrappers and empty map headers created by reset-based destructor cleanup. Stored payloads and native resources have explicit release; complete allocator-level reclamation is not claimed for this backend.
 
 ### Ranks 39, 41 and 43
 
-The original validation used the unmodified ownership compiler recorded in [the toolchain manifest](docs/ranks_39_41_43_toolchain.json), pinned to V [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8). Owning values move, synchronous access borrows, shared state uses Arc/Weak identity, and native resources and tasks have explicit destruction. No ownership checker bypasses or compiler patches are used.
+The original validation used the unmodified ownership compiler recorded in [the toolchain manifest](translations/compiler_limitations/ranks_39_41_43_toolchain.json), pinned to V [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8). Owning values move, synchronous access borrows, shared state uses Arc/Weak identity, and native resources and tasks have explicit destruction. No ownership checker bypasses or compiler patches are used.
 
 The recorded checker did not reliably track some returned field references. These ports use independent owning catalog/path snapshots and a scalar Copy anchor for those APIs. The adapter guides document the measured compiler limitations and cleanup adaptations; accepted compiler-gap probes are recorded separately from the expected ownership rejections.
 
@@ -2187,7 +2190,7 @@ python3 scripts/check_worktree_picker_ownership.py
 python3 scripts/check_hover_links_ownership.py
 ```
 
-The build includes every production declaration using `-ownership -gc none -no-skip-unused -shared`. The source audit checks pinned file hashes, production boundaries, functions, original and adapted comments, macros, closures, derives and async blocks. The separate ownership suites execute behavior/resource-lifetime checks and require invalid move or borrow fixtures to fail at their intended diagnostics. [Validation results](docs/ranks_39_41_43_validation.json) record these checks; [CI](.github/workflows/ownership-ranks-39-41-43.yml) repeats them with the pinned Rust source and latest V compiler.
+The build includes every production declaration using `-ownership -gc none -no-skip-unused -shared`. The source audit checks pinned file hashes, production boundaries, functions, original and adapted comments, macros, closures, derives and async blocks. The separate ownership suites execute behavior/resource-lifetime checks and require invalid move or borrow fixtures to fail at their intended diagnostics. [Validation results](translations/validation/ranks_39_41_43_validation.json) record these checks; [CI](.github/workflows/ownership-ranks-39-41-43.yml) repeats them with the pinned Rust source and latest V compiler.
 
 These modules compile independently with placeholders for missing sibling and native APIs. Their examples provide deterministic adapters. Connecting a native Zed application still requires implementing the documented host and foreground-executor contracts.
 
@@ -2196,7 +2199,7 @@ These modules compile independently with placeholders for missing sibling and na
 The original validation used the unmodified V ownership compiler at
 [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8),
 following its [ownership documentation](https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md).
-The [toolchain record](docs/ranks_69_71_100_toolchain.json) identifies the exact source and bootstrap revisions.
+The [toolchain record](translations/compiler_limitations/ranks_69_71_100_toolchain.json) identifies the exact source and bootstrap revisions.
 The build checks all production declarations with `-ownership -gc none -no-skip-unused`, then compiles and runs a combined example.
 
 ```sh
@@ -2213,7 +2216,7 @@ python3 scripts/check_buffer_codegen_ownership.py
 bash scripts/sanitize_ranks_69_71_100.sh
 ```
 
-The foreground journal retains bounded event collection, poll summaries, explicit frame boundaries and shared ring ownership. The action log retains buffer tracking, review/reject/undo decisions and edit rebasing. Buffer code generation retains alternative selection, request construction, streaming completion state, edits and transactions. Native editor, scheduler, filesystem, clock and provider operations use the typed contracts in the [journal adapter guide](docs/journal_adapters.md), [action-log adapter guide](docs/action_log_adapters.md) and [buffer-codegen adapter guide](docs/buffer_codegen_adapters.md).
+The foreground journal retains bounded event collection, poll summaries, explicit frame boundaries and shared ring ownership. The action log retains buffer tracking, review/reject/undo decisions and edit rebasing. Buffer code generation retains alternative selection, request construction, streaming completion state, edits and transactions. Native editor, scheduler, filesystem, clock and provider operations use the typed contracts in the [journal adapter guide](translations/mappings/shared/journal_adapters.md), [action-log adapter guide](translations/mappings/text/action_log_adapters.md) and [buffer-codegen adapter guide](translations/mappings/agent/buffer_codegen_adapters.md).
 
 ### Ranks 29, 31 and 33
 
@@ -2222,7 +2225,7 @@ start of this batch. Ranks **69, 71 and 100** were explicitly skipped by this
 batch; their independently added upstream ports are preserved. The original translations were validated with the unmodified V compiler at
 [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8)
 and its [ownership rules](https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md).
-The [toolchain record](docs/ranks_29_31_33_toolchain.json) pins the compiler,
+The [toolchain record](translations/compiler_limitations/ranks_29_31_33_toolchain.json) pins the compiler,
 bootstrap sources and flags. All production declarations, including those unused
 by examples, are built with `-ownership -gc none -no-skip-unused -shared`.
 
@@ -2241,7 +2244,7 @@ declarations, 521 comment entries and 14 excluded test helpers**, as well as the
 source's macros, closures, derives and async blocks. Original comments remain in
 indexed ledgers; adapted explanations sit beside the V implementation. Source
 coverage is checked separately from behavior and ownership. The
-[validation record](docs/ranks_29_31_33_validation.json) records the commands and
+[validation record](translations/validation/ranks_29_31_33_validation.json) records the commands and
 results, and the [CI workflow](.github/workflows/ownership-ranks-29-31-33.yml)
 repeats those checks with pinned sources.
 
@@ -2264,7 +2267,7 @@ idempotent cleanup where automatic cleanup was observed to be missing.
 The original validation used the unmodified V ownership compiler at
 [`951e940`](https://github.com/vlang/v/commit/951e94037d43e542dceacd81c915e51c9a70d8c9),
 following its [ownership documentation](https://github.com/vlang/v/blob/951e94037d43e542dceacd81c915e51c9a70d8c9/doc/ownership.md).
-The [compiler record](docs/ranks_91_93_95_toolchain.json) records exact bootstrap
+The [compiler record](translations/compiler_limitations/ranks_91_93_95_toolchain.json) records exact bootstrap
 revisions and the direct ownership binary. All production declarations, including
 those unused by the example, compile with `-ownership -gc none -no-skip-unused`.
 
@@ -2286,7 +2289,7 @@ The exact-source audit covers **124 production bodies, four interface declaratio
 and async-block sites. Indexed comments preserve the original explanations;
 adapted explanations accompany the V implementation. Source inventories establish
 coverage, while behavioral and ownership probes check the executable port.
-The [batch validation record](docs/ranks_91_93_95_validation.json) identifies the
+The [batch validation record](translations/validation/ranks_91_93_95_validation.json) identifies the
 checked files, compiler, commands, results and limits.
 
 The compiler does not reject every move or reassignment of an owner behind a
@@ -2322,7 +2325,7 @@ The exact-source audit verifies **74 production bodies, two interface declaratio
 async blocks**. Each inline Rust test module is excluded, following `top 200.txt`.
 New V regressions check translated behavior and native-resource ownership; negative
 fixtures must fail with the intended ownership diagnostic. The [batch validation
-record](docs/ranks_94_96_98_validation.json) identifies the actual checked source
+record](translations/validation/ranks_94_96_98_validation.json) identifies the actual checked source
 hashes, compiler and commands. The three modules compile together in
 `examples/ranks_94_96_98`.
 
@@ -2361,9 +2364,9 @@ export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/sanitize_ranks_63_65_67.sh
 ```
 
-The [batch validation record](docs/ranks_63_65_67_validation.json) records exact
+The [batch validation record](translations/validation/ranks_63_65_67_validation.json) records exact
 source and compiler hashes, compilation results, behavior and ownership gates.
-The [compiler record](docs/ranks_63_65_67_toolchain.json) pins the ownership
+The [compiler record](translations/compiler_limitations/ranks_63_65_67_toolchain.json) pins the ownership
 reference. Per-module adapter guides describe the missing native services and
 how the V ownership boundaries represent the original Rust values.
 
@@ -2405,14 +2408,14 @@ export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/sanitize_ranks_88_90_92.sh
 ```
 
-The [batch validation record](docs/ranks_88_90_92_validation.json) records compiled
+The [batch validation record](translations/validation/ranks_88_90_92_validation.json) records compiled
 source and binary hashes, behavior and ownership gates, native symbol coverage
-and measured resource release. The [toolchain record](docs/ranks_88_90_92_toolchain.json)
+and measured resource release. The [toolchain record](translations/compiler_limitations/ranks_88_90_92_toolchain.json)
 pins the compiler, ownership reference and sanitizer flags. Per-module adapter
 and compiler limitation guides explain native integration boundaries and
 supported ownership lowerings.
 
-The [follow-up validation record](docs/ranks_88_90_92_revalidation.json) identifies
+The [follow-up validation record](translations/validation/ranks_88_90_92_revalidation.json) identifies
 the current source hashes and actual compiler used for the corrected modules.
 Earlier validation and freeze records remain historical evidence for their recorded
 source hashes; they do not certify later source changes. The follow-up built every
@@ -2451,9 +2454,9 @@ export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/sanitize_ranks_82_84_86.sh
 ```
 
-The [batch validation record](docs/ranks_82_84_86_validation.json) records compiled
+The [batch validation record](translations/validation/ranks_82_84_86_validation.json) records compiled
 source and binary hashes, behavior and ownership gates, native symbol coverage
-and measured resource release. The [toolchain record](docs/ranks_82_84_86_toolchain.json)
+and measured resource release. The [toolchain record](translations/compiler_limitations/ranks_82_84_86_toolchain.json)
 pins the compiler, ownership reference and sanitizer flags. Per-module adapter
 and compiler limitation guides explain native integration boundaries and
 supported ownership lowerings.
@@ -2495,9 +2498,9 @@ python3 scripts/check_gpuiplatform_ownership.py
 The independent exact-source audit covers **661 function bodies, 138 interface declarations,
 1,594 comments and 144 production macro invocations**, plus **269 closure sites, 73 derive sites
 and 15 async blocks**. Production declarations remain distinct from external adapter contracts.
-The [ownership guide](docs/ranks_57_59_61_ownership.md) describes the Rust-to-V lifetime choices.
-The [toolchain record](docs/ranks_57_59_61_toolchain.json) and
-[validation record](docs/ranks_57_59_61_validation.json) identify the compiler, tested source
+The [ownership guide](translations/validation/ranks_57_59_61_ownership.md) describes the Rust-to-V lifetime choices.
+The [toolchain record](translations/compiler_limitations/ranks_57_59_61_toolchain.json) and
+[validation record](translations/validation/ranks_57_59_61_validation.json) identify the compiler, tested source
 hashes, build results and ownership checks.
 
 ### Ranks 74, 76 and 80
@@ -2531,9 +2534,9 @@ export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/sanitize_ranks_74_76_80.sh
 ```
 
-The [batch validation record](docs/ranks_74_76_80_validation.json) records the
+The [batch validation record](translations/validation/ranks_74_76_80_validation.json) records the
 compiled source and binary hashes, behavior and ownership gates, native symbol
-coverage and measured resource release. The [toolchain record](docs/ranks_74_76_80_toolchain.json)
+coverage and measured resource release. The [toolchain record](translations/compiler_limitations/ranks_74_76_80_toolchain.json)
 pins the compiler, ownership reference and sanitizer flags. Per-module adapter
 and compiler limitation guides explain the native integration boundaries and
 supported ownership lowerings.
@@ -2576,9 +2579,9 @@ export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/sanitize_ranks_68_70_72.sh
 ```
 
-The [batch validation record](docs/ranks_68_70_72_validation.json) identifies the
+The [batch validation record](translations/validation/ranks_68_70_72_validation.json) identifies the
 compiled source hashes, runtime tests, ownership diagnostics and native symbol
-checks. The [toolchain record](docs/ranks_68_70_72_toolchain.json) pins the compiler
+checks. The [toolchain record](translations/compiler_limitations/ranks_68_70_72_toolchain.json) pins the compiler
 and ownership reference. Module adapter guides describe the native integration
 boundaries; compiler limitation guides record measured ownership lowerings.
 
@@ -2603,16 +2606,16 @@ guides include behavior and ownership checks. To run the shared sanitizer gate:
 V_COMPILER=/absolute/path/to/latest/v ./scripts/sanitize_ranks_62_64_66.sh
 ```
 
-The [batch validation record](docs/ranks_62_64_66_validation.json) identifies the
+The [batch validation record](translations/validation/ranks_62_64_66_validation.json) identifies the
 compiled source hashes, focused runtime tests, ownership diagnostics and native
-symbol checks. The [toolchain record](docs/ranks_62_64_66_toolchain.json) pins the
+symbol checks. The [toolchain record](translations/compiler_limitations/ranks_62_64_66_toolchain.json) pins the
 compiler and ownership reference. Native service boundaries and measured
 compiler lowerings are documented in each module's adapter and limitation guides.
 
 ### Ranks 51, 53 and 55
 
 The original validation used the ownership-enabled V compiler recorded in
-[the toolchain record](docs/ranks_51_53_55_toolchain.json). Compile every production
+[the toolchain record](translations/compiler_limitations/ranks_51_53_55_toolchain.json). Compile every production
 body and run the combined example with:
 
 ```sh
@@ -2636,8 +2639,8 @@ done
 ./scripts/sanitize_ranks_51_53_55.sh
 ```
 
-The [ownership guide](docs/ranks_51_53_55_ownership.md) describes the translated
-lifetimes and adapter contracts; the [validation record](docs/ranks_51_53_55_validation.json)
+The [ownership guide](translations/validation/ranks_51_53_55_ownership.md) describes the translated
+lifetimes and adapter contracts; the [validation record](translations/validation/ranks_51_53_55_validation.json)
 records native builds, focused behavior checks, rejected ownership misuse and
 sanitizer results. Native services and dated migration implementations remain
 explicit host dependencies. The recorded toolchains preserve earlier validation history.
@@ -2649,7 +2652,7 @@ Native handle accounting balances **802 acquisitions and 802 final releases**.
 ### Ranks 45, 47 and 49
 
 The original validation used the ownership-enabled V compiler recorded in
-[the toolchain record](docs/ranks_45_47_49_toolchain.json), the same compiler
+[the toolchain record](translations/compiler_limitations/ranks_45_47_49_toolchain.json), the same compiler
 artifact as ranks 44/46/48 and 50/52/54. They use the current `'a` lifetime
 syntax. Build every production declaration and the combined example with:
 
@@ -2674,8 +2677,8 @@ done
 ./scripts/sanitize_ranks_45_47_49.sh
 ```
 
-See [ownership mapping](docs/ranks_45_47_49_ownership.md) and
-[validation results](docs/ranks_45_47_49_validation.json) for the tested scope.
+See [ownership mapping](translations/validation/ranks_45_47_49_ownership.md) and
+[validation results](translations/validation/ranks_45_47_49_validation.json) for the tested scope.
 The sanitizer run uses `-gc none` and AddressSanitizer to check invalid accesses
 and frees. Leak detection is disabled; the regression suites separately account
 for every native resource's final release.
@@ -2713,13 +2716,13 @@ python3 scripts/check_bufferdiff_ownership.py
 The context-menu and list test runners include their ownership fixtures; the
 buffer-diff ownership fixtures are invoked separately above.
 
-The [batch validation record](docs/ranks_56_58_60_validation.json) identifies the
+The [batch validation record](translations/validation/ranks_56_58_60_validation.json) identifies the
 compiled sources, tests, ownership diagnostics and sanitizer scope. The
-[toolchain record](docs/ranks_56_58_60_toolchain.json) contains the exact compiler
+[toolchain record](translations/compiler_limitations/ranks_56_58_60_toolchain.json) contains the exact compiler
 pin and flags. The module adapter guides describe external services and the
 ownership representations used at those boundaries. The earlier
-[ownership lowering guide](docs/ranks_44_46_48_ownership.md) and
-[observed compiler limitations](docs/macos_window_compiler_limitations.md)
+[ownership lowering guide](translations/validation/ranks_44_46_48_ownership.md) and
+[observed compiler limitations](translations/compiler_limitations/macos_window_compiler_limitations.md)
 explain the supported source forms used by this compiler.
 
 ### Ranks 50, 52 and 54
@@ -2752,10 +2755,10 @@ for module in vimhelix macoswindow threadmetadatastore; do
 done
 ```
 
-The [batch validation record](docs/ranks_50_52_54_validation.json) records source
+The [batch validation record](translations/validation/ranks_50_52_54_validation.json) records source
 coverage, native compilation, behavior, ownership and sanitizer results. The
-[toolchain record](docs/ranks_50_52_54_toolchain.json) identifies the exact
-compiler and flags. The [ownership guide for the compiler](docs/ranks_44_46_48_ownership.md)
+[toolchain record](translations/compiler_limitations/ranks_50_52_54_toolchain.json) identifies the exact
+compiler and flags. The [ownership guide for the compiler](translations/validation/ranks_44_46_48_ownership.md)
 and each module's adapter guide explain the supported source lowerings and host
 boundaries. Focused memory checks can be repeated with
 `V_COMPILER=/absolute/path/to/latest/v ./scripts/sanitize_ranks_50_52_54.sh`.
@@ -2775,18 +2778,18 @@ python3 scripts/check_translation.py
 python3 scripts/audit_ranks_44_46_48.py /path/to/pinned/zed
 ```
 
-The [batch validation record](docs/ranks_44_46_48_validation.json) records the
+The [batch validation record](translations/validation/ranks_44_46_48_validation.json) records the
 compiler/source hashes, module and combined builds, regression results and
 ownership rejection checks. Each module also has a `test_*` runner and an
 ownership-check script. Native adapters are explicitly described in the three
-adapter guides above. The [compiler behavior and translation guide](docs/ranks_44_46_48_ownership.md)
+adapter guides above. The [compiler behavior and translation guide](translations/validation/ranks_44_46_48_ownership.md)
 records the tested ownership representations, including explicit receiver
 functions where current V method metadata does not preserve cleanup.
 
 ### Earlier modules
 
 The earlier compiler and validation history are preserved in
-[docs/toolchain.json](docs/toolchain.json). These modules now use the same latest
+[docs/toolchain.json](translations/compiler_limitations/toolchain.json). These modules now use the same latest
 upstream V and apostrophe lifetime syntax as the rest of the repository. The
 historical compiler patches are not part of the current build.
 
@@ -2816,7 +2819,7 @@ V_COMPILER=/absolute/path/to/v ./scripts/test_sidebar.sh
 V_COMPILER=/absolute/path/to/v ./scripts/test_multibuffer.sh
 ```
 
-These runners compile regression executables directly with `-ownership -enable-globals -nocache -no-parallel`. They exercise the translated production behavior with explicit native fixtures. Source inventories and indexed comment ledgers are audited separately; external Rust test modules and guarded test-support functions remain excluded. The [batch validation record](docs/ranks_23_25_27_validation.md) records the pinned compiler, source digests, native build and regression results, and combined application validation.
+These runners compile regression executables directly with `-ownership -enable-globals -nocache -no-parallel`. They exercise the translated production behavior with explicit native fixtures. Source inventories and indexed comment ledgers are audited separately; external Rust test modules and guarded test-support functions remain excluded. The [batch validation record](translations/validation/ranks_23_25_27_validation.md) records the pinned compiler, source digests, native build and regression results, and combined application validation.
 
 The ownership follow-up for ranks 23, 25 and 27 uses V's `sync.arc.Arc` and
 `sync.arc.Weak` for shared resources and weak captures, `Drop` for scope cleanup,
@@ -2824,7 +2827,7 @@ and `&'a` / `['a]` for borrowed state and iterators. Sidebar thread rows and
 Project Panel selection captures share immutable allocations. MultiBuffer
 strong handles move by value and must be cloned explicitly to retain another
 owner. Native IDs remain routing labels; they do not replace V ownership.
-See the [ownership mapping and validation](docs/ranks_23_25_27_ownership.md)
+See the [ownership mapping and validation](translations/validation/ranks_23_25_27_ownership.md)
 for host lifecycle contracts and API changes.
 
 The compiler rejection checks verify that invalid moves and escaping borrows
@@ -2848,7 +2851,7 @@ V_COMPILER=/absolute/path/to/v ./scripts/test_markdownview.sh
 V_COMPILER=/absolute/path/to/v ./scripts/test_projectsearch.sh
 ```
 
-These runners compile the regression executables directly with `-ownership -enable-globals -nocache -no-parallel`. They exercise local production behavior using explicit native-service fixtures, including authorization races and shared grants, Markdown source mapping and rendering, and asynchronous project-search state. The source's inline Rust test modules remain outside the translation scope. The [combined validation record](docs/parallel_ports_validation.md) reports **161 passing native regressions**, all three standalone libraries, and the successful twenty-two-module application build and execution.
+These runners compile the regression executables directly with `-ownership -enable-globals -nocache -no-parallel`. They exercise local production behavior using explicit native-service fixtures, including authorization races and shared grants, Markdown source mapping and rendering, and asynchronous project-search state. The source's inline Rust test modules remain outside the translation scope. The [combined validation record](translations/validation/parallel_ports_validation.md) reports **161 passing native regressions**, all three standalone libraries, and the successful twenty-two-module application build and execution.
 
 ### GPUI window regression suite
 
@@ -2918,7 +2921,7 @@ make
 
 Then set `V_COMPILER=/your/path/v/v` when running this repository's scripts.
 Keep `-ownership` enabled. Compiler and bootstrap revisions in
-[docs/toolchain.json](docs/toolchain.json), the earlier batch manifests and
+[docs/toolchain.json](translations/compiler_limitations/toolchain.json), the earlier batch manifests and
 `scripts/toolchain/` are historical reproduction metadata; do not apply their
 patches to the current compiler.
 
@@ -2958,10 +2961,10 @@ guides.
 
 Buffer character classification and lowercase conversion use the exact Unicode
 tables from the Rust 1.100.0 toolchain pinned by Zed. The
-[Unicode provenance](docs/language_buffer_unicode.json) records the data source,
+[Unicode provenance](translations/reports/language_buffer_unicode.json) records the data source,
 generator and exhaustive reference digests, including combining alphabetic
 characters and lowercase expansion. See the
-[batch validation report](docs/ranks_38_40_42_validation.md) for measured build,
+[batch validation report](translations/validation/ranks_38_40_42_validation.md) for measured build,
 behavior, lifetime and ownership-check results and the remaining host boundaries.
 
 ## Bedrock, Zeta prompt and editor block map
@@ -2999,7 +3002,7 @@ V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_toolchain_borrowed_f
 The runners exercise translated production behavior and ownership boundaries.
 The source coverage checker audits all **302 production function mappings and 557 comments**
 in these ports. The original Rust inline tests remain outside the translation
-scope. See the [batch validation record](docs/ranks_32_34_36_validation.md) for
+scope. See the [batch validation record](translations/validation/ranks_32_34_36_validation.md) for
 the exact compiler, commands, results and external integration boundaries.
 
 ## Worktree, settings UI and workspace persistence
@@ -3012,7 +3015,7 @@ python3 scripts/record_settings_ui_translation.py /path/to/zed/crates/settings_u
 python3 scripts/record_workspace_persistence_translation.py /path/to/zed/crates/workspace/src/persistence.rs
 ```
 
-Each port has a function map, an exact comment ledger, explicit ownership/lifetime contracts and a native adapter guide. The combined example calls each module's `example_summary()` on local production state. [Batch validation](docs/ranks_26_28_30_validation.md) records coverage, full-module native compilation and the combined application build without running tests.
+Each port has a function map, an exact comment ledger, explicit ownership/lifetime contracts and a native adapter guide. The combined example calls each module's `example_summary()` on local production state. [Batch validation](translations/validation/ranks_26_28_30_validation.md) records coverage, full-module native compilation and the combined application build without running tests.
 
 ## Workspace pane, ACP v2 and Git graph
 
@@ -3272,33 +3275,33 @@ The support files expose the remaining integration work:
 - Git-panel operations use typed `OperationContinuation` records and `complete_*` methods. Dispatching an effect does not complete it. Checkout waits for both HEAD/index jobs before reporting errors; commit stages tracked files before committing; remote operations retain their single-operation lock; streaming and prompts retain cancellation and request identity.
 - `gitpanel/support.v` declares the missing repository, filesystem, editor, GPUI, collaboration, settings and language-model APIs. `branch_support.v` isolates methods from the separate `git_panel/branch_mode.rs` file. The host supplies snapshots and responses, renders `UiElement`, and routes events through `dispatch_ui_action`. See the adapter guide for concrete completion contracts.
 - Editor-element arrays, strings and captured frame snapshots are owning V values in `implements IClone` records. Read helpers borrow; native elements that Rust takes during prepaint/paint are explicitly consumed. Retained actions, mouse listeners and paint completions keep independent snapshots and request identities.
-- `ElementContext` receives native editor/display-map, font, layout, theme and geometry snapshots. Missing shaping, measurement and predicate results emit typed requests and keep the frame pending. Reflow uses fresh snapshots and a five-level recursion guard. Only a complete candidate frame may publish paint commands and listeners; native deferred draws retain their original priorities. See the [editor adapter guide](docs/editor_element_adapters.md) for frame, callback and completion contracts.
+- `ElementContext` receives native editor/display-map, font, layout, theme and geometry snapshots. Missing shaping, measurement and predicate results emit typed requests and keep the frame pending. Reflow uses fresh snapshots and a five-level recursion guard. Only a complete candidate frame may publish paint commands and listeners; native deferred draws retain their original priorities. See the [editor adapter guide](translations/mappings/editor/editor_element_adapters.md) for frame, callback and completion contracts.
 
 - Settings-page field readers borrow `SettingsContent`; writes use `mut` and own their replacement values. `None` removes an optional field, while an explicit enum `None` remains present. Nested updates clone a map child before replacing its previous owned entry. Per-language keys remain whole strings, including names containing dots. Source-local callbacks run in V; native settings serialization/schema validation, GPUI rendering, provider setup pages, and platform window/audio actions use the documented host contracts.
 
-- Native-agent entities use a weak-handle registry and owned session snapshots. Receipt and execution completion have separate identities; cancellation fences queued receipts and drains model events before Idle. Skill loading, database persistence, native Thread operations and terminal creation use typed requests/completions. Terminal and subagent handles release retained resources through ownership destructors and an event-loop drain. See the [native-agent adapter guide](docs/native_agent_adapters.md).
+- Native-agent entities use a weak-handle registry and owned session snapshots. Receipt and execution completion have separate identities; cancellation fences queued receipts and drains model events before Idle. Skill loading, database persistence, native Thread operations and terminal creation use typed requests/completions. Terminal and subagent handles release retained resources through ownership destructors and an event-loop drain. See the [native-agent adapter guide](translations/mappings/agent/native_agent_adapters.md).
 
-- ACP v1 connections own canonical session, thread, configuration, and mode registries. Ordered RPC response gates preserve foreground handling and replay order; cancellation and abandoned sessions retain cleanup continuations. Native SDK transport, processes, settings, terminal authentication, files, and client handlers use typed requests and explicit completion boundaries. See the [ACP v1 adapter guide](docs/acpv1_adapters.md).
+- ACP v1 connections own canonical session, thread, configuration, and mode registries. Ordered RPC response gates preserve foreground handling and replay order; cancellation and abandoned sessions retain cleanup continuations. Native SDK transport, processes, settings, terminal authentication, files, and client handlers use typed requests and explicit completion boundaries. See the [ACP v1 adapter guide](translations/mappings/agent/acpv1_adapters.md).
 
-- Dev-container startup retains local orchestration and error handling in V. Typed `Host` calls block for real native results; an unconnected host returns an error. Optional configuration distinguishes absent values from empty or false values. External integration contracts and synchronous scheduling are documented in the [dev-container adapter guide](docs/devcontainer_adapters.md).
+- Dev-container startup retains local orchestration and error handling in V. Typed `Host` calls block for real native results; an unconnected host returns an error. Optional configuration distinguishes absent values from empty or false values. External integration contracts and synchronous scheduling are documented in the [dev-container adapter guide](translations/mappings/project/devcontainer_adapters.md).
 
-- Zed application setup uses owned snapshots and task continuations. Native requests remain pending until an explicit result is supplied; requests and effects share an operation sequence. Source-local observers, UI callbacks, keymap priorities, panel/theme joins, quit exclusion, log truncation and file-opening branches execute in V. Strong project/worktree captures have explicit leases, while weak workspace/window handles are checked at the corresponding source callback. Native GUI, filesystem, parsing, image, process and platform services require the contracts in the [Zed application adapter guide](docs/zed_app_adapters.md).
+- Zed application setup uses owned snapshots and task continuations. Native requests remain pending until an explicit result is supplied; requests and effects share an operation sequence. Source-local observers, UI callbacks, keymap priorities, panel/theme joins, quit exclusion, log truncation and file-opening branches execute in V. Strong project/worktree captures have explicit leases, while weak workspace/window handles are checked at the corresponding source callback. Native GUI, filesystem, parsing, image, process and platform services require the contracts in the [Zed application adapter guide](translations/mappings/application/zed_app_adapters.md).
 
-- Agent threads own message, completion, tool, permission and persistence state. Provider streams, timers and tools advance through typed completions; cancellation keeps the old prompt identity until its cleanup finishes. Permission decisions retain the source's response-before-settings priority, shared sandbox grants and weak-thread lifetimes. See the [agent-thread adapter guide](docs/agent_thread_adapters.md).
+- Agent threads own message, completion, tool, permission and persistence state. Provider streams, timers and tools advance through typed completions; cancellation keeps the old prompt identity until its cleanup finishes. Permission decisions retain the source's response-before-settings priority, shared sandbox grants and weak-thread lifetimes. See the [agent-thread adapter guide](translations/mappings/agent/agent_thread_adapters.md).
 
-- Markdown owns parser continuations, rendered/source mappings and selection state. Native layout callbacks supply actual shaped coordinates and prepaint measurements; retained frames and actions keep explicit leases. External parser, language, HTML and Mermaid results enter through the [Markdown adapter contracts](docs/markdown_adapters.md).
+- Markdown owns parser continuations, rendered/source mappings and selection state. Native layout callbacks supply actual shaped coordinates and prepaint measurements; retained frames and actions keep explicit leases. External parser, language, HTML and Mermaid results enter through the [Markdown adapter contracts](translations/mappings/shared/markdown_adapters.md).
 
-- Project search owns shared buffers, views, pending search generations and result batches. Exact Rust Unicode data drives smart case, and stale search completions cannot update replacement views. Query compilation, native buffer anchors, editor transactions and GUI actions use the [project-search adapter contracts](docs/project_search_adapters.md).
+- Project search owns shared buffers, views, pending search generations and result batches. Exact Rust Unicode data drives smart case, and stale search completions cannot update replacement views. Query compilation, native buffer anchors, editor transactions and GUI actions use the [project-search adapter contracts](translations/mappings/search/project_search_adapters.md).
 
-- Worktrees own their entry snapshots, ordered traversal state and scanner updates. Native filesystem and watcher resources carry explicit leases, and asynchronous local/remote continuations retain or weakly reference their source objects. See the [worktree adapter guide](docs/worktree_adapters.md).
+- Worktrees own their entry snapshots, ordered traversal state and scanner updates. Native filesystem and watcher resources carry explicit leases, and asynchronous local/remote continuations retain or weakly reference their source objects. See the [worktree adapter guide](translations/mappings/project/worktree_adapters.md).
 
-- Settings UI fields reuse the existing settings catalogue's executable reads and writes. Search, render callbacks, navigation and project-settings queues retain owned values with explicit weak view identities and strong native resource leases. See the [settings UI adapter guide](docs/settings_ui_adapters.md).
+- Settings UI fields reuse the existing settings catalogue's executable reads and writes. Search, render callbacks, navigation and project-settings queues retain owned values with explicit weak view identities and strong native resource leases. See the [settings UI adapter guide](translations/mappings/settings/settings_ui_adapters.md).
 
-- Workspace persistence owns query bindings, decoded row data and recursive pane groups. Native transactions, filesystem access and window state remain typed adapter boundaries; local ordering and persistence decisions execute in V. See the [workspace persistence adapter guide](docs/workspace_persistence_adapters.md).
+- Workspace persistence owns query bindings, decoded row data and recursive pane groups. Native transactions, filesystem access and window state remain typed adapter boundaries; local ordering and persistence decisions execute in V. See the [workspace persistence adapter guide](translations/mappings/workspace/workspace_persistence_adapters.md).
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
-See [validation results](docs/validation.md) for current editor build/regression results, source-coverage checks and the separately identified prior port records. Upstream test suites are excluded. The fourth LSP port, its earlier merge, and the sixth ThreadView port were completed without adding or running tests; the seventh-port work adds focused V regressions. Existing Git panel tests and their prior results are retained.
+See [validation results](translations/validation/validation.md) for current editor build/regression results, source-coverage checks and the separately identified prior port records. Upstream test suites are excluded. The fourth LSP port, its earlier merge, and the sixth ThreadView port were completed without adding or running tests; the seventh-port work adds focused V regressions. Existing Git panel tests and their prior results are retained.
 
 ## Attribution
 
@@ -3308,17 +3311,17 @@ The dev-container source has no crate-specific license override and follows the 
 
 The `gpuiwindow/`, `macoswindow/`, `gpuilist/`, `utilpaths/`, `waylandclient/`, `randomizedelementtree/`, `x11client/`, `gpuiapp/`, `gpuiplatform/`, `gpuijournal/`, `gpuidiv/`, `wgpurenderer/`, `gpuigestures/`, `linewrapper/`, `textline/`, `hangdetector/` and `gpuiprofiler/` translations are derived from Zed GPUI and utilities, copyright its contributors, under **Apache-2.0**, as specified by `crates/gpui/Cargo.toml`, `crates/gpui_macos/Cargo.toml`, `crates/util/Cargo.toml`, `crates/gpui_linux/Cargo.toml` and `crates/gpui_wgpu/Cargo.toml`. Their files carry Apache SPDX headers and retain the pinned crate license in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). All source comments within their production scope are preserved in the indexed ledgers. These are modified V translations, not upstream Zed releases.
 
-The configuration-menu grapheme implementation retains the selected **MIT** permission for `unicode-segmentation` 1.13.3, including its Unicode 17 algorithm, property tables and official test data. Its exact [MIT notice](agentconfigoptions/unicode_data/LICENSE-MIT), [copyright notice](agentconfigoptions/unicode_data/COPYRIGHT), and [source provenance](agentconfigoptions/unicode_data/provenance.json) are retained.
+The configuration-menu grapheme implementation retains the selected **MIT** permission for `unicode-segmentation` 1.13.3, including its Unicode 17 algorithm, property tables and official test data. Its exact [MIT notice](modules/agent/agentconfigoptions/unicode_data/LICENSE-MIT), [copyright notice](modules/agent/agentconfigoptions/unicode_data/COPYRIGHT), and [source provenance](modules/agent/agentconfigoptions/unicode_data/provenance.json) are retained.
 
-The `nucleomatcher/` module is a modified V translation of **nucleo-matcher 0.3.1** (Pascal Kuthe), the fuzzy matcher Zed 1.31.0's `fuzzy_nucleo` crate ranks the command palette, file finder, tab switcher and outline with. It stays under the **Mozilla Public License 2.0**, file by file, as each of its files states; the license text is in [LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt). MPL-2.0 permits combining it with the GPL-3.0-or-later code that uses it.
+The `modules/search/nucleomatcher/` module is a modified V translation of **nucleo-matcher 0.3.1** (Pascal Kuthe), the fuzzy matcher Zed 1.31.0's `fuzzy_nucleo` crate ranks the command palette, file finder, tab switcher and outline with. It stays under the **Mozilla Public License 2.0**, file by file, as each of its files states; the license text is in [LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt). MPL-2.0 permits combining it with the GPL-3.0-or-later code that uses it.
 
-The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (The Rust Project Developers, Apache-2.0 OR MIT) and **SeaHash 4.1.0** (ticki and Tom Almeida, MIT). Dependency source hashes and independent compatibility vectors are recorded in [the hash contract record](docs/gpui_platform_hash_vectors.json); the additional permission notice is retained in [LICENSES/MIT.txt](LICENSES/MIT.txt).
+The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (The Rust Project Developers, Apache-2.0 OR MIT) and **SeaHash 4.1.0** (ticki and Tom Almeida, MIT). Dependency source hashes and independent compatibility vectors are recorded in [the hash contract record](translations/reports/gpui_platform_hash_vectors.json); the additional permission notice is retained in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
 ## Ten additional translations after rank 300
 
-The [after-300 batch](docs/top400_after300.md) translates ten previously untranslated sources at ranks 302, 306, 307, 312, 323, 331, 334, 358, 383, and 400. Its source inventory maps 192 production functions and preserves all 578 indexed production comment tokens. The first 300 entries are outside this batch's translation scope.
+The [after-300 batch](translations/reports/top400_after300.md) translates ten previously untranslated sources at ranks 302, 306, 307, 312, 323, 331, 334, 358, 383, and 400. Its source inventory maps 192 production functions and preserves all 578 indexed production comment tokens. The first 300 entries are outside this batch's translation scope.
 
-All ten modules compile with unmodified upstream V in `-ownership` mode. The [recorded validation](docs/top400_after300_validation.json) covers 97 behavior groups, 16 expected ownership rejections, and a [combined executable](examples/top400_after300/main.v), with GCC AddressSanitizer and UndefinedBehaviorSanitizer. Native text, GUI, scheduling, platform formatting, and external diff engines use the typed adapter contracts described in the guide. The GPUI bounds-tree translation retains its Apache-2.0 license; the guide records the other source and Unicode attributions.
+All ten modules compile with unmodified upstream V in `-ownership` mode. The [recorded validation](translations/validation/top400_after300_validation.json) covers 97 behavior groups, 16 expected ownership rejections, and a [combined executable](examples/top400_after300/main.v), with GCC AddressSanitizer and UndefinedBehaviorSanitizer. Native text, GUI, scheduling, platform formatting, and external diff engines use the typed adapter contracts described in the guide. The GPUI bounds-tree translation retains its Apache-2.0 license; the guide records the other source and Unicode attributions.
 
 ## Twenty-source ownership batch after rank 400 (batch 13)
 
@@ -3355,7 +3358,7 @@ digraph table**, including its source order.
 Validation uses production-built, unmodified **V 0.5.3 de05a774**
 (`de05a774137c75386d2bac3ea7ada2a53b23bea6`) through its documented
 `v_ownership` entry point, with `-ownership -gc none -no-skip-unused`.
-The [aggregate validation report](docs/top800_after400_batch13_validation.json)
+The [aggregate validation report](translations/validation/top800_after400_batch13_validation.json)
 passes all **20 production modules**, **160 behavior groups** with normal and
 ASAN/UBSAN execution, **28 expected ownership rejections**, and **20 imported
 positive controls** with normal and sanitizer execution. The combined example
@@ -3363,7 +3366,7 @@ also passes normal and sanitizer builds and execution. Collection verifies every
 module gate's current source/dependency/compiler fingerprints before its fresh
 combined run.
 
-The [committed-tree coverage audit](docs/top800_after400_batch13_coverage.json)
+The [committed-tree coverage audit](translations/reports/top800_after400_batch13_coverage.json)
 accepts all twenty additions and records **665/800** ranked sources completed
 (**83.125%**). No existing V source file was modified.
 
@@ -3376,10 +3379,10 @@ extraction limitations;
 leak detection is disabled, with resource checks using exact owner counts,
 native-release counters and Weak expiry.
 
-See the [batch guide and source mappings](docs/top800_after400_batch13.md),
-[selection manifest](docs/top800_after400_batch13_selection.json),
-[selection proof](docs/top800_after400_batch13_selection_proof.json),
-[toolchain record](docs/top800_after400_batch13_toolchain.md), and
+See the [batch guide and source mappings](translations/reports/top800_after400_batch13.md),
+[selection manifest](translations/reports/top800_after400_batch13_selection.json),
+[selection proof](translations/validation/top800_after400_batch13_selection_proof.json),
+[toolchain record](translations/compiler_limitations/top800_after400_batch13_toolchain.md), and
 [combined example](examples/top800_after400_batch13/main.v).
 
 ## Twenty incomplete top1000 sources completed with V ownership
@@ -3389,7 +3392,7 @@ The announced ranks **620, 674, 779, 815, 818, 822, 823, 824, 826, 830, 832,
 complete production function/comment maps, behavior tests, and typed native
 adapter boundaries. Thirteen had reservations without primary modules; seven
 had incomplete supporting fragments. The
-[selection proof](docs/top1000_gaps20_selection_proof.json) records that distinction.
+[selection proof](translations/validation/top1000_gaps20_selection_proof.json) records that distinction.
 
 The batch maps **344 production function/trait declarations**, **482 original
 comment tokens**, and all **19 query macro arms**. Its checked ownership builds
@@ -3398,15 +3401,15 @@ with `-ownership -gc none -no-skip-unused -W`. Real Arc/Weak handles, consuming
 values, borrowed parameters, explicit cloning, and resource release contracts
 translate Rust ownership. UI behavior uses UI2 contracts and owned render data.
 
-The [validation report](docs/top1000_gaps20_validation.json) records **20**
+The [validation report](translations/validation/top1000_gaps20_validation.json) records **20**
 production modules, **89** behavior groups, **21** accepted ownership programs,
 **28** expected ownership rejections, and a combined 20-module compile/run.
 The collector rechecks every reused report against exact current source,
 dependency, compiler, mapping, and script fingerprints. Native UI2, Windows,
 Scap, AWS, project, ACP and database services remain explicit external adapters.
 
-See the [batch guide](docs/top1000_gaps20.md),
-[selection manifest](docs/top1000_gaps20_selection.json),
-[toolchain record](docs/top1000_gaps20_toolchain.json), and
+See the [batch guide](translations/reports/top1000_gaps20.md),
+[selection manifest](translations/reports/top1000_gaps20_selection.json),
+[toolchain record](translations/compiler_limitations/top1000_gaps20_toolchain.json), and
 [combined example](examples/top1000_gaps20/main.v) for scope, reproduction,
 ownership adaptations, and remaining integration boundaries.

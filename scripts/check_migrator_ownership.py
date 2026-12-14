@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify public migrator ownership APIs and exact expected error locations."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import json
 import os
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'migrator'
 COMPILER = os.environ.get('V_COMPILER', 'v')
 PRELUDE = '''module main
-import migrator as m
+import modules.settings.migrator as m
 fn release(_ m.NativeKind, _ u64) {}
 fn take_handle(owner m.NativeHandle) { println(owner.id) }
 fn take_result(result m.MigrationResult) { println(result.changed) }
@@ -103,14 +104,14 @@ def run():
                 match = re.match(r'(.+\.v):(\d+):(\d+): error: (.+)$', line)
                 if match:
                     path = Path(match[1])
-                    path = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+                    path = path.resolve() if path.is_absolute() else (repo_path(ROOT, path)).resolve()
                     errors.append({'file': str(path), 'line': int(match[2]), 'column': int(match[3]), 'message': match[4]})
             passed = completed.returncode == 0 if diagnostic is None else completed.returncode != 0 and bool(errors) and all(e['file'] == str(source.resolve()) and e['line'] in expected and re.search(diagnostic, e['message']) for e in errors)
             results.append({'case': name, 'passed': bool(passed), 'exit_code': completed.returncode, 'expected_lines': expected, 'expected_diagnostic': diagnostic, 'diagnostics': errors, 'diagnostic': output.strip()})
             if not passed:
                 print(output)
                 raise SystemExit(f'migrator ownership gate failed: {name}')
-    (ROOT / 'docs' / 'migrator_ownership_validation.json').write_text(json.dumps({'compiler': COMPILER, 'flags': ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-no-skip-unused', '-check'], 'all_passed': True, 'cases': results}, indent=2) + '\n')
+    (validation_output(ROOT, 'migrator_ownership_validation.json')).write_text(json.dumps({'compiler': COMPILER, 'flags': ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-no-skip-unused', '-check'], 'all_passed': True, 'cases': results}, indent=2) + '\n')
     print('migrator: positive control and six public ownership rejection cases passed')
 
 if __name__ == '__main__':

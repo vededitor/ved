@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/terminal_panel build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" \
-  -o build/terminal_panel/behavior_test terminalpanel/behavior_test.v
+  -o build/terminal_panel/behavior_test modules/terminal/terminalpanel/behavior_test.v
 status=0
 ./build/terminal_panel/behavior_test > build/terminal_panel/behavior.log 2>&1 || status=$?
 cat build/terminal_panel/behavior.log

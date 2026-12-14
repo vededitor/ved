@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
     "generic_arc_owner_move": ("use of moved value", """
-import sumtree
+import modules.foundation.sumtree
 fn consume(value sumtree.Strong[string]) { assert value.get().len > 0 }
 fn main() {
     owner := sumtree.new_strong('owned'.to_owned())
@@ -18,7 +18,7 @@ fn main() {
 }
 """),
     "generic_arc_borrow_escape": ("cannot return a reference", """
-import sumtree
+import modules.foundation.sumtree
 fn invalid() &string {
     owner := sumtree.new_strong('owned'.to_owned())
     return owner.get()
@@ -26,7 +26,7 @@ fn invalid() &string {
 fn main() { println(invalid()) }
 """),
     "context_native_resource_move": ("use of moved value", """
-import contextserverstore
+import modules.project.contextserverstore
 fn consume(value contextserverstore.Resource) { assert value.id == 7 }
 fn main() {
     owner := contextserverstore.Resource{id:7}
@@ -35,7 +35,7 @@ fn main() {
 }
 """),
     "context_command_borrow_escape": ("cannot return a reference", """
-import contextserverstore
+import modules.project.contextserverstore
 fn invalid() &contextserverstore.Command {
     owner := contextserverstore.Configuration{command_value:contextserverstore.Command{path:'owned'.to_owned(), args:['argument'.to_owned()]}}
     return owner.command() or { panic('missing command') }
@@ -45,8 +45,8 @@ fn main() { println(invalid().path) }
 }
 
 POSITIVE = """
-import sumtree
-import contextserverstore
+import modules.foundation.sumtree
+import modules.project.contextserverstore
 fn consume(value sumtree.Strong[string]) { assert *value.get() == 'owned' }
 fn main() {
     owner := sumtree.new_strong('owned'.to_owned())

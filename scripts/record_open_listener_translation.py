@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 94 provenance, body/closure/macro coverage and comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -53,7 +54,7 @@ CLOSURES = [
 ]
 
 def write(stem, value):
-    path = ROOT / 'docs' / ('open_listener_' + stem + '.json')
+    path = repo_path(ROOT, Path("docs") / ('open_listener_' + stem + '.json'))
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
@@ -88,7 +89,7 @@ def record(path):
         symbols = FUNCTIONS[owners[0]['source_line']] if owners else ['parse']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger], 'implementation_symbols': symbols})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     production = ''.join(raw.decode().splitlines(keepends=True)[:1163])
     masked, _ = mask_rust(production)

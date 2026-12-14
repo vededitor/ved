@@ -7,9 +7,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Native platform services have typed host contracts. Compile every translated
 # production declaration, then import all three ports into one real example.
 for module in debuggersession editorgit semantictokens; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
     -path "$PWD|@vlib|@vmodules" \
-    -no-skip-unused -shared -o "build/lib${module}.so" "$module"
+    -no-skip-unused -shared -o "build/lib${module}.so" "$module_path"
 done
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" \

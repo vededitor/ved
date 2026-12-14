@@ -1,8 +1,8 @@
 module main
 
-import editoritems
-import recentprojects
-import editorinput
+import modules.editor.editoritems
+import modules.project.recentprojects
+import modules.editor.editorinput
 
 fn main() {
 	assert editoritems.entry_label_color(true) == .default_color

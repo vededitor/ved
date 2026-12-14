@@ -8,7 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
     "chat_json_move": ("use of moved value", """
-import chatcompletion
+import modules.llm.chatcompletion
 fn consume(value chatcompletion.JsonValue) { println(value.text) }
 fn main() {
     value := chatcompletion.JsonValue{text: '{}'.to_owned()}
@@ -17,7 +17,7 @@ fn main() {
 }
 """),
     "bracket_result_move": ("use of moved value", """
-import bracketcolorization
+import modules.editor.bracketcolorization
 fn consume(value bracketcolorization.ColorizeResult) { println(value.invalidate) }
 fn main() {
     value := bracketcolorization.ColorizeResult{}
@@ -26,7 +26,7 @@ fn main() {
 }
 """),
     "chat_borrow_escape": ("cannot return a reference", """
-import chatcompletion
+import modules.llm.chatcompletion
 import sync.arc
 fn invalid() &chatcompletion.JsonValue {
     owner := arc.new(chatcompletion.JsonValue{text: '{}'.to_owned()})

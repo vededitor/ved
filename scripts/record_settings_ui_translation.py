@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank-28 provenance and source-to-V coverage; does not execute tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '6c0d48fd713a69d528f620a202e40f04c65fb4615dbe7e58468a8a3f9409b6a2'
 FUNCTION = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
 
 def save(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def symbol(match):
     receiver = match[1].split()[-1].lstrip('&') if match[1] else match[2]
@@ -40,11 +41,11 @@ def record(source):
         comments.extend(['// ' + marker, *['// ' + s for s in item['text'].splitlines()], ''])
         ledger.append({'source_line': item['line'], 'text': item['text'], 'marker': marker,
                        'v_files': ['settingsui/source_comments.v']})
-    (ROOT / 'settingsui/source_comments.v').write_text('\n'.join(comments))
+    (ROOT / 'modules/settings/settingsui/source_comments.v').write_text('\n'.join(comments))
     save('settings_ui_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     found = declarations('settingsui')
     by_line = {}
-    for path in sorted((ROOT / 'settingsui').glob('*.v')):
+    for path in sorted((ROOT / 'modules/settings/settingsui').glob('*.v')):
         if path.name == 'source_comments.v': continue
         text = path.read_text()
         markers = list(re.finditer(r'^// Rust: settings_ui.rs:(\d+)[^\n]*', text, re.M))
@@ -79,11 +80,11 @@ def record(source):
     # Preserve the exact renderer installation sequence including duplicated entries.
     init_body=rust[rust.index('fn init_renderers('):rust.index('#[derive(Clone, Copy)]\nenum SettingsFileTarget')]
     registrations=re.findall(r'\.add_basic_renderer::<(.*?)>\((\w+)\)',init_body)
-    renderer_text=(ROOT/'settingsui/renderers.v').read_text()
+    renderer_text=(ROOT/'modules/settings/settingsui/renderers.v').read_text()
     actual=re.findall(r"add_basic_renderer\('([^']+)'",renderer_text)
     assert actual == [ty for ty,_ in registrations], 'Renderer registration order differs'
     save('settings_ui_renderer_inventory.json', {'source':SOURCE,'registrations':[{'rust_type':ty,'rust_renderer':render} for ty,render in registrations], 'unimplemented_renderer':True})
-    save('settings_ui_upstream.json', {'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'clone_depth':1,'rank':28,'file':SOURCE,'bytes':len(raw),'lines':len(raw.splitlines()),'sha256':SHA256,'production_sections':inv['production_sections'],'production_lines':inv['production_lines'],'production_bytes':inv['production_bytes'],'production_function_count':137,'trait_declaration_count':7,'source_comment_count':189,'excluded_test_modules':[[5449,7795],[7797,8162]],'constructor_field_count':40,'action_declaration_count':14,'renderer_registration_count':len(registrations)+1,'license':'GPL-3.0-or-later','license_source':'crates/settings_ui/Cargo.toml','v_source_bytes':sum(p.stat().st_size for p in (ROOT/'settingsui').glob('*.v')),'v_files_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'settingsui').glob('*.v'))}})
+    save('settings_ui_upstream.json', {'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'clone_depth':1,'rank':28,'file':SOURCE,'bytes':len(raw),'lines':len(raw.splitlines()),'sha256':SHA256,'production_sections':inv['production_sections'],'production_lines':inv['production_lines'],'production_bytes':inv['production_bytes'],'production_function_count':137,'trait_declaration_count':7,'source_comment_count':189,'excluded_test_modules':[[5449,7795],[7797,8162]],'constructor_field_count':40,'action_declaration_count':14,'renderer_registration_count':len(registrations)+1,'license':'GPL-3.0-or-later','license_source':'crates/settings_ui/Cargo.toml','v_source_bytes':sum(p.stat().st_size for p in (ROOT/'modules/settings/settingsui').glob('*.v')),'v_files_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'modules/settings/settingsui').glob('*.v'))}})
     print(f'Recorded 137 production bodies, seven trait declarations, 189 comments, 40 constructor fields, 14 actions and {len(registrations)+1} renderer registrations; both test modules excluded.')
 
 if __name__ == '__main__':

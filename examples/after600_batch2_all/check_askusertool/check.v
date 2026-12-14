@@ -1,6 +1,6 @@
-// Public ownership integration control from askusertool/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/agent/askusertool/ownership_fixtures/positive.v.txt.
 module check_askusertool
-import askusertool
+import modules.agent.askusertool
 import sync.arc
 pub fn run() {
  options := ['a','b']

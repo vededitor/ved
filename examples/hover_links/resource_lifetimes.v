@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import hoverlinks as hl
+import modules.editor.hoverlinks as hl
 
 // An ownership-bearing foreach binding can cause the pinned V compiler to
 // insert an extra IClone call without dropping that temporary. These cases

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 67 provenance, function/comment/macro/closure/derive ledgers."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -34,7 +35,7 @@ HELPERS = {
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
 
 def record(path):
@@ -58,7 +59,7 @@ def record(path):
         lines += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('vim_object_comment_preservation.json', {'source': SOURCE, 'comments': comments})
     found = {name: file for name, file in declarations('vimobject').items() if not file.endswith('_test.v')}
 

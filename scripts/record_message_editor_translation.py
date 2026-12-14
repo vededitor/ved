@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-39 source identity, complete site maps and comment preservation."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -51,7 +52,7 @@ EXTRA={
 'resolve_pasted_context_items':['resolve_pasted_context_items','BackgroundTask.poll_clipboard_context'],
 'insert_resolved_pasted_context_items':['insert_resolved_pasted_context_items','BackgroundTask.poll_insert_context','BackgroundTask.poll'],
 }
-def write(suffix,data): (ROOT/'docs'/f'message_editor_{suffix}.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+def write(suffix,data): (repo_path(ROOT, Path("docs") / (f'message_editor_{suffix}.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 def record(source_root):
     path=source_root/SOURCE;raw=path.read_bytes()
@@ -91,7 +92,7 @@ def record(source_root):
     write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'messageeditor','functions':functions,'macros':macros,'closures':closures,'async_blocks':asyncs,'derives':derives,'ownership_adaptations':{'mode':'V -ownership, no checker bypasses or unsafe code','shared':'SharedSessionCapabilities and SharedLocalCommands use Arc with locked shared storage; Drop clears owning collections. Native entities use reference-counted leases and weak upgrades. Each native resource owns a Runtime Arc, preserving native runtime lifetime after Host drops.','values':'Arrays/strings and task aggregates transfer ownership; read-only inputs and receivers borrow. Public capability catalog getters return independent owned snapshots because the pinned compiler does not retain a returned array-field loan across moving its source.','async':'Unique BackgroundTask and ContentTask state machines own captured leases, cloned settings and text. The supplied foreground executor owns detached tasks and calls poll until complete.','native':'NativeRequest tags are primitive calls into editor, mention_set, completion_provider, GPUI, project, workspace, image and protocol dependencies. Missing operational calls return an explicit error; selected-file sequencing stays in V.'}})
     adaptations={}
     for filename in {g[2] for g in GROUPS}:
-        dest=ROOT/'messageeditor'/filename
+        dest=ROOT/'modules/agent/messageeditor'/filename
         text=re.sub(r'^[ \t]*// message_editor\.rs adapted L\d+-L\d+\n.*?^[ \t]*// end message_editor\.rs adapted\n','',dest.read_text(),flags=re.M|re.S)
         for start,end,_,anchor,symbol,explanation in [g for g in GROUPS if g[2]==filename]:
             norm=lambda s:re.sub(r'\s+','',s)
@@ -114,7 +115,7 @@ def record(source_root):
         marker=f"message_editor.rs:L{c['line']}:C{i:03d}"
         ledger+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':'messageeditor/source_comments.v','v_files':['messageeditor/source_comments.v'],**adaptations[c['line']]})
-    (ROOT/'messageeditor/source_comments.v').write_text('\n'.join(ledger))
+    (ROOT/'modules/agent/messageeditor/source_comments.v').write_text('\n'.join(ledger))
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     cargo=(source_root/'crates/agent_ui/Cargo.toml').read_bytes();assert b'license = "GPL-3.0-or-later"' in cargo
     write('upstream',{'rank':39,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':BLOB,'sha256':SHA,'bytes':len(raw),'lines':raw.count(b'\n'),'production_sections':inv['production_sections'],'production_functions':85,'interface_declarations':0,'production_comments':74,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'separate_async_blocks':len(asyncs),'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/agent_ui/Cargo.toml','cargo_git_blob':blob(cargo),'cargo_sha256':hashlib.sha256(cargo).hexdigest()})

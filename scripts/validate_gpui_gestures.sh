@@ -24,10 +24,10 @@ PY
 }
 "$V_COMPILER" -version
 git -C "$(dirname "$V_COMPILER")" rev-parse HEAD || true
-run_logged build/gpui_gestures/check.log "$V_COMPILER" -ownership -W -nocache -no-parallel -check -shared gpuigestures
-run_logged build/gpui_gestures/build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -shared -o build/gpui_gestures/libgpuigestures.so gpuigestures
-run_logged build/gpui_gestures/test_build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -o build/gpui_gestures/behavior gpuigestures/gestures_test.v
+run_logged build/gpui_gestures/check.log "$V_COMPILER" -ownership -W -nocache -no-parallel -check -shared modules/gpui/gpuigestures
+run_logged build/gpui_gestures/build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -shared -o build/gpui_gestures/libgpuigestures.so modules/gpui/gpuigestures
+run_logged build/gpui_gestures/test_build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -o build/gpui_gestures/behavior modules/gpui/gpuigestures/gestures_test.v
 run_logged build/gpui_gestures/behavior.log build/gpui_gestures/behavior
 V_COMPILER="$V_COMPILER" python3 scripts/check_gpui_gestures_ownership.py
-run_logged build/gpui_gestures/sanitizer_build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags "-pipe -fsanitize=address,undefined -fno-omit-frame-pointer" -ldflags "-fsanitize=address,undefined" -nocache -no-parallel -no-skip-unused -o build/gpui_gestures/behavior_sanitized gpuigestures/gestures_test.v
+run_logged build/gpui_gestures/sanitizer_build.log "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags "-pipe -fsanitize=address,undefined -fno-omit-frame-pointer" -ldflags "-fsanitize=address,undefined" -nocache -no-parallel -no-skip-unused -o build/gpui_gestures/behavior_sanitized modules/gpui/gpuigestures/gestures_test.v
 ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 run_logged build/gpui_gestures/sanitizer.log build/gpui_gestures/behavior_sanitized

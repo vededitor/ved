@@ -7,7 +7,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 
 # Compile each suite directly: the pinned compiler's bundled test runner fails
 # its own ownership checks. All translated code and these suites use -ownership.
-for test_file in outlinepanel/*_test.v; do
+for test_file in modules/editor/outlinepanel/*_test.v; do
     test_name="${test_file##*/}"
     test_binary="build/tests/outlinepanel_${test_name%.v}"
     printf 'Ownership-checking and running %s\n' "$test_file"

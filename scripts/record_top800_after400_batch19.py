@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record only completed, unchanged module checks in the current selection."""
+from repository_layout import in_module, repo_path
 import argparse
 import hashlib
 import json
@@ -22,7 +23,7 @@ def record(report_path):
     assert report['flags'] == FLAGS
     assert report['sanitizers'] == dict(enabled=True, leak_detection=False)
     assert report['source_audit']['passed']
-    manifest_path = ROOT / 'docs/top800_after400_batch19_selection.json'
+    manifest_path = ROOT / 'translations/reports/top800_after400_batch19_selection.json'
     manifest = json.loads(manifest_path.read_text())
     written = []
     for row in report['modules']:
@@ -33,21 +34,21 @@ def record(report_path):
         assert row['tests'] and all(t['compile'] == t['run'] == t['asan_ubsan'] == 'passed' for t in row['tests'])
         assert row['ownership_rejections'] and all(t['passed'] for t in row['ownership_rejections'])
         assert row['ownership_positive_controls'] and all(t['passed'] and t['asan_ubsan'] == 'passed' for t in row['ownership_positive_controls'])
-        sources = {p: h for p, h in report['fingerprints'].items() if p.startswith(name + '/')}
-        actual = {str(p.relative_to(ROOT)): digest(p) for p in (ROOT / name).rglob('*') if p.is_file()}
+        sources = {p: h for p, h in report['fingerprints'].items() if in_module(p, name)}
+        actual = {str(p.relative_to(ROOT)): digest(p) for p in (repo_path(ROOT, name)).rglob('*') if p.is_file()}
         assert actual == sources, (name, 'source changed after execution')
         for dependency, files in row['local_dependency_fingerprints'].items():
-            assert files == {str(p.relative_to(ROOT)): digest(p) for p in (ROOT / dependency).rglob('*') if p.is_file()}
+            assert files == {str(p.relative_to(ROOT)): digest(p) for p in (repo_path(ROOT, dependency)).rglob('*') if p.is_file()}
         inputs = {p: h for p, h in report['validation_input_fingerprints'].items()
                   if not p.startswith('docs/') or p == f'docs/{name}_translation.json'}
-        assert all(digest(ROOT / p) == h for p, h in inputs.items())
+        assert all(digest(repo_path(ROOT, p)) == h for p, h in inputs.items())
         audit = next(item for item in report['source_audit']['modules'] if item['module'] == name)
         receipt = {key: report[key] for key in ['source_revision', 'compiler', 'flags', 'normalized_environment', 'sanitizers']}
         receipt.update(status='passed', execution_model='verified_completed_module_gate',
                        module=row, source_audit=audit, fingerprints=sources,
                        validation_input_fingerprints=inputs)
         receipt_path = f'docs/top800_after400_batch19_{name}_validation.json'
-        (ROOT / receipt_path).write_text(json.dumps(receipt, indent=2) + '\n')
+        (repo_path(ROOT, receipt_path)).write_text(json.dumps(receipt, indent=2) + '\n')
         selected = next(item for item in manifest['modules'] if item['module'] == name)
         selected.update(status='completed', validation_receipt=receipt_path,
                         production_function_count=audit['production_functions'],

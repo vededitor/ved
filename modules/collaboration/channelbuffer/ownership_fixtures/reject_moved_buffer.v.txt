@@ -1,0 +1,17 @@
+module main
+import modules.collaboration.channelbuffer
+import modules.collaboration.channelstore
+import sync.arc
+
+fn consume(value channelbuffer.ChannelBuffer) u64 {
+	return value.remote_id()
+}
+
+fn main() {
+	value := channelbuffer.ChannelBuffer{
+		remote: arc.new(channelstore.NativeBuffer{id: 7})
+		users: arc.new(channelstore.NativeUserStore{})
+	}
+	assert consume(value) == 7
+	println(value.remote_id())
+}

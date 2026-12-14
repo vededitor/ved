@@ -1,6 +1,6 @@
-// Public ownership integration control from sqlezthreadsafe/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/storage/sqlezthreadsafe/ownership_fixtures/positive.v.txt.
 module check_sqlezthreadsafe
-import sqlezthreadsafe
+import modules.storage.sqlezthreadsafe
 pub fn run() {
  owner := sqlezthreadsafe.handle(sqlezthreadsafe.Resource{id:42})
  other := owner.clone()

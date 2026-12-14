@@ -22,7 +22,7 @@ MODULES = ["windowsplatform", "x11window", "macosplatform", "directxrenderer"]
 
 CASES = {
     "windowsplatform_resource_move": ("windowsplatform", "use of moved value", """module main
-import windowsplatform
+import modules.platform.windows.windowsplatform
 fn consume(value windowsplatform.NativeResource) { drop_owned(value) }
 fn main() {
     owner := windowsplatform.NativeResource{}
@@ -31,7 +31,7 @@ fn main() {
 }
 """),
     "windowsplatform_handle_escape": ("windowsplatform", "cannot return a reference", """module main
-import windowsplatform
+import modules.platform.windows.windowsplatform
 fn invalid() &windowsplatform.NativeHandle {
     owner := windowsplatform.new_object(windowsplatform.NativeResource{}, 7)
     return owner.native_handle()
@@ -39,7 +39,7 @@ fn invalid() &windowsplatform.NativeHandle {
 fn main() { println(invalid().raw) }
 """),
     "x11window_resource_move": ("x11window", "use of moved value", """module main
-import x11window
+import modules.platform.linux.x11.x11window
 fn consume(value x11window.Resource) { drop_owned(value) }
 fn main() {
     owner := x11window.Resource{id:7}
@@ -48,7 +48,7 @@ fn main() {
 }
 """),
     "x11window_state_escape": ("x11window", "cannot return a reference", """module main
-import x11window
+import modules.platform.linux.x11.x11window
 fn invalid(owner &x11window.WindowPtr) &x11window.WindowState {
     view := owner.view()
     return view.state()
@@ -60,7 +60,7 @@ fn main() {
 }
 """),
     "macosplatform_resource_move": ("macosplatform", "use of moved value", """module main
-import macosplatform
+import modules.platform.macos.macosplatform
 fn consume(value macosplatform.Resource) { drop_owned(value) }
 fn main() {
     owner := macosplatform.Resource{id:7}
@@ -69,7 +69,7 @@ fn main() {
 }
 """),
     "macosplatform_ivar_escape": ("macosplatform", "cannot return a reference", """module main
-import macosplatform
+import modules.platform.macos.macosplatform
 fn invalid(platform &macosplatform.Platform) &macosplatform.IvarInfo {
     owner := macosplatform.PlatformObject{ivar:macosplatform.IvarInfo{exists:true, encoding:'^v'.to_owned(), encoding_is_pointer:true},platform:platform.downgrade()}
     return macosplatform.mac_platform_ivar(&owner)
@@ -81,7 +81,7 @@ fn main() {
 }
 """),
     "directxrenderer_resource_move": ("directxrenderer", "use of moved value", """module main
-import directxrenderer
+import modules.platform.windows.directxrenderer
 fn consume(value directxrenderer.NativeResource) { drop_owned(value) }
 fn main() {
     owner := directxrenderer.NativeResource{}
@@ -90,7 +90,7 @@ fn main() {
 }
 """),
     "directxrenderer_shader_escape": ("directxrenderer", "cannot return a reference", """module main
-import directxrenderer
+import modules.platform.windows.directxrenderer
 import sync.arc
 fn shader_data(_ &directxrenderer.NativeResource, _ directxrenderer.ShaderModule, _ directxrenderer.ShaderTarget) !directxrenderer.ShaderBytes {
     return directxrenderer.ShaderBytes{bytes:[u8(1),2]}
@@ -106,7 +106,7 @@ fn main() { println(invalid().len) }
 
 POSITIVES = {
     "windowsplatform": """module main
-import windowsplatform
+import modules.platform.windows.windowsplatform
 __global releases int
 fn released(_ u64) { releases++ }
 fn consume(value windowsplatform.NativeResource) { drop_owned(value) }
@@ -127,7 +127,7 @@ fn main() {
 }
 """,
     "x11window": """module main
-import x11window
+import modules.platform.linux.x11.x11window
 __global releases int
 fn released(_ u64) { releases++ }
 fn consume(value x11window.Resource) { drop_owned(value) }
@@ -148,7 +148,7 @@ fn main() {
 }
 """,
     "macosplatform": """module main
-import macosplatform
+import modules.platform.macos.macosplatform
 import sync.arc
 __global releases int
 fn released(_ u64) { releases++ }
@@ -175,7 +175,7 @@ fn main() {
 }
 """,
     "directxrenderer": """module main
-import directxrenderer
+import modules.platform.windows.directxrenderer
 import sync.arc
 __global releases int
 fn released(_ u64) { releases++ }

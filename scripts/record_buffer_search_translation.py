@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact pinned rank-44 production functions and comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -13,7 +14,7 @@ COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 SHA256 = 'cd79da82b70b9c0d8635d03a4855e1d104e4498bee38fad3aac40ca06441bf6a'
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -44,7 +45,7 @@ def record(path):
         marker = f"buffer_search.rs:L{comment['line']}:C{index:03d}"
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'marker': marker, 'text': comment['text'], 'v_file': 'buffersearch/source_comments.v'})
-    (ROOT / 'buffersearch/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/search/buffersearch/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('buffer_search_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('buffersearch')
     special = {

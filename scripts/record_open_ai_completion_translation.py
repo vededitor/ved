@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact rank-48 production function and comment coverage."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +17,7 @@ SHA256 = '76f52e5d049a3cd8835501dbbcf999060119bcb6ac8462b1b73571d77c0e0c4a'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -54,7 +55,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_file': 'openaicompletion/source_comments.v'})
-    (ROOT / 'openaicompletion/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/llm/providers/openaicompletion/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('open_ai_completion_comment_preservation.json', {
         'source': SOURCE, 'source_commit': COMMIT, 'comments': comments,
     })

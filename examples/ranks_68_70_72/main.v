@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import utilpaths
-import vimcommand
-import waylandclient
+import modules.foundation.utilpaths
+import modules.vim.vimcommand
+import modules.platform.linux.wayland.waylandclient
 
 fn main() {
 	$if !ownership ? {

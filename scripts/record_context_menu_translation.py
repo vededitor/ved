@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record every production function, macro and comment in pinned rank 58."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -43,7 +44,7 @@ def primary(function):
     return 'menu_' + name
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -63,7 +64,7 @@ def record(path):
         marker = f"context_menu.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('context_menu_comment_preservation.json', {'source': SOURCE, 'comments': comments})
     found = declarations('contextmenu')
     mapped = []

@@ -5,6 +5,7 @@ This only reads source text. It does not create or execute behavioral tests.
 The inline Rust test module is singular `mod test`, so use the inventory's
 balanced-module scanner rather than its legacy `mod tests` prefix boundary.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -57,7 +58,7 @@ ROOT_SYMBOLS = {
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -80,7 +81,7 @@ def record(path):
                          *['// ' + text for text in comment['text'].splitlines()], ''])
         ledger.append({'source_line': line, 'text': comment['text'],
                        'v_files': ['devcontainer/source_comments.v']})
-    (ROOT / 'devcontainer/source_comments.v').write_text('\n'.join(comments))
+    (ROOT / 'modules/project/devcontainer/source_comments.v').write_text('\n'.join(comments))
     write('devcontainer_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     write('devcontainer_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
@@ -97,7 +98,7 @@ def record(path):
     found = declarations('devcontainer')
     by_line = {}
     for part in ['features', 'compose', 'lifecycle']:
-        document = json.loads((ROOT / f'docs/devcontainer_{part}_map.json').read_text())
+        document = json.loads((repo_path(ROOT, f'docs/devcontainer_{part}_map.json')).read_text())
         for item in document['functions']:
             line = item['source_line']
             assert line not in by_line and line not in ROOT_SYMBOLS, f'Duplicate ownership at {line}'

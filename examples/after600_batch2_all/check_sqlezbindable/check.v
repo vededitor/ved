@@ -1,7 +1,7 @@
-// Public ownership integration control from sqlezbindable/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/storage/sqlezbindable/ownership_fixtures/positive.v.txt.
 module check_sqlezbindable
-import sqlezbindable
-import sqlezstatement
+import modules.storage.sqlezbindable
+import modules.storage.sqlezstatement
 pub fn run() {
  value := sqlezbindable.fixed_bytes([u8(7), 8], 2) or { panic(err) }
  assert value.as_bytes().len == 2

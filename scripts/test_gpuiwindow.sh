@@ -7,7 +7,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 
 # Compile suites directly; the pinned V test driver fails its own ownership
 # checks. Every suite and all translated code still compile with -ownership.
-for test_file in gpuiwindow/*_test.v; do
+for test_file in modules/gpui/gpuiwindow/*_test.v; do
     test_name="${test_file##*/}"
     test_binary="build/tests/gpuiwindow_${test_name%.v}"
     printf 'Ownership-checking and running %s\n' "$test_file"

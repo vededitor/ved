@@ -160,7 +160,7 @@ def category(name):
     return 'general'
 
 def generate():
-    outdir=REPO/'settingspage';outdir.mkdir(exist_ok=True)
+    outdir=REPO/'modules/settings/settingspage';outdir.mkdir(exist_ok=True)
     records_by_line={x['source_line']:x for x in setting_records}
     data={x:['// SPDX-License-Identifier: GPL-3.0-or-later','module settingspage','', '// Metadata and lens wiring translated from the pinned page_data.rs source.',''] for x in ['general','appearance','editor']}
     for item in setting_records:
@@ -241,9 +241,9 @@ def generate():
             kind='pick_discriminant' if 'settings_content' in params else 'variant_fields'
             symbol=picker if kind=='pick_discriminant' else name
         mapping['closures'].append({'source_line':ln,'parameters':params,'kind':kind,'v_symbols':[symbol],'status':'translated'})
-    (REPO/'docs/page_data_general_map.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n')
+    (REPO/'translations/mappings/shared/page_data_general_map.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n')
 
 if __name__=='__main__':
     generate()
-    (REPO/'docs/page_data_general_fields.json').write_text(json.dumps({'functions':function_records,'settings':setting_records},indent=2,ensure_ascii=False)+'\n')
+    (REPO/'translations/reports/page_data_general_fields.json').write_text(json.dumps({'functions':function_records,'settings':setting_records},indent=2,ensure_ascii=False)+'\n')
     print('Generated:',len(function_records),'functions,',len(setting_records),'settings,',len(dynamic_definitions),'dynamic items')

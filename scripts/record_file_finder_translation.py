@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record and audit the exact rank-103 source and all production comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -48,7 +49,7 @@ MAP = {
 2400:['FileFinderDelegate.try_get_preview_data_for_match','create_file_preview'],2421:['FileFinderDelegate.render_match'],
 2431:['FileFinderDelegate.render_match_with_checkbox'],2442:['FileFinderDelegate.actions_menu'],
 2465:['FileFinderDelegate.render_match_impl'],2558:['new_path_component_slice'],2582:['PathComponentSlice.elision_range']}
-IMPL=json.loads((ROOT/'docs/file_finder_method_cleanup_adaptations.json').read_text())['implementations']
+IMPL=json.loads((ROOT/'translations/reports/file_finder_method_cleanup_adaptations.json').read_text())['implementations']
 for source_line,symbols in MAP.items():
     MAP[source_line]=[entry for symbol in symbols for entry in ([symbol,IMPL[symbol]] if symbol in IMPL else [symbol])]
 
@@ -80,7 +81,7 @@ DERIVES = {
 }
 
 def write(name,value):
-    (ROOT/'docs'/f'file_finder_{name}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'file_finder_{name}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def record(path):
     raw=path.read_bytes()
@@ -132,7 +133,7 @@ def record(path):
         derives.append({'source_line':line,'rust_owner':rust_owner,'rust_derives':[name.strip() for name in match[1].split(',')],'status':'translated','adaptation':adaptation,**targets(symbols)})
     assert [entry['source_line'] for entry in derives]==list(DERIVES)
     write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'filefinder','functions':functions,'macros':macros,'closures':closures,'async_blocks':asyncs,'async_closures':async_closures,'async_functions':[],'derives':derives,'ownership_adaptations':{'mode':'unmodified V -ownership','contracts':OWNERSHIP,'external_services':'NativeApi isolates Project/Workspace/GPUI/fuzzy_nucleo/ChannelStore/filesystem/Unicode services. MissingNativeApi reports missing runtime operations; source control flow lives in this module. RenderedMatch and FinderRender own exact render decisions for a GPUI renderer.'}})
-    for target in (ROOT/'filefinder').glob('*.v'):
+    for target in (ROOT/'modules/search/filefinder').glob('*.v'):
         if target.name=='source_comments.v':continue
         value=re.sub(r'^// BEGIN file_finder adapted L\d+\n.*?^// END file_finder adapted\n','',target.read_text(),flags=re.M|re.S)
         target.write_text(value)
@@ -155,7 +156,7 @@ def record(path):
         if line==432:adapted="Preferred V order: [PathMatch{score: 0.5, path: '/a/b'}, PathMatch{score: 0.5, path: 'c/d'}]."
         if not adapted:adapted='Continue the explanation below.'
         symbol=IMPL.get(symbol,symbol)
-        filename=found[symbol];target=ROOT/filename;value=target.read_text();name=symbol.split('.')[-1]
+        filename=found[symbol];target=repo_path(ROOT, filename);value=target.read_text();name=symbol.split('.')[-1]
         rx=r'^(?:pub\s+)?fn\s+(?:\([^\n]*\)\s+)?'+re.escape(name)+r'(?:\[[^\n]*?\])?\('
         matches=list(re.finditer(rx,value,re.M))
         if '.' in symbol:
@@ -165,7 +166,7 @@ def record(path):
         block=f'// BEGIN file_finder adapted L{line}\n// {adapted}\n// END file_finder adapted\n'
         position=matches[0].start();target.write_text(value[:position]+block+value[position:])
         comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'filefinder/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':[symbol]})
-    (ROOT/'filefinder/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+    (ROOT/'modules/search/filefinder/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     write('upstream',{'rank':103,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':BLOB,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':86,'interface_declarations':0,'production_comments':83,'production_macros':len(macros),'production_derives':len(derives),'closures':len(closures),'separate_async_blocks':len(asyncs),'async_closures':len(async_closures),'async_functions':0,'excluded_test_helpers':0,'excluded_inline_test_modules':[],'excluded_test_modules':['crates/file_finder/src/file_finder_tests.rs','crates/file_finder/src/multi_select_tests.rs'],'license':'GPL-3.0-or-later','license_source':'crates/file_finder/Cargo.toml','helper_dependencies':['existing utilpaths module: std::path components','settings_content/src/settings_content.rs: ModalWidthContent::to_pixels conversion, same pinned revision']})
     assert check('filefinder','file_finder_translation_map.json','file_finder_source_inventory.json',86)

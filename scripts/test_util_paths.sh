@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/utilpaths build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
-"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -o build/utilpaths/behavior utilpaths/util_paths_test.v > build/utilpaths/behavior_compile.log 2>&1
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -o build/utilpaths/behavior modules/foundation/utilpaths/util_paths_test.v > build/utilpaths/behavior_compile.log 2>&1
 ./build/utilpaths/behavior > build/utilpaths/behavior_run.log 2>&1
 cat build/utilpaths/behavior_run.log
 if grep -Eq 'double .*free|AddressSanitizer|runtime error:' build/utilpaths/behavior_run.log; then exit 1; fi
@@ -14,7 +14,7 @@ printf 'utilpaths behavior regressions passed\n'
 # regex engine runs the exact pinned expression independently of the V parser.
 cat > build/utilpaths/position_oracle.v <<'V_ORACLE'
 module main
-import utilpaths
+import modules.foundation.utilpaths
 import json2
 import os
 fn main() {
@@ -74,7 +74,9 @@ for s,out in zip(inputs,lines):
  actual=json.loads(out);want=reference(s)
  if actual!=want:failures.append(dict(input=s,expected=want,actual=actual))
 record=dict(cases=len(inputs),all_passed=not failures,source_sha256='f7ba910428c32de4eb4c16d05ccfc353e4d8d6d0e520578eaa6aabe7d343b779',regex=pattern,oracle='Python re applied to exact source regex plus source fallback control flow; Unix filename semantics; generated Unicode-Nd subset Arabic-Indic.',fixture_sha256=hashlib.sha256(infile.read_bytes()).hexdigest(),failures=failures)
-(root/'docs/util_paths_differential_validation.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
+report_path = root / "build/validation" / 'util_paths_differential_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
 print(json.dumps(dict(cases=len(inputs),failures=len(failures),first=failures[:5]),ensure_ascii=False))
 raise SystemExit(bool(failures))
 PY_ORACLE

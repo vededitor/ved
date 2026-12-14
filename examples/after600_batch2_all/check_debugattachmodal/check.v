@@ -1,6 +1,6 @@
-// Public ownership integration control from debugattachmodal/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/debugger/debugattachmodal/ownership_fixtures/positive.v.txt.
 module check_debugattachmodal
-import debugattachmodal as attach
+import modules.debugger.debugattachmodal as attach
 import sync.arc
 pub fn run() {
 	candidates := arc.new([attach.new_candidate(1, 'example'.clone(), ['app'.clone()])])

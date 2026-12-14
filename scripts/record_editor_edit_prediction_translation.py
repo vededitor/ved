@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record/audit rank106's production logic and original/adapted comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -13,7 +14,7 @@ FREE_LINES={3,128,1229,1663,2359,2365,2390,2559,2586}
 OWNERSHIP='Editor and native resources move. Rust Arc<str> and shared providers/snapshots map to sync.arc.Arc, observer targets to Weak, and delayed open tasks retain an owning workspace/native future. Borrowed reads use & and mutations use mut. Independent snapshot/render trees use IClone; native style and immutable display-snapshot owners remain retained in deferred plans. The provider accessor returns a fresh owning ?Arc, never a projected/borrowed array. Scope-setting results are consumed in free helpers so their resource owners are destroyed on every return. No unsafe, manualfree, compiler patches or ownership suppressions.'
 
 def write(suffix,obj):
- (ROOT/'docs'/f'editor_edit_prediction_{suffix}.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'editor_edit_prediction_{suffix}.json'))).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
 def record(path):
  raw=path.read_bytes();assert len(raw)==98523 and raw.count(b'\n')==2612
@@ -57,7 +58,7 @@ def record(path):
   line=line_at(m.start());async_closures.append({'source_line':line,'status':'translated','adaptation':'OpenEditorTask owns its native future and workspace Arc. wait consumes the task and executes the awaited Editor navigation continuation; cancellation drops native work. detach_task transfers ownership to the native foreground executor.',**targets(source_targets(line))})
  write('source_inventory',inv)
  write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'editoreditprediction','functions':functions,'macros':macros,'closures':closures,'derives':derives,'async_blocks':async_blocks,'async_closures':async_closures,'ownership_adaptations':OWNERSHIP,'integration_boundaries':['CRDT/multibuffer anchor resolution, Editor and Buffer mutation, transactions, selection-history snapshots','Provider, settings, GPUI subscription/context/action bindings and telemetry primitives','Native window/paint/font measurement and retained deferred draw commands','Workspace/project path lookup, native Path Debug formatting and open/navigation task scheduling','Unicode Alphabetic and White_Space properties']})
- for file in (ROOT/'editoreditprediction').glob('*.v'):
+ for file in (ROOT/'modules/editor/editoreditprediction').glob('*.v'):
   if file.name=='source_comments.v' or file.name.endswith('_test.v'):continue
   text=re.sub(r'^// BEGIN editor_edit_prediction adapted L\d+\n.*?^// END editor_edit_prediction adapted\n','',file.read_text(),flags=re.M|re.S)
   file.write_text(text)
@@ -76,7 +77,7 @@ def record(path):
   if line==70:adapted='Active preview: the modifier is pressed.'
   if line==2146:adapted='Return no popover because the consumed draw plan has already been scheduled by RenderHost.defer_draw.'
   block=f'// BEGIN editor_edit_prediction adapted L{line}\n'+('// '+adapted).rstrip()+'\n// END editor_edit_prediction adapted\n'
-  target=ROOT/filename;value=target.read_text()
+  target=repo_path(ROOT, filename);value=target.read_text()
   if line in type_targets:
    rx=r'^pub (?:struct|enum) '+type_targets[line]+r'\b';matches=list(re.finditer(rx,value,re.M))
   else:
@@ -86,7 +87,7 @@ def record(path):
   assert matches,(line,symbol)
   pos=matches[0].start();target.write_text(value[:pos]+block+value[pos:])
   comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'editoreditprediction/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':symbols})
- (ROOT/'editoreditprediction/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+ (ROOT/'modules/editor/editoreditprediction/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  write('upstream',{'rank':106,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':60,'interface_declarations':0,'production_comments':26,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'async_blocks':len(async_blocks),'async_closures':len(async_closures),'excluded_test_helpers':1,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/editor/Cargo.toml','supplementary_sources':[{'path':'crates/language/src/buffer.rs','git_blob':'ff49ade0827a1560a3f8e450ae1c8bf90d07e7e9','symbol':'HighlightedText::first_line_preview','lines':[664,700]},{'path':'crates/edit_prediction_types/src/edit_prediction_types.rs','git_blob':'ec782018c0bfa016cf1b720746389c3ca8112746','symbol':'default provider icons'},{'path':'crates/gpui/src/color.rs','git_blob':'3bd893f99357051e1936f52e22c4c40d6dd24887','symbol':'Hsla::opacity'},{'path':'crates/multi_buffer/src/multi_buffer.rs','git_blob':'00653888e45ce45a3513884a52ff8afac0543310','symbol':'DEFAULT_TITLE'}]})
  assert check('editoreditprediction','editor_edit_prediction_translation_map.json','editor_edit_prediction_source_inventory.json',60)

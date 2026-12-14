@@ -34,17 +34,17 @@ def references(value, pointer=''):
 def prove(source_git):
     if not __debug__:
         raise RuntimeError('Selection verification requires Python assertions.')
-    manifest = json.loads((ROOT / 'docs/after800_batch1_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/after800_batch1_selection.json').read_text())
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 17
     assert manifest['request_total_source_count'] == 20
     assert manifest['previous_selected_source_count'] == 3
     assert manifest['skipped_ranks'] == [1, 800]
     baseline = Snapshot(manifest['selection_baseline'])
     try:
-        data = (ROOT / 'top1000.txt').read_bytes()
+        data = (ROOT / 'translations/rankings/top1000.txt').read_bytes()
         prefix = baseline.read('top800.txt')
-        assert data.startswith(prefix) and (ROOT / 'top800.txt').read_bytes() == prefix
-        provenance = json.loads((ROOT / 'docs/top1000_ranking.json').read_text())
+        assert data.startswith(prefix) and (ROOT / 'translations/rankings/top800.txt').read_bytes() == prefix
+        provenance = json.loads((ROOT / 'translations/reports/top1000_ranking.json').read_text())
         assert provenance['source_revision'] == manifest['source_revision']
         assert provenance['ranking_sha256'] == digest(data)
         actual = rank(source_git, manifest['source_revision'])
@@ -109,7 +109,7 @@ def prove(source_git):
                     scope_authorization=manifest['scope_authorization'],
                     first800_prefix_unchanged=True, eligible_rust_blob_count=len(actual),
                     reproduced_ranked_blob_count=1000, ranking_sha256=digest(data),
-                    provenance_sha256=digest((ROOT / 'docs/top1000_ranking.json').read_bytes()),
+                    provenance_sha256=digest((ROOT / 'translations/reports/top1000_ranking.json').read_bytes()),
                     inspected_metadata_files=len(metadata), excluded_prior_partial_sources=excluded,
                     modules=checked)
     finally:
@@ -121,7 +121,7 @@ if __name__ == '__main__':
         raise RuntimeError('Selection verification requires Python assertions.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-git', type=Path, default=ROOT / 'build/upstream-git')
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after800_batch1_selection_proof.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after800_batch1_selection_proof.json')
     args = parser.parse_args()
     result = prove(args.source_git.resolve())
     args.output.write_text(json.dumps(result, indent=2) + '\n')

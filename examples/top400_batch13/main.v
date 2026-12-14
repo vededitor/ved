@@ -1,10 +1,10 @@
 module main
 
-import autoupdate
-import greptool
-import sandboxendtoend
-import vimsurround
-import writefiletool
+import modules.application.autoupdate
+import modules.agent.greptool
+import modules.sandbox.sandboxendtoend
+import modules.vim.vimsurround
+import modules.agent.writefiletool
 
 // Link every production declaration from the four completed ports and the
 // explicitly partial sandbox harness. Native platform adapters are exercised

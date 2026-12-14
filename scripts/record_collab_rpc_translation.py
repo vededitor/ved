@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank59's exact function/comment/closure inventory and V lowering sites."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -20,7 +21,7 @@ OWNERSHIP={
 'Callbacks':'Message jobs consume envelopes, carry cloned sessions, and release their permit on completion/cancellation. DB/network/LiveKit/executor callbacks are external leaves, not local policy implementations.',
 'Value data':'Strings/collections/protocol snapshots are inferred owners; borrowed inputs use &Type and retained independent records clone explicit contents. Optional wire fields retain absence; native guards use owning arrays.'}
 
-def write(name,value): (ROOT/'docs'/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+def write(name,value): (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 def record(path):
  raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA256
  inv=inventory(path,include_production_suffix=True,include_const_fns=True,classify_nested_test_cfg=True,include_qualified_fns=True)
@@ -32,7 +33,7 @@ def record(path):
  for i,c in enumerate(inv['comments'],1):
   marker=f"rpc.rs:L{c['line']}:C{i:03d}";lines+=['// '+marker]+['// '+s for s in c['text'].splitlines()]+['']
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
- (ROOT/ledger).write_text('\n'.join(lines))
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
  write('collab_rpc_comment_preservation.json',{'source':SOURCE,'source_commit':COMMIT,'comments':comments})
  found={k:v for k,v in declarations('collabrpc').items() if not v.endswith('_test.v')}
  mapped=[]

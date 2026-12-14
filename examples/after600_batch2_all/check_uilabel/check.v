@@ -1,6 +1,6 @@
-// Public ownership integration control from uilabel/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/ui/uilabel/ownership_fixtures/positive.v.txt.
 module check_uilabel
-import uilabel
+import modules.ui.uilabel
 pub fn run() {
 	mut label := uilabel.new_label('before'.to_owned())
 	assert *label.borrow_text() == 'before'

@@ -10,7 +10,9 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 modules=("$@")
 if [[ ${#modules[@]} -eq 0 ]]; then
   for module in remotessh wgpurenderer; do
-    if [[ -d "$module" ]]; then modules+=("$module"); fi
+    if module_path="$(python3 scripts/repository_layout.py "$module" 2>/dev/null)" && [[ -d "$module_path" ]]; then
+      modules+=("$module")
+    fi
   done
   if [[ ${#modules[@]} -eq 0 ]]; then
     echo "No rank 89/97 translation is present in this checkout" >&2
@@ -18,11 +20,12 @@ if [[ ${#modules[@]} -eq 0 ]]; then
   fi
 fi
 for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     remotessh|wgpurenderer) ;;
     *) echo "Unknown module: $module" >&2; exit 2 ;;
   esac
   "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -enable-globals \
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
-    -shared -o "build/ranks_89_97/lib${module}.so" "$module"
+    -shared -o "build/ranks_89_97/lib${module}.so" "$module_path"
 done

@@ -1,0 +1,7 @@
+module main
+import modules.ui.statustoast
+fn main() {
+	toast := statustoast.new('Ready'.to_owned(), statustoast.Handles{1, 2})
+	assert toast.render().children[0].label == 'Ready'
+	assert toast.focus_handle() == 2
+}

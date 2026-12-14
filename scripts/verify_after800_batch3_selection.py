@@ -8,6 +8,7 @@ ranking of every Rust blob. Translation claims, supplemental sources, reservatio
 and production references are examined separately from nonclaim audit metadata.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -35,7 +36,7 @@ def canonical(value):
 def prove(source_root, source_git):
     if not __debug__:
         raise RuntimeError('Selection verification requires Python assertions')
-    manifest = json.loads((ROOT / SELECTION).read_text())
+    manifest = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert manifest['selection_baseline'] == BASELINE
     assert manifest['source_revision'] == SOURCE_REVISION
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 20
@@ -56,7 +57,7 @@ def prove(source_root, source_git):
         provenance_raw = snapshot.read('docs/top1000_ranking.json')
         for path, raw in [('top1000.txt', ranking), ('top800.txt', prefix),
                           ('docs/top1000_ranking.json', provenance_raw)]:
-            assert (ROOT / path).read_bytes() == raw, (path, 'ranking changed')
+            assert (repo_path(ROOT, path)).read_bytes() == raw, (path, 'ranking changed')
         assert ranking.startswith(prefix)
         provenance = json.loads(provenance_raw)
         assert provenance['source_revision'] == SOURCE_REVISION
@@ -163,7 +164,7 @@ def prove(source_root, source_git):
             modules=checked, additional_partial_exclusions=partials,
             excluded_preceding_sources=[dict(rank=n, source_path=source, claims=claims[source])
                 for n, _, _, source in ranked if 800 < n < 842],
-            proof_input_fingerprints={path:digest((ROOT / path).read_bytes()) for path in inputs},
+            proof_input_fingerprints={path:digest((repo_path(ROOT, path)).read_bytes()) for path in inputs},
             scope='Proves ranks842–861 are the next twenty unclaimed sources after rank400 in the unchanged established ranking; existing primary/supplemental claims, reservations and known partial translations are excluded.')
     finally:
         snapshot.close()
@@ -173,7 +174,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
     parser.add_argument('--source-git', type=Path, default=ROOT.parent / 'zed-source')
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after800_batch3_selection_proof.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after800_batch3_selection_proof.json')
     args = parser.parse_args()
     result = prove(args.source_root.resolve(), args.source_git.resolve())
     args.output.parent.mkdir(parents=True, exist_ok=True)

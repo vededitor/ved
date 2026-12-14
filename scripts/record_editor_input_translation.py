@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 79 source provenance, function/capture maps and comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -34,7 +35,7 @@ SUPPORT = {
 
 
 def write(suffix, value):
-    (ROOT/'docs'/f'editor_input_{suffix}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'editor_input_{suffix}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
 
 
 def symbols(function):
@@ -100,9 +101,9 @@ def record(path):
             'v_file':ledger,'translated_v_file':translated_file,'translated_comment':translated,
             'implementation_symbols':names})
         grouped.setdefault((translated_file,names[0]), []).append(translated)
-    (ROOT/ledger).write_text('\n'.join(lines).rstrip()+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip()+'\n')
     for (file, symbol), comments in grouped.items():
-        content = (ROOT/file).read_text()
+        content = (repo_path(ROOT, file)).read_text()
         marker = '// BEGIN TRANSLATED INPUT COMMENTS '+symbol
         ending = '// END TRANSLATED INPUT COMMENTS '+symbol
         content = re.sub(re.escape(marker)+r'.*?'+re.escape(ending)+r'\n', '', content, flags=re.S)
@@ -112,7 +113,7 @@ def record(path):
         assert match, symbol
         block = marker+'\n'+'\n'.join(comments)+'\n'+ending+'\n'
         content = content[:match.start()]+block+content[match.start():]
-        (ROOT/file).write_text(content)
+        (repo_path(ROOT, file)).write_text(content)
     write('comment_preservation', {'source':SOURCE,'comments':comment_records})
     source = raw.decode()
     masked, _ = mask_rust(source)

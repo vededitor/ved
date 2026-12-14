@@ -2,28 +2,28 @@
 // Imported ownership integration checks for all twenty batch-six modules.
 module main
 
-import acpdebuglog
-import copypathtool
-import cursorexcerpt
-import dapadapterregistry
-import dapclient
-import gitlabhost
-import markdownselection
-import mermaidrender
-import movepathtool
-import pathcore
-import predictionregistry
-import projectbookmarks
-import proxyhandshake
-import remotetcp
-import settingsprofileselector
-import sqlezconnection
+import modules.agent.acp.acpdebuglog
+import modules.agent.copypathtool
+import modules.agent.edit_prediction.cursorexcerpt
+import modules.debugger.dapadapterregistry
+import modules.debugger.dapclient
+import modules.git.gitlabhost
+import modules.ui.markdownselection
+import modules.ui.mermaidrender
+import modules.agent.movepathtool
+import modules.foundation.pathcore
+import modules.application.predictionregistry
+import modules.project.projectbookmarks
+import modules.network.proxyhandshake
+import modules.remote.remotetcp
+import modules.settings.settingsprofileselector
+import modules.storage.sqlezconnection
 import sync.arc
-import tabulardatapreview
-import vimhelixpaste
-import vimhelixsurround
-import vimreplace
-import vimscroll
+import modules.ui.tabulardatapreview
+import modules.vim.vimhelixpaste
+import modules.vim.vimhelixsurround
+import modules.vim.vimreplace
+import modules.vim.vimscroll
 
 // Rank 449: crates/path/src/path.rs
 fn pathcore_consume(owner pathcore.PathBuffer) { drop_owned(owner) }

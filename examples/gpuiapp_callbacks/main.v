@@ -3,7 +3,7 @@
 // while checking that each discarded callback environment releases immediately.
 module main
 
-import gpuiapp
+import modules.gpui.gpuiapp
 
 __global (
 	releases = map[u64]int{}

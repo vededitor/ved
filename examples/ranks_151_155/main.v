@@ -1,10 +1,10 @@
 module main
 
-import codelens
-import projectdiff
-import markdownparser
-import macosseatbelt
-import vimvisual
+import modules.editor.codelens
+import modules.git.projectdiff
+import modules.ui.markdownparser
+import modules.sandbox.macosseatbelt
+import modules.vim.vimvisual
 
 fn main() {
     // These local algorithms work while native editor hosts remain external.

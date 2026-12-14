@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
   -o build/settings_store/libsettingsstore.so settingsstore
 "$V_COMPILER" -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" -o build/settings_store/behavior_test \
-  settingsstore/behavior_test.v
+  modules/settings/settingsstore/behavior_test.v
 ./build/settings_store/behavior_test > build/settings_store/behavior.log 2>&1
 cat build/settings_store/behavior.log
 python3 - <<'PY'

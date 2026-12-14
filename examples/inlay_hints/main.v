@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import inlayhints as ih
+import modules.editor.inlayhints as ih
 
 struct Harness {
 mut:

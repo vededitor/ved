@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile all rank-79 declarations and exercise behavior and ownership contracts."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -25,11 +26,11 @@ def run(name, command):
     return result, output
 
 
-result, output = run('all_declarations', [V, *FLAGS, '-W', '-shared', '-o', str(BUILD/'libeditorinput.so'), 'editorinput'])
+result, output = run('all_declarations', [V, *FLAGS, '-W', '-shared', '-o', str(BUILD/'libeditorinput.so'), 'modules/editor/editorinput'])
 assert result.returncode == 0, output
 print('editorinput: every declaration compiled with -ownership -no-skip-unused', flush=True)
 
-test_source = ROOT/'editorinput/behavior_test.v'
+test_source = ROOT/'modules/editor/editorinput/behavior_test.v'
 test_binary = BUILD/'behavior'
 result, output = run('behavior', [V, *FLAGS, '-o', str(test_binary), str(test_source)])
 assert result.returncode == 0, output
@@ -44,7 +45,7 @@ negative = {
 }
 records = []
 for name, expected in negative.items():
-    source = ROOT/'editorinput/ownership_fixtures'/f'{name}.v.txt'
+    source = ROOT/'modules/editor/editorinput/ownership_fixtures'/f'{name}.v.txt'
     target = BUILD/f'{name}.v'
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(source.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -57,7 +58,7 @@ for name, expected in negative.items():
                     'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
     print(f'{name}: rejected at intended ownership violation on line {line}', flush=True)
 
-source = ROOT/'editorinput/ownership_fixtures/positive.v.txt'
+source = ROOT/'modules/editor/editorinput/ownership_fixtures/positive.v.txt'
 target = BUILD/'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD/'positive'
@@ -66,7 +67,7 @@ assert result.returncode == 0, output
 result, output = run('positive_run', [str(binary)])
 assert result.returncode == 0, output
 assert not re.search(r'double .*free|AddressSanitizer|runtime error:', output), output
-probe_source = ROOT/'editorinput/ownership_fixtures/compiler_returned_borrow_gap.v.txt'
+probe_source = ROOT/'modules/editor/editorinput/ownership_fixtures/compiler_returned_borrow_gap.v.txt'
 probe_target = BUILD/'compiler_returned_borrow_gap.v'
 probe_target.write_bytes(probe_source.read_bytes())
 probe_result, probe_output = run('compiler_returned_borrow_gap', [V, *FLAGS, '-check', str(probe_target)])
@@ -80,5 +81,5 @@ report = {**compiler_identity(V),
           'behavior':{'groups':test_count,'exit_code':0,'source_sha256':hashlib.sha256(test_source.read_bytes()).hexdigest()},
           'negative_fixtures':records, 'compiler_probes':[probe],
           'positive_control':{'compiled':True,'executed':True,'exit_code':result.returncode,'output':output.strip()}}
-(ROOT/'docs/editor_input_ownership_validation.json').write_text(json.dumps(report, indent=2)+'\n')
+(validation_output(ROOT, 'editor_input_ownership_validation.json')).write_text(json.dumps(report, indent=2)+'\n')
 print(output, end='')

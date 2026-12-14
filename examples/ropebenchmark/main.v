@@ -2,7 +2,7 @@
 module main
 
 import os
-import ropebenchmark
+import modules.text.ropebenchmark
 
 // Run the standard size pairs by default. Pass "append many" explicitly for
 // the two long-running stress cases, or a case name prefix to select a subset.

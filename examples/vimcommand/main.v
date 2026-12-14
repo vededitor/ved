@@ -1,5 +1,5 @@
 module main
 
-import vimcommand
+import modules.vim.vimcommand
 
 fn main() { println(vimcommand.example_summary()) }

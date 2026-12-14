@@ -19,7 +19,7 @@ def audit_sql(source_root):
     raw = (source_root / SOURCE).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == SHA256, 'expected the pinned Markdown preview source'
     source = raw.decode()
-    v_source = (ROOT / 'markdownpreview/persistence.v').read_text()
+    v_source = (ROOT / 'modules/ui/markdownpreview/persistence.v').read_text()
     constants = dict(re.findall(r"pub const (\w+) = '([^']*)'", v_source, re.S))
     patterns = {
         'migration_sql': r'CREATE TABLE markdown_previews\s*\(.*?\) STRICT;',

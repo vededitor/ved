@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import focusvisibleexample as demo
-import gpuidiv as d
+import modules.gpui.focusvisibleexample as demo
+import modules.gpui.gpuidiv as d
 import os
 
 #flag darwin -fobjc-arc

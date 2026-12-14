@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record/audit rank104's exact production functions and original/adapted comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -29,7 +30,7 @@ DERIVE_ADAPTATIONS={
 }
 
 def write(suffix,obj):
- (ROOT/'docs'/f'keymap_file_{suffix}.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'keymap_file_{suffix}.json'))).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
 def record(path):
  raw=path.read_bytes()
@@ -86,7 +87,7 @@ def record(path):
  assert not re.search(r'\basync\s+(?:move\s+)?(?:\{|\|)',masked)
  write('source_inventory',inv)
  write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'keymapfile','functions':functions,'macros':macros,'closures':closures,'derives':derives,'async_blocks':[],'async_closures':[],'async_functions':async_functions,'ownership_adaptations':OWNERSHIP,'integration_boundaries':['GPUI action building, validation and keybinding/keystroke/predicate platform semantics','SettingsAssets and filesystem loading','settings_json comment-preserving replace/append primitives','settings_content ActionName schema generation; registered action schemas include resolved definition data']})
- for file in (ROOT/'keymapfile').glob('*.v'):
+ for file in (ROOT/'modules/settings/keymapfile').glob('*.v'):
   if file.name=='source_comments.v':continue
   text=re.sub(r'^// BEGIN keymap_file adapted L\d+\n.*?^// END keymap_file adapted\n','',file.read_text(),flags=re.M|re.S)
   file.write_text(text)
@@ -102,7 +103,7 @@ def record(path):
   if line==53:adapted='Source TODO retained: once the native schemars generator supports newlines, richer descriptions can be supplied;'
   if line==54:adapted='the source tracking issue is https://github.com/GREsau/schemars/issues/112.'
   block=f'// BEGIN keymap_file adapted L{line}\n'+('// '+adapted).rstrip()+'\n// END keymap_file adapted\n'
-  target=ROOT/filename; value=target.read_text();name=symbol.split('.')[-1]
+  target=repo_path(ROOT, filename); value=target.read_text();name=symbol.split('.')[-1]
   rx=r'^(?:pub\s+)?fn\s+(?:\([^\n]*\)\s+)?'+re.escape(name)+r'(?:\[[^\n]*?\])?\('
   matches=list(re.finditer(rx,value,re.M))
   if '.' in symbol:
@@ -110,7 +111,7 @@ def record(path):
   assert matches,(line,symbol)
   pos=matches[0].start();target.write_text(value[:pos]+block+value[pos:])
   comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'keymapfile/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':[symbol]})
- (ROOT/'keymapfile/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+ (ROOT/'modules/settings/keymapfile/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  write('upstream',{'rank':104,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':blob,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':54,'interface_declarations':2,'production_comments':98,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'separate_async_blocks':0,'async_closures':0,'async_functions':len(async_functions),'excluded_test_helpers':2,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/settings/Cargo.toml'})
  assert check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',56)

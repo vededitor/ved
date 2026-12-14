@@ -17,7 +17,7 @@ RESULTS = []
 FLAGS = ['-ownership', '-W', '-enable-globals', '-nocache', '-no-parallel',
          '-path', '@vlib|@vmodules|' + str(ROOT)]
 
-for fixture in sorted((ROOT / 'sandbox' / 'ownership_fixtures').glob('*.v.txt')):
+for fixture in sorted((ROOT / 'modules/sandbox/sandbox' / 'ownership_fixtures').glob('*.v.txt')):
     name = fixture.name.removesuffix('.v.txt')
     source = OUT / (name + '.v')
     source.write_text(fixture.read_text())

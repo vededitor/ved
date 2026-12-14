@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact pinned rank-49 production inventory and preserved comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '1c7397c732cb9bd28bef3688ccf7b3da4f493b4f1f2304dbca09951db7e1b1a8'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -46,7 +47,7 @@ def record(path):
         marker = f"hover_popover.rs:L{comment['line']}:C{index:03d}"
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'marker': marker, 'text': comment['text'], 'v_file': 'hoverpopover/source_comments.v'})
-    (ROOT / 'hoverpopover/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/editor/hoverpopover/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('hover_popover_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('hoverpopover')
     special = {

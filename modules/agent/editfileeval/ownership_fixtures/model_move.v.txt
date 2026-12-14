@@ -1,0 +1,11 @@
+// expect-error: use of moved value
+module main
+import modules.agent.editfileeval as eval
+import modules.extensions.wasmhostv080 as api
+fn release(_ u64) {}
+fn consume(model eval.Model) { drop_owned(model) }
+fn main() {
+	model := eval.Model{native: api.handle(1, .state, release), id: 'native'.to_owned()}
+	consume(model)
+	println(model.id)
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-13 provenance, production coverage and exact comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '14c517ca5a60c5292c03820d3f7f371ed99716d039de3b917a384030bee7c53e'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -52,7 +53,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         ledger.append({'source_line': comment['line'], 'marker': marker,
                        'text': comment['text'], 'v_file': 'gpuiwindow/source_comments.v'})
-    (ROOT / 'gpuiwindow/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/gpui/gpuiwindow/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('window_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': ledger})
 
     found = declarations('gpuiwindow')
@@ -78,7 +79,7 @@ def record(path):
     write('window_root_map.json', {'functions': root_entries})
     by_key = {}
     for part in ['root', 'models', 'render', 'input']:
-        document = json.loads((ROOT / f'docs/window_{part}_map.json').read_text())
+        document = json.loads((repo_path(ROOT, f'docs/window_{part}_map.json')).read_text())
         for item in document['functions']:
             key = (item['source_line'], item['rust_owner'], item['rust_name'])
             assert key not in by_key, f'Duplicate source ownership: {key}'

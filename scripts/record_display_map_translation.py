@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact pinned rank-45 production functions, comments and provenance."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -14,7 +15,7 @@ COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 SHA256 = 'a9ad581e4cfa5e978b252472c939a10db818a9ae3fb8336e1624c67bd7574274'
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -42,7 +43,7 @@ def record(path):
         marker=f"display_map.rs:L{c['line']}:C{index:03d}"
         lines.extend(['// '+marker,*['// '+t for t in c['text'].splitlines()],''])
         comments.append({'source_line':c['line'],'marker':marker,'text':c['text'],'v_file':'displaymap/source_comments.v'})
-    (ROOT/'displaymap/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
+    (ROOT/'modules/editor/displaymap/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
     write('display_map_comment_preservation.json',{'source':SOURCE,'source_commit':COMMIT,'comments':comments})
     found=declarations('displaymap')
     entries=[]

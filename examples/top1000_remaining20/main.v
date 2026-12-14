@@ -2,27 +2,27 @@
 // Combined ownership exercise for all twenty translated sources.
 module main
 
-import audiotestwindow
-import debuggerpersistence
-import diagnosticrenderer
-import displaymapbench
-import fuzzypaths
-import gpuiregistry
-import headlessappcontext
-import imagegalleryexample
-import lmprovidersettings
-import macscreencapture
-import markdownrendererbench
-import mermaidcore
-import predictionfim
-import rustanalyzercommands
-import settingsfile
+import modules.settings.audiotestwindow
+import modules.debugger.debuggerpersistence
+import modules.telemetry.diagnosticrenderer
+import tooling.displaymapbench
+import modules.search.fuzzypaths
+import tooling.gpuiregistry
+import modules.gpui.headlessappcontext
+import modules.gpui.imagegalleryexample
+import modules.llm.providers.lmprovidersettings
+import modules.platform.macos.macscreencapture
+import tooling.markdownrendererbench
+import modules.ui.mermaidcore
+import modules.agent.edit_prediction.predictionfim
+import modules.project.rustanalyzercommands
+import modules.settings.settingsfile
 import sync.arc
-import tablecolumnfilter
-import utilshellenv
-import vimdigraphinput
-import whichkey
-import workspacesettings
+import modules.ui.tablecolumnfilter
+import modules.foundation.utilshellenv
+import modules.vim.vimdigraphinput
+import modules.vim.whichkey
+import modules.workspace.workspacesettings
 
 fn exercise_gpuiregistry() {
 	name := 'gpui'.to_owned()

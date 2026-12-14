@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate rank 98 source coverage and exact production-comment ledgers."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -64,7 +65,7 @@ CLOSURES = [(168, '|_|'), (188, '|_|'), (297, '|v|'), (299, '|e|'),
     (1226, '|expires_at|'), (1229, '|now_with_buffer|')]
 
 def write(name, value):
-    (ROOT / 'docs' / ('oauth_' + name + '.json')).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / ('oauth_' + name + '.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -134,7 +135,7 @@ def record(path):
         symbols = FUNCTIONS[owner['source_line']] if owner else ['discover']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger]+sorted({found[s] for s in symbols}), 'implementation_symbols': symbols})
-    (ROOT / ledger).write_text('\n'.join(lines)+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines)+'\n')
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     write('upstream', {'rank': 98, 'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
           'path': SOURCE, 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

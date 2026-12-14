@@ -3,30 +3,30 @@
 // Rust source revision: 1ee5d079e0c70319134f3579db345be210b808bb.
 module main
 
-import deploydocsworkflow
-import workflowsteps
-import ztracingweb
-import acpthreadsubagents
-import sqlezmigrations
-import replsshkernel
+import tooling.deploydocsworkflow
+import tooling.workflowsteps
+import modules.telemetry.ztracingweb
+import modules.agent.acp.acpthreadsubagents
+import modules.storage.sqlezmigrations
+import modules.terminal.replsshkernel
 import sync.arc
-import cursorposition
-import debuggerdropdownmenus
-import terminalsettings
-import terminalsettingscore
-import editorinlineinput
-import uiicon
-import collabextensionsquery
-import cratesiorealclient
-import sourcehutprovider
-import gpuideferred
-import agentglobalskills
-import agentskills
-import uihighlightedlabel
-import editorlinkedranges
-import lspfoldingranges
-import agenttoolpicker
-import autoupdateui
+import modules.editor.cursorposition
+import modules.debugger.debuggerdropdownmenus
+import modules.settings.terminalsettings
+import modules.terminal.terminalsettingscore
+import modules.editor.editorinlineinput
+import modules.ui.uiicon
+import modules.collaboration.collabextensionsquery
+import tooling.cratesiorealclient
+import modules.git.sourcehutprovider
+import modules.gpui.gpuideferred
+import modules.agent.agentglobalskills
+import modules.agent.agentskills
+import modules.ui.uihighlightedlabel
+import modules.editor.editorlinkedranges
+import modules.project.lspfoldingranges
+import modules.agent.agenttoolpicker
+import modules.application.autoupdateui
 
 // #842: tooling/xtask/src/tasks/workflows/deploy_docs.rs
 // Imported ownership control: deploydocsworkflow/ownership_fixtures/positive.v.txt

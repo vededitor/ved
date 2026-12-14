@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import gpuiplatform
+import modules.gpui.gpuiplatform
 
 fn main() {
 	layout_text := 'close:minimize,maximize'

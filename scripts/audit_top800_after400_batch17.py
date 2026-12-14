@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the twenty after-400 ports against the pinned production source inventory."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import ast
 import hashlib
@@ -85,9 +86,9 @@ def standalone_test(lines, source_line):
 def audit(source_root, selected):
     if not __debug__:
         raise RuntimeError('Source auditing requires Python assertions; disable -O/PYTHONOPTIMIZE.')
-    manifest = json.loads((ROOT / 'docs/top800_after400_batch17_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top800_after400_batch17_selection.json').read_text())
     ranked = {int(n): p for n, p in re.findall(
-        r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (ROOT / 'top800.txt').read_text(), re.M)}
+        r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (ROOT / 'translations/rankings/top800.txt').read_text(), re.M)}
     rows = []
     assert len(manifest['modules']) == 20
     for key in ['rank', 'module', 'source_path']:
@@ -97,7 +98,7 @@ def audit(source_root, selected):
         if selected and module not in selected:
             continue
         assert 401 <= rank <= 800
-        spec = json.loads((ROOT / 'docs' / f'{module}_translation.json').read_text())
+        spec = json.loads((repo_path(ROOT, Path("docs") / (f'{module}_translation.json'))).read_text())
         assert spec['rank'] == rank and spec['module'] == module
         assert spec['source_path'] == ranked[rank] == row['source_path']
         assert spec['source_revision'] == REVISION
@@ -120,9 +121,9 @@ def audit(source_root, selected):
         for entry in spec['functions']:
             assert entry['source_line'] in coverage
             for target in [entry, *entry.get('additional_targets', [])]:
-                path = ROOT / target['file']
+                path = repo_path(ROOT, target['file'])
                 assert path.is_file() and not path.name.endswith('_test.v')
-                assert path.suffix == '.v' and path.parent == ROOT / module, (module, 'target outside production module', path)
+                assert path.suffix == '.v' and path.parent == repo_path(ROOT, module), (module, 'target outside production module', path)
                 symbols = declared_symbols(path.read_text())
                 for symbol in target['symbols']:
                     present = symbol in symbols or ('.' not in symbol and
@@ -131,7 +132,7 @@ def audit(source_root, selected):
         comments = {(c['line'], c['text']) for c in actual['comments'] if c['line'] in coverage}
         recorded = {(c['source_line'], c['text']) for c in spec['comments']}
         assert comments == recorded, (module, 'comment inventory', comments - recorded, recorded - comments)
-        corpus = '\n'.join(p.read_text() for p in sorted((ROOT / module).glob('*.v'))
+        corpus = '\n'.join(p.read_text() for p in sorted((repo_path(ROOT, module)).glob('*.v'))
                            if not p.name.endswith('_test.v'))
         for line, comment in comments:
             for part in comment.splitlines():
@@ -143,7 +144,7 @@ def audit(source_root, selected):
                          for line in raw.decode().splitlines()
                          if line.strip().startswith('(')]
             expected_data = [(ord(first), ord(second), value) for first, second, value in rust_data]
-            translated = (ROOT / module / 'default.v').read_text()
+            translated = (repo_path(ROOT, module) / 'default.v').read_text()
             v_data = [tuple(int(part, 16) for part in values) for values in re.findall(
                 r'Digraph\s*\{\s*rune\((0x[0-9a-f]+)\),?\s*rune\((0x[0-9a-f]+)\),?\s*u32\((0x[0-9a-f]+)\),?\s*\}',
                 translated)]

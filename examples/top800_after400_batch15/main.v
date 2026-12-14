@@ -4,26 +4,26 @@
 // they do not call unconnected native services or perform network/file writes.
 module main
 
-import gpuisvgrenderer
-import extensionbuilder
-import deepseekprovider
-import extensioncli
-import javascriptdap
-import searchtextfinder
-import openaiprovider
-import macosevents
-import predictionopenaiclient
-import nativeviewexample
-import editfilebenchmark
-import projectbookmarkstore
-import editorbookmarks
-import vercelgatewayprovider
-import wslkernel
-import editorcodeactions
-import macosdisplaylink
-import spliteditorview
-import contextserverclient
-import perfcli
+import modules.gpui.gpuisvgrenderer
+import modules.extensions.extensionbuilder
+import modules.llm.providers.deepseekprovider
+import modules.extensions.extensioncli
+import modules.debugger.javascriptdap
+import modules.search.searchtextfinder
+import modules.llm.providers.openaiprovider
+import modules.platform.macos.macosevents
+import modules.agent.edit_prediction.predictionopenaiclient
+import modules.gpui.nativeviewexample
+import tooling.editfilebenchmark
+import modules.project.projectbookmarkstore
+import modules.editor.editorbookmarks
+import modules.llm.providers.vercelgatewayprovider
+import modules.terminal.wslkernel
+import modules.editor.editorcodeactions
+import modules.platform.macos.macosdisplaylink
+import modules.editor.spliteditorview
+import modules.agent.contextserverclient
+import tooling.perfcli
 import sync.arc
 
 fn rendering_and_events() {

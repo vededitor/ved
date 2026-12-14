@@ -7,6 +7,7 @@ fingerprints before reusing those results, then freshly compiles and runs all
 twenty imports together. It never
 turns an outdated or partial receipt into a successful result.
 """
+from repository_layout import repo_path
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ from source_inventory import inventory
 
 
 def main():
-    selection_path = ROOT / 'docs/after800_batch6_selection.json'
+    selection_path = ROOT / 'translations/reports/after800_batch6_selection.json'
     selection = json.loads(selection_path.read_text())
     assert len(selection['modules']) == 20
     assert all(r['status'] == 'completed' for r in selection['modules'])
@@ -37,7 +38,7 @@ def main():
     inputs = {}
     receipts = {}
     for row in selection['modules']:
-        receipt_path = ROOT / row['validation']
+        receipt_path = repo_path(ROOT, row['validation'])
         receipt = json.loads(receipt_path.read_text())
         assert receipt['status'] == 'passed', receipt_path
         assert receipt['compiler'] == compiler_record, (receipt_path, 'different compiler')
@@ -53,7 +54,7 @@ def main():
                 assert check['exit_code'] != 0 and check['expected_ownership_diagnostic']
             else:
                 assert check['exit_code'] == 0
-        mapping = json.loads((ROOT / row['translation_map']).read_text())
+        mapping = json.loads((repo_path(ROOT, row['translation_map'])).read_text())
         assert mapping['production_ranges'] == row['production_ranges'], row['module']
         source_inventory = inventory(source_root / row['source_path'], **selection['source_inventory_options'])
         actual_ranges = [[part['start_line'], part['end_line']]
@@ -62,11 +63,11 @@ def main():
         current_audit = audit(row, selection, source_root)
         assert all(record[key] == value for key, value in current_audit.items())
         current_files = {str(p.relative_to(ROOT)): digest(p)
-                         for p in sorted((ROOT / row['module']).rglob('*')) if p.is_file()}
+                         for p in sorted((repo_path(ROOT, row['module'])).rglob('*')) if p.is_file()}
         assert record['file_sha256'] == current_files, (row['module'], 'module changed after tests')
         assert record['local_dependency_sha256'] == dependency_fingerprints(row['module']), (row['module'], 'dependency changed after tests')
         for path, expected in receipt['validation_inputs'].items():
-            assert digest(ROOT / path) == expected, (path, 'validation input changed')
+            assert digest(repo_path(ROOT, path)) == expected, (path, 'validation input changed')
             if path in inputs:
                 assert inputs[path] == expected
             inputs[path] = expected
@@ -75,7 +76,7 @@ def main():
     for path in [Path(__file__).resolve(), selection_path,
                  ROOT / 'scripts/assemble_after800_batch6_example.py',
                  ROOT / 'scripts/verify_after800_batch6_publication.py',
-                 ROOT / 'docs/after800_batch6_selection_proof.json']:
+                 ROOT / 'translations/validation/after800_batch6_selection_proof.json']:
         inputs[str(path.relative_to(ROOT))] = digest(path)
     for path, expected in receipts.items():
         inputs[path] = expected
@@ -88,7 +89,7 @@ def main():
     for key in ['VFLAGS', 'VCFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'VTEST_ONLY_FN',
                 'V_CHECK_INSTANCES_IN_BUILD', 'V_CHECK_SELECTED_FILES_ONLY', 'V_DIAGNOSTICS_SERVER']:
         env[key] = ''
-    output = ROOT / 'docs/after800_batch6_validation.json'
+    output = ROOT / 'translations/validation/after800_batch6_validation.json'
     report = dict(status='in_progress', source_revision=selection['source_revision'],
         compiler=compiler_record, flags=FLAGS, sanitizer_leak_detection=False,
         module_validation_mode='Exact-current independently executed module receipts; complete hashes rechecked before and after the fresh combined build/run.',
@@ -125,10 +126,10 @@ def main():
     assert digest(compiler) == compiler_record['executable_sha256']
     for record in module_records:
         module = record['module']
-        current = {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / module).rglob('*')) if p.is_file()}
+        current = {str(p.relative_to(ROOT)): digest(p) for p in sorted((repo_path(ROOT, module)).rglob('*')) if p.is_file()}
         assert record['file_sha256'] == current, (module, 'module changed during combined validation')
         assert record['local_dependency_sha256'] == dependency_fingerprints(module), (module, 'dependency changed during combined validation')
-    assert inputs == {path: digest(ROOT / path) for path in inputs}, 'inputs changed during combined validation'
+    assert inputs == {path: digest(repo_path(ROOT, path)) for path in inputs}, 'inputs changed during combined validation'
     report['combined'] = dict(status='passed', source_sha256=example_hash, checks=checks)
     report['status'] = 'passed'
     save()

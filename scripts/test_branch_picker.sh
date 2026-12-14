@@ -9,7 +9,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
   -o build/branch_picker/libbranchpicker.so branchpicker
 "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \
   -nocache -no-parallel -path "$PWD|@vlib|@vmodules" \
-  -o build/branch_picker/behavior branchpicker/behavior_test.v
+  -o build/branch_picker/behavior modules/git/branchpicker/behavior_test.v
 ./build/branch_picker/behavior > build/branch_picker/behavior.log 2>&1
 cat build/branch_picker/behavior.log
 if rg -q 'double .*free|ERROR: AddressSanitizer|runtime error:' build/branch_picker/behavior.log; then

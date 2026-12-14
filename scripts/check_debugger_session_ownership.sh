@@ -22,7 +22,7 @@ expected_columns={'native_move':[13],'command_move':[42,43],'session_move':[43,4
 module_sha256={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'debuggersession').glob('*.v') if not p.name.endswith('_test.v')}
 results=[]
 for name,diagnostic in cases.items():
- source=root/'debuggersession/ownership_fixtures'/f'{name}.v.txt';target=build/f'{name}.v';target.write_bytes(source.read_bytes())
+ source=root/'modules/project/debuggersession/ownership_fixtures'/f'{name}.v.txt';target=build/f'{name}.v';target.write_bytes(source.read_bytes())
  line=next(i for i,text in enumerate(target.read_text().splitlines(),1) if 'expected ownership error' in text)
  run=subprocess.run([compiler,*flags,'-check',str(target)],capture_output=True,text=True)
  output=run.stdout+run.stderr;(build/f'{name}.log').write_text(output)
@@ -35,7 +35,7 @@ for name,diagnostic in cases.items():
  assert columns==expected_columns[name],(name,'unexpected diagnostic columns',columns)
  results.append({'columns':columns,'fixture':str(source.relative_to(root)),'diagnostic_file':str(target.relative_to(root)),'line':line,'column':int(matched[1]),'expected':diagnostic,'exit_code':run.returncode,'verified':True,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest()})
  print(f'{name}: rejected at intended {line}:{matched[1]}',flush=True)
-source=root/'debuggersession/ownership_fixtures/positive.v.txt';target=build/'positive.v';target.write_bytes(source.read_bytes());binary=build/'positive'
+source=root/'modules/project/debuggersession/ownership_fixtures/positive.v.txt';target=build/'positive.v';target.write_bytes(source.read_bytes());binary=build/'positive'
 run=subprocess.run([compiler,*flags,'-o',str(binary),str(target)],capture_output=True,text=True);(build/'positive_build.log').write_text(run.stdout+run.stderr);assert run.returncode==0,run.stdout+run.stderr
 run=subprocess.run([str(binary)],capture_output=True,text=True);output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
@@ -45,6 +45,8 @@ report['status']='passed'
 report['recorded_at_utc']=datetime.now(timezone.utc).isoformat()
 report['reported_version_supported']=reported_version_supported
 report['compiler_version_probe_exit_code']=compiler_version_probe.returncode
-(root/'docs/debugger_session_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+report_path = root / "build/validation" / 'debugger_session_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

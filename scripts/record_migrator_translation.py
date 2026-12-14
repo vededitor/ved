@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 53's complete pinned production function/comment/macro coverage."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -20,7 +21,7 @@ HELPERS = {
 }
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -39,7 +40,7 @@ def record(path):
         marker = f"migrator.rs:L{comment['line']}:C{i:03d}"
         lines += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('migrator_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('migrator')
     entries = []

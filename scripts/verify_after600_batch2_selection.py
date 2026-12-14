@@ -6,6 +6,7 @@ an old translation disappear or turn another batch's reservation into new work.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -24,7 +25,7 @@ def sha256(data):
 def prove():
     if not __debug__:
         raise RuntimeError('Selection verification requires Python assertions.')
-    manifest = json.loads((ROOT / SELECTION).read_text())
+    manifest = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert manifest['skipped_ranks'] == [1, 600]
     assert manifest['minimum_rank'] == 601 and manifest['maximum_rank'] == 800
     assert manifest['requested_source_count'] == 20
@@ -37,7 +38,7 @@ def prove():
     try:
         coverage = inventory(snapshot, ranking_limit=800)
         assert coverage['source_revision'] == manifest['source_revision']
-        assert snapshot.read('top800.txt') == (ROOT / 'top800.txt').read_bytes()
+        assert snapshot.read('top800.txt') == (ROOT / 'translations/rankings/top800.txt').read_bytes()
         claims = {}
         metadata = []
         for path in sorted(snapshot.entries):
@@ -100,7 +101,7 @@ def prove():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after600_batch2_selection_proof.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after600_batch2_selection_proof.json')
     args = parser.parse_args()
     result = prove()
     args.output.parent.mkdir(parents=True, exist_ok=True)

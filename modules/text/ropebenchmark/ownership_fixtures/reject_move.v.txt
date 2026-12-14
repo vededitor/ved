@@ -1,0 +1,13 @@
+module main
+
+import modules.text.ropebenchmark
+
+fn consume(result ropebenchmark.Measurement) {
+	assert result.checksum == 1280
+}
+
+fn main() {
+	result := ropebenchmark.Case{workload: .push, size: 128}.measure(1, true)
+	consume(result)
+	consume(result)
+}

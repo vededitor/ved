@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify move/escape checks, separately gate private APIs, and record compiler gaps."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -26,12 +27,12 @@ cases = {
 }
 records, gaps = [], []
 for name, (diagnostic, known_gap) in cases.items():
-    source = ROOT / 'columnarselection/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/editor/columnarselection/ownership_fixtures' / (name + '.v.txt')
     internal = source.read_text().startswith('module columnarselection\n')
     if internal:
         destination = BUILD / (name + '_module')
         destination.mkdir(exist_ok=True)
-        for production in (ROOT / 'columnarselection').glob('*.v'):
+        for production in (ROOT / 'modules/editor/columnarselection').glob('*.v'):
             if not production.name.endswith('_test.v'):
                 shutil.copyfile(production, destination / production.name)
         target = destination / 'ownership_probe.v'
@@ -64,7 +65,7 @@ for name, (diagnostic, known_gap) in cases.items():
     print(name + ': ownership rejection at intended line ' + str(line), flush=True)
 
 # Visibility is its own gate, deliberately never reported as an ownership rejection.
-source = ROOT / 'columnarselection/ownership_fixtures/private_carrier_gate.v.txt'
+source = ROOT / 'modules/editor/columnarselection/ownership_fixtures/private_carrier_gate.v.txt'
 target = BUILD / 'private_carrier_gate.v'
 target.write_bytes(source.read_bytes())
 run = subprocess.run([compiler, *flags, '-check', str(target)], cwd=ROOT, capture_output=True, text=True)
@@ -75,7 +76,7 @@ visibility = {'fixture': str(source.relative_to(ROOT)), 'verified': True, 'exit_
               'classification': 'visibility_gate_not_ownership_rejection', 'diagnostic': output.strip()}
 print('private_carrier_gate: public access denied (visibility only)', flush=True)
 
-source = ROOT / 'columnarselection/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/editor/columnarselection/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -95,5 +96,5 @@ report = {'compiler_source_commit': revision.stdout.strip(),
           'positive_control': {'compiled': True, 'executed': True, 'exit_code': run.returncode,
                                'output': output.strip(), 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()},
           'mitigation': 'All borrowed carrier types, constructors and traversal methods are module-private. Public columns_for_ranges/points_for_rows borrow the snapshot for one synchronous call and return owned arrays, preventing external callers from retaining a carrier while moving or replacing its snapshot. The private implementation never mutates or moves the borrowed snapshot.'}
-(ROOT / 'docs/columnar_selection_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'columnar_selection_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
 print(f'{len(records)} ownership rejections verified; {len(gaps)} private compiler gaps; visibility gate and positive control passed.')

@@ -1,8 +1,8 @@
 module main
 
-import agentregistrystore as registry
-import livekitclient as livekit
-import sandboxsettings
+import modules.project.agentregistrystore as registry
+import modules.collaboration.livekitclient as livekit
+import modules.settings.sandboxsettings
 
 fn trace(message &string) {
 	println(*message)

@@ -55,8 +55,9 @@ flags=(-ownership -enable-globals -nocache -no-parallel -d ui_custom_rendering -
 failures=0
 printf 'module\tstatus\n' > "$out/results.tsv"
 for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
     echo "Checking $module with -ownership"
-    if "$compiler" "${flags[@]}" -check -shared "$module" > "$out/$module.log" 2>&1; then
+    if "$compiler" "${flags[@]}" -check -shared "$module_path" > "$out/$module.log" 2>&1; then
         printf '%s\tpass\n' "$module" >> "$out/results.tsv"
     else
         printf '%s\tfail\n' "$module" >> "$out/results.tsv"
@@ -66,8 +67,9 @@ for module in "${modules[@]}"; do
 done
 printf 'module\tstatus\n' > "$out/tests.tsv"
 for module in "${test_modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
     echo "Running $module behavior tests with -ownership"
-    if "$compiler" "${flags[@]}" -gc none "$module/behavior_test.v" > "$out/$module-tests.log" 2>&1; then
+    if "$compiler" "${flags[@]}" -gc none "$module_path/behavior_test.v" > "$out/$module-tests.log" 2>&1; then
         printf '%s\tpass\n' "$module" >> "$out/tests.tsv"
     else
         printf '%s\tfail\n' "$module" >> "$out/tests.tsv"

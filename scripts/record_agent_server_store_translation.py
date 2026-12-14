@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-99 function/comment/capture provenance from the exact pinned Rust file."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -52,7 +53,7 @@ OWNERSHIP = (
 )
 
 def write(suffix, value):
- (ROOT/'docs'/f'{STEM}_{suffix}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'{STEM}_{suffix}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def blob(data):
  return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
@@ -109,7 +110,7 @@ def record(path):
  write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':MODULE,'functions':functions,'macros':macros,'closures':closures,'async_blocks':async_blocks,'derives':derives,
   'ownership_adaptations':{'mode':'Unmodified V -ownership; all declarations are checked. No unsafe ownership bypasses.','captures':OWNERSHIP,'mutable_entry':'get_external_agent uses a nonescaping update callback instead of a pointer into a mutable V map; it restores the entry on both success and error and returns an independent owned error message.','projections':'AgentId keeps its string private and returns owned projection snapshots. Settings field projections also return owned copies; mutable projections use capture-free scoped callbacks. as_any retains an inferred whole-owner borrow. Accepted raw-address probes and generated heap-promotion behavior are recorded separately from passing negative checks.','entity_tasks':'Synchronous entity updates return owned task tickets. The temporary upgraded entity is released before awaiting those tickets; task release handles success, error and cancellation.','iteration':'Owning resource arrays are explicitly borrowed while cloning their elements, preserving real Arc identity without implicit iterator-owner retention. Directory-stream tickets yield one awaited entry at a time and close on error or completion.','optionals':'OptionalString preserves None versus Some(empty). Optional native owners use zero-or-one owned arrays.','paths':'Rust URL/Path and Debug primitives have exact typed native contracts. The translated file retains archive-type decisions, URL component decoding, cache hashing, settings precedence and cleanup algorithms.'}})
  # Idempotently replace adapted comments next to their implementing functions.
- for p in (ROOT/MODULE).glob('*.v'):
+ for p in (repo_path(ROOT, MODULE)).glob('*.v'):
   if p.name=='source_comments.v':continue
   text=re.sub(r'^// BEGIN agent_server_store comment L\d+\n.*?^// END agent_server_store comment\n','',p.read_text(),flags=re.M|re.S)
   p.write_text(text)
@@ -128,12 +129,12 @@ def record(path):
   function_name=symbol.rsplit('.',1)[-1]
   receiver=symbol.rsplit('.',1)[0] if '.' in symbol else None
   rx=(r'^(?:pub\s+)?fn\s+\([^\n]*\b'+re.escape(receiver)+r'(?:\[[^\n]*\])?\)\s+'+re.escape(function_name)+r'(?:\[[^\n]*\])?\(' if receiver else r'^(?:pub\s+)?fn\s+'+re.escape(function_name)+r'(?:\[[^\n]*\])?\(')
-  p=ROOT/target;text=p.read_text();match=re.search(rx,text,re.M)
+  p=repo_path(ROOT, target);text=p.read_text();match=re.search(rx,text,re.M)
   assert match,(symbol,target)
   block=f'// BEGIN agent_server_store comment L{line}\n{adapted}\n// END agent_server_store comment\n'
   p.write_text(text[:match.start()]+block+text[match.start():])
   comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':MODULE+'/source_comments.v','translated_v_file':target,'translated_comment':adapted,'implementation_symbols':symbols})
- (ROOT/MODULE/'source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+ (repo_path(ROOT, MODULE)/'source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  cargo=path.parents[1]/'Cargo.toml'
  cargo_bytes=cargo.read_bytes() if cargo.exists() else b''

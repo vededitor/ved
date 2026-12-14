@@ -2,16 +2,16 @@
 // Combined ownership smoke for the ten fourth-batch ports after rank 300.
 module main
 
-import openaiclient
-import pythondap
-import lmstudioprovider
-import protocore
-import proxyconnection
-import uitoggle
-import zetaprediction
-import profileselector
-import buttonlike
-import projectundo
+import modules.llm.providers.openaiclient
+import modules.debugger.pythondap
+import modules.llm.providers.lmstudioprovider
+import modules.network.protocore
+import modules.network.proxyconnection
+import modules.ui.uitoggle
+import modules.agent.edit_prediction.zetaprediction
+import modules.agent.profileselector
+import modules.ui.buttonlike
+import modules.project.projectundo
 
 fn main() {
 	// Model identifiers round-trip through the pinned provider catalogue.

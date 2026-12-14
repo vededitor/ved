@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import bufferdiff
+import modules.text.bufferdiff
 
 fn main() { println(bufferdiff.example_summary()) }

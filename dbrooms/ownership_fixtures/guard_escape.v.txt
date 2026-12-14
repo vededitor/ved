@@ -1,5 +1,0 @@
-module main
-import dbrooms
-// expect-error: cannot return a reference to local storage
-fn leak() &dbrooms.Outcome {guard:=dbrooms.TransactionGuard{value:dbrooms.Outcome(dbrooms.Empty{})};return guard.result()}
-fn main(){println(leak())}

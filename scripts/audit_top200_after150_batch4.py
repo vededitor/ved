@@ -2,6 +2,7 @@
 """Audit the fourth ownership batch after rank 150 against the pinned Rust."""
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -32,14 +33,14 @@ def audit(source_root: Path, chosen: set[str]) -> dict:
     ranked = {
         int(rank): path for rank, path in re.findall(
             r"^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$",
-            (ROOT / "top 200.txt").read_text(), re.M,
+            (ROOT / 'translations/rankings/top200.txt').read_text(), re.M,
         )
     }
     results = []
     for rank, module in MODULES.items():
         if chosen and module not in chosen:
             continue
-        spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+        spec = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
         assert spec["rank"] == rank and rank > 150, module
         assert spec["source_path"] == ranked[rank], module
         assert spec["source_revision"] == REVISION, module
@@ -63,7 +64,7 @@ def audit(source_root: Path, chosen: set[str]) -> dict:
             assert entry["source_line"] in selected, (module, "function omitted from ranges", entry)
             for target in [entry, *entry.get("additional_targets", [])]:
                 assert not target["file"].endswith("_test.v"), (module, "test-only target")
-                code = (ROOT / target["file"]).read_text()
+                code = (repo_path(ROOT, target["file"])).read_text()
                 for symbol in target["symbols"]:
                     pattern = r"\bfn\s+(?:\([^)]*\)\s*)?" + re.escape(symbol) + r"(?:\[|\s*\()"
                     assert re.search(pattern, code), (module, "missing V symbol", symbol)
@@ -75,7 +76,7 @@ def audit(source_root: Path, chosen: set[str]) -> dict:
         recorded = {(c["source_line"], c["text"]) for c in spec["comments"]}
         assert recorded == comments, (module, "comment ledger mismatch", comments - recorded, recorded - comments)
         corpus = "\n".join(
-            p.read_text() for p in sorted((ROOT / module).glob("*.v"))
+            p.read_text() for p in sorted((repo_path(ROOT, module)).glob("*.v"))
             if not p.name.endswith("_test.v")
         )
         for line, comment in comments:

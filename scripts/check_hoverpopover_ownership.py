@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require ownership rejection through the rank-49 public API."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -13,7 +14,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-check', '-path', str(ROOT) + '|@vlib|@vmodules']
 CASES = {
     'moved_native_owner': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn consume(owner hoverpopover.NativeHandle) { println(owner.id) }
 fn main() {
@@ -23,7 +24,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'move_while_owner_borrowed': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn consume(owner hoverpopover.NativeHandle) { println(owner.id) }
 fn main() {
@@ -34,7 +35,7 @@ fn main() {
 }
 ''', 'borrowed', 8),
     'move_while_text_borrowed': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn consume(text string) { println(text) }
 fn main() {
  text := 'owned text'.to_owned()
@@ -44,7 +45,7 @@ fn main() {
 }
 ''', 'borrowed', 7),
     'moved_owned_prefix': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn consume(text string) { println(text) }
 fn main() {
  text := 'owned text'.to_owned()
@@ -54,7 +55,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'reused_semantic_completion': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn main() {
  mut editor := hoverpopover.Editor{owner: hoverpopover.new_native_handle(1, .editor, release)}
@@ -64,7 +65,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'reused_debugger_completion': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn main() {
  mut editor := hoverpopover.Editor{owner: hoverpopover.new_native_handle(1, .editor, release)}
@@ -74,7 +75,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'reused_document_links_completion': ('''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn main() {
  mut editor := hoverpopover.Editor{owner: hoverpopover.new_native_handle(1, .editor, release)}
@@ -96,7 +97,7 @@ for name, (source, expected, line) in CASES.items():
     results.append({'case': name, 'passed': passed, 'exit_code': result.returncode, 'expected_line': line, 'expected_diagnostic': expected, 'diagnostics': [{'file': Path(p).name, 'line': int(n), 'message': m} for p, n, m in errors]})
     print(name + ': ' + ('rejected as required' if passed else 'FAILED\n' + result.stdout))
 positive = '''module main
-import hoverpopover
+import modules.editor.hoverpopover
 fn release(_ hoverpopover.NativeKind, _ u64) {}
 fn consume(owner hoverpopover.NativeHandle) { println(owner.id) }
 fn main() {
@@ -125,5 +126,5 @@ result = subprocess.run([COMPILER, *FLAGS, str(path)], cwd=ROOT, text=True, stdo
 (BUILD / 'positive.log').write_text(result.stdout)
 results.append({'case': 'borrow_and_clone_positive_control', 'passed': result.returncode == 0, 'exit_code': result.returncode})
 print('borrow_and_clone_positive_control: ' + ('passed' if result.returncode == 0 else 'FAILED\n' + result.stdout))
-(ROOT / 'docs' / 'hover_popover_ownership_validation.json').write_text(json.dumps({'module': 'hoverpopover', 'flags': FLAGS[:5], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
+(validation_output(ROOT, 'hover_popover_ownership_validation.json')).write_text(json.dumps({'module': 'hoverpopover', 'flags': FLAGS[:5], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
 raise SystemExit(0 if all(r['passed'] for r in results) else 1)

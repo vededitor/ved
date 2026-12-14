@@ -4,6 +4,7 @@
 Usage: python3 scripts/audit_ranks_62_64_66.py /path/to/pinned/zed
 This checks source coverage, declarations, comments and macros, not behavioral equivalence.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -34,7 +35,7 @@ def audit(source_root):
         actual = inventory(source, include_production_suffix=True,
                            include_const_fns=True, classify_nested_test_cfg=True,
                            include_qualified_fns=True)
-        recorded = json.loads((ROOT / 'docs' / f'{prefix}_source_inventory.json').read_text())
+        recorded = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
         fields = ('rust_owner', 'rust_name', 'source_line', 'end_line', 'test_only', 'declaration_only')
         signature = lambda item: tuple(item.get(field) for field in fields)
         assert [signature(item) for item in actual['functions']] == [
@@ -49,7 +50,7 @@ def audit(source_root):
         assert sum(bool(item['test_only']) for item in actual['functions']) == excluded
         assert len(actual['comments']) == comments
 
-        mapping = json.loads((ROOT / 'docs' / f'{prefix}_translation_map.json').read_text())
+        mapping = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_translation_map.json'))).read_text())
         key = lambda item: (item['source_line'], item['rust_owner'], item['rust_name'])
         mapped_entries = {key(item): item for item in mapping['functions']}
         for item in actual['functions']:

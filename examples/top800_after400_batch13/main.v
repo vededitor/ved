@@ -1,28 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import buttonlike
-import contexttoolregistry
-import devcontainerapi
-import extensionmanifest
-import gpuispring
-import gpuisvg
-import keymapcontext
-import languagemodelrequest
-import lspcodelens
-import lspdocumentlinks
-import relpath
-import remotetransport
-import sandboxsettingspage
-import settingsinput
+import modules.ui.buttonlike
+import modules.agent.contexttoolregistry
+import modules.project.devcontainerapi
+import modules.extensions.extensionmanifest
+import modules.gpui.gpuispring
+import modules.gpui.gpuisvg
+import modules.gpui.keymapcontext
+import modules.llm.languagemodelrequest
+import modules.project.lspcodelens
+import modules.project.lspdocumentlinks
+import modules.foundation.relpath
+import modules.remote.remotetransport
+import modules.settings.sandboxsettingspage
+import modules.settings.settingsinput
 import sync.arc
-import tabularparser
-import themecolors
-import themeselector
-import uibutton
-import uilistitem
-import vimdigraph
-import wasmhostv010
+import modules.ui.tabularparser
+import modules.theme.themecolors
+import modules.theme.themeselector
+import modules.ui.uibutton
+import modules.ui.uilistitem
+import modules.vim.vimdigraph
+import modules.extensions.wasmhostv010
 
 fn main() {
 	check_parsing_and_extensions() or { panic(err) }

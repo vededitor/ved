@@ -1,0 +1,6 @@
+module main
+import modules.agent.edit_prediction.predictionprogress
+fn main() {
+ value := predictionprogress.runtime(predictionprogress.UnavailableRuntime{}) // expected: must be called from an `unsafe` block
+ drop_owned(value)
+}

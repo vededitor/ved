@@ -7,9 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check():
-    inventory = json.loads((ROOT / 'docs/editor_git_source_inventory.json').read_text())
-    ledger = json.loads((ROOT / 'docs/editor_git_comment_preservation.json').read_text())
-    inline = json.loads((ROOT / 'docs/editor_git_inline_comments.json').read_text())
+    inventory = json.loads((ROOT / 'translations/inventories/editor_git_source_inventory.json').read_text())
+    ledger = json.loads((ROOT / 'translations/mappings/editor/editor_git_comment_preservation.json').read_text())
+    inline = json.loads((ROOT / 'translations/mappings/editor/editor_git_inline_comments.json').read_text())
     source_comments = {item['marker']: item for item in ledger['comments']}
     excluded = {
         item['marker'] for item in ledger['comments']
@@ -21,7 +21,7 @@ def check():
     assert set(inline['excluded_test_comments']) == excluded
     files = {
         str(path.relative_to(ROOT)): path.read_text()
-        for path in (ROOT / 'editorgit').glob('*.v')
+        for path in (ROOT / 'modules/editor/editorgit').glob('*.v')
         if path.name != 'source_comments.v' and not path.name.endswith('_test.v')
     }
     covered = set()

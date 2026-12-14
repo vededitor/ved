@@ -2,17 +2,17 @@
 // Deterministic integration checks for all ten after-400 batch-three ports.
 module main
 
-import apcacontrast
-import canonicalpath
-import customhighlights
-import excerptranges
-import filterlanguages
-import forgejohost
-import gpuiqueue
-import mermaidaccentcolors
+import modules.ui.apcacontrast
+import modules.sandbox.canonicalpath
+import modules.editor.customhighlights
+import modules.agent.edit_prediction.excerptranges
+import modules.agent.edit_prediction.filterlanguages
+import modules.git.forgejohost
+import modules.gpui.gpuiqueue
+import modules.ui.mermaidaccentcolors
 import os
-import utilmarkdown
-import vscodethemeconverter
+import modules.foundation.utilmarkdown
+import modules.theme.vscodethemeconverter
 
 fn check_theme_conversion() {
 	source := vscodethemeconverter.VsCodeTheme{

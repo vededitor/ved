@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require exact source-line ownership failures plus executing owning controls."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib,json,os,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ CASES={
 }
 results=[]
 for name,expected in CASES.items():
- source=(ROOT/'editoreditprediction/fixtures'/f'{name}.vv').read_text()
+ source=(ROOT/'modules/editor/editoreditprediction/fixtures'/f'{name}.vv').read_text()
  path=BUILD/(name+'.v');path.write_text(source);binary=BUILD/name
  run=subprocess.run([V,*FLAGS,*(['-check'] if expected else ['-o',str(binary)]),str(path)],cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)
  (BUILD/(name+'.log')).write_text(run.stdout)
@@ -37,4 +38,4 @@ for name,expected in CASES.items():
   assert executed.returncode==0 and not executed.stdout and not executed.stderr,(name,executed.stdout,executed.stderr)
   results.append({'fixture':name,'compiled':True,'executed':True,'source_sha256':hashlib.sha256(source.encode()).hexdigest()})
  print(name+': passed')
-(ROOT/'docs/editor_edit_prediction_ownership_validation.json').write_text(json.dumps({'compiler':V,'flags':FLAGS,'fixtures':results},indent=2)+'\n')
+(validation_output(ROOT, 'editor_edit_prediction_ownership_validation.json')).write_text(json.dumps({'compiler':V,'flags':FLAGS,'fixtures':results},indent=2)+'\n')

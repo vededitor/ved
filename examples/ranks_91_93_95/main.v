@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import cloudmodels
-import columnarselection
-import editorselection
+import modules.llm.providers.cloudmodels
+import modules.editor.columnarselection
+import modules.editor.editorselection
 
 fn main() {
 	$if !ownership ? {

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-25 provenance, all production mappings, and exact comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '611e35ab053c2b3d431349a23d02c0ec6fc021c5af55ed60d788c3723a175f08'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def struct_fields(source, name):
@@ -68,7 +69,7 @@ def record(path):
         lines.extend(['// '+marker, *['// '+line for line in item['text'].splitlines()], ''])
         comments.append({'source_line': item['line'], 'text': item['text'], 'marker': marker,
                          'v_file': 'sidebar/source_comments.v'})
-    (ROOT / 'sidebar/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
+    (ROOT / 'modules/workspace/sidebar/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
     write('sidebar_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
 
     special = {
@@ -154,9 +155,9 @@ def record(path):
         'notes':['Entity/task fields use canonical handle IDs and task tables instead of pointers to owned mutable entities.',
                  'SidebarView::Archive stores its retained archive_view ID next to view; serialized enum spelling and Archive alias are retained.',
                  'ActiveEntry, ListEntry, EntryShape, ThreadEntryWorkspace, RenameTarget, ActivatableEntry and DefaultBranchCache are tagged records with explicit presence flags/options.']})
-    actions = re.findall(r"RegisteredAction\{\s*'([^']+)'\s*,\s*\.(\w+)\s*\}", (ROOT/'sidebar/render.v').read_text())
+    actions = re.findall(r"RegisteredAction\{\s*'([^']+)'\s*,\s*\.(\w+)\s*\}", (ROOT/'modules/workspace/sidebar/render.v').read_text())
     if not actions:
-        actions = re.findall(r"RegisteredAction\{\s*name:\s*'([^']+)'\s*kind:\s*\.(\w+)", (ROOT/'sidebar/render.v').read_text())
+        actions = re.findall(r"RegisteredAction\{\s*name:\s*'([^']+)'\s*kind:\s*\.(\w+)", (ROOT/'modules/workspace/sidebar/render.v').read_text())
     assert len(actions) == 25, actions
     write('sidebar_action_audit.json', {'source':SOURCE,'source_commit':COMMIT,
         'render_action_bindings':[{'source_action':name,'v_dispatch_kind':kind} for name,kind in actions],

@@ -1,0 +1,11 @@
+module main
+
+import modules.debugger.debuggermodulelist
+
+fn consume(row debuggermodulelist.Row) int { return row.index }
+
+fn main() {
+	row := debuggermodulelist.Row{index: 2, name: 'core'.to_owned()}
+	assert consume(row) == 2
+	println(row.name)
+}

@@ -1,6 +1,6 @@
-// Public ownership integration control from codestralclient/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/llm/providers/codestralclient/ownership_fixtures/positive.v.txt.
 module check_codestralclient
-import codestralclient
+import modules.llm.providers.codestralclient
 import sync.arc
 pub fn run() {
  client := arc.new(codestralclient.HttpClient{})

@@ -1,6 +1,6 @@
-// Public ownership integration control from sandboxdns/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/sandbox/sandboxdns/ownership_fixtures/positive.v.txt.
 module check_sandboxdns
-import sandboxdns
+import modules.sandbox.sandboxdns
 fn release(_ int) {}
 fn verdict(_ int, _ &string) sandboxdns.NameVerdict { return .ask }
 fn lookup(_ int, _ &string) bool { return false }

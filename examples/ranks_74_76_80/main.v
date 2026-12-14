@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import terminalpanel
-import randomizedelementtree
-import remoteservers
+import modules.terminal.terminalpanel
+import modules.gpui.randomizedelementtree
+import modules.project.remoteservers
 
 fn main() {
 	$if !ownership ? {

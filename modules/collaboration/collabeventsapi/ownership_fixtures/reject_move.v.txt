@@ -1,0 +1,14 @@
+module main
+
+import modules.collaboration.collabeventsapi
+import json2
+
+fn consume(row collabeventsapi.SnowflakeRow) {
+	assert row.event_type == 'launch'
+}
+
+fn main() {
+	row := collabeventsapi.new('launch', none, false, none, json2.Any(true))
+	consume(row)
+	consume(row)
+}

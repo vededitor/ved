@@ -6,6 +6,7 @@ checks both accepted and rejected imported ownership programs. No compiler
 source is modified. Native adapters are described separately from these gates.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -18,7 +19,7 @@ import time
 from source_inventory import inventory
 
 ROOT = Path(__file__).resolve().parents[1]
-SELECTION = ROOT / 'docs/after800_batch6_selection.json'
+SELECTION = ROOT / 'translations/reports/after800_batch6_selection.json'
 FLAGS = ['-ownership', '-nocache', '-cc', 'gcc', '-cflags', '-pipe', '-gc', 'none',
          '-no-parallel', '-no-skip-unused', '-W']
 
@@ -35,12 +36,12 @@ def local_dependencies(module):
         if name in seen:
             continue
         seen.add(name)
-        for path in (ROOT / name).glob('*.v'):
+        for path in (repo_path(ROOT, name)).glob('*.v'):
             if path.name.endswith('_test.v'):
                 continue
             for imported in re.findall(r'^import ([\w.]+)', path.read_text(), re.M):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     pending.append(candidate)
     return sorted(seen - {module})
 
@@ -48,7 +49,7 @@ def local_dependencies(module):
 def dependency_fingerprints(module):
     return {str(path.relative_to(ROOT)): digest(path)
             for name in local_dependencies(module)
-            for path in sorted((ROOT / name).glob('*.v'))
+            for path in sorted((repo_path(ROOT, name)).glob('*.v'))
             if not path.name.endswith('_test.v')}
 
 
@@ -60,7 +61,7 @@ def audit(row, selection, source_root):
     assert len(raw) == row['source_bytes'] and len(raw.splitlines()) == row['source_lines']
     actual = inventory(source, **selection['source_inventory_options'])
     functions = [f for f in actual['functions'] if not f['test_only']]
-    mapping = json.loads((ROOT / row['translation_map']).read_text())
+    mapping = json.loads((repo_path(ROOT, row['translation_map'])).read_text())
     assert mapping['source_path'] == row['source_path']
     assert mapping['source_revision'] == selection['source_revision']
     expected = {(f['rust_owner'], f['rust_name'], f['source_line']) for f in functions}
@@ -68,7 +69,7 @@ def audit(row, selection, source_root):
     assert mapped == expected, (row['module'], 'function map differs', expected - mapped, mapped - expected)
     assert len(mapping['functions']) == len(functions)
     for function in mapping['functions']:
-        target = ROOT / function['file']
+        target = repo_path(ROOT, function['file'])
         assert target.is_file() and target.suffix == '.v'
         text = target.read_text()
         assert function['symbols'], function
@@ -78,7 +79,7 @@ def audit(row, selection, source_root):
     comments = {(c['line'], c['text']) for c in actual['comments']}
     mapped_comments = {(c['source_line'], c['text']) for c in mapping['comments']}
     assert comments == mapped_comments, (row['module'], 'comment map differs')
-    production = '\n'.join(p.read_text() for p in sorted((ROOT / row['module']).glob('*.v')) if not p.name.endswith('_test.v'))
+    production = '\n'.join(p.read_text() for p in sorted((repo_path(ROOT, row['module'])).glob('*.v')) if not p.name.endswith('_test.v'))
     normalized = ' '.join(production.split())
     for _, comment in comments:
         assert ' '.join(comment.split()) in normalized, (row['module'], 'missing original comment', comment)
@@ -128,8 +129,8 @@ def main():
     report['validation_inputs'] = {
         str(path.relative_to(ROOT)): digest(path)
         for path in [Path(__file__).resolve(), ROOT / 'v.mod', ROOT / 'scripts/source_inventory.py',
-                     ROOT / 'top1000.txt', ROOT / 'docs/top1000_ranking.json',
-                     *[ROOT / row['translation_map'] for row in rows]]}
+                     ROOT / 'translations/rankings/top1000.txt', ROOT / 'translations/reports/top1000_ranking.json',
+                     *[repo_path(ROOT, row['translation_map']) for row in rows]]}
 
     def save():
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -158,14 +159,14 @@ def main():
 
     for row, source_audit in zip(rows, audits):
         module = row['module']
-        files = sorted(p for p in (ROOT / module).rglob('*') if p.is_file())
+        files = sorted(p for p in (repo_path(ROOT, module)).rglob('*') if p.is_file())
         fingerprints = {str(p.relative_to(ROOT)): digest(p) for p in files}
         record = dict(source_audit, file_sha256=fingerprints, checks=[], behavior_groups=0,
                       local_dependency_sha256=dependency_fingerprints(module),
                       ownership_positive_controls=0, ownership_rejections=0)
         report['modules'].append(record)
-        record['checks'].append(run([str(compiler), *FLAGS, '-shared', '-o', str(build / (module + '.so')), module], module + '_production'))
-        tests = sorted((ROOT / module).glob('*_test.v'))
+        record['checks'].append(run([str(compiler), *FLAGS, '-shared', '-o', str(build / (module + '.so')), repo_path(ROOT, module).as_posix()], module + '_production'))
+        tests = sorted((repo_path(ROOT, module)).glob('*_test.v'))
         assert tests, (module, 'missing behavior tests')
         for test in tests:
             record['behavior_groups'] += len(re.findall(r'^fn test_\w+\(', test.read_text(), re.M))
@@ -176,7 +177,7 @@ def main():
             if args.sanitizers:
                 record['checks'].append(run([str(compiler), *test_flags, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer', '-ldflags', '-fsanitize=address,undefined', '-o', str(binary) + '_asan', str(test)], binary.name + '_asan_compile'))
                 record['checks'].append(run([str(binary) + '_asan'], binary.name + '_asan_run'))
-        fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+        fixtures = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt'))
         for fixture in fixtures:
             target = build / (module + '_' + fixture.name.removesuffix('.txt'))
             target.write_bytes(fixture.read_bytes())
@@ -189,7 +190,7 @@ def main():
             else:
                 record['ownership_rejections'] += 1
         assert record['ownership_positive_controls'] > 0 and record['ownership_rejections'] > 0
-        assert fingerprints == {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / module).rglob('*')) if p.is_file()}, (module, 'sources changed during validation')
+        assert fingerprints == {str(p.relative_to(ROOT)): digest(p) for p in sorted((repo_path(ROOT, module)).rglob('*')) if p.is_file()}, (module, 'sources changed during validation')
         assert record['local_dependency_sha256'] == dependency_fingerprints(module), (module, 'dependencies changed during validation')
         record['status'] = 'passed'
         save()
@@ -204,9 +205,9 @@ def main():
         report['combined'] = dict(status='passed', source_sha256=digest(example), checks=checks)
     for record in report['modules']:
         module = record['module']
-        assert record['file_sha256'] == {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / module).rglob('*')) if p.is_file()}, (module, 'sources changed before aggregate completion')
+        assert record['file_sha256'] == {str(p.relative_to(ROOT)): digest(p) for p in sorted((repo_path(ROOT, module)).rglob('*')) if p.is_file()}, (module, 'sources changed before aggregate completion')
         assert record['local_dependency_sha256'] == dependency_fingerprints(module), (module, 'dependencies changed before aggregate completion')
-    assert report['validation_inputs'] == {path: digest(ROOT / path) for path in report['validation_inputs']}, 'validation inputs changed during execution'
+    assert report['validation_inputs'] == {path: digest(repo_path(ROOT, path)) for path in report['validation_inputs']}, 'validation inputs changed during execution'
     report['status'] = 'passed'
     save()
     print(json.dumps(dict(status=report['status'], modules=len(rows), report=str(output.resolve().relative_to(ROOT))), indent=2))

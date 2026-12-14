@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/debugger_session build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/debugger_session/behavior_test debuggersession/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/debugger_session/behavior_test modules/project/debuggersession/behavior_test.v
 status=0
 ./build/debugger_session/behavior_test > build/debugger_session/behavior.log 2>&1 || status=$?
 cat build/debugger_session/behavior.log

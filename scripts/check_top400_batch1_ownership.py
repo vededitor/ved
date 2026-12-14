@@ -6,6 +6,7 @@ Every negative case uses a public API from one of this batch's ten modules.
 passes only when all error diagnostics name its own fixture and expected ownership
 failure; a missing symbol or module/compiler error cannot count as a rejection.
 """
+from repository_layout import in_module, repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -23,7 +24,7 @@ MODULES = ['linuxsandbox', 'predictioncli', 'uiscrollbar', 'acpconnection', 'dev
 CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
                                 'use of moved value',
                                 'module main\n'
-                                'import linuxsandbox\n'
+                                'import modules.sandbox.linuxsandbox\n'
                                 'fn consume(value linuxsandbox.NativeResource) { drop_owned(value) }\n'
                                 'fn main() {\n'
                                 ' owner := linuxsandbox.NativeResource{}\n'
@@ -33,7 +34,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'predictioncli_resource_move': ('predictioncli',
                                  'use of moved value',
                                  'module main\n'
-                                 'import predictioncli\n'
+                                 'import modules.agent.edit_prediction.predictioncli\n'
                                  'fn consume(value predictioncli.Resource) { drop_owned(value) }\n'
                                  'fn main() {\n'
                                  ' owner := predictioncli.Resource{}\n'
@@ -43,7 +44,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'uiscrollbar_resource_move': ('uiscrollbar',
                                'use of moved value',
                                'module main\n'
-                               'import uiscrollbar\n'
+                               'import modules.ui.uiscrollbar\n'
                                'fn consume(value uiscrollbar.Resource) { drop_owned(value) }\n'
                                'fn main() {\n'
                                ' owner := uiscrollbar.Resource{}\n'
@@ -53,7 +54,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'acpconnection_resource_move': ('acpconnection',
                                  'use of moved value',
                                  'module main\n'
-                                 'import acpconnection\n'
+                                 'import modules.agent.acp.acpconnection\n'
                                  'fn consume(value acpconnection.NativeResource) { drop_owned(value) }\n'
                                  'fn main() {\n'
                                  ' owner := acpconnection.NativeResource{}\n'
@@ -63,7 +64,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'openairesponses_resource_move': ('openairesponses',
                                    'use of moved value',
                                    'module main\n'
-                                   'import openairesponses\n'
+                                   'import modules.llm.providers.openairesponses\n'
                                    'fn consume(value openairesponses.Resource) { drop_owned(value) }\n'
                                    'fn main() {\n'
                                    ' owner := openairesponses.Resource{}\n'
@@ -73,7 +74,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'threadworktreearchive_resource_move': ('threadworktreearchive',
                                          'use of moved value',
                                          'module main\n'
-                                         'import threadworktreearchive\n'
+                                         'import modules.agent.threadworktreearchive\n'
                                          'fn consume(value threadworktreearchive.Resource) { '
                                          'drop_owned(value) }\n'
                                          'fn main() {\n'
@@ -84,7 +85,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'workspacedock_resource_move': ('workspacedock',
                                  'use of moved value',
                                  'module main\n'
-                                 'import workspacedock\n'
+                                 'import modules.workspace.workspacedock\n'
                                  'fn consume(value workspacedock.NativeResource) { drop_owned(value) }\n'
                                  'fn main() {\n'
                                  ' owner := workspacedock.NativeResource{}\n'
@@ -94,7 +95,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'linuxsandbox_borrow_escape': ('linuxsandbox',
                                 'cannot return a reference to local storage',
                                 'module main\n'
-                                'import linuxsandbox\n'
+                                'import modules.sandbox.linuxsandbox\n'
                                 "fn invalid['a]() linuxsandbox.BorrowedFd['a] {\n"
                                 ' owner := linuxsandbox.NativeResource{}\n'
                                 ' return owner.borrow_fd()\n'
@@ -103,7 +104,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'predictioncli_borrow_escape': ('predictioncli',
                                  'cannot return a reference to local storage',
                                  'module main\n'
-                                 'import predictioncli\n'
+                                 'import modules.agent.edit_prediction.predictioncli\n'
                                  'fn invalid() &predictioncli.Resource {\n'
                                  ' owner := predictioncli.new_object(predictioncli.Resource{}, '
                                  '.project)\n'
@@ -113,7 +114,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'uiscrollbar_borrow_escape': ('uiscrollbar',
                                'cannot return a reference to local storage',
                                'module main\n'
-                               'import uiscrollbar\n'
+                               'import modules.ui.uiscrollbar\n'
                                'fn invalid() &uiscrollbar.Resource {\n'
                                ' owner := uiscrollbar.new_handle(uiscrollbar.Resource{}, '
                                'uiscrollbar.HandleOps{}, .scroll)\n'
@@ -123,7 +124,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'acpconnection_borrow_escape': ('acpconnection',
                                  'cannot return a reference to local storage',
                                  'module main\n'
-                                 'import acpconnection\n'
+                                 'import modules.agent.acp.acpconnection\n'
                                  'fn invalid() &string {\n'
                                  " owner := acpconnection.shared_text('owned'.to_owned())\n"
                                  ' return owner.as_str()\n'
@@ -132,7 +133,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'openairesponses_borrow_escape': ('openairesponses',
                                    'cannot return a reference to local storage',
                                    'module main\n'
-                                   'import openairesponses\n'
+                                   'import modules.llm.providers.openairesponses\n'
                                    'fn invalid() &string {\n'
                                    " owner := openairesponses.shared_text('owned'.to_owned())\n"
                                    ' return owner.get()\n'
@@ -141,7 +142,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'threadworktreearchive_borrow_escape': ('threadworktreearchive',
                                          'cannot return a reference to local storage',
                                          'module main\n'
-                                         'import threadworktreearchive\n'
+                                         'import modules.agent.threadworktreearchive\n'
                                          'fn invalid() &threadworktreearchive.Resource {\n'
                                          ' owner := '
                                          'threadworktreearchive.new_entity(threadworktreearchive.Resource{})\n'
@@ -151,7 +152,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'workspacedock_borrow_escape': ('workspacedock',
                                  'cannot return a reference to local storage',
                                  'module main\n'
-                                 'import workspacedock\n'
+                                 'import modules.workspace.workspacedock\n'
                                  'fn invalid() &workspacedock.PanelHandle {\n'
                                  " owner := workspacedock.new_panel(1, 'probe'.to_owned(), "
                                  'workspacedock.PanelApi{}, workspacedock.NativeResource{})\n'
@@ -162,7 +163,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'devcontainerclient_resource_move': ('devcontainerclient',
                                       'use of moved value',
                                       'module main\n'
-                                      'import devcontainerclient\n'
+                                      'import modules.project.devcontainerclient\n'
                                       'fn consume(value devcontainerclient.NativeResource) { '
                                       'drop_owned(value) }\n'
                                       'fn main() { owner := devcontainerclient.NativeResource{}; '
@@ -170,21 +171,21 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'vimsearch_resource_move': ('vimsearch',
                              'use of moved value',
                              'module main\n'
-                             'import vimsearch\n'
+                             'import modules.vim.vimsearch\n'
                              'fn consume(value vimsearch.Resource) { drop_owned(value) }\n'
                              'fn main() { owner := vimsearch.Resource{}; consume(owner); consume(owner) '
                              '}\n'),
  'commandpalette_resource_move': ('commandpalette',
                                   'use of moved value',
                                   'module main\n'
-                                  'import commandpalette\n'
+                                  'import modules.ui.commandpalette\n'
                                   'fn consume(value commandpalette.Resource) { drop_owned(value) }\n'
                                   'fn main() { owner := commandpalette.Resource{}; consume(owner); '
                                   'consume(owner) }\n'),
  'devcontainerclient_borrow_escape': ('devcontainerclient',
                                       'cannot return a reference to local storage',
                                       'module main\n'
-                                      'import devcontainerclient\n'
+                                      'import modules.project.devcontainerclient\n'
                                       'fn invalid() &devcontainerclient.NativeResource {\n'
                                       ' owner := devcontainerclient.new_object(.workspace, '
                                       "devcontainerclient.NativeResource{}, ''.to_owned())\n"
@@ -194,7 +195,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'vimsearch_borrow_escape': ('vimsearch',
                              'cannot return a reference to local storage',
                              'module main\n'
-                             'import vimsearch\n'
+                             'import modules.vim.vimsearch\n'
                              'fn invalid() &vimsearch.Resource {\n'
                              ' owner := vimsearch.new_vim(vimsearch.Resource{}, vimsearch.Host{}, '
                              'vimsearch.VimInit{})\n'
@@ -204,7 +205,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
  'commandpalette_borrow_escape': ('commandpalette',
                                   'cannot return a reference to local storage',
                                   'module main\n'
-                                  'import commandpalette\n'
+                                  'import modules.ui.commandpalette\n'
                                   'fn invalid() &commandpalette.Resource {\n'
                                   ' owner := commandpalette.new_entity(commandpalette.Resource{})\n'
                                   ' return owner.native()\n'
@@ -212,7 +213,7 @@ CASES = {'linuxsandbox_resource_move': ('linuxsandbox',
                                   'fn main() { println(invalid().id) }\n')}
 
 POSITIVES = {'linuxsandbox': 'module main\n'
-                 'import linuxsandbox\n'
+                 'import modules.sandbox.linuxsandbox\n'
                  '__global releases int\n'
                  'fn released(_ u64, fd int) { assert fd == 12; releases++ }\n'
                  'fn main() {\n'
@@ -225,7 +226,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                  ' assert releases == 1\n'
                  '}\n',
  'predictioncli': 'module main\n'
-                  'import predictioncli\n'
+                  'import modules.agent.edit_prediction.predictioncli\n'
                   '__global releases int\n'
                   'fn released(_ voidptr, id u64) { assert id == 7; releases++ }\n'
                   'fn main() {\n'
@@ -242,7 +243,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                   ' assert releases == 1\n'
                   '}\n',
  'uiscrollbar': 'module main\n'
-                'import uiscrollbar\n'
+                'import modules.ui.uiscrollbar\n'
                 '__global releases int\n'
                 'fn released(id u64) { assert id == 7; releases++ }\n'
                 'fn main() {\n'
@@ -259,7 +260,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                 ' assert releases == 1\n'
                 '}\n',
  'acpconnection': 'module main\n'
-                  'import acpconnection\n'
+                  'import modules.agent.acp.acpconnection\n'
                   '__global releases int\n'
                   'fn released(pointer voidptr) { releases++; unsafe { free(pointer) } }\n'
                   'fn main() {\n'
@@ -278,7 +279,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                   ' assert releases == 1\n'
                   '}\n',
  'openairesponses': 'module main\n'
-                    'import openairesponses\n'
+                    'import modules.llm.providers.openairesponses\n'
                     '__global releases int\n'
                     'fn released(id u64) { assert id == 7; releases++ }\n'
                     'fn main() {\n'
@@ -296,7 +297,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                     ' assert releases == 1\n'
                     '}\n',
  'threadworktreearchive': 'module main\n'
-                          'import threadworktreearchive\n'
+                          'import modules.agent.threadworktreearchive\n'
                           '__global releases int\n'
                           'fn released(id u64) { assert id == 7; releases++ }\n'
                           'fn main() {\n'
@@ -314,7 +315,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                           ' assert releases == 1\n'
                           '}\n',
  'workspacedock': 'module main\n'
-                  'import workspacedock\n'
+                  'import modules.workspace.workspacedock\n'
                   '__global releases int\n'
                   'fn released(_ voidptr, id u64) { assert id == 7; releases++ }\n'
                   'fn main() {\n'
@@ -332,7 +333,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                   ' assert releases == 1\n'
                   '}\n',
  'devcontainerclient': 'module main\n'
-                       'import devcontainerclient\n'
+                       'import modules.project.devcontainerclient\n'
                        '__global releases int\n'
                        'fn released(_ voidptr, id u64) { assert id == 7; releases++ }\n'
                        'fn main() {\n'
@@ -349,7 +350,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
                        ' assert releases == 1\n'
                        '}\n',
  'vimsearch': 'module main\n'
-              'import vimsearch\n'
+              'import modules.vim.vimsearch\n'
               '__global releases int\n'
               'fn released(id u64) { assert id == 7; releases++ }\n'
               'fn main() {\n'
@@ -366,7 +367,7 @@ POSITIVES = {'linuxsandbox': 'module main\n'
               ' assert releases == 1\n'
               '}\n',
  'commandpalette': 'module main\n'
-                   'import commandpalette\n'
+                   'import modules.ui.commandpalette\n'
                    '__global releases int\n'
                    'fn released(id u64) { assert id == 7; releases++ }\n'
                    'fn main() {\n'
@@ -400,7 +401,7 @@ def ownership_rejection(output, code, timed_out, fixture, expected):
             diagnostics.append(line)
             path = Path(match.group("path"))
             if not path.is_absolute():
-                path = ROOT / path
+                path = repo_path(ROOT, path)
             if (path.resolve() != fixture.resolve() or match.group("kind") != "error"
                     or not match.group("message").startswith(expected)):
                 unexpected.append(line)
@@ -412,7 +413,7 @@ def ownership_rejection(output, code, timed_out, fixture, expected):
 
 
 def module_hashes(modules):
-    files = [path for module in modules for path in (ROOT / module).rglob("*")
+    files = [path for module in modules for path in (repo_path(ROOT, module)).rglob("*")
              if path.is_file() and path.suffix in SOURCE_SUFFIXES]
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(files)}
@@ -483,7 +484,7 @@ def main():
     flags = ["-ownership", "-nocache", "-W", "-gc", "none", "-enable-globals", "-cc", "gcc", "-no-parallel", "-path", f"{ROOT}|@vlib|@vmodules"]
     sanitizer_flags = ["-g", "-cflags", "-fsanitize=address,undefined -fno-omit-frame-pointer", "-ldflags", "-fsanitize=address,undefined"]
     before = module_hashes(selected)
-    if not before or any(not any(path.startswith(module + "/") for path in before) for module in selected):
+    if not before or any(not any(in_module(path, module) for path in before) for module in selected):
         raise RuntimeError("A selected module has no production files")
     report = {"selection": selected,
               "compiler": {"version": version, "revision": revision, "source_modified": modified,

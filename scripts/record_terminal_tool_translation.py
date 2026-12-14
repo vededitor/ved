@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 63 against pinned Rust and regenerate comments/schema descriptions."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -30,7 +31,7 @@ FUNCTIONS = {
 
 
 def write(stem, value):
-    (ROOT / 'docs' / f'terminal_tool_{stem}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (f'terminal_tool_{stem}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def quoted(value):
@@ -86,7 +87,7 @@ def emit_schema(text):
             lines += [f'\t\tfields << FieldSchema{{ name: {quoted(field_name)}, type_name: {quoted(type_name)}, item_type: {quoted("string" if element == "Vec<String>" else "")}, nullable: {str(nullable).lower()}, required: {str(field_name in ["command", "cd"]).lower()}, default_json: {quoted(default)}, description: description.join("\\n") }}', '\t}']
             cursor = field_end
         lines += [f'\treturn Schema{{ name: {quoted(name)}, description: {quoted(description)}, fields: fields.clone() }}', '}', '']
-    (ROOT / 'terminaltool/schema.v').write_text('\n'.join(lines))
+    (ROOT / 'modules/agent/terminaltool/schema.v').write_text('\n'.join(lines))
 
 
 def record(path):
@@ -105,7 +106,7 @@ def record(path):
         marker = f"terminal_tool.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     emit_schema(text)
     found = declarations('terminaltool')

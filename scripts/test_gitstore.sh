@@ -7,7 +7,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 
 # Directly compile each suite: the pinned V test runner itself does not pass
 # ownership checking. The tested module and every suite retain -ownership.
-for test_file in gitstore/*_test.v; do
+for test_file in modules/project/gitstore/*_test.v; do
     test_name="${test_file##*/}"
     test_binary="build/tests/gitstore_${test_name%.v}"
     printf 'Ownership-checking and running %s\n' "$test_file"

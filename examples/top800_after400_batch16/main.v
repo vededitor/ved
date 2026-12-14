@@ -2,27 +2,27 @@
 // Imported integration checks for all twenty selected production modules.
 module main
 
-import agentregistryui
-import askpasscore
-import channelview
-import collabdb
-import gitcommitmodal
-import gitconflictview
-import gitunstageddiff
-import gpuiexecutor
-import gpuiview
-import languagemodelapi
-import linuxsandboxruntime
-import linuxsandboxsupervisor
-import onboardingbasics
-import onboardingflow
-import predictioncontextcore
-import projecttoolchainstore
-import rpcprotoclient
-import sumtreecursor
+import modules.agent.agentregistryui
+import modules.platform.common.askpasscore
+import modules.collaboration.channelview
+import modules.collaboration.collabdb
+import modules.git.gitcommitmodal
+import modules.git.gitconflictview
+import modules.git.gitunstageddiff
+import modules.gpui.gpuiexecutor
+import modules.gpui.gpuiview
+import modules.llm.languagemodelapi
+import modules.sandbox.linuxsandboxruntime
+import modules.sandbox.linuxsandboxsupervisor
+import modules.application.onboardingbasics
+import modules.application.onboardingflow
+import modules.agent.edit_prediction.predictioncontextcore
+import modules.project.projecttoolchainstore
+import modules.network.rpcprotoclient
+import modules.foundation.sumtreecursor
 import sync.arc
-import threadeddispatcher
-import wasmhostv060
+import modules.gpui.threadeddispatcher
+import modules.extensions.wasmhostv060
 
 // Rank 498: crates/onboarding/src/basics_page.rs
 fn check_onboardingbasics() {

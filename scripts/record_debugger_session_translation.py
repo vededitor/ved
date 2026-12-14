@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the complete pinned rank88 production translation and lexical sites."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -74,13 +75,13 @@ CAPTURES = {
 }
 
 def write(stem, data):
-    (ROOT/'docs'/('debugger_session_'+stem+'.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / ('debugger_session_'+stem+'.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 
 def translated_comment_sites(comments):
     """Require every production comment beside its translated V implementation."""
     expected = {comment['line'] for comment in comments}
     sites = {}
-    for path in sorted((ROOT/'debuggersession').glob('*.v')):
+    for path in sorted((ROOT/'modules/project/debuggersession').glob('*.v')):
         if path.name == 'source_comments.v' or path.name.endswith('_test.v'):
             continue
         lines = path.read_text().splitlines()
@@ -152,7 +153,7 @@ def record(path):
         site = translated[c['line']]
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,
                          'v_files':[ledger,site['v_file']],**site})
-    (ROOT/ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     found=declarations('debuggersession')
     def target(symbols):

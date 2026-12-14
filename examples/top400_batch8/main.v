@@ -3,16 +3,16 @@
 // Native services are supplied by the required integration contracts.
 module main
 
-import contextservermodal
-import dynamicregistration
-import gpuiscene
-import gpuistyle
-import gpuitext
-import gpuitextsystem
-import highlightstree
-import llmproviderspage
-import ollamaprovider
-import replcell
+import modules.agent.contextservermodal
+import modules.project.dynamicregistration
+import modules.gpui.gpuiscene
+import modules.gpui.gpuistyle
+import modules.gpui.gpuitext
+import modules.gpui.gpuitextsystem
+import modules.language.highlightstree
+import modules.settings.llmproviderspage
+import modules.llm.providers.ollamaprovider
+import modules.terminal.replcell
 
 fn main() {
 	assert sizeof(contextservermodal.ConfigureContextServerModal) > 0

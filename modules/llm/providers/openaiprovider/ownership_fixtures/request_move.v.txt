@@ -1,0 +1,10 @@
+import modules.llm.providers.openaiprovider
+import modules.llm.providers.openaiclient
+import modules.llm.providers.openaicompletion
+fn main() {
+ request:=openaicompletion.LanguageModelRequest{thinking_effort:'high'.to_owned()}
+ model:=openaiclient.Model{kind:.five_point_two}
+ normalized:=openaiprovider.normalize_open_ai_response_thinking_effort(request,&model)
+ println(normalized.thinking_allowed)
+ println(request.thinking_allowed) // expected: use of moved value
+}

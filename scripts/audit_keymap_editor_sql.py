@@ -19,7 +19,7 @@ def audit_sql(source_root):
     raw = (source_root / SOURCE).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == SHA256, 'expected the pinned keymap-editor source'
     source = ''.join(raw.decode().splitlines(keepends=True)[:4054])
-    v_source = (ROOT / 'keymapeditor/persistence.v').read_text()
+    v_source = (ROOT / 'modules/settings/keymapeditor/persistence.v').read_text()
     constants = dict(re.findall(r"pub const (\w+) = '([^']*)'", v_source, re.S))
     patterns = {
         'migration_sql': r'CREATE TABLE keybinding_editors\s*\(.*?\) STRICT;',

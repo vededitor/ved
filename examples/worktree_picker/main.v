@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import worktreepicker as wp
+import modules.git.worktreepicker as wp
 
 struct Harness {
 mut:

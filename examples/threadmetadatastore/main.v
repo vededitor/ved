@@ -1,5 +1,5 @@
 module main
 
-import threadmetadatastore
+import modules.agent.threadmetadatastore
 
 fn main() { println(threadmetadatastore.example_summary()) }

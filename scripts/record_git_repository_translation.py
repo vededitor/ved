@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-33 source provenance and complete V translation traceability."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -20,7 +21,7 @@ MODULE = 'gitrepository'
 
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'{STEM}_{suffix}.json').write_text(
+    (repo_path(ROOT, Path("docs") / (f'{STEM}_{suffix}.json'))).write_text(
         json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
@@ -127,7 +128,7 @@ def record(source_path):
             }
     rx = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
     for path in sorted({path for path, _ in insertions}):
-        file = ROOT / path
+        file = repo_path(ROOT, path)
         text = re.sub(r'^// repository\.rs adapted L\d+-L\d+\n.*?^// end repository\.rs adapted L\d+-L\d+\n', '', file.read_text(), flags=re.M | re.S)
         edits = []
         for match in rx.finditer(text):
@@ -148,7 +149,7 @@ def record(source_path):
         lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger], **translated[comment['line']]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
 
     production = ''.join(raw.decode().splitlines(keepends=True)[:4275])

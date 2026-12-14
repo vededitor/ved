@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require actual cloud-model owners/borrows to reject invalid programs."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -18,7 +19,7 @@ for name, diagnostic in {'host_move': 'use of moved value', 'model_move': 'use o
                          'provider_move': 'use of moved value', 'request_move': 'use of moved value',
                          'model_live_borrow': 'cannot move .*borrowed', 'catalog_live_borrow': 'cannot move .*borrowed',
                          'model_reassign_borrow': 'cannot assign to .*borrowed'}.items():
-    source = ROOT / 'cloudmodels/ownership_fixtures' / (name+'.v.txt')
+    source = ROOT / 'modules/llm/providers/cloudmodels/ownership_fixtures' / (name+'.v.txt')
     target = BUILD / (name+'.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -32,7 +33,7 @@ for name, diagnostic in {'host_move': 'use of moved value', 'model_move': 'use o
                     'rejected': True, 'exit_code': run.returncode, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'log_sha256': hashlib.sha256(output.encode()).hexdigest()})
     print(name+': correctly rejected')
-source = ROOT / 'cloudmodels/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/llm/providers/cloudmodels/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -45,5 +46,5 @@ output = run.stdout+run.stderr
 assert run.returncode == 0 and not re.search(r'double .*free|AddressSanitizer|runtime error:', output), output
 report = {'flags': flags, 'negative_fixtures': results,
           'positive_control': {'compiled': True, 'executed': True, 'exit_code': run.returncode, 'output': output.strip()}}
-(ROOT / 'docs/cloud_models_ownership_validation.json').write_text(json.dumps(report, indent=2)+'\n')
+(validation_output(ROOT, 'cloud_models_ownership_validation.json')).write_text(json.dumps(report, indent=2)+'\n')
 print(output, end='')

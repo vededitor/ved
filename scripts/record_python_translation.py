@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the complete rank-65 production translation and exact source ledgers."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -10,7 +11,7 @@ COMMIT='1ee5d079e0c70319134f3579db345be210b808bb'
 SHA='21da33e9c5e5e07606002c6263c2513a687e50116d8f540764d79627ddded97d'
 
 def write(stem,value):
- (ROOT/'docs'/f'python_{stem}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'python_{stem}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def target_for(function):
  name,owner=function['rust_name'],function['rust_owner']
@@ -49,7 +50,7 @@ def record(source):
   marker=f"python.rs:L{comment['line']}:C{index:03d}"
   lines+=['// '+marker]+['// '+line for line in comment['text'].splitlines()]+['']
   comments.append({'source_line':comment['line'],'text':comment['text'],'marker':marker,'v_files':['pythonlang/source_comments.v']})
- (ROOT/'pythonlang/source_comments.v').write_text('\n'.join(lines))
+ (ROOT/'modules/language/languages/pythonlang/source_comments.v').write_text('\n'.join(lines))
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  production=''.join(raw.decode().splitlines(keepends=True)[:3023]);masked,_=mask_rust(production)
  def at(line):

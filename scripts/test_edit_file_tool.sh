@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/edit_file_tool build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/edit_file_tool/behavior editfiletool/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/edit_file_tool/behavior modules/agent/editfiletool/behavior_test.v
 status=0
 ./build/edit_file_tool/behavior > build/edit_file_tool/behavior.log 2>&1 || status=$?
 cat build/edit_file_tool/behavior.log

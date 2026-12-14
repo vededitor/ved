@@ -4,6 +4,7 @@
 This checks identity, declarations and comment preservation; behavioral
 equivalence is exercised separately by the lspcommand test runners.
 """
+from repository_layout import repo_path
 import hashlib
 import json
 from pathlib import Path
@@ -97,7 +98,7 @@ HELPERS = {
 }
 
 def save(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 path = Path(sys.argv[1])
 raw = path.read_bytes()
@@ -114,7 +115,7 @@ save('lsp_command_source_inventory.json', inv)
 
 locations = {}
 rx = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
-for file in (ROOT / 'lspcommand').glob('*.v'):
+for file in (ROOT / 'modules/project/lspcommand').glob('*.v'):
     if file.name.endswith('_test.v'):
         continue
     text = file.read_text()
@@ -161,7 +162,7 @@ for index, comment in enumerate(inv['comments'], 1):
     marker = f"lsp_command.rs:L{comment['line']}:C{index:03d}"
     lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
     ledger.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': ['lspcommand/source_comments.v']})
-(ROOT / 'lspcommand' / 'source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+(ROOT / 'modules/project/lspcommand' / 'source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
 save('lsp_command_comment_preservation.json', {'source': SOURCE, 'commit': COMMIT, 'comments': ledger})
 save('lsp_command_upstream.json', {
     'rank': 40, 'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,

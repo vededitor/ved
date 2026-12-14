@@ -18,7 +18,7 @@ cases={'delegate_move':r'use of moved value','task_move':r'use of moved value',
        'live_borrow':r'cannot move .*borrowed','snapshot_move':r'use of moved value'}
 records=[]
 for name,expected in cases.items():
-    source=root/'branchpicker/ownership_fixtures'/f'{name}.v.txt'
+    source=root/'modules/git/branchpicker/ownership_fixtures'/f'{name}.v.txt'
     target=build/f'{name}.v';target.write_bytes(source.read_bytes())
     line=next(index for index,text in enumerate(target.read_text().splitlines(),1) if 'expected ownership error' in text)
     run=subprocess.run([compiler,*flags,'-check',str(target)],capture_output=True,text=True)
@@ -30,7 +30,7 @@ for name,expected in cases.items():
     assert diagnostics and all(re.search(pattern,item) for item in diagnostics),(name,'unexpected diagnostic',output)
     records.append({'fixture':str(source.relative_to(root)),'line':line,'expected':expected,'diagnostics':diagnostics,'exit_code':run.returncode,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
     print(f'{name}: rejected at intended ownership violation on line {line}',flush=True)
-source=root/'branchpicker/ownership_fixtures/positive.v.txt'
+source=root/'modules/git/branchpicker/ownership_fixtures/positive.v.txt'
 target=build/'positive.v';target.write_bytes(source.read_bytes())
 binary=build/'positive'
 run=subprocess.run([compiler,*flags,'-o',str(binary),str(target)],capture_output=True,text=True)
@@ -40,6 +40,8 @@ run=subprocess.run([str(binary)],capture_output=True,text=True)
 output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
 report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':records,'positive_control':{'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip()}}
-(root/'docs/branch_picker_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+report_path = root / "build/validation" / 'branch_picker_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

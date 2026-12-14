@@ -11,6 +11,7 @@ if [ "$#" -eq 0 ]; then
   build_example=1
 fi
 for module in "$@"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     branchpicker|settingsstore|agentserverstore) ;;
     *) printf 'Unknown module: %s\n' "$module" >&2; exit 2 ;;
@@ -19,7 +20,7 @@ for module in "$@"; do
   # adapters and functions not reached by the behavior fixture.
   "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals \
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
-    -shared -o "build/ranks_77_87_99/lib${module}.so" "$module"
+    -shared -o "build/ranks_77_87_99/lib${module}.so" "$module_path"
   printf '%s: all production declarations compiled with ownership checking\n' "$module"
 done
 

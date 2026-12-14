@@ -3,29 +3,29 @@
 // Imported ownership controls exercise all twenty modules together.
 module main
 
-import agentmodeselector
-import apicompatibleprovider
-import fakelanguagemodel
-import fileicons
-import gdbadapter
-import gitcommit
-import gpuiaccessibility
-import icontheme
+import modules.agent.agentmodeselector
+import modules.llm.providers.apicompatibleprovider
+import modules.llm.fakelanguagemodel
+import modules.ui.fileicons
+import modules.debugger.gdbadapter
+import modules.git.gitcommit
+import modules.gpui.gpuiaccessibility
+import modules.theme.icontheme
 import json2
-import lspsignaturehelp
-import repljson
-import settingsaction
-import syntaxtheme
-import uistickyitems
-import uitreeviewitem
-import watchchannel
-import webviewport
-import windowskeyboard
-import xtaskbumpversion
-import xtaskwebexamples
-import zlogcore
-import zlogfilter
-import zlogsink
+import modules.project.lspsignaturehelp
+import modules.terminal.repljson
+import modules.settings.settingsaction
+import modules.theme.syntaxtheme
+import modules.ui.uistickyitems
+import modules.ui.uitreeviewitem
+import modules.runtime.watchchannel
+import modules.platform.web.webviewport
+import modules.platform.windows.windowskeyboard
+import tooling.xtaskbumpversion
+import tooling.xtaskwebexamples
+import modules.telemetry.zlogcore
+import modules.telemetry.zlogfilter
+import modules.telemetry.zlogsink
 
 // Rank 907: crates/zlog/src/sink.rs
 // Control: ownership_positive.v.txt

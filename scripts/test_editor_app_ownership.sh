@@ -48,7 +48,7 @@ error_header = re.compile(r'^(.*?):(\d+):(\d+): error: (.*)$', re.M)
 
 
 def check(name, rejection):
-    source = root / 'tests/editor_app_ownership' / (name + '.v.txt')
+    source = root / 'tests/ownership/editor_app_ownership' / (name + '.v.txt')
     target = build / name / (name + '.v')
     target.parent.mkdir(exist_ok=True)
     target.write_bytes(source.read_bytes())

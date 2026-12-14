@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require ownership diagnostics through rank-55 public production APIs."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import json
 import os
@@ -13,7 +14,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-no-skip-unused', '-check',
          '-path', str(ROOT) + '|@vlib|@vmodules']
 PREFIX = '''module main
-import collabpanel
+import modules.collaboration.collabpanel
 fn release(_ collabpanel.NativeKind, _ u64) {}
 fn owner() collabpanel.NativeHandle { return collabpanel.new_native_handle(1, .client, release) }
 '''
@@ -105,7 +106,7 @@ def diagnostics(output):
     errors = []
     for match in re.finditer(r'^(.+):(\d+):(\d+): error: ([^\n]*)$', clean, re.M):
         source = Path(match[1])
-        source = source if source.is_absolute() else ROOT / source
+        source = source if source.is_absolute() else repo_path(ROOT, source)
         errors.append({'file': str(source.resolve()), 'line': int(match[2]),
                        'column': int(match[3]), 'message': match[4]})
     return errors
@@ -131,7 +132,7 @@ def main():
                         'expected_diagnostic': phrase, 'exit_code': result.returncode, 'diagnostics': actual})
     payload = {'module': 'collabpanel', 'compiler': COMPILER, 'flags': FLAGS, 'cases': records}
     (BUILD / 'results.json').write_text(json.dumps(payload, indent=2) + '\n')
-    (ROOT / 'docs' / 'collab_panel_ownership_validation.json').write_text(json.dumps(payload, indent=2) + '\n')
+    (validation_output(ROOT, 'collab_panel_ownership_validation.json')).write_text(json.dumps(payload, indent=2) + '\n')
     print('collabpanel: positive ownership fixture and 7 exact-location rejection fixtures passed')
 
 

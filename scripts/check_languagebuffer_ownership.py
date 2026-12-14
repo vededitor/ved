@@ -14,7 +14,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 ENV = dict(os.environ, TMPDIR=str(ROOT / 'build/tmp'))
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 PRELUDE = '''module main
-import languagebuffer as lb
+import modules.language.languagebuffer as lb
 import sync.arc
 fn anchor_offset(_ &lb.TextSnapshot, anchor lb.Anchor) int { return anchor.offset }
 fn make_text() lb.TextSnapshot {
@@ -201,7 +201,7 @@ results.append(dict(case='valid_scoped_ownership', exit_code=proc.returncode,
 print('valid_scoped_ownership: ' + ('compiled and ran' if passed else 'FAILED\n' + proc.stdout + (run.stdout if run else '')))
 record = dict(compiler=Path(COMPILER).name, compiler_sha256=hashlib.sha256(Path(COMPILER).read_bytes()).hexdigest(), flags=FLAGS, cases=results,
               source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in sorted((ROOT / 'languagebuffer').glob('*.v'))},
+                             for p in sorted((ROOT / 'modules/language/languagebuffer').glob('*.v'))},
               fixture_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in sorted([BUILD / f'{name}.v' for name in CASES] + [path])})
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')

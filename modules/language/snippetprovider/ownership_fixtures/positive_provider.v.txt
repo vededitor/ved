@@ -1,0 +1,10 @@
+module main
+import modules.language.snippetprovider
+
+fn main() {
+	app := snippetprovider.App{}
+	provider := snippetprovider.new_provider([]string{})
+	language := 'ruby'
+	assert provider.snippets_for(&language, &app).len == 0
+	assert provider.snippets_for(&language, &app).len == 0
+}

@@ -1,27 +1,27 @@
 // Public API and ownership demonstration for the 20 translated batch17 source files.
 module main
 
-import callcore
-import editorclipboard
-import extensionheadless
-import extensionlspadapter
-import gpuiinputexample
-import helixboundary
-import languagegrammar
-import llamacppclient
-import lspextcommand
-import miniprofilerui
-import openrouterclient
-import pathwinding
-import predictionrunner
-import releasetasks
-import remoteconnectionapi
-import replkernels
-import schedulerexecutor
+import modules.collaboration.callcore
+import modules.editor.editorclipboard
+import modules.extensions.extensionheadless
+import modules.language.extensionlspadapter
+import modules.gpui.gpuiinputexample
+import modules.vim.helixboundary
+import modules.language.languagegrammar
+import modules.llm.providers.llamacppclient
+import modules.project.lspextcommand
+import modules.telemetry.miniprofilerui
+import modules.llm.providers.openrouterclient
+import modules.gpui.pathwinding
+import modules.agent.edit_prediction.predictionrunner
+import tooling.releasetasks
+import modules.remote.remoteconnectionapi
+import modules.terminal.replkernels
+import modules.runtime.schedulerexecutor
 import sync.arc
-import syntaxtreeview
-import uikeybinding
-import webimemirror
+import modules.language.syntaxtreeview
+import modules.ui.uikeybinding
+import modules.platform.web.webimemirror
 
 // #462: crates/gpui/src/path_winding.rs
 fn pathwinding_consume(value pathwinding.PathTiles) { assert value.tiles().len == 0 }

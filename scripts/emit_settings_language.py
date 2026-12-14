@@ -152,9 +152,9 @@ def emit(source):
                 output.append(f'\t\t\t{key}: ' + (str(value).lower() if isinstance(value, bool) else vstr(value)))
             output.append('\t\t}')
         output.extend([f"\t\tfiles: {item['files']}", '\t}', '}', ''])
-    (ROOT/'settingspage/language_data.v').write_text('\n'.join(output))
-    (ROOT/'docs/page_data_language_fields.json').write_text(json.dumps({'source': 'crates/settings_ui/src/page_data.rs', 'source_range': [FIRST, LAST], 'fields': [field for field, _ in fields.values()]}, indent=2, ensure_ascii=False) + '\n')
-    (ROOT/'docs/page_data_language_map.json').write_text(json.dumps({'functions': functions}, indent=2) + '\n')
+    (ROOT/'modules/settings/settingspage/language_data.v').write_text('\n'.join(output))
+    (ROOT/'translations/reports/page_data_language_fields.json').write_text(json.dumps({'source': 'crates/settings_ui/src/page_data.rs', 'source_range': [FIRST, LAST], 'fields': [field for field, _ in fields.values()]}, indent=2, ensure_ascii=False) + '\n')
+    (ROOT/'translations/mappings/shared/page_data_language_map.json').write_text(json.dumps({'functions': functions}, indent=2) + '\n')
     print(f'Emitted {len(fields)} settings and {len(sections)} section builders; all source array lengths preserved.')
 
 

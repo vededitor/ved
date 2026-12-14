@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build every after-300 declaration, run behavior suites and ownership rejections."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -23,7 +24,7 @@ def digest(path):
 
 
 def selection_identity():
-    manifest = json.loads((ROOT / 'docs/top400_after300_batch8_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top400_after300_batch8_selection.json').read_text())
     return dict(source_revision=manifest['source_revision'], modules=[
         {key: row[key] for key in ['rank', 'module', 'source_path', 'source_blob']}
         for row in manifest['modules']])
@@ -72,7 +73,7 @@ def main():
     inputs.extend(f'docs/{module}_translation.json' for module in sorted(selected))
     if not args.module:
         inputs.extend(['examples/top400_after300_batch8/main.v'])
-    input_fingerprints = {name: digest(ROOT / name) for name in inputs}
+    input_fingerprints = {name: digest(repo_path(ROOT, name)) for name in inputs}
     source_audit = audit(args.source_root.resolve(), set(args.module))
     rows = source_audit['modules']
     report = dict(status='in_progress', source_revision=source_audit['source_revision'],
@@ -89,7 +90,7 @@ def main():
 
     def fingerprints(module):
         return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in sorted((ROOT / module).rglob('*')) if path.is_file()}
+                for path in sorted((repo_path(ROOT, module)).rglob('*')) if path.is_file()}
 
     def local_dependencies(module):
         pending, found = [module], set()
@@ -98,10 +99,10 @@ def main():
             if name in found:
                 continue
             found.add(name)
-            for source in (ROOT / name).glob('*.v'):
+            for source in (repo_path(ROOT, name)).glob('*.v'):
                 for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                     candidate = imported.replace('.', '/')
-                    if (ROOT / candidate).is_dir():
+                    if (repo_path(ROOT, candidate)).is_dir():
                         pending.append(candidate)
         return sorted(found)
 
@@ -137,8 +138,8 @@ def main():
 
     for source_row in rows:
         module = source_row['module']
-        tests = sorted((ROOT / module).glob('*_test.v'))
-        fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+        tests = sorted((repo_path(ROOT, module)).glob('*_test.v'))
+        fixtures = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt'))
         assert tests, (module, 'at least one behavior file is required')
         assert sum('positive' not in path.name for path in fixtures) >= 2, (module, 'at least two ownership rejections are required')
         assert any('positive' in path.name for path in fixtures), (module, 'an imported positive ownership control is required')
@@ -148,7 +149,7 @@ def main():
                       local_dependency_fingerprints=dependencies)
         report['modules'].append(result)
         library = build / (module + '.so')
-        run([str(compiler), *FLAGS, '-shared', '-o', str(library), module], module + '_production')
+        run([str(compiler), *FLAGS, '-shared', '-o', str(library), repo_path(ROOT, module).as_posix()], module + '_production')
         library.unlink()
         result['production_compile'] = 'passed'
         for test in tests:
@@ -227,7 +228,7 @@ def main():
     report['ownership_positive_controls'] = sum(len(row.get('ownership_positive_controls', [])) for row in report['modules'])
     report['sanitizers'] = dict(enabled=args.sanitizers, leak_detection=False)
     assert selection == selection_identity(), 'source selection changed during validation'
-    assert input_fingerprints == {name: digest(ROOT / name) for name in inputs}, 'validation inputs changed during the run'
+    assert input_fingerprints == {name: digest(repo_path(ROOT, name)) for name in inputs}, 'validation inputs changed during the run'
     assert dependency_names == {name: local_dependencies(name) for name in module_names}, 'dependency sets changed during the run'
     assert initial_sources == {name: fingerprints(name) for name in all_names}, 'module/dependency file sets changed during the run'
     assert report['validator_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'validator changed during the run'

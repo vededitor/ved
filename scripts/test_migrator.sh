@@ -5,7 +5,7 @@ mkdir -p build/migrator build/tmp
 export TMPDIR="$PWD/build/tmp"
 compiler="${V_COMPILER:-v}"
 log="$PWD/build/migrator/regressions.log"
-if ! "$compiler" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" migrator/migrator_test.v >"$log" 2>&1; then
+if ! "$compiler" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" modules/settings/migrator/migrator_test.v >"$log" 2>&1; then
   cat "$log"
   exit 1
 fi

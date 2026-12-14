@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 93 provenance, all body/site mappings, and its empty comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -41,7 +42,7 @@ def git_blob(raw):
 
 
 def write(stem, value):
-    (ROOT / 'docs' / f'columnar_selection_{stem}.json').write_text(
+    (repo_path(ROOT, Path("docs") / (f'columnar_selection_{stem}.json'))).write_text(
         json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
@@ -115,7 +116,7 @@ def record(path):
     ledger = '// SPDX-License-Identifier: GPL-3.0-or-later\nmodule columnarselection\n\n'
     ledger += '// The exact pinned production prefix (lines 1–600) contains zero Rust comments.\n'
     ledger += '// Ownership and algorithm notes are placed beside the translated implementation.\n'
-    (ROOT / 'columnarselection/source_comments.v').write_text(ledger)
+    (ROOT / 'modules/editor/columnarselection/source_comments.v').write_text(ledger)
     write('comment_preservation', {'source': SOURCE, 'comments': []})
     cargo = (path.parents[1] / 'Cargo.toml').read_bytes()
     assert git_blob(cargo) == '4aeb91daea2fa983ff38c281d55885e783920ff9'

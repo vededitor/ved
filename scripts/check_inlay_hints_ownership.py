@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate rank-29 behavior, native resource lifetime and ownership diagnostics."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -24,12 +25,12 @@ def run(name,args):
     return result,result.stdout+result.stderr
 
 def materialize(name):
-    source=ROOT/'inlayhints/ownership_fixtures'/(name+'.v.txt')
+    source=ROOT/'modules/editor/inlayhints/ownership_fixtures'/(name+'.v.txt')
     internal=source.read_text().startswith('module inlayhints\n')
     if internal:
         directory=BUILD/(name+'_module')
         directory.mkdir(exist_ok=True)
-        for production in (ROOT/'inlayhints').glob('*.v'):
+        for production in (ROOT/'modules/editor/inlayhints').glob('*.v'):
             shutil.copyfile(production,directory/production.name)
         target=directory/'ownership_probe.v'
         arguments=['-check','-no-skip-unused','-shared',str(directory)]
@@ -92,5 +93,5 @@ report={'compiler_source_commit':revision.stdout.strip(),
         'positive_control':{'compiled':True,'executed':True,'exit_code':executed.returncode,'output':output.strip(),
                             'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},
         'limitations':'Snapshot/LSP/executor/GPUI native adapters are test doubles. This verifies selected-file algorithms and ownership/resource contracts, not live Zed integration.'}
-(ROOT/'docs/inlay_hints_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+(validation_output(ROOT, 'inlay_hints_ownership_validation.json')).write_text(json.dumps(report,indent=2)+'\n')
 print(str(len(records))+' intended ownership rejections and behavioral/resource checks passed.')

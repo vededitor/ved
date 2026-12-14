@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check exact rejected ownership misuse plus a native release positive control."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -12,7 +13,7 @@ BUILD.mkdir(parents=True, exist_ok=True)
 COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-path', str(ROOT) + '|@vlib|@vmodules']
 HEADER = '''module main
-import gpuilist
+import modules.gpui.gpuilist
 fn release(_ u64) {}
 fn layout(_ &gpuilist.HostResource, _ gpuilist.AvailableSize, mut _ gpuilist.Window, mut _ gpuilist.App) gpuilist.Size { return gpuilist.Size{} }
 fn prepaint(_ &gpuilist.HostResource, _ gpuilist.Point, mut _ gpuilist.Window, mut _ gpuilist.App) {}
@@ -92,7 +93,7 @@ for name, (body, expected) in CASES.items():
                     'diagnostics': [{'file': Path(p).name, 'line': int(n), 'message': m} for p,n,m in diagnostics]})
     print(name + ': ' + ('rejected as required' if passed else 'FAILED\n' + proc.stdout), flush=True)
 positive = '''module main
-import gpuilist
+import modules.gpui.gpuilist
 __global (releases = map[u64]int{})
 fn release(id u64) { releases[id] = (releases[id] or { 0 }) + 1; assert releases[id] == 1 }
 fn consume(owner gpuilist.HostResource) { assert gpuilist.resource_strong_count(&owner) == 2 }
@@ -142,5 +143,5 @@ if proc.returncode == 0:
 passed = proc.returncode == 0 and run_code == 0 and not re.search(r'double .*free|AddressSanitizer|runtime error:', output)
 results.append({'case': 'borrow_clone_move_and_exact_native_release_positive_control', 'passed': passed, 'compile_exit_code': proc.returncode, 'run_exit_code': run_code})
 print('native positive control: ' + ('passed' if passed else 'FAILED\n' + output), flush=True)
-(ROOT / 'docs' / 'gpui_list_ownership_validation.json').write_text(json.dumps({'module': 'gpuilist', 'flags': FLAGS[:4], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
+(validation_output(ROOT, 'gpui_list_ownership_validation.json')).write_text(json.dumps({'module': 'gpuilist', 'flags': FLAGS[:4], 'cases': results, 'all_passed': all(r['passed'] for r in results)}, indent=2) + '\n')
 raise SystemExit(0 if all(r['passed'] for r in results) else 1)

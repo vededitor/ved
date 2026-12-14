@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import bedrock
-import zetaprompt
-import blockmap
+import modules.llm.providers.bedrock
+import modules.agent.edit_prediction.zetaprompt
+import modules.editor.blockmap
 
 fn main() {
 	$if !ownership ? {

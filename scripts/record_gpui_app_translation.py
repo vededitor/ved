@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact pinned rank-57 production code, comments and V lowering sites."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -58,7 +59,7 @@ def symbols_for(item):
     raise AssertionError((owner, name))
 
 def write(name, value):
-    (ROOT/'docs'/name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -87,7 +88,7 @@ def record(path):
         marker = f"app.rs:L{comment['line']}:C{index:04d}"
         lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line':comment['line'], 'text':comment['text'], 'marker':marker, 'v_file':'gpuiapp/source_comments.v'})
-    (ROOT/'gpuiapp/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT/'modules/gpui/gpuiapp/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('gpui_app_source_inventory.json', inv)
     write('gpui_app_comment_preservation.json', {'source':SOURCE, 'source_commit':COMMIT, 'comments':comments})
     production = ''.join(raw.decode().splitlines(keepends=True)[:3836])

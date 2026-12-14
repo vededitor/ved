@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Compile positive and negative ownership probes through rank59 public APIs."""
+from repository_layout import validation_output
 from pathlib import Path
 import json,os,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build'/'collabrpc'/'ownership';BUILD.mkdir(parents=True,exist_ok=True)
 COMPILER=os.environ.get('V_COMPILER','v')
 FLAGS=['-ownership','-enable-globals','-nocache','-no-parallel','-check','-path',str(ROOT)+'|@vlib|@vmodules']
-PREFIX='module main\nimport collabrpc\n'
+PREFIX='module main\nimport modules.collaboration.collabrpc\n'
 CASES={
 'connection_guard_move':('''fn main() {
  counter:=collabrpc.new_connection_counter()
@@ -74,7 +75,7 @@ fn main() {println(escape().callback_token)}
 ''','local storage'),
 }
 POSITIVE='''module main
-import collabrpc
+import modules.collaboration.collabrpc
 fn main() {
  host:=collabrpc.new_host(collabrpc.Services{})
  borrowed:=&host
@@ -109,5 +110,5 @@ for name,(body,phrase) in CASES.items():
  assert valid,name+' did not produce the required ownership diagnostic:\n'+result.stdout
  records.append({'case':name,'status':'rejected','exit_code':result.returncode,'expected_line':line,'expected_diagnostic':phrase,'diagnostics':[{'line':l,'message':m} for _,l,m in errors]})
  print(name+': rejected at intended use',flush=True)
-(ROOT/'docs'/'collab_rpc_ownership_validation.json').write_text(json.dumps({'module':'collabrpc','flags':FLAGS[:4],'cases':records,'all_passed':True},indent=2)+'\n')
+(validation_output(ROOT, 'collab_rpc_ownership_validation.json')).write_text(json.dumps({'module':'collabrpc','flags':FLAGS[:4],'cases':records,'all_passed':True},indent=2)+'\n')
 print('collabrpc: positive control and 9 ownership-negative probes passed')

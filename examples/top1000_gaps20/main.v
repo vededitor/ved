@@ -3,28 +3,28 @@
 // Native services are represented by explicit missing or in-memory adapters.
 module main
 
-import acpruntime
-import appdatabase
-import assetcache
-import bedrockcapabilities
-import bedrockcatalog
-import cloudllmclient
-import collabcontacts
-import controlcharacters
-import dbquery
-import editorconfig
-import editpredictiontypes
-import gitcore
-import highlightcache
-import keycontextview
-import mentioncrease
-import predictionloadproject
-import remotemock
-import scapcapture
-import svgpreviewview
+import modules.agent.acp.acpruntime
+import modules.storage.appdatabase
+import modules.gpui.assetcache
+import modules.llm.providers.bedrockcapabilities
+import modules.llm.providers.bedrockcatalog
+import modules.llm.providers.cloudllmclient
+import modules.collaboration.collabcontacts
+import modules.ui.controlcharacters
+import modules.storage.dbquery
+import modules.editor.editorconfig
+import modules.agent.edit_prediction.editpredictiontypes
+import modules.git.gitcore
+import modules.language.highlightcache
+import modules.language.keycontextview
+import modules.agent.mentioncrease
+import modules.agent.edit_prediction.predictionloadproject
+import modules.remote.remotemock
+import modules.gpui.scapcapture
+import modules.ui.svgpreviewview
 import sync.arc
-import utilprocess
-import windowsclipboard
+import modules.foundation.utilprocess
+import modules.platform.windows.windowsclipboard
 
 // Public API checks for ranks 620, 674, 779, 876 and 884. All adapters below
 // operate in memory; no process, network connection or capture session starts.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank90, including the production suffix and explicit test exclusions."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib, json, re, sys
 from source_inventory import inventory, mask_rust
@@ -90,7 +91,7 @@ OWNERSHIP = {
  3222: 'The explicit project is borrowed and the supplied buffer iterator is an owned Buffers aggregate; neither is replaced by current editor state. All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.',
 }
 def write(name, data):
- (ROOT/'docs'/name).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
 
 def record(path):
  raw = path.read_bytes()
@@ -110,7 +111,7 @@ def record(path):
   lines += ['// '+marker] + ['// '+line for line in comment['text'].splitlines()] + ['']
   translated = inline_comments.get(comment['line'])
   comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger] + ([translated['v_file']] if translated else []), 'translated_comment': translated})
- (ROOT/ledger).write_text('\n'.join(lines))
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
  write('editor_git_comment_preservation.json', {'source': SOURCE, 'comments': comments})
  found = {symbol: file for symbol, file in declarations('editorgit').items() if not file.endswith('_test.v')}
  def mapped(symbols):

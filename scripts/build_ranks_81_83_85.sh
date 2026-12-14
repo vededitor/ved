@@ -12,13 +12,14 @@ if [[ ${#modules[@]} -eq 0 ]]; then
   modules=(completionprovider geometry visualtestrunner)
 fi
 for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     completionprovider|geometry|visualtestrunner) ;;
     *) echo "Unknown module: $module" >&2; exit 2 ;;
   esac
   "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -enable-globals \
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
-    -shared -o "build/ranks_81_83_85/lib${module}.so" "$module"
+    -shared -o "build/ranks_81_83_85/lib${module}.so" "$module_path"
 done
 
 if [[ $# -eq 0 ]]; then

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact rank-64 production coverage and preserved comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '18d6f4aba61536512dd9b222d352ec679d0b29ed8d3219f27f5efe6254165f9e'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -60,7 +61,7 @@ def record(path):
         marker = f"edit_prediction.rs:L{comment['line']}:C{index:03d}"
         lines.extend(['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_file': 'editprediction/source_comments.v'})
-    (ROOT / 'editprediction/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/agent/edit_prediction/editprediction/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('edit_prediction_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     names = {
         147: 'jumps_enabled_for_staff', 275: 'stored_event_can_merge', 384: 'project_events',

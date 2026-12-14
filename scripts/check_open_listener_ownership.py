@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reject ownership misuse at its intended line, then run a positive control."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -18,7 +19,7 @@ cases = {'request_move': 'use of moved value', 'raw_move': 'use of moved value',
          'receiver_alias': '.*borrow'}
 results = []
 for name, diagnostic in cases.items():
-    source = root / 'openlistener/ownership_fixtures' / (name + '.v.txt')
+    source = root / 'modules/application/openlistener/ownership_fixtures' / (name + '.v.txt')
     target = build / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -32,7 +33,7 @@ for name, diagnostic in cases.items():
                     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'diagnostic_sha256': hashlib.sha256(output.encode()).hexdigest()})
     print(name + ': rejected at intended source line', flush=True)
-source = root / 'openlistener/ownership_fixtures/positive.v.txt'
+source = root / 'modules/application/openlistener/ownership_fixtures/positive.v.txt'
 target = build / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = build / 'positive'
@@ -43,7 +44,7 @@ assert run.returncode == 0 and not re.search(r'double .*free|AddressSanitizer|ru
 print(output, end='')
 compiler_path = Path(shutil.which(compiler) or compiler)
 compiler_sha = hashlib.sha256(compiler_path.read_bytes()).hexdigest() if compiler_path.is_file() else None
-(root / 'docs/open_listener_ownership_validation.json').write_text(json.dumps({'negative_fixtures': results,
+(validation_output(root, 'open_listener_ownership_validation.json')).write_text(json.dumps({'negative_fixtures': results,
     'positive_control': {'compiled': True, 'executed': True, 'exit_code': run.returncode, 'output': output.strip(),
                         'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                         'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()},

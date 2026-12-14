@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/buffersearch build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/buffersearch/regressions buffersearch/buffer_search_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/buffersearch/regressions modules/search/buffersearch/buffer_search_test.v
 if ! build/buffersearch/regressions > build/buffersearch/regressions.log 2>&1; then
   cat build/buffersearch/regressions.log
   exit 1

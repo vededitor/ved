@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require rejected moves and live-borrow conflicts through rank-44's public API."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -21,7 +22,7 @@ fn make_bar() buffersearch.BufferSearchBar {
 '''
 CASES = {
     'moved_bar': ('''module main
-import buffersearch
+import modules.search.buffersearch
 fn consume(value buffersearch.BufferSearchBar) { _ = buffersearch.is_dismissed(&value) }
 fn main() {
  bar := make_bar()
@@ -30,7 +31,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'moved_native_owner': ('''module main
-import buffersearch
+import modules.search.buffersearch
 fn consume(value buffersearch.NativeHandle) { _ = value.id }
 fn main() {
  owner := buffersearch.new_native_handle(9, .editor, release)
@@ -39,7 +40,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'moved_search_receiver': ('''module main
-import buffersearch
+import modules.search.buffersearch
 fn consume(value buffersearch.SearchReceiver) { _ = value.status() }
 fn main() {
  mut bar := make_bar()
@@ -50,7 +51,7 @@ fn main() {
 }
 ''', 'use of moved value', 9),
     'move_while_bar_borrowed': ('''module main
-import buffersearch
+import modules.search.buffersearch
 fn consume(value buffersearch.BufferSearchBar) { _ = buffersearch.is_dismissed(&value) }
 fn main() {
  bar := make_bar()
@@ -75,7 +76,7 @@ for name, (source, expected, line) in CASES.items():
     print(name + ': ' + ('rejected as required' if passed else 'FAILED\n' + proc.stdout))
 
 positive = '''module main
-import buffersearch
+import modules.search.buffersearch
 fn read(value &buffersearch.BufferSearchBar) { _ = buffersearch.is_dismissed(value) }
 fn consume(value buffersearch.NativeHandle) { _ = value.id }
 fn main() {
@@ -94,7 +95,7 @@ proc = subprocess.run([COMPILER, *FLAGS, str(path)], cwd=ROOT, text=True, stdout
 (BUILD / 'positive.log').write_text(proc.stdout)
 results.append({'case': 'borrow_and_clone_positive_control', 'passed': proc.returncode == 0, 'exit_code': proc.returncode})
 print('borrow_and_clone_positive_control: ' + ('passed' if proc.returncode == 0 else 'FAILED\n' + proc.stdout))
-(ROOT / 'docs' / 'buffer_search_ownership_validation.json').write_text(json.dumps({
+(validation_output(ROOT, 'buffer_search_ownership_validation.json')).write_text(json.dumps({
     'module': 'buffersearch', 'flags': FLAGS[:5], 'cases': results,
     'all_passed': all(result['passed'] for result in results),
 }, indent=2) + '\n')

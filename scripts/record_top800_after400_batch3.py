@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record completed module gates without claiming an unfinished batch passed."""
+from repository_layout import in_module, repo_path
 import argparse
 import hashlib
 import json
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def record(report_path, modules):
     report = json.loads(report_path.read_text())
-    manifest_path = ROOT / 'docs/top800_after400_batch3_selection.json'
+    manifest_path = ROOT / 'translations/reports/top800_after400_batch3_selection.json'
     manifest = json.loads(manifest_path.read_text())
     produced = []
     for module in modules:
@@ -23,13 +24,13 @@ def record(report_path, modules):
         assert row.get('ownership_positive_controls')
         assert all(test['passed'] for test in row['ownership_positive_controls'])
         recorded = {p: digest for p, digest in report['fingerprints'].items()
-                    if p.startswith(module + '/')}
+                    if in_module(p, module)}
         actual = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in (ROOT / module).rglob('*') if p.is_file()}
+                  for p in (repo_path(ROOT, module)).rglob('*') if p.is_file()}
         assert recorded == actual, (module, 'sources changed after the gate')
         inputs = {p: digest for p, digest in report['validation_input_fingerprints'].items()
                   if not p.startswith('docs/') or p == f'docs/{module}_translation.json'}
-        assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest
+        assert all(hashlib.sha256((repo_path(ROOT, p)).read_bytes()).hexdigest() == digest
                    for p, digest in inputs.items()), 'validation inputs changed'
         audit = next(row for row in report['source_audit']['modules'] if row['module'] == module)
         receipt = dict(status='passed', execution_model='completed_module_gate',
@@ -39,12 +40,12 @@ def record(report_path, modules):
                        validation_input_fingerprints=inputs, source_audit=audit,
                        module=row, fingerprints=recorded)
         name = f'docs/top800_after400_batch3_{module}_validation.json'
-        (ROOT / name).write_text(json.dumps(receipt, indent=2) + '\n')
+        (repo_path(ROOT, name)).write_text(json.dumps(receipt, indent=2) + '\n')
         selected = next(row for row in manifest['modules'] if row['module'] == module)
         selected.update(status='completed', validation_receipt=name,
                         production_function_count=audit['production_functions'],
                         production_comment_count=audit['production_comment_tokens'])
-        spec = json.loads((ROOT / selected['translation_map']).read_text())
+        spec = json.loads((repo_path(ROOT, selected['translation_map'])).read_text())
         selected['production_lines'] = sum(last - first + 1
                                             for first, last in spec['production_ranges'])
         produced.append(name)

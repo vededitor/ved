@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exact rank-54 source function/comment/SQL/macro provenance ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -18,12 +19,12 @@ SHA256 = '19ea4e998d67d81c4f56ed5655146207ce61d366aa27817b294bca98300bd86b'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def test_sql():
     """Execute the actual V literals against SQLite, including historical rows."""
-    source = (ROOT / 'threadmetadatastore/schema.v').read_text()
+    source = (ROOT / 'modules/agent/threadmetadatastore/schema.v').read_text()
     migrations = [ast.literal_eval(item) for item in re.findall(r"^\s*('(?:\\.|[^'\\])*'),\s*$", source, re.M)]
     queries = {name: ast.literal_eval(value) for name, value in re.findall(r"^pub const (\w+) = ('(?:\\.|[^'\\])*')\s*$", source, re.M)}
     assert len(migrations) == 12 and len(queries) == 14  # includes the domain name
@@ -128,7 +129,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_file': 'threadmetadatastore/source_comments.v'})
-    (ROOT / 'threadmetadatastore/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/agent/threadmetadatastore/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('thread_metadata_store_comment_preservation.json', {
         'source': SOURCE, 'source_commit': COMMIT, 'comments': comments,
     })

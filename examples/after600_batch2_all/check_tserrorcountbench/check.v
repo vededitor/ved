@@ -1,6 +1,6 @@
-// Public ownership integration control from tserrorcountbench/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/agent/edit_prediction/tserrorcountbench/ownership_fixtures/positive.v.txt.
 module check_tserrorcountbench
-import tserrorcountbench
+import modules.agent.edit_prediction.tserrorcountbench
 import sync.arc
 fn count(_ u64) int { return 3 }
 fn consume(case tserrorcountbench.ParsedCase) { assert case.bytes == 10 }

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/pythonlang build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
-"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -o build/pythonlang/behavior pythonlang/behavior_test.v
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -o build/pythonlang/behavior modules/language/languages/pythonlang/behavior_test.v
 runtime_status=0
 ./build/pythonlang/behavior > build/pythonlang/behavior.log 2>&1 || runtime_status=$?
 cat build/pythonlang/behavior.log

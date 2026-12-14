@@ -1,24 +1,24 @@
 module main
 
-import componentpreview
-import crashreporting
-import darwincommand
-import debugstackframes
-import docspreprocessor
-import editorscroll
-import gitstageddiff
-import gpuistyled
-import predictionscorecli
-import projectsearchquery
-import projectterminals
-import repleditor
-import settingsnumberfield
+import modules.ui.componentpreview
+import modules.telemetry.crashreporting
+import modules.foundation.darwincommand
+import modules.debugger.debugstackframes
+import tooling.docspreprocessor
+import modules.editor.editorscroll
+import modules.git.gitstageddiff
+import modules.gpui.gpuistyled
+import modules.agent.edit_prediction.predictionscorecli
+import modules.project.projectsearchquery
+import modules.project.projectterminals
+import modules.terminal.repleditor
+import modules.settings.settingsnumberfield
 import sync.arc
-import themesettingscore
-import titlebarcollab
-import trustedworktrees
-import windowa11y
-import workflowsteps
+import modules.theme.themesettingscore
+import modules.workspace.titlebarcollab
+import modules.project.trustedworktrees
+import modules.gpui.windowa11y
+import tooling.workflowsteps
 
 // Rank 401: crates/util/src/command/darwin.rs
 fn check_darwincommand() {

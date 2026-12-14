@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify a committed batch12 source tree and write coverage/publication proofs."""
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -14,7 +15,7 @@ def sha(data):
 
 
 def save(path, value):
-    (ROOT / path).write_text(json.dumps(value, indent=2) + '\n')
+    (repo_path(ROOT, path)).write_text(json.dumps(value, indent=2) + '\n')
 
 
 def main():
@@ -33,7 +34,7 @@ def main():
         expected = dict(validation['combined']['files_sha256'])
         for path in ['docs/top400_batch12_validation.json', 'docs/top400_batch12_toolchain_validation.json',
                      'scripts/audit_top400_coverage.py', 'scripts/report_top400_batch12.py']:
-            assert snapshot.read(path) == (ROOT / path).read_bytes(), (path, 'changed report input')
+            assert snapshot.read(path) == (repo_path(ROOT, path)).read_bytes(), (path, 'changed report input')
             expected[path] = sha(snapshot.read(path))
         verified = {}
         for path, digest in sorted(expected.items()):

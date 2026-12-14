@@ -60,7 +60,7 @@ def audit_registry(source_root):
     lines = source.splitlines(keepends=True)
     functions = inventory(path, include_production_suffix=True, include_const_fns=True,
                           classify_nested_test_cfg=True)['functions']
-    catalog = (ROOT / 'migrator/catalog.v').read_text()
+    catalog = (ROOT / 'modules/settings/migrator/catalog.v').read_text()
     registries = {}
     for name, count in [('keymap', 7), ('settings', 39)]:
         function = next(f for f in functions if f['rust_name'] == 'migrate_' + name)

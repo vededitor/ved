@@ -7,17 +7,17 @@ mkdir -p build/contextmenu build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 flags=(-ownership -enable-globals -nocache -no-parallel -path "$PWD|@vlib|@vmodules")
 "$V_FORMATTER" fmt -verify contextmenu examples/contextmenu
-"$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o build/contextmenu/libcontextmenu.so contextmenu
+"$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o build/contextmenu/libcontextmenu.so modules/ui/contextmenu
 python3 - <<'PY'
 import json, subprocess
-mapping = json.load(open('docs/context_menu_translation_map.json'))
+mapping = json.load(open('translations/mappings/ui/context_menu_translation_map.json'))
 symbols = subprocess.check_output(['nm', '--defined-only', 'build/contextmenu/libcontextmenu.so'], text=True)
 names = {line.split()[-1] for line in symbols.splitlines() if line.split()}
 missing = [f['v_symbols'][0] for f in mapping['functions'] if 'contextmenu__' + f['v_symbols'][0] not in names]
 assert not missing, missing
 print(f"Verified all {len(mapping['functions'])} primary mapped symbols in complete native library.")
 PY
-"$V_COMPILER" "${flags[@]}" -o build/contextmenu/behavior contextmenu/behavior_test.v
+"$V_COMPILER" "${flags[@]}" -o build/contextmenu/behavior modules/ui/contextmenu/behavior_test.v
 build/contextmenu/behavior > build/contextmenu/behavior.log 2>&1
 cat build/contextmenu/behavior.log
 if grep -Eq 'double .*free|ERROR: AddressSanitizer|runtime error:' build/contextmenu/behavior.log; then

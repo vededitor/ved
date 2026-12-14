@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Compile public API examples and verify invalid Rust-style ownership is rejected."""
+from repository_layout import validation_output
 from pathlib import Path
 import os,subprocess,json,re
 root=Path(__file__).resolve().parent.parent
 compiler=os.environ.get('V_COMPILER','v')
 fixtures={
-'request_move':('''import bedrock
+'request_move':('''import modules.llm.providers.bedrock
 fn main() {
  request := bedrock.LanguageModelRequest{messages:[bedrock.RequestMessage{content:[bedrock.Content{text:'owned'.to_owned()}]}]}
  model := bedrock.ConverseModel{id:'m',request_id:'m'}
@@ -13,7 +14,7 @@ fn main() {
  println(request.messages.len)
 }
 ''',False,'moved'),
-'handle_move':('''import bedrock
+'handle_move':('''import modules.llm.providers.bedrock
 fn consume(handle bedrock.StateHandle) { println(handle.snapshot().auth_generation) }
 fn main() {
  provider := bedrock.new_provider_with_cache(bedrock.Settings{}, bedrock.NativeServices{}, map[string]string{}, 'cache')
@@ -22,20 +23,20 @@ fn main() {
  println(handle.snapshot().auth_generation)
 }
 ''',False,'moved'),
-'snapshot_escape':('''import bedrock
+'snapshot_escape':('''import modules.llm.providers.bedrock
 fn invalid() &bedrock.Settings {
  snapshot := bedrock.StateSnapshot{settings:bedrock.Settings{region:'owned'.to_owned()}}
  return snapshot.settings_view()
 }
 fn main() { println(invalid().region) }
 ''',False,'local storage'),
-'private_mutation':('''import bedrock
+'private_mutation':('''import modules.llm.providers.bedrock
 fn main() {
  provider := bedrock.new_provider_with_cache(bedrock.Settings{}, bedrock.NativeServices{}, map[string]string{}, 'cache')
  provider.state.update[int](fn (mut state bedrock.State) int {return 1})
 }
 ''',False,'private'),
-'clone_and_borrow':('''import bedrock
+'clone_and_borrow':('''import modules.llm.providers.bedrock
 fn consume(handle bedrock.StateHandle) { println(handle.snapshot().auth_generation) }
 fn main() {
  provider := bedrock.new_provider_with_cache(bedrock.Settings{}, bedrock.NativeServices{}, map[string]string{}, 'cache')
@@ -58,5 +59,5 @@ for name,(source,expected,diagnostic) in fixtures.items():
  results.append({'name':name,'expected_compile':expected,'passed':passed,'exit_code':run.returncode,'fixture':str(path.relative_to(root)),'output':run.stdout.replace(str(root),'<repo>')})
  print(f'{name}: {"PASS" if passed else "FAIL"}')
  if not passed: print(run.stdout)
-(root/'docs/bedrock_ownership_validation.json').write_text(json.dumps({'compiler':Path(compiler).name,'flags':['-ownership','-enable-globals','-nocache','-no-parallel','-check'],'checks':results},indent=2)+'\n')
+(validation_output(root, 'bedrock_ownership_validation.json')).write_text(json.dumps({'compiler':Path(compiler).name,'flags':['-ownership','-enable-globals','-nocache','-no-parallel','-check'],'checks':results},indent=2)+'\n')
 raise SystemExit(not all(r['passed'] for r in results))

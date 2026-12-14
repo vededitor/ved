@@ -39,7 +39,7 @@ def main() -> int:
               "observed": "accepted_dangling_return" if accepted else "rejected",
               "known_gap_observed": accepted, "program_executed": False,
               "exit_code": result.returncode, "diagnostic": diagnostic}
-    (ROOT / "docs" / "toolchain_known_gaps_validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (ROOT / 'translations/compiler_limitations/toolchain_known_gaps_validation.json').write_text(json.dumps(report, indent=2) + "\n")
     print("KNOWN GAP: compiler accepted a dangling optional pointer through a cloned for-in element; program was not executed." if accepted else "Compiler now rejects the known-gap fixture; inspect the diagnostic before claiming it fixed.")
     return 1 if accepted else 0
 

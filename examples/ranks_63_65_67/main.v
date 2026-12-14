@@ -1,8 +1,8 @@
 module main
 
-import terminaltool
-import pythonlang
-import vimobject
+import modules.agent.terminaltool
+import modules.language.languages.pythonlang
+import modules.vim.vimobject
 
 fn main() {
 	println(terminaltool.example_summary())

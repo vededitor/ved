@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 source = Path(sys.argv[1]) / 'crates/theme_settings/src/schema.rs'
 raw = source.read_bytes()
 assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == next(
-    row['source_blob'] for row in json.loads((ROOT/'docs/top400_after300_batch2_selection.json').read_text())['modules'] if row['module']=='themeschema')
+    row['source_blob'] for row in json.loads((ROOT/'translations/reports/top400_after300_batch2_selection.json').read_text())['modules'] if row['module']=='themeschema')
 text = raw.decode()
 data = inventory(source, True, True, True, True)
 production = '\n'.join(text.splitlines()[:913])
@@ -89,12 +89,12 @@ for name, fallback in [('scrollbar_thumb_active_background','scrollbar_thumb_bac
     implementation += f'\t{name} := first_color({option("this", name)}, {fallback})\n'
 implementation += '\thunk_fill := if is_light { f32(0.16) } else { f32(0.12) }\n\thunk_hollow_bg := if is_light { f32(0.08) } else { f32(0.06) }\n\thunk_hollow_border := if is_light { f32(0.48) } else { f32(0.36) }\n\treturn ThemeColorsRefinement{\n'
 implementation += ''.join(f'\t\t{key}: {translated(value)}\n' for key,value in theme) + '\t}\n}\n'
-module = ROOT/'themeschema'; module.mkdir(exist_ok=True)
+module = ROOT/'modules/theme/themeschema'; module.mkdir(exist_ok=True)
 (module/'color_fields.v').write_text(types)
 (module/'refinement.v').write_text(implementation)
 comments = [c for c in data['comments'] if c['line'] <= 913]
 (module/'source_comments.v').write_text(header+'// Original production comments retained by source line.\n'+''.join(f'// Rust line {c["line"]}\n'+c['text']+'\n' for c in comments))
 mapping = {'syntax_overrides':('syntax.v','syntax_overrides'),'status_colors_refinement':('refinement.v','status_colors_refinement'),'theme_colors_refinement':('refinement.v','theme_colors_refinement'),'ensure_non_opaque':('color.v','ensure_non_opaque'),'ensure_opaque':('color.v','ensure_opaque'),'try_parse_color':('color.v','try_parse_color')}
 spec = dict(rank=345,module='themeschema',source_path='crates/theme_settings/src/schema.rs',source_revision='1ee5d079e0c70319134f3579db345be210b808bb',source_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),production_ranges=[[1,913]],excluded_inline_test_modules=[dict(start_line=914,end_line=1110)],functions=[dict(source_line=f['source_line'],rust=f['rust_name'],file='themeschema/'+mapping[f['rust_name']][0],symbols=[mapping[f['rust_name']][1]]) for f in data['functions'] if not f['test_only']],comments=[dict(source_line=c['line'],text=c['text']) for c in comments])
-(ROOT/'docs/themeschema_translation.json').write_text(json.dumps(spec,indent=2)+'\n')
+(ROOT/'translations/mappings/theme/themeschema_translation.json').write_text(json.dumps(spec,indent=2)+'\n')
 print(dict(status_fields=len(status),theme_fields=len(theme),input_fields=len(inputs),production_functions=len(spec['functions']),comments=len(comments)))

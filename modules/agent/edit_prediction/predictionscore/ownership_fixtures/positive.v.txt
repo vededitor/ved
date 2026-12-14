@@ -1,0 +1,17 @@
+module main
+import modules.agent.edit_prediction.predictionscore
+import sync.arc
+fn main() {
+ path := "root/file".to_owned()
+ tail := predictionscore.strip_first_path_component(&path) or { panic("tail") }
+ assert *tail == "file"
+ assert path == "root/file"
+ patch := predictionscore.PreparedExpectedPatch{patch: "diff".to_owned(), text: "text".to_owned()}
+ other := patch.clone()
+ assert other.text == patch.text
+ shared := arc.new(patch)
+ assert shared.get().text == 'text'
+ failure := predictionscore.PrepareExpectedPatchError{message: 'invalid patch'.to_owned()}
+ copied_failure := failure.clone()
+ assert copied_failure.msg() == failure.msg()
+}

@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', nargs='?', type=Path, default=ROOT / 'build/upstream_top1000_remaining20')
     args = parser.parse_args()
-    selection = json.loads((ROOT / 'docs/top1000_remaining20_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/top1000_remaining20_selection.json').read_text())
     assert selection['requested_source_count'] == selection['selected_source_count'] == len(selection['modules']) == 20
 
     def fetch(row):

@@ -4,6 +4,7 @@
 Completed per-module tests remain distinct from this fresh integration run.
 """
 from __future__ import annotations
+from repository_layout import in_module, repo_path
 import argparse
 import hashlib
 import json
@@ -37,7 +38,7 @@ def digest(path):
 
 
 def project_path(name):
-    path = (ROOT / name).resolve()
+    path = (repo_path(ROOT, name)).resolve()
     assert not Path(name).is_absolute() and path.is_relative_to(ROOT), name
     return path
 
@@ -57,7 +58,7 @@ def local_dependencies(module):
         for source in project_path(name).glob('*.v'):
             for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     pending.append(candidate)
     return sorted(found - {module})
 
@@ -85,7 +86,7 @@ def previous_completion(selection):
         for row in prior['modules']:
             module = row['module']
             files = {p: h for p, h in receipt['fingerprints'].items()
-                     if p.startswith(module + '/')}
+                     if in_module(p, module)}
             assert files and fingerprints(module) == files, (module, 'historical sources changed')
             sources[module] = files
             inputs.extend([f'docs/{module}.md', f'docs/{module}_translation.json'])
@@ -146,7 +147,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
     parser.add_argument('--output', type=Path,
-                        default=ROOT / 'docs/range600_batch1_validation.json')
+                        default=ROOT / 'translations/validation/range600_batch1_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
     started = time.monotonic()
@@ -177,7 +178,7 @@ def main():
     embedded, bootstrap = subprocess.check_output([str(probe_program)], env=env, text=True).splitlines()
     assert embedded and revision.startswith(embedded) and revision[:7] in launcher_version
 
-    selection = json.loads((ROOT / SELECTION).read_text())
+    selection = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert selection['status'] == 'completed'
     assert selection['completed_source_count'] == selection['selected_source_count'] == len(selection['modules'])
     assert selection['requested_source_count'] == selection['selected_source_count'] == 13
@@ -188,10 +189,10 @@ def main():
     assert total == selection['request_total_source_count'] == 20
     identity = selection_identity()
     selected_modules = {row['module'] for row in selection['modules']}
-    example_imports = re.findall(r'^import ([a-zA-Z_][\w.]*)', project_path(EXAMPLE).read_text(), re.M)
+    example_imports = [name.rsplit(".", 1)[-1] for name in re.findall(r'^import ([a-zA-Z_][\w.]*)', project_path(EXAMPLE).read_text(), re.M)]
     assert len(example_imports) == len(selected_modules) and set(example_imports) == selected_modules, \
         ('combined example must import every selected module exactly once', example_imports)
-    selection_proof = json.loads((ROOT / SELECTION_PROOF).read_text())
+    selection_proof = json.loads((repo_path(ROOT, SELECTION_PROOF)).read_text())
     assert selection_proof == prove(), 'historical selection proof changed or is stale'
     source_audit = audit(args.source_root.resolve(), set())
     audits = {row['module']: row for row in source_audit['modules']}
@@ -269,14 +270,14 @@ def main():
         assert row['module'] == module and row['production_compile'] == 'passed'
         assert {key: row[key] for key in audits[module]} == audits[module]
         assert row['test_flags'] == FLAGS
-        tests = {str(p.relative_to(ROOT)) for p in (ROOT / module).glob('*_test.v')}
+        tests = {str(p.relative_to(ROOT)) for p in (repo_path(ROOT, module)).glob('*_test.v')}
         assert len(row['tests']) == len(tests) and {test['file'] for test in row['tests']} == tests
         for test in row['tests']:
             assert test['compile'] == test['run'] == test['asan_ubsan'] == 'passed'
             count = len(re.findall(r'^fn test_\w+\(', project_path(test['file']).read_text(), re.M))
             assert test['behavior_groups'] == count and count > 0
         assert row['behavior_groups'] == sum(t['behavior_groups'] for t in row['tests'])
-        fixtures = {str(p.relative_to(ROOT)) for p in (ROOT / module / 'ownership_fixtures').glob('*.v.txt')}
+        fixtures = {str(p.relative_to(ROOT)) for p in (repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt')}
         negatives = row['ownership_rejections']
         positives = row['ownership_positive_controls']
         assert len(negatives) + len(positives) == len(fixtures)

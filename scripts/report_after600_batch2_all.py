@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    report = json.loads((ROOT / 'docs/after600_batch2_all_validation.json').read_text())
+    report = json.loads((ROOT / 'translations/validation/after600_batch2_all_validation.json').read_text())
     assert report['status'] == 'passed'
     assert report['request_completion']['completed'] == 20
     assert report['combined']['normal'] == report['combined']['asan_ubsan'] == 'passed'
@@ -141,7 +141,7 @@ python3 scripts/report_after600_batch2_all.py
 
 Compilation and validation receipts describe the local source state. Publication status is reported separately; a passed validation receipt does not establish that a GitHub push succeeded.
 """
-    (ROOT / 'docs/after600_batch2_all_validation.md').write_text(text)
+    (ROOT / 'translations/validation/after600_batch2_all_validation.md').write_text(text)
     section = f"""## Twenty ownership ports after rank 600
 
 This batch completes **20 production sources that were untranslated at their

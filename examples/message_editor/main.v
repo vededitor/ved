@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import messageeditor as me
+import modules.agent.messageeditor as me
 
 struct Harness {
 mut:

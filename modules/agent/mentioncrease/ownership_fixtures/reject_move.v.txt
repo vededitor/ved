@@ -1,0 +1,8 @@
+import modules.agent.mentioncrease
+
+fn main() {
+	crease := mentioncrease.new('id', 'icon', 'label')
+	rendered := crease.render(&mentioncrease.ThemeSettings{}, 20)
+	println(rendered.label)
+	crease.render(&mentioncrease.ThemeSettings{}, 20)
+}

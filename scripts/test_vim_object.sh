@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/vim_object build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/vim_object/behavior vimobject/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/vim_object/behavior modules/vim/vimobject/behavior_test.v
 status=0
 ./build/vim_object/behavior > build/vim_object/behavior.log 2>&1 || status=$?
 cat build/vim_object/behavior.log

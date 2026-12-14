@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the complete rank-52 inventory, native registrations and comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -14,7 +15,7 @@ COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 SHA256 = '3baeb7ff7e597fe9b2300085ee144a8f80298cbcad68074490324ffef875ec79'
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def base_symbols_for(item):
     name, owner = item['rust_name'], item['rust_owner']
@@ -119,7 +120,7 @@ def record(path):
         marker = f"window.rs:L{comment['line']}:C{index:04d}"
         lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'marker': marker, 'text': comment['text'], 'v_file': 'macoswindow/source_comments.v'})
-    (ROOT / 'macoswindow/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/platform/macos/macoswindow/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('macos_window_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found, entries = declarations('macoswindow'), []
     for item in inv['functions']:
@@ -142,7 +143,7 @@ def record(path):
     assert len(macros) == 428
     selector_pattern = re.compile(r'decl\.add_method\(\s*sel!\((.*?)\),\s*(\w+)\s+as\s+extern\s+"C"\s+(fn\([^;]*?)\s*,?\s*\);', re.S)
     selectors = []
-    v_registration = (ROOT / 'macoswindow/registration.v').read_text()
+    v_registration = (ROOT / 'modules/platform/macos/macoswindow/registration.v').read_text()
     for match in selector_pattern.finditer(production):
         selector = re.sub(r'\s+', '', match[1])
         handler = match[2]

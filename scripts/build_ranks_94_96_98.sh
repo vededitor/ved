@@ -7,6 +7,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Compile every production declaration, including functions not called by the
 # small examples. Native dependencies remain explicit typed adapter contracts.
 for module in openlistener hyperlinks contextserveroauth; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -gc none -cc gcc -cflags -pipe -enable-globals -nocache -no-parallel \
     -path "$PWD|@vlib|@vmodules" -no-skip-unused -shared \
     -o "build/ranks_94_96_98/lib${module}.so" "$module"

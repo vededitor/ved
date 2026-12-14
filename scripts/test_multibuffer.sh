@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
-for test_source in multibuffer/*_test.v; do
+for test_source in modules/text/multibuffer/*_test.v; do
     test_name="$(basename "$test_source" .v)"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
         -o "build/multibuffer_${test_name}" "$test_source"

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/zedfs
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/zedfs/regressions zedfs/behavior_test.v
+  -path "$PWD|@vlib|@vmodules" -o build/zedfs/regressions modules/storage/zedfs/behavior_test.v
 build/zedfs/regressions > build/zedfs/test_run.log 2>&1
 cat build/zedfs/test_run.log
 if grep -Eq 'double .*free|AddressSanitizer|runtime error:' build/zedfs/test_run.log; then

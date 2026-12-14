@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import appkitfieldexample as field
-import nativeviewexample as native
+import modules.gpui.appkitfieldexample as field
+import modules.gpui.nativeviewexample as native
 import os
 
 #flag darwin -fobjc-arc

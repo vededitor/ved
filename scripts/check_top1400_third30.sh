@@ -54,10 +54,11 @@ modules=(
 failures=0
 printf 'module\tstatus\n' > build/top1400_third30/results.tsv
 for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
     log="build/top1400_third30/$module.log"
     printf 'Checking %s with -ownership\n' "$module"
     if "$compiler" -ownership -enable-globals -nocache -no-parallel -d ui_custom_rendering \
-        -path "$PWD/build/ui-modules|@vlib" -check -shared "$module" > "$log" 2>&1; then
+        -path "$PWD/build/ui-modules|@vlib" -check -shared "$module_path" > "$log" 2>&1; then
         printf '%s\tpass\n' "$module" >> build/top1400_third30/results.tsv
     else
         printf '%s\tfail\n' "$module" >> build/top1400_third30/results.tsv

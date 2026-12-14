@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
     "selection_collection_move": ("use of moved value", """
-import selectionscollection
+import modules.editor.selectionscollection
 fn consume(value selectionscollection.SelectionsCollection) { println(value.count()) }
 fn main() {
     value := selectionscollection.new()
@@ -18,7 +18,7 @@ fn main() {
 }
 """),
     "selection_slice_borrow_escape": ("cannot return a reference", """
-import selectionscollection
+import modules.editor.selectionscollection
 fn invalid() &[]selectionscollection.Selection[selectionscollection.Anchor] {
     owner := selectionscollection.new()
     return owner.disjoint_anchors()
@@ -26,7 +26,7 @@ fn invalid() &[]selectionscollection.Selection[selectionscollection.Anchor] {
 fn main() { println(invalid().len) }
 """),
     "pull_runtime_move": ("use of moved value", """
-import pullexamples
+import modules.agent.edit_prediction.pullexamples
 fn consume(value pullexamples.Runtime) { _ = value.clone() }
 fn main() {
     value := pullexamples.new_runtime(1, pullexamples.RuntimeApi{})

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check pinned color tables and compare native V results to a source evaluator."""
+from repository_layout import repo_path
 import argparse
 import colorsys
 import hashlib
@@ -13,25 +14,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(source_root):
-    manifest = json.loads((ROOT / 'docs/default_colors_translation_map.json').read_text())
+    manifest = json.loads((ROOT / 'translations/mappings/theme/default_colors_translation_map.json').read_text())
     raw = (source_root / manifest['source']).read_bytes()
     blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
     assert blob == manifest['git_blob'], 'Rust source does not match the pinned Git blob'
     rust = raw.decode()
-    production = '\n'.join(p.read_text() for p in sorted((ROOT / 'defaultcolors').glob('*.v')) if not p.name.endswith('_test.v'))
+    production = '\n'.join(p.read_text() for p in sorted((ROOT / 'modules/theme/defaultcolors').glob('*.v')) if not p.name.endswith('_test.v'))
     for function in manifest['functions']:
-        code = (ROOT / function['v_file']).read_text()
+        code = (repo_path(ROOT, function['v_file'])).read_text()
         for symbol in function['v_symbols']:
             assert re.search(r'\bfn\s+' + re.escape(symbol) + r'\s*\(', code), symbol
     for comment in manifest['comments']:
         text = re.sub(r'^//[/!]?', '', comment['text']).strip()
         assert not text or text in production, ('missing production comment', text)
     original_literals = re.findall(r'"(#[0-9a-fA-F]+)"', rust)
-    v_literals = re.findall(r"'(#[0-9a-fA-F]+)'", (ROOT / 'defaultcolors/palettes.v').read_text())
+    v_literals = re.findall(r"'(#[0-9a-fA-F]+)'", (ROOT / 'modules/theme/defaultcolors/palettes.v').read_text())
     assert original_literals == v_literals and len(v_literals) == 1584
 
     expected = {}
-    calls = ['import defaultcolors', '', 'fn emit(label string, color defaultcolors.Hsla) {',
+    calls = ['import modules.theme.defaultcolors', '', 'fn emit(label string, color defaultcolors.Hsla) {',
              "    println('${label}\\t${color.h:.9f}\\t${color.s:.9f}\\t${color.l:.9f}\\t${color.a:.9f}')", '}', '', 'fn main() {']
     palettes = {}
     palette_pattern = r'pub\(crate\) fn (\w+)\(\) -> ColorScaleSet \{\s*StaticColorScaleSet \{\s*scale: "([^"]+)",(.*?)\n    \}\s*\.try_into\(\)\s*\.unwrap\(\)\s*\}'

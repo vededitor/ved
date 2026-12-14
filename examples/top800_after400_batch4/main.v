@@ -1,26 +1,26 @@
 module main
 
-import proxyallowlist
-import httpclientcore
-import githubreleases
-import xaiprovider
-import anthropiccompatible
-import openaisubscribedprovider
+import modules.network.proxyallowlist
+import modules.network.httpclientcore
+import modules.application.githubreleases
+import modules.llm.providers.xaiprovider
+import modules.llm.providers.anthropiccompatible
+import modules.llm.providers.openaisubscribedprovider
 
-import icontheme
-import availablelanguages
-import aisettingitem
-import compliancereport
-import languagesinit
-import vtslsadapter
-import languagediagnostic
-import sumtreemap
-import pathcomponents
-import languageoutline
-import taskdebugformat
-import gpuisubscription
-import gpuiactions
-import predictionmetrics
+import modules.theme.icontheme
+import modules.language.availablelanguages
+import modules.ui.aisettingitem
+import tooling.compliancereport
+import modules.language.languages.languagesinit
+import modules.language.languages.vtslsadapter
+import modules.language.languagediagnostic
+import modules.foundation.sumtreemap
+import modules.foundation.pathcomponents
+import modules.language.languageoutline
+import modules.tasks.taskdebugformat
+import modules.gpui.gpuisubscription
+import modules.gpui.gpuiactions
+import modules.agent.edit_prediction.predictionmetrics
 import sync.arc
 
 struct SubscriptionSmokeVisitor {}

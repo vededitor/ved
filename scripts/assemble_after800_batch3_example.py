@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Combine imported positive controls while retaining their calls/assertions."""
 from __future__ import annotations
+from repository_layout import module_import, repo_path
 import argparse
 import json
 from pathlib import Path
@@ -35,13 +36,13 @@ def main():
     parser.add_argument('--only', nargs='+', default=[])
     args = parser.parse_args()
     assert not args.only or args.preview
-    selection = json.loads((ROOT / 'docs/after800_batch3_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/after800_batch3_selection.json').read_text())
     imports, blocks, checks, missing = [], [], [], []
     for row in selection['modules']:
         module = row['module']
         if args.only and module not in args.only:
             continue
-        fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*positive*.v.txt'))
+        fixtures = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*positive*.v.txt'))
         if not fixtures:
             missing.append(module)
             continue
@@ -75,11 +76,11 @@ def main():
                 f'// Imported ownership control: {fixture.relative_to(ROOT)}\n' + source.strip() + '\n')
     if missing and not args.preview:
         raise SystemExit('Missing imported controls: ' + ', '.join(missing))
-    target = ROOT / ('build/after800_batch3_preview/main.v' if args.preview else 'examples/after800_batch3/main.v')
+    target = repo_path(ROOT, 'build/after800_batch3_preview/main.v' if args.preview else 'examples/after800_batch3/main.v')
     output = ('// SPDX-License-Identifier: Apache-2.0\n'
               '// Combined imported ownership controls for approved ranks842–861.\n'
               f'// Rust source revision: {selection["source_revision"]}.\nmodule main\n\n')
-    output += '\n'.join('import ' + name for name in imports) + '\n\n'
+    output += '\n'.join('import ' + module_import(name) for name in imports) + '\n\n'
     output += '\n'.join(blocks) + '\nfn main() {\n'
     output += ''.join(f'\t{check}() or {{ panic(err) }}\n' for check in checks)
     output += f"\tprintln('After-800 batch 3: {len(checks)} imported ownership controls passed.')\n}}\n"

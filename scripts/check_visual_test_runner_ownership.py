@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify intended ownership errors and persist reproducible fixture evidence."""
+from repository_layout import repo_path, validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -11,8 +12,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'visual_test_runner' / 'ownership'
-FIXTURES = ROOT / 'visualtestrunner' / 'ownership_fixtures'
-REPORT = ROOT / 'docs' / 'visual_test_runner_ownership_validation.json'
+FIXTURES = ROOT / 'modules/application/visualtestrunner' / 'ownership_fixtures'
+REPORT = validation_output(ROOT, 'visual_test_runner_ownership_validation.json')
 COMPILER = os.environ.get('V_COMPILER', os.environ.get('V', 'v'))
 TMP = Path(os.environ.get('TMPDIR', str(ROOT / 'build' / 'tmp')))
 TMP.mkdir(parents=True, exist_ok=True)
@@ -112,7 +113,7 @@ def negative_control(name):
         require(diagnostic is not None, name + ': unlocated error\n' + output)
         location = Path(diagnostic['file'])
         if not location.is_absolute():
-            location = ROOT / location
+            location = repo_path(ROOT, location)
         line = int(diagnostic['line'])
         message = diagnostic['message']
         require(

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the pinned rank-20 production translation; never translate/run tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -47,7 +48,7 @@ ADDITIONAL = {
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def primary_symbol(function):
@@ -103,7 +104,7 @@ def record(path):
         comment_source += [f'// {marker}', *['// ' + line for line in comment['text'].splitlines()], '']
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_files': [comment_file]})
-    (ROOT / comment_file).write_text('\n'.join(comment_source))
+    (repo_path(ROOT, comment_file)).write_text('\n'.join(comment_source))
     write('workspace_pane_comment_preservation.json', {'source': SOURCE, 'comments': comments})
 
     found = declarations('workspacepane')

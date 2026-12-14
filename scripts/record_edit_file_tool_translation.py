@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact rank 84 production, comment, macro and derive inventory."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -25,7 +26,7 @@ OWNERS = ['new_native', 'native_count', 'downgrade_native', 'upgrade_native', 'r
 
 
 def write(stem, value):
-    (ROOT / 'docs' / ('edit_file_tool_' + stem + '.json')).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / ('edit_file_tool_' + stem + '.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -44,7 +45,7 @@ def record(path):
         marker = f"edit_file_tool.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker] + ['// ' + text for text in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     found = declarations('editfiletool')
 

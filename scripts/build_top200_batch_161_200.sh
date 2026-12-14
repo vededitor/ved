@@ -9,13 +9,14 @@ flags=(-ownership -W -gc none -no-parallel -cc gcc -path "$PWD|@vlib|@vmodules")
 modules=(golang linewrapper editreversal typescriptlang textline shellcommandparser defaultcolors acpmention vscodeimport formatprompt)
 if (( $# > 0 )); then modules=("$@"); fi
 for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
     case "$module" in
         golang|linewrapper|editreversal|typescriptlang|textline|shellcommandparser|defaultcolors|acpmention|vscodeimport|formatprompt) ;;
         *) printf 'Unknown batch module: %s\n' "$module" >&2; exit 1 ;;
     esac
-    "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/top200_batch/${module}.so" "$module"
+    "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/top200_batch/${module}.so" "$module_path"
     printf 'PRODUCTION_PASS %s\n' "$module"
-    for test_file in "$module"/*_test.v; do
+    for test_file in "$module_path"/*_test.v; do
         [[ -f "$test_file" ]] || continue
         test_binary="build/top200_batch/${module}_$(basename "$test_file" .v)"
         "$V_COMPILER" "${flags[@]}" -o "$test_binary" "$test_file"

@@ -1,8 +1,8 @@
 module main
 
-import completionprovider
-import geometry
-import visualtestrunner
+import modules.agent.completionprovider
+import modules.gpui.geometry
+import modules.application.visualtestrunner
 
 fn main() {
 	line := '@file src/main.v'.to_owned()

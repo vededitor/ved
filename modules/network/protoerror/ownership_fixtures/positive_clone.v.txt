@@ -1,0 +1,10 @@
+module main
+
+import modules.network.protoerror
+
+fn main() {
+	rpc := protoerror.ErrorCode.forbidden.with_tag('scope', 'project')
+	copy := rpc.cloned()
+	wrapped := rpc.anyhow()
+	assert wrapped.msg() == copy.msg()
+}

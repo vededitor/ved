@@ -2,17 +2,17 @@
 // Link every production declaration and exercise owned APIs from all ten ports.
 module main
 
-import agentdiff
-import codecontextmenus
-import debuggerpanel
-import editpredictionbutton
-import extensionhost
-import inlineassistant
-import notebookui
+import modules.agent.agentdiff
+import modules.editor.codecontextmenus
+import modules.debugger.debuggerpanel
+import modules.agent.edit_prediction.editpredictionbutton
+import modules.extensions.extensionhost
+import modules.agent.inlineassistant
+import modules.terminal.notebookui
 import sync.arc
-import vimcore
-import wrapmap
-import zedbootstrap
+import modules.vim.vimcore
+import modules.editor.wrapmap
+import modules.application.zedbootstrap
 
 fn retained_wrap_snapshot() wrapmap.WrapSnapshot {
 	tab := wrapmap.tab_snapshot(wrapmap.TabData{ text: 'retained é🙂'.to_owned() }, 0, 4)

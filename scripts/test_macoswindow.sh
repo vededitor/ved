@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/macoswindow build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
-  -path "$PWD|@vlib|@vmodules" -o build/macoswindow/behavior macoswindow/behavior_test.v \
+  -path "$PWD|@vlib|@vmodules" -o build/macoswindow/behavior modules/platform/macos/macoswindow/behavior_test.v \
   > build/macoswindow/test_compile.log 2>&1 || { cat build/macoswindow/test_compile.log; exit 1; }
 if ! build/macoswindow/behavior > build/macoswindow/behavior.log 2>&1; then
   cat build/macoswindow/behavior.log

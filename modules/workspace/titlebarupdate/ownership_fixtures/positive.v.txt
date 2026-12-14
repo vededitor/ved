@@ -1,0 +1,13 @@
+module main
+
+import modules.workspace.titlebarupdate
+
+fn inspect(view &titlebarupdate.UpdateVersion) {
+	assert !view.show_update_in_menu_bar()
+}
+
+fn main() {
+	view := titlebarupdate.UpdateVersion{}
+	inspect(&view)
+	inspect(&view)
+}

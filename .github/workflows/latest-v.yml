@@ -22,10 +22,13 @@ jobs:
         run: bash scripts/update_v.sh
       - name: Audit source inventories and comments
         run: python3 scripts/check_translation.py
+      - name: Check the repository layout
+        run: python3 scripts/check_repository_layout.py
       - name: Check every module migrated to current lifetime syntax
         run: |
           for module in projectpanel sidebar multibuffer bedrock zetaprompt blockmap languagebuffer lspcommand editorsplit; do
-            "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared "$module"
+            module_path="$(python3 scripts/repository_layout.py "$module")"
+            "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared "$module_path"
           done
       - name: Run native regressions for every migrated module
         run: |
@@ -46,7 +49,7 @@ jobs:
       - name: Build the latest upstream V compiler
         run: bash scripts/update_v.sh
       - name: Check the combined application with ownership enabled
-        run: '"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check .'
+        run: '"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check cmd/native_demo'
 
   native-application:
     runs-on: ubuntu-24.04
@@ -61,7 +64,7 @@ jobs:
         run: bash scripts/update_v.sh
       - name: Compile and run production-path native regressions
         run: |
-          "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc gcc -o build/native_build_regressions tests/native_build_regressions
+          "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc gcc -o build/native_build_regressions tests/integration/native_build_regressions
           timeout 60s ./build/native_build_regressions
       - name: Compile and link the combined application
         run: bash scripts/build_native_demo.sh

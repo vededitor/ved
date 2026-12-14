@@ -9,6 +9,7 @@ remain separate from the compile/behavior claims recorded here.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import json
 import os
@@ -23,7 +24,7 @@ from validate_top1000_next20 import (
 )
 
 EXAMPLE = ROOT / 'examples/top1000_next20/main.v'
-OUTPUT = ROOT / 'docs/top1000_next20_validation.json'
+OUTPUT = ROOT / 'translations/validation/top1000_next20_validation.json'
 VALIDATOR = ROOT / 'scripts/validate_top1000_next20.py'
 OWNERSHIP_ERROR = re.compile(
     r'use of moved value|because it is borrowed|cannot .*borrow|cannot return .*local|outlive|lifetime',
@@ -42,7 +43,7 @@ def relative_file(name):
     relative = PurePosixPath(name)
     if relative.is_absolute() or '..' in relative.parts:
         fail(f'Invalid repository-relative input path: {name}')
-    return ROOT / str(relative)
+    return repo_path(ROOT, str(relative))
 
 
 def file_hashes(directory):
@@ -66,7 +67,7 @@ def compiler_identity():
 
 def expected_checks(module):
     labels = {module + '_production': False}
-    tests = sorted((ROOT / module).glob('*_test.v'))
+    tests = sorted((repo_path(ROOT, module)).glob('*_test.v'))
     if not tests:
         fail(f'{module}: missing behavior tests')
     behavior_groups = sum(len(re.findall(r'^fn test_\w+\(', test.read_text(), re.M)) for test in tests)
@@ -74,7 +75,7 @@ def expected_checks(module):
         base = module + '_' + test.stem
         labels[base + '_compile'] = False
         labels[base + '_run'] = False
-    fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+    fixtures = sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt'))
     positive, negative = 0, 0
     for fixture in fixtures:
         base = module + '_' + fixture.name.removesuffix('.v.txt')
@@ -122,7 +123,7 @@ def check_receipt(path, selection, rows, audits, identity):
         module = record['module']
         if record.get('status') != 'passed':
             fail(f'{module}: module record is not passed')
-        current_files = file_hashes(ROOT / module)
+        current_files = file_hashes(repo_path(ROOT, module))
         if not current_files or record.get('file_sha256') != current_files:
             fail(f'{module}: production/test/fixture files differ or are missing')
         current_dependencies = dependency_fingerprints(module)
@@ -209,13 +210,13 @@ def main():
     if len(rows) != 20:
         fail('Duplicate selected module')
     for name, row in rows.items():
-        mapping = json.loads((ROOT / row['translation_map']).read_text())
+        mapping = json.loads((repo_path(ROOT, row['translation_map'])).read_text())
         if mapping.get('status') != 'completed':
             fail(f'{name}: translation map is not completed')
     audits = {name: audit(row, selection, args.source_root) for name, row in rows.items()}
     compiler, compiler_source, identity = compiler_identity()
     output = args.output.resolve()
-    paths = [path.resolve() for path in args.report] if args.report else list((ROOT / 'docs').glob('top1000_next20_*validation.json'))
+    paths = [path.resolve() for path in args.report] if args.report else list((ROOT / "translations").rglob('top1000_next20_*validation.json'))
     paths = [path for path in paths if path.resolve() != output]
     records, receipts, ignored = collect(paths, selection, rows, audits, identity)
     totals = {key: sum(record[key] for record in records) for key in (
@@ -226,20 +227,20 @@ def main():
                               receipts=receipts, ignored_receipts=ignored), indent=2))
         return
 
-    imports = set(re.findall(r'^import ([\w.]+)', EXAMPLE.read_text(), re.M))
+    imports = {name.rsplit(".", 1)[-1] for name in re.findall(r'^import ([\w.]+)', EXAMPLE.read_text(), re.M)}
     if not set(rows) <= imports:
         fail('Combined example does not import every selected module')
     dependencies = set(rows)
     for module in rows:
         dependencies.update(local_dependencies(module))
     combined_inputs = {str(path.relative_to(ROOT)): digest(path)
-        for module in sorted(dependencies) for path in sorted((ROOT / module).glob('*.v'))
+        for module in sorted(dependencies) for path in sorted((repo_path(ROOT, module)).glob('*.v'))
         if not path.name.endswith('_test.v')}
     combined_inputs[str(EXAMPLE.relative_to(ROOT))] = digest(EXAMPLE)
     controls = {str(path.relative_to(ROOT)): digest(path) for path in (
         Path(__file__).resolve(), VALIDATOR, ROOT / 'scripts/source_inventory.py', ROOT / 'v.mod',
-        ROOT / 'top1000.txt', SELECTION)}
-    controls.update({row['translation_map']: digest(ROOT / row['translation_map']) for row in rows.values()})
+        ROOT / 'translations/rankings/top1000.txt', SELECTION)}
+    controls.update({row['translation_map']: digest(repo_path(ROOT, row['translation_map'])) for row in rows.values()})
     report = dict(kind='aggregate', status='in_progress', source_revision=selection['source_revision'],
         selected_ranks=[row['rank'] for row in selection['modules']], compiler=identity, flags=FLAGS,
         modules=records, totals=totals, validation_receipts=receipts, validation_inputs=controls,
@@ -294,7 +295,7 @@ def main():
     # change during the combined build or its normal/sanitizer execution.
     for module in records:
         name = module['module']
-        if file_hashes(ROOT / name) != module['file_sha256']:
+        if file_hashes(repo_path(ROOT, name)) != module['file_sha256']:
             fail(f'{name}: files changed during combined validation')
         if dependency_fingerprints(name) != module['local_dependency_sha256']:
             fail(f'{name}: dependencies changed during combined validation')
@@ -303,7 +304,7 @@ def main():
             if digest(relative_file(name)) != expected:
                 fail(f'Input changed during combined validation: {name}')
     current_production = {str(path.relative_to(ROOT)): digest(path)
-        for module in sorted(dependencies) for path in sorted((ROOT / module).glob('*.v'))
+        for module in sorted(dependencies) for path in sorted((repo_path(ROOT, module)).glob('*.v'))
         if not path.name.endswith('_test.v')}
     current_production[str(EXAMPLE.relative_to(ROOT))] = digest(EXAMPLE)
     if current_production != combined_inputs:

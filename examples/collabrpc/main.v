@@ -1,6 +1,6 @@
 module main
 
-import collabrpc
+import modules.collaboration.collabrpc
 import sync.arc
 
 __global released_services = 0

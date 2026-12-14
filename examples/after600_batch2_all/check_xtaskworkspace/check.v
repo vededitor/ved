@@ -1,6 +1,6 @@
-// Public ownership integration control from xtaskworkspace/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from tooling/xtaskworkspace/ownership_fixtures/positive.v.txt.
 module check_xtaskworkspace
-import xtaskworkspace
+import tooling.xtaskworkspace
 fn cargo() !xtaskworkspace.Metadata {
 	return xtaskworkspace.Metadata{json_document: '{"packages":[]}'}
 }

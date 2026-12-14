@@ -3,29 +3,29 @@
 // Imported ownership controls exercise all twenty modules together.
 module main
 
-import a11ydebug
-import acptransport
-import cloudapiclient
-import collabuserservice
-import debuggermemory
-import editreindent
-import gpuiarena
-import gpuibenchmacro
-import gpuicolor
-import helixobject
-import inspectorreflection
-import lmstudioclient
-import platformappmenu
-import predictionexample
-import snippetcore
+import modules.gpui.a11ydebug
+import modules.agent.acp.acptransport
+import modules.network.cloudapiclient
+import modules.collaboration.collabuserservice
+import modules.project.debuggermemory
+import modules.agent.editreindent
+import modules.gpui.gpuiarena
+import modules.gpui.gpuibenchmacro
+import modules.gpui.gpuicolor
+import modules.vim.helixobject
+import modules.gpui.inspectorreflection
+import modules.llm.providers.lmstudioclient
+import modules.gpui.platformappmenu
+import modules.agent.edit_prediction.predictionexample
+import modules.language.snippetcore
 import sync.arc
-import uiavatar
-import uimodal
-import windowsdialog
-import windowshadowexample
-import workspacemodallayer
-import xaisubscribed
-import xaisubscribedprovider
+import modules.ui.uiavatar
+import modules.ui.uimodal
+import modules.platform.windows.windowsdialog
+import modules.gpui.windowshadowexample
+import modules.workspace.workspacemodallayer
+import modules.llm.providers.xaisubscribed
+import modules.llm.providers.xaisubscribedprovider
 
 // Rank 883: crates/snippet/src/snippet.rs
 fn snippetcore_parsed_local() snippetcore.Snippet {

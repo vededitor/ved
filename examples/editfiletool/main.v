@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import editfiletool
+import modules.agent.editfiletool
 
 fn main() {
 	println(editfiletool.example_summary())

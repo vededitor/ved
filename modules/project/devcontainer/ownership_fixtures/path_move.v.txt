@@ -1,0 +1,7 @@
+module main
+import modules.project.devcontainer
+fn main() {
+	path := 'features/example'.to_owned()
+	_ := devcontainer.FeatureManifest.new_feature('example_0', 'example', path, devcontainer.FeatureJson{})
+	println(path)
+}

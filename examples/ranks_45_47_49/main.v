@@ -1,8 +1,8 @@
 module main
 
-import displaymap
-import markdownpreview
-import hoverpopover
+import modules.editor.displaymap
+import modules.ui.markdownpreview
+import modules.editor.hoverpopover
 
 fn main() {
 	$if !ownership ? {

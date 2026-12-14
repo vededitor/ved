@@ -28,6 +28,7 @@ modules=("${all_modules[@]}")
 if (( $# > 0 )); then
     modules=("$@")
     for module in "${modules[@]}"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
         if [[ " ${all_modules[*]} " != *" $module "* ]]; then
             printf 'Unknown batch module: %s\n' "$module" >&2
             exit 2
@@ -35,9 +36,10 @@ if (( $# > 0 )); then
     done
 fi
 for module in "${modules[@]}"; do
-    "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/top200_after150/lib${module}.so" "$module"
+    module_path="$(python3 scripts/repository_layout.py "$module")"
+    "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/top200_after150/lib${module}.so" "$module_path"
     printf 'PRODUCTION_PASS %s\n' "$module"
-    for source in "$module"/*_test.v; do
+    for source in "$module_path"/*_test.v; do
         [[ -f "$source" ]] || continue
         binary="build/top200_after150/${module}_$(basename "$source" .v)"
         "$V_COMPILER" "${flags[@]}" -o "$binary" "$source"

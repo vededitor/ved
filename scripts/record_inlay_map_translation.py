@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record and verify rank 102's exact production bodies and translated comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -75,7 +76,7 @@ OWNERSHIP = ('Unmodified V -ownership: InlayMap, Inlay, yielded Chunk strings/ar
  'No ownership suppression, raw pointer escape or compiler modification is used.')
 
 def write(name, value):
-    (ROOT/'docs'/f'inlay_map_{name}.json').write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'inlay_map_{name}.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False)+'\n')
 
 def record(path):
     raw=path.read_bytes()
@@ -114,7 +115,7 @@ def record(path):
         line=line_at(match.start())
         derives.append({'source_line':line,'rust_derive':production[match.start():match.end()],'status':'translated','adaptation':'Scalar coordinate/summary types retain value semantics and structural equality; InlaySnapshot.clone retains Arc owners. Transform and yielded chunks implement IClone; row iterator clones retain the same immutable snapshot owners. Debug and ordering use V structural formatting and explicit point/anchor comparison.'})
     write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'inlaymap','functions':entries,'macros':macros,'closures':closures,'derives':derives,'ownership_adaptations':{'mode':'Unmodified V -ownership with -no-skip-unused','details':OWNERSHIP,'borrowed_aggregate_adaptation':'The pinned compiler accepted moving a snapshot with a live returned cursor aggregate, even with named lifetimes, Owned and explicit Drop. Returned cursors now retain real Arc snapshot owners instead of storing that unchecked loan. Returned buffer views likewise clone their Arc owner because receiver-returned loans are not reliably retained by the checker. All public returned view/cursor values own their retained state; direct borrow and move rejection fixtures validate the chosen boundary.', 'dependencies':'Materialized buffer/anchor/style data and UiHost are explicit external boundaries; TransformTree uses linear cursors instead of the missing persistent SumTree; see inlay_map_adapters.md.'}})
-    for target in (ROOT/'inlaymap').glob('*.v'):
+    for target in (ROOT/'modules/editor/inlaymap').glob('*.v'):
         if target.name == 'source_comments.v':continue
         target.write_text(re.sub(r'^// BEGIN inlay_map adapted L\d+\n.*?^// END inlay_map adapted\n','',target.read_text(),flags=re.M|re.S))
     ledger=['// SPDX-License-Identifier: GPL-3.0-or-later','// Copyright Zed Industries, Inc. Original production comments retained verbatim.','module inlaymap','']
@@ -123,7 +124,7 @@ def record(path):
         line=c['line'];marker=f'inlay_map.rs:L{line}:C{index:03d}'
         ledger += ['// '+marker]+['// '+part for part in c['text'].splitlines()]+['']
         symbol,adapted=COMMENTS[line]
-        filename=found[symbol];target=ROOT/filename;value=target.read_text();name=symbol.split('.')[-1]
+        filename=found[symbol];target=repo_path(ROOT, filename);value=target.read_text();name=symbol.split('.')[-1]
         rx=r'^(?:pub\s+)?fn\s+(?:\([^\n]*\)\s+)?'+re.escape(name)+r'(?:\[[^\n]*?\])?\('
         matches=list(re.finditer(rx,value,re.M))
         if '.' in symbol:
@@ -133,7 +134,7 @@ def record(path):
         block=f'// BEGIN inlay_map adapted L{line}\n// {adapted}\n// END inlay_map adapted\n'
         pos=matches[0].start();target.write_text(value[:pos]+block+value[pos:])
         comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'inlaymap/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':[symbol]})
-    (ROOT/'inlaymap/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+    (ROOT/'modules/editor/inlaymap/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     cargo=path.parents[2]/'Cargo.toml'
     cargo_raw=cargo.read_bytes()

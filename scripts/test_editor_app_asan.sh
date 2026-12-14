@@ -19,7 +19,7 @@ export UBSAN_OPTIONS="${UBSAN_OPTIONS:-halt_on_error=1:print_stacktrace=1}"
 flags=(-ownership -enable-globals -nocache -no-parallel -gc none -cc gcc
        -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer -g'
        -ldflags '-fsanitize=address,undefined')
-"$v_compiler" "${flags[@]}" -o build/editor-ui/document_asan editorapp/document_test.v
+"$v_compiler" "${flags[@]}" -o build/editor-ui/document_asan modules/application/editorapp/document_test.v
 bash scripts/run_editor_test.sh ./build/editor-ui/document_asan
-"$v_compiler" "${flags[@]}" -o build/editor-ui/integration_asan tests/editor_app
+"$v_compiler" "${flags[@]}" -o build/editor-ui/integration_asan tests/desktop/editor_app
 bash scripts/run_editor_test.sh --timeout 180 ./build/editor-ui/integration_asan

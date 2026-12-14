@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import gpuidiv as d
+import modules.gpui.gpuidiv as d
 
 __global released = [128]int{}
 __global built_tooltips = 0

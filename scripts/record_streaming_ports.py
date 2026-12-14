@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record pinned production function/comment coverage for the three streaming ports."""
+from repository_layout import repo_path
 from pathlib import Path
 import argparse, hashlib, json, re
 from source_inventory import inventory
@@ -38,7 +39,7 @@ def record(source_root):
             if function['test_only']:
                 continue
             file, symbol = target(module, function)
-            code = (ROOT / file).read_text()
+            code = (repo_path(ROOT, file)).read_text()
             assert re.search(r'\bfn\s+(?:\([^)]*\)\s*)?' + re.escape(symbol) + r'(?:\[|\s*\()', code), (file, symbol)
             functions.append({'source_line': function['source_line'], 'rust': function['rust_name'], 'rust_owner': function['rust_owner'], 'file': file, 'symbols': [symbol]})
         comments = [{'source_line': entry['line'], 'text': entry['text']} for entry in actual['comments']]
@@ -49,12 +50,12 @@ def record(source_root):
             'excluded_inline_test_modules': actual['excluded_inline_test_modules'],
             'functions': functions, 'comments': comments,
         }
-        (ROOT / 'docs' / f'{module}_translation.json').write_text(json.dumps(spec, indent=2) + '\n')
+        (repo_path(ROOT, Path("docs") / (f'{module}_translation.json'))).write_text(json.dumps(spec, indent=2) + '\n')
         ledger = '// SPDX-License-Identifier: GPL-3.0-or-later\nmodule ' + module + '\n\n// Indexed upstream commentary; V logic preserves these contracts.\n'
         for comment in comments:
             ledger += '\n// ' + source.name + ':' + str(comment['source_line']) + '\n'
             ledger += '\n'.join('// ' + line for line in comment['text'].splitlines()) + '\n'
-        (ROOT / module / 'source_comments.v').write_text(ledger)
+        (repo_path(ROOT, module) / 'source_comments.v').write_text(ledger)
         print(f'{module}: {len(functions)} production functions, {len(comments)} comment tokens')
 
 if __name__ == '__main__':

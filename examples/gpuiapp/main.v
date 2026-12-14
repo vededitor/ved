@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import gpuiapp
+import modules.gpui.gpuiapp
 
 __global (
 	released = map[u64]int{}

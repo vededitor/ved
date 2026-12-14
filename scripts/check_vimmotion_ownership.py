@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require ownership diagnostics at the public motion/snapshot API boundary."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -14,7 +15,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-check', '-path', f'{ROOT}|@vlib|@vmodules']
 CASES = {
     'moved_motion': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn consume(value vimmotion.Motion) { _ = value.kind }
 fn main() {
  value := vimmotion.Motion{kind: .next_word_start}
@@ -23,7 +24,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'moved_snapshot': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn consume(value vimmotion.DisplaySnapshot) { _ = value.text.len }
 fn main() {
  value := vimmotion.new_snapshot('owned'.to_owned(), vimmotion.SnapshotOptions{})
@@ -32,7 +33,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'move_borrowed_snapshot': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn consume(value vimmotion.DisplaySnapshot) { _ = value.text.len }
 fn main() {
  value := vimmotion.new_snapshot('owned'.to_owned(), vimmotion.SnapshotOptions{})
@@ -42,7 +43,7 @@ fn main() {
 }
 ''', 'borrowed', 7),
     'motion_consumed_by_vim_api': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn command(_ u64, value vimmotion.VimCommand) ! { _ = value.kind }
 fn main() {
  mut vim := vimmotion.Vim{host: vimmotion.VimHost{command: command}}
@@ -52,7 +53,7 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'search_motion_consumed_by_vim_api': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn main() {
  mut vim := vimmotion.Vim{}
  value := vimmotion.Motion{kind: .zed_search_result, prior_selections: [vimmotion.AnchorRange{}]}
@@ -61,7 +62,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'scoped_borrows_and_independent_clone': ('''module main
-import vimmotion
+import modules.vim.vimmotion
 fn consume(value vimmotion.Motion) { _ = value.kind }
 fn main() {
  snapshot := vimmotion.new_snapshot('one two'.to_owned(), vimmotion.SnapshotOptions{})
@@ -93,4 +94,4 @@ record = {**identity,
           'flags': FLAGS[:5], 'cases': results}
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(result['passed'] for result in results): raise SystemExit(1)
-(ROOT / 'docs/vim_motion_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'vim_motion_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

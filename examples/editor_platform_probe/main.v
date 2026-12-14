@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import editorplatform as platform
+import modules.platform.native.editorplatform as platform
 import os
 import time
 

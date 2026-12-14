@@ -13,14 +13,14 @@ BASELINE = '1ccb7a8961fa0173b6fbd2c1bd31fa5afa3b1eed'
 
 
 def main():
-    selection = json.loads((ROOT / 'docs/after800_batch7_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/after800_batch7_selection.json').read_text())
     assert selection['selection_baseline'] == BASELINE
     assert selection['requested_source_count'] == selection['selected_source_count'] == 20
     assert [row['rank'] for row in selection['modules']] == [927, 928, 929, *range(931, 948)]
     snapshot = Snapshot(BASELINE)
     try:
         ranking = snapshot.read('top1000.txt')
-        assert (ROOT / 'top1000.txt').read_bytes() == ranking
+        assert (ROOT / 'translations/rankings/top1000.txt').read_bytes() == ranking
         provenance = snapshot.json('docs/top1000_ranking.json')
         assert selection['source_revision'] == provenance['source_revision']
         assert hashlib.sha256(ranking).hexdigest() == provenance['ranking_sha256']
@@ -57,7 +57,7 @@ def main():
             ignored_nonclaim_metadata_files=len(ignored), production_v_files=len(production),
             modules=checked,
             scope='Immutable-baseline claim and source-reference audit; functions and comments are audited separately against pinned Rust blobs.')
-        (ROOT / 'docs/after800_batch7_selection_proof.json').write_text(json.dumps(report, indent=2) + '\n')
+        (ROOT / 'translations/validation/after800_batch7_selection_proof.json').write_text(json.dumps(report, indent=2) + '\n')
         print('Verified twenty unclaimed ranks 927–947 (excluding 930) at ' + BASELINE)
     finally:
         snapshot.close()

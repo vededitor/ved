@@ -1,8 +1,8 @@
 module main
 
-import gpuiapp
-import collabrpc
-import gpuiplatform
+import modules.gpui.gpuiapp
+import modules.collaboration.collabrpc
+import modules.gpui.gpuiplatform
 
 // The source connection guard is transferred into this scope and released when
 // the scope exits. The shared counter remains available to its original owner.

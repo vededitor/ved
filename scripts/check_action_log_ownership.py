@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile real action-log owners/borrowed views and reject lifetime violations."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +17,7 @@ expected={'host_move':'use of moved value','entity_move':'use of moved value','l
  'snapshot_reassign_borrow':'cannot assign to .*borrowed','snapshot_move':'use of moved value'}
 results=[]
 for name,diagnostic in expected.items():
- source=ROOT/'actionlog/ownership_fixtures'/(name+'.v.txt')
+ source=ROOT/'modules/text/actionlog/ownership_fixtures'/(name+'.v.txt')
  target=BUILD/(name+'.v');target.write_bytes(source.read_bytes())
  line=next(i for i,text in enumerate(target.read_text().splitlines(),1) if 'expected ownership error' in text)
  run=subprocess.run([compiler,*flags,'-check',str(target)],cwd=ROOT,capture_output=True,text=True)
@@ -27,7 +28,7 @@ for name,diagnostic in expected.items():
  results.append({'fixture':str(source.relative_to(ROOT)),'expected_line':line,'expected_diagnostic':diagnostic,'rejected':True,'exit_code':run.returncode,
   'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest()})
  print(name+': correctly rejected')
-source=ROOT/'actionlog/ownership_fixtures/positive.v.txt';target=BUILD/'positive.v';target.write_bytes(source.read_bytes())
+source=ROOT/'modules/text/actionlog/ownership_fixtures/positive.v.txt';target=BUILD/'positive.v';target.write_bytes(source.read_bytes())
 run=subprocess.run([compiler,*flags,'-o',str(BUILD/'positive'),str(target)],cwd=ROOT,capture_output=True,text=True)
 (BUILD/'positive_build.log').write_text(run.stdout+run.stderr)
 assert run.returncode==0,run.stdout+run.stderr
@@ -35,5 +36,5 @@ run=subprocess.run([str(BUILD/'positive')],cwd=ROOT,capture_output=True,text=Tru
 output=run.stdout+run.stderr
 (BUILD/'positive.log').write_text(output)
 assert run.returncode==0 and 'positive ownership control passed' in output,output
-(ROOT/'docs/action_log_ownership_validation.json').write_text(json.dumps({'flags':flags,'negative_fixtures':results,'positive_control':{'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip()}},indent=2)+'\n')
+(validation_output(ROOT, 'action_log_ownership_validation.json')).write_text(json.dumps({'flags':flags,'negative_fixtures':results,'positive_control':{'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip()}},indent=2)+'\n')
 print(output,end='')

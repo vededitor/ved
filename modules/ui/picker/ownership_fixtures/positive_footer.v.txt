@@ -1,0 +1,10 @@
+module main
+
+import modules.ui.picker
+
+fn main() {
+	entry := picker.button('Toggle', .toggle_preview)
+	checked := entry.clone().toggled(true)
+	assert checked.checked or { false }
+	assert entry.checked == none
+}

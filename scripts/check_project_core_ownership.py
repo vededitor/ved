@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile real projectcore move/borrow failures and execute owned lifecycle probes."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -33,7 +34,7 @@ for name, diagnostic in {
     'path_live_borrow': 'cannot move .*borrowed',
     'path_reassign_borrow': 'cannot assign to .*borrowed',
 }.items():
-    source = ROOT / 'projectcore/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/project/projectcore/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1)
@@ -69,4 +70,4 @@ report = {'flags': FLAGS, 'negative_fixtures': negative, 'positive_controls': po
               'Owned thread-result arrays trigger a clone-helper code-generation error in the pinned compiler; per-buffer workers use an owned completion channel instead.',
               'Missing native implementations remain explicit errors; injected fixtures exercise selected-file logic without claiming that GPUI, transport or stores are ported.'
           ]}
-(ROOT / 'docs/project_core_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'project_core_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')

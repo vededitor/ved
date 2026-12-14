@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 60's exact production inventory, comments, macros and adapters."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -14,7 +15,7 @@ COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 SHA256 = '39a64767bbf4b58761729dabd539461ffbda1fa600f0dc077c92aa98fa9e89ac'
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def symbols_for(item):
     name, owner = item['rust_name'], item['rust_owner']
@@ -74,7 +75,7 @@ def record(path):
         marker = f"list.rs:L{comment['line']}:C{index:04d}"
         lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'marker': marker, 'text': comment['text'], 'v_file': 'gpuilist/source_comments.v'})
-    (ROOT / 'gpuilist/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/gpui/gpuilist/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('gpui_list_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     production = ''.join(raw.decode().splitlines(keepends=True)[:1747])
     masked, _ = mask_rust(production)

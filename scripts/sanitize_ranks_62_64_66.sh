@@ -11,12 +11,13 @@ if [ "$#" -eq 0 ]; then
   set -- zedfs editprediction terminalview
 fi
 for module in "$@"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     zedfs|editprediction|terminalview) ;;
     *) printf 'Unknown module: %s\n' "$module" >&2; exit 2 ;;
   esac
   found_suite=false
-  for source_file in "$module"/*_test.v; do
+  for source_file in "$module_path"/*_test.v; do
     [ -f "$source_file" ] || continue
     found_suite=true
     suite_name="${source_file##*/}"

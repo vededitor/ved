@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate exact rank-26 provenance, production inventory and comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +17,7 @@ SHA256 = '255cf2536074853b86fb2bde3b31abc9dfb35697a9676de57c0a65727059e274'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def symbol(item):
@@ -92,7 +93,7 @@ def record(path):
         marker = f"worktree.rs:L{item['line']}:C{index:03d}"
         comment_lines.extend(['// ' + marker, *['// ' + line for line in item['text'].splitlines()], ''])
         comments.append({'source_line': item['line'], 'marker': marker, 'text': item['text'], 'v_file': 'worktree/source_comments.v'})
-    (ROOT / 'worktree/source_comments.v').write_text('\n'.join(comment_lines).rstrip() + '\n')
+    (ROOT / 'modules/project/worktree/source_comments.v').write_text('\n'.join(comment_lines).rstrip() + '\n')
     write('worktree_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('worktree')
     entries = []

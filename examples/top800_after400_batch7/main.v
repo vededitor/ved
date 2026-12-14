@@ -2,29 +2,29 @@
 // Integration of the twenty batch-seven ownership positive controls.
 module main
 
-import bedrockclient
-import bitbucketprovider
-import createdirectorytool
-import directxatlas
-import fuzzymatcher
-import fuzzynucleostrings
-import githubprovider
-import gpuiinput
-import hostfilesystemlocation
-import languageselector
-import macpasteboard
-import metalatlas
-import modeline
+import modules.llm.providers.bedrockclient
+import modules.git.bitbucketprovider
+import modules.agent.createdirectorytool
+import modules.platform.windows.directxatlas
+import modules.search.fuzzymatcher
+import modules.search.fuzzynucleostrings
+import modules.git.githubprovider
+import modules.gpui.gpuiinput
+import modules.sandbox.hostfilesystemlocation
+import modules.language.languageselector
+import modules.platform.macos.macpasteboard
+import modules.platform.macos.metalatlas
+import modules.language.modeline
 import os
-import pendingbindings
-import projectsymbols
-import proxyhandshake
-import proxyhandshakestate
-import replplainoutput
-import reqwestclient
+import modules.vim.pendingbindings
+import modules.project.projectsymbols
+import modules.network.proxyhandshake
+import modules.network.proxyhandshakestate
+import modules.terminal.replplainoutput
+import modules.network.reqwestclient
 import sync.arc
-import systemnotifications
-import textpatch
+import modules.platform.macos.systemnotifications
+import modules.text.textpatch
 
 // Imported ownership fixture: createdirectorytool
 fn createdirectorytool_release(_ u64) {}

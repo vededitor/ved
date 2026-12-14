@@ -7,6 +7,7 @@ Run only after the caller confirms the exact final source commit. The fixed
 output is docs/top800_after400_batch18_coverage.json. No compilation, remote
 access, source edits, or full inventory output is performed.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -61,7 +62,7 @@ def source_identity(row):
 
 
 def generate(revision):
-    baseline_bytes = (ROOT / BASELINE).read_bytes()
+    baseline_bytes = (repo_path(ROOT, BASELINE)).read_bytes()
     baseline = json.loads(baseline_bytes)
     reader_bytes = Path(coverage_reader.__file__).read_bytes()
     require(baseline['status'] == 'observed_published_primary_source_inventory', 'Unexpected baseline status')
@@ -192,7 +193,7 @@ def main():
     args = parser.parse_args()
     try:
         report = generate(args.revision)
-        output = ROOT / OUTPUT
+        output = repo_path(ROOT, OUTPUT)
         output.write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(dict(revision=args.revision, output=OUTPUT,
                               counts=report['counts'], attribution=report['attribution']), indent=2))

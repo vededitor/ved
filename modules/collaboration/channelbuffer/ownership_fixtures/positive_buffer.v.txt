@@ -1,0 +1,17 @@
+module main
+import modules.collaboration.channelbuffer
+import modules.collaboration.channelstore
+import sync.arc
+
+fn retained() arc.Arc[channelstore.NativeBuffer] {
+	value := channelbuffer.ChannelBuffer{
+		remote: arc.new(channelstore.NativeBuffer{id: 7})
+		users: arc.new(channelstore.NativeUserStore{})
+	}
+	return value.buffer()
+}
+
+fn main() {
+	buffer := retained()
+	assert buffer.get().id == 7
+}

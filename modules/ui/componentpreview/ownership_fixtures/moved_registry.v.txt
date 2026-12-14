@@ -1,0 +1,12 @@
+module main
+import modules.ui.componentpreview as p
+
+fn consume(snapshot p.Registry) int {
+	return snapshot.len()
+}
+
+fn main() {
+	snapshot := p.Registry{components: [p.ComponentMetadata{id: 'sample'.to_owned()}]}
+	assert consume(snapshot) == 1
+	println(snapshot.len())
+}

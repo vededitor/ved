@@ -9,6 +9,7 @@ Usage: python scripts/check_page_data.py SOURCE_PAGE_DATA_RS [REPO_ROOT]
 The complete result is written to docs/page_data_items.json.
 """
 
+from repository_layout import repo_path
 from pathlib import Path
 from collections import Counter
 import ast
@@ -203,7 +204,7 @@ def source_properties(record, fields):
 def load_partition_fields(repo):
     result = {}
     for part in ['general', 'layout', 'services', 'language']:
-        path = repo / 'docs' / ('page_data_' + part + '_fields.json')
+        path = repo_path(repo, Path("docs") / ('page_data_' + part + '_fields.json'))
         data = json.loads(path.read_text())
         for record in data.get('fields', data.get('settings', [])):
             line = record['source_line']
@@ -315,12 +316,12 @@ def main():
     assert test_marker, 'Expected trailing test module marker'
     rust = Parsed(text[:test_marker.start()], 'rust', 'crates/settings_ui/src/page_data.rs')
     vdocs = [Parsed(path.read_text(), 'v', str(path.relative_to(repo)))
-        for path in sorted((repo / 'settingspage').glob('*.v'))]
+        for path in sorted((repo / 'modules/settings/settingspage').glob('*.v'))]
     vfunctions = [f for doc in vdocs for f in function_declarations(doc)]
     symbols = {f['name'] for f in vfunctions}
     rust_functions = [f for f in inventory(source)['functions'] if not f['test_only']]
     function_map = {}
-    for path in sorted((repo / 'docs').glob('page_data*_map.json')):
+    for path in sorted((repo / "translations").rglob('page_data*_map.json')):
         data = json.loads(path.read_text())
         entries = data if isinstance(data, list) else data.get('functions', [])
         for entry in entries: function_map[entry['source_line']] = entry.get('v_symbols', [])
@@ -553,7 +554,7 @@ def main():
         'verified': not errors, 'errors': errors, 'notes': notes,
         'items': sorted(items, key=lambda x: x['source_line']), 'closures': closures,
     }
-    (repo / 'docs/page_data_items.json').write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n')
+    (repo / 'translations/reports/page_data_items.json').write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps({'counts': output['counts'], 'partition_settings': output['partition_settings'],
         'verified': output['verified'], 'error_count': len(errors)}, indent=2))
     for detail in errors: print('ERROR:', detail)

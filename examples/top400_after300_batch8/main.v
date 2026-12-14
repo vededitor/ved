@@ -3,17 +3,17 @@
 // Exercises local behavior and owned data; no native service is required.
 module main
 
-import gpuientitymap
-import editsession
-import diagnosticsview
-import acpterminal
-import editorfold
-import appletext
-import diffmultibuffer
-import terminalalacritty
-import wasmhost
-import replsession
-import lsplogstore as native
+import modules.gpui.gpuientitymap
+import modules.agent.editsession
+import modules.telemetry.diagnosticsview
+import modules.agent.acp.acpterminal
+import modules.editor.editorfold
+import modules.platform.macos.appletext
+import modules.git.diffmultibuffer
+import modules.terminal.terminalalacritty
+import modules.extensions.wasmhost
+import modules.terminal.replsession
+import modules.project.lsplogstore as native
 
 fn release_smoke(id u64) {
 	assert id > 0

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exact-line ownership diagnostics and native Arc/Weak release control."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -14,7 +15,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 CASES = {
     'snapshot_move': ('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 fn main() {
  snapshot := diff.DiffSnapshot{base_text: diff.local_text_snapshot(1, 1, 'owned'.to_owned())}
  shared := diff.share_snapshot(snapshot)
@@ -23,7 +24,7 @@ fn main() {
 }
 ''', 'moved value'),
     'native_entity_move': ('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 fn release(_ diff.NativeKind, _ u64) {}
 fn main() {
  base := diff.native_handle(1, .buffer, release)
@@ -34,7 +35,7 @@ fn main() {
 }
 ''', 'moved value'),
     'update_move': ('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 fn consume(update diff.DiffUpdate) { drop_owned(update) }
 fn main() {
  update := diff.DiffUpdate{base_text: diff.local_text_snapshot(1, 1, 'owned'.to_owned())}
@@ -43,7 +44,7 @@ fn main() {
 }
 ''', 'moved value'),
     'borrow_live_during_move': ('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 fn consume(owner diff.SharedText) { drop_owned(owner) }
 fn main() {
  owner := diff.shared_text('owned'.to_owned())
@@ -53,7 +54,7 @@ fn main() {
 }
 ''', 'because it is borrowed'),
     'borrow_live_during_assignment': ('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 fn main() {
  mut owner := diff.shared_text('owned'.to_owned())
  borrowed := &owner
@@ -64,7 +65,7 @@ fn main() {
 }
 positive = OUT / 'borrow_clone_release_positive.v'
 positive.write_text('''module main
-import bufferdiff as diff
+import modules.text.bufferdiff as diff
 __global released = 0
 fn release(_ diff.NativeKind, _ u64) { released++ }
 fn consume_text(owner diff.SharedText) { assert diff.shared_text_copy(&owner) == 'owned'; drop_owned(owner) }
@@ -120,7 +121,7 @@ for name, (source, expected) in CASES.items():
                     'passed': True, 'diagnostics': diagnostics})
     print(f'bufferdiff ownership: {name} rejected at {path.name}:{line}')
 identity = compiler_identity(COMPILER)
-(ROOT / 'docs/buffer_diff_ownership_validation.json').write_text(json.dumps({
+(validation_output(ROOT, 'buffer_diff_ownership_validation.json')).write_text(json.dumps({
     'module': 'bufferdiff', 'mode': '-ownership', 'flags': FLAGS,
     **identity,
     'positive': {'fixture': positive.name, 'compiled': True, 'executed': True,

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record all production functions, comments and macros in pinned rank 47."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -31,7 +32,7 @@ HELPERS = {
 }
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -54,7 +55,7 @@ def record(path):
         marker = f"markdown_preview_view.rs:L{comment['line']}:C{index:03d}"
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('markdown_preview_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('markdownpreview')
     entries = []

@@ -4,26 +4,26 @@
 // access credentials, send network requests, create files or open GUI windows.
 module main
 
-import activetoolchain
-import lmrequestconversion
-import ptyinfo
-import runbundling
-import gradientexample
-import journalcore
-import mermaidelementfixup
-import agentprofile
-import vimsubstitute
-import predictionqa
-import gpuifacade
-import helixduplicate
-import gitconflictset
-import encodingselector
-import editorlspext
-import remotekernels
-import appledisplaylink
-import applekeychain
-import diagnosticstool
-import utilmacros
+import modules.project.activetoolchain
+import modules.llm.lmrequestconversion
+import modules.terminal.ptyinfo
+import tooling.runbundling
+import modules.gpui.gradientexample
+import modules.telemetry.journalcore
+import modules.ui.mermaidelementfixup
+import modules.agent.agentprofile
+import modules.vim.vimsubstitute
+import modules.agent.edit_prediction.predictionqa
+import modules.gpui.gpuifacade
+import modules.vim.helixduplicate
+import modules.project.gitconflictset
+import modules.editor.encodingselector
+import modules.editor.editorlspext
+import modules.terminal.remotekernels
+import modules.platform.macos.appledisplaylink
+import modules.platform.macos.applekeychain
+import modules.agent.diagnosticstool
+import modules.foundation.utilmacros
 import sync.arc
 
 fn check_activetoolchain() {

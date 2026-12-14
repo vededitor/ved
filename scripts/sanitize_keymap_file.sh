@@ -7,7 +7,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -W -gc none -cc gcc -g \
  -cflags '-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie' \
  -ldflags '-fsanitize=address -no-pie' -nocache -no-parallel -no-skip-unused \
- -o build/keymap_file/behavior_asan keymapfile/keymap_file_test.v \
+ -o build/keymap_file/behavior_asan modules/settings/keymapfile/keymap_file_test.v \
  > build/keymap_file/asan_build.log 2>&1
 ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 \
  build/keymap_file/behavior_asan > build/keymap_file/asan.log 2>&1

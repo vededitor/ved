@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 module main
 
-import appkitfieldexample as field
+import modules.gpui.appkitfieldexample as field
 
 fn main() {
 	$if macos {

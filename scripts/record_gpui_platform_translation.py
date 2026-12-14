@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the exact rank-61 production functions, comments, and language features."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -10,7 +11,7 @@ SOURCE='crates/gpui/src/platform.rs'
 SHA256='b5b96bdf1a6a8d9b0180de52ce2a495e7a5cf0beb9a8147321e3582a70e3f736'
 
 def write(name,value):
- (ROOT/'docs'/('gpui_platform_'+name+'.json')).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / ('gpui_platform_'+name+'.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def snake(s):return re.sub(r'([a-z0-9])([A-Z])',r'\1_\2',s).lower()
 
@@ -98,7 +99,7 @@ def record(path):
   marker=f"platform.rs:L{c['line']}:C{index:04d}"
   ledger+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
   comments.append(dict(source_line=c['line'],marker=marker,text=c['text'],v_file='gpuiplatform/source_comments.v'))
- (ROOT/'gpuiplatform/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+ (ROOT/'modules/gpui/gpuiplatform/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
  write('comment_preservation',dict(source=SOURCE,source_commit=COMMIT,comments=comments))
  production=''.join(line if any(p['start_line']<=n<=p['end_line'] for p in inv['production_sections']) else '\n' for n,line in enumerate(text.splitlines(keepends=True),1))
  masked,_=mask_rust(production)
@@ -128,7 +129,7 @@ def record(path):
   closing.add(end);line=masked[:start].count('\n')+1
   if not excluded(line):closures.append(link(line,source_parameters=production[start:end+1],lowering='Typed callback, generic borrowed query, scoped loop, or synchronous weak-context update in the mapped body.'))
  types={}
- for p in (ROOT/'gpuiplatform').glob('*.v'):
+ for p in (ROOT/'modules/gpui/gpuiplatform').glob('*.v'):
   for m in re.finditer(r'^(?:pub\s+)?(?:struct|enum|type|interface)\s+(\w+)',p.read_text(),re.M):types[m[1]]=str(p.relative_to(ROOT))
  aliases={'UTF16Selection':'Utf16Selection'}
  derives=[]

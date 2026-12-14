@@ -7,9 +7,9 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 trap 'status=$?; if [ "$status" -ne 0 ]; then for f in build/rust_language/*.log; do [ ! -f "$f" ] || cat "$f"; done; fi; exit "$status"' EXIT
 "$V_COMPILER" -version | tee build/rust_language/compiler.log
 git -C "$(dirname "$V_COMPILER")" rev-parse HEAD | tee -a build/rust_language/compiler.log
-"$V_COMPILER" -ownership -W -nocache -no-parallel -check -shared rustlang > build/rust_language/check.log 2>&1
-"$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -shared -o build/rust_language/librustlang.so rustlang > build/rust_language/build.log 2>&1
-"$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -o build/rust_language/behavior rustlang/rust_language_test.v > build/rust_language/behavior_build.log 2>&1
+"$V_COMPILER" -ownership -W -nocache -no-parallel -check -shared modules/language/languages/rustlang > build/rust_language/check.log 2>&1
+"$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -shared -o build/rust_language/librustlang.so modules/language/languages/rustlang > build/rust_language/build.log 2>&1
+"$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -nocache -no-parallel -no-skip-unused -o build/rust_language/behavior modules/language/languages/rustlang/rust_language_test.v > build/rust_language/behavior_build.log 2>&1
 build/rust_language/behavior > build/rust_language/behavior.log 2>&1
 cat build/rust_language/behavior.log
 V_COMPILER="$V_COMPILER" python3 scripts/check_rust_language_ownership.py

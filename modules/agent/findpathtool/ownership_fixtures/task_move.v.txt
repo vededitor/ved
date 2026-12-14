@@ -1,0 +1,8 @@
+module main
+import modules.agent.findpathtool
+fn consume(task findpathtool.Task) { assert !task.completed() }
+fn main() {
+	value := findpathtool.Task{}
+	consume(value)
+	consume(value) // expected: use of moved value: `value`
+}

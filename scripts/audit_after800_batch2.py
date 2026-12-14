@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check twenty selected ports after rank 800 against the pinned source inventory."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -107,14 +108,14 @@ def query_macro_arms(text):
 def audit(source_root, selected):
     if not __debug__:
         raise RuntimeError('Source auditing requires Python assertions; disable -O/PYTHONOPTIMIZE.')
-    manifest = json.loads((ROOT / 'docs/after800_batch2_selection.json').read_text())
+    manifest = json.loads((ROOT / 'translations/reports/after800_batch2_selection.json').read_text())
     assert manifest['source_revision'] == REVISION
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 20
     ranking_paths = {row.get('ranking_file', manifest.get('ranking_file', 'top1000.txt'))
                      for row in manifest['modules']}
     ranked = {}
     for ranking_path in sorted(ranking_paths):
-        for n, p in re.findall(r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (ROOT / ranking_path).read_text(), re.M):
+        for n, p in re.findall(r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (repo_path(ROOT, ranking_path)).read_text(), re.M):
             number = int(n)
             assert number not in ranked or ranked[number] == p, 'ranking prefix changed'
             ranked[number] = p
@@ -128,7 +129,7 @@ def audit(source_root, selected):
         if selected and module not in selected:
             continue
         assert 600 < manifest['minimum_rank'] <= rank <= manifest['maximum_rank'] <= max(ranked)
-        spec = json.loads((ROOT / 'docs' / f'{module}_translation.json').read_text())
+        spec = json.loads((repo_path(ROOT, Path("docs") / (f'{module}_translation.json'))).read_text())
         assert spec['rank'] == rank and spec['module'] == module
         assert spec['source_path'] == ranked[rank] == row['source_path']
         assert spec['source_revision'] == REVISION
@@ -153,9 +154,9 @@ def audit(source_root, selected):
         for entry in spec['functions']:
             assert entry['source_line'] in coverage
             for target in [entry, *entry.get('additional_targets', [])]:
-                path = ROOT / target['file']
+                path = repo_path(ROOT, target['file'])
                 assert path.is_file() and not path.name.endswith('_test.v')
-                assert path.suffix == '.v' and path.parent == ROOT / module, (module, 'target outside production module', path)
+                assert path.suffix == '.v' and path.parent == repo_path(ROOT, module), (module, 'target outside production module', path)
                 assert target['symbols'], (module, 'empty target symbol mapping')
                 symbols = declared_symbols(path.read_text())
                 for symbol in target['symbols']:
@@ -172,15 +173,15 @@ def audit(source_root, selected):
             assert expected_arms == mapped_arms, (module, 'query macro arm coverage differs')
             assert len(mapped_arms) == len(recorded_arms), (module, 'duplicate macro arm')
             for arm in recorded_arms:
-                path = ROOT / arm['file']
-                assert path.suffix == '.v' and path.parent == ROOT / module and not path.name.endswith('_test.v')
+                path = repo_path(ROOT, arm['file'])
+                assert path.suffix == '.v' and path.parent == repo_path(ROOT, module) and not path.name.endswith('_test.v')
                 symbols = declared_symbols(path.read_text())
                 assert arm['symbols'] and all(symbol in symbols for symbol in arm['symbols']), (module, 'missing macro implementation', arm)
         comments = {(c['line'], c['text']) for c in actual['comments'] if c['line'] in coverage}
         recorded = {(c['source_line'], c['text']) for c in spec['comments']}
         assert len(recorded) == len(spec['comments']), (module, 'duplicate source comments')
         assert comments == recorded, (module, 'comment inventory', comments - recorded, recorded - comments)
-        corpus = '\n'.join(p.read_text() for p in sorted((ROOT / module).glob('*.v'))
+        corpus = '\n'.join(p.read_text() for p in sorted((repo_path(ROOT, module)).glob('*.v'))
                            if not p.name.endswith('_test.v'))
         for line, comment in comments:
             for part in comment.splitlines():

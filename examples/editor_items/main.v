@@ -1,6 +1,6 @@
 module main
 
-import editoritems
+import modules.editor.editoritems
 
 fn main() {
 	assert editoritems.entry_label_color(true) == .default_color

@@ -7,9 +7,10 @@ mkdir -p "$build_dir" build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # Compile every production body, including functions the example does not call.
 for module in terminaltool pythonlang vimobject; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
     -path "$PWD|@vlib|@vmodules" \
-    -cflags '-pipe' -no-skip-unused -shared -o "$build_dir/lib${module}.so" "$module"
+    -cflags '-pipe' -no-skip-unused -shared -o "$build_dir/lib${module}.so" "$module_path"
 done
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" \

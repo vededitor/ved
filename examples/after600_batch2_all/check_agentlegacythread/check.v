@@ -1,7 +1,7 @@
-// Public ownership integration control from agentlegacythread/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/agent/agentlegacythread/ownership_fixtures/positive.v.txt.
 module check_agentlegacythread
-import agentlegacythread as legacy
-import languagemodelcore as model
+import modules.agent.agentlegacythread as legacy
+import modules.llm.languagemodelcore as model
 pub fn run() {
 	summary := model.shared_string('summary')
 	saved := legacy.LegacySerializedThread{summary: summary.clone(), messages: [legacy.LegacySerializedMessage{id: 1, text: 'hello'.clone()}]}

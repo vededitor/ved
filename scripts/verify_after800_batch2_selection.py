@@ -9,6 +9,7 @@ require the explicit, reproducible manual decisions in the selection manifest.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -84,7 +85,7 @@ def claim_inventory(snapshot):
 def prove(source_git):
     if not __debug__:
         raise RuntimeError('Selection verification requires Python assertions.')
-    manifest = json.loads((ROOT / SELECTION).read_text())
+    manifest = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert manifest['selection_baseline'] == BASELINE
     assert manifest['source_revision'] == SOURCE_REVISION
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 20
@@ -94,11 +95,11 @@ def prove(source_git):
     snapshot = Snapshot(BASELINE)
     try:
         ranking = snapshot.read('top1000.txt')
-        assert (ROOT / 'top1000.txt').read_bytes() == ranking
-        assert (ROOT / 'top800.txt').read_bytes() == snapshot.read('top800.txt')
+        assert (ROOT / 'translations/rankings/top1000.txt').read_bytes() == ranking
+        assert (ROOT / 'translations/rankings/top800.txt').read_bytes() == snapshot.read('top800.txt')
         assert ranking.startswith(snapshot.read('top800.txt'))
         provenance_raw = snapshot.read('docs/top1000_ranking.json')
-        assert (ROOT / 'docs/top1000_ranking.json').read_bytes() == provenance_raw
+        assert (ROOT / 'translations/reports/top1000_ranking.json').read_bytes() == provenance_raw
         provenance = json.loads(provenance_raw)
         assert provenance['source_revision'] == SOURCE_REVISION
         assert provenance['ranking_sha256'] == sha256(ranking)
@@ -241,7 +242,7 @@ if __name__ == '__main__':
         raise RuntimeError('Selection verification requires Python assertions.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-git', type=Path, default=ROOT / 'build/upstream-git')
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after800_batch2_selection_proof.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after800_batch2_selection_proof.json')
     arguments = parser.parse_args()
     result = prove(arguments.source_git.resolve())
     arguments.output.write_text(json.dumps(result, indent=2) + '\n')

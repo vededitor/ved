@@ -1,6 +1,6 @@
 module main
 
-import recentprojects
+import modules.project.recentprojects
 
 fn main() {
 	text := '/home/me/zed'.to_owned()

@@ -8,7 +8,7 @@ out.mkdir(parents=True, exist_ok=True)
 compiler=os.environ.get('V_COMPILER','v')
 flags=['-ownership','-gc','none','-cc','gcc','-cflags','-pipe','-nocache','-no-parallel']
 records=[]
-for fixture in sorted((root/'rustlang/ownership_fixtures').glob('*.v.txt')):
+for fixture in sorted((root/'modules/language/languages/rustlang/ownership_fixtures').glob('*.v.txt')):
     target=out/fixture.name.removesuffix('.txt')
     target.write_text(fixture.read_text())
     command=[compiler,*flags,'-o',str(target.with_suffix('')),str(target)]

@@ -3,27 +3,27 @@
 // Imported ownership controls exercise all twenty modules together.
 module main
 
-import audiopipeline
-import azureprovider
-import extensionsuggest
-import giteaprovider
-import linuxdispatcher
-import notificationstore
-import onboardingthemepreview
-import opencodecompletion
-import promptstorecore
-import proxyupstream
-import sandboxhelper
-import snippetsui
+import modules.platform.common.audiopipeline
+import modules.git.azureprovider
+import modules.extensions.extensionsuggest
+import modules.git.giteaprovider
+import modules.platform.linux.linuxdispatcher
+import modules.ui.notificationstore
+import modules.application.onboardingthemepreview
+import modules.agent.opencodecompletion
+import modules.agent.promptstorecore
+import modules.network.proxyupstream
+import modules.sandbox.sandboxhelper
+import modules.language.snippetsui
 import sync.arc
-import themeregistrycore
-import uidistance
-import uilabellike
-import uiupdatebutton
-import windowexample
-import windowsmanipulation
-import workflowvars
-import zedmigrate
+import modules.theme.themeregistrycore
+import modules.ui.uidistance
+import modules.ui.uilabellike
+import modules.ui.uiupdatebutton
+import modules.gpui.windowexample
+import modules.platform.windows.windowsmanipulation
+import tooling.workflowvars
+import modules.application.zedmigrate
 
 // Rank 862: crates/ui/src/components/collab/update_button.rs
 fn exercise_uiupdatebutton() {

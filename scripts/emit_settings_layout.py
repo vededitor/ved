@@ -239,7 +239,7 @@ for domain, first, last, title, builder, sections in PAGES:
     output += ['// Translated from page_data.rs:' + str(first) + '.', 'pub fn ' + builder + '(cx &PageContext) SettingsPage {', '\tmut items := []SettingsPageItem{}']
     output += ['\titems << ' + section + '(cx)' for section in sections]
     output += ['\treturn SettingsPage{', '\t\ttitle: ' + quote(title), '\t\titems: items', '\t}', '}', '']
-    (REPO / 'settingspage' / (domain + '_pages.v')).write_text('\n'.join(output))
+    (REPO / 'modules/settings/settingspage' / (domain + '_pages.v')).write_text('\n'.join(output))
 
 expected = [line_at(hit.start()) for hit in re.finditer(r'\bSettingItem\s*\{', masked) if 3417 <= line_at(hit.start()) <= 7343]
 assert sorted(record['source_line'] for record in manifest) == sorted(expected)
@@ -252,5 +252,5 @@ language_map_start = source.index('|language_name|', language_start, language_en
 _, _, language_map_end = brace_block(language_map_start)
 additional_callbacks.append(callback_record((language_map_start, language_map_end), 'map_language_names', 'languages_languages_list_section', 'handwritten_loop'))
 report = dict(source={'path': 'crates/settings_ui/src/page_data.rs', 'commit': '1ee5d079e0c70319134f3579db345be210b808bb', 'start_line': 3417, 'end_line': 7343}, fields=manifest, additional_callbacks=additional_callbacks)
-(REPO / 'docs/page_data_layout_fields.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+(REPO / 'translations/reports/page_data_layout_fields.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
 print(json.dumps({'fields': len(manifest), 'pages': len(PAGES), 'special_field_callbacks': sum(bool(record['pick'] != 'direct_lens' or record['write'] != 'direct_lens') for record in manifest)}))

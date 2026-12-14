@@ -8,7 +8,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # V stdlib leaves GC-managed shared values in -gc none builds. This suite checks
 # invalid accesses and double frees; Arc lifetime tests verify final destruction.
 export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=1}"
-for source in zetaprompt/*_test.v; do
+for source in modules/agent/edit_prediction/zetaprompt/*_test.v; do
     name="$(basename "$source" .v)"
     binary="build/zetaprompt-asan/$name"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -gc none \

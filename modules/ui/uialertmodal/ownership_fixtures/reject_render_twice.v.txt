@@ -1,0 +1,10 @@
+module main
+
+import modules.ui.uialertmodal
+
+fn main() {
+	modal := uialertmodal.new('dialog'.to_owned())
+	view := modal.render()
+	assert view.root.id == 'dialog'
+	_ = modal.render()
+}

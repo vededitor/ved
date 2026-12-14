@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate rank-42 production coverage and the exact source-prefix ledger."""
+from repository_layout import repo_path
 import hashlib
 import json
 import pathlib
@@ -13,7 +14,7 @@ COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 DIGEST = 'c46c22390bc47c1975ef309ccb0eba9bab777e1a85168b152abc2db8cd46db9f'
 
 def save(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def symbol(entry):
     owner, name = entry['rust_owner'], entry['rust_name']
@@ -43,7 +44,7 @@ save('editor_split_source_inventory.json', inv)
 
 declaration = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
 locations = {}
-for path in (ROOT / 'editorsplit').glob('*.v'):
+for path in (ROOT / 'modules/editor/editorsplit').glob('*.v'):
     if path.name.endswith('_test.v'):
         continue
     text = path.read_text()
@@ -80,7 +81,7 @@ for index, comment in enumerate(inv['comments'], 1):
     lines += ['// ' + marker] + ['// ' + line for line in comment['text'].splitlines()] + ['']
     ledger.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                    'v_files': ['editorsplit/source_comments.v'], 'excluded_helper_comment': test_only})
-(ROOT / 'editorsplit/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+(ROOT / 'modules/editor/editorsplit/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
 save('editor_split_comment_preservation.json', {'source': SOURCE, 'commit': COMMIT, 'comments': ledger,
     'prefix_comments': 40, 'production_comments': 40 - helper_comments, 'excluded_helper_comments_preserved': helper_comments})
 save('editor_split_upstream.json', {

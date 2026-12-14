@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact rank-62 production scope and its V ownership/state-machine lowering."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib, json, re, sys
 from source_inventory import inventory, mask_rust
@@ -9,7 +10,7 @@ SOURCE = 'crates/fs/src/fs.rs'
 COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
 SHA256 = 'd838a38d1ae3132d520260379d262ab1eac53ea829757012bcf69d42b4dc5395'
 def write(name,value):
-    (ROOT/'docs'/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 SIMPLE={'create_dir','create_file','create_file_with','extract_tar_file','open_sync','open_handle','load','load_bytes','is_file','is_dir','is_symlink','read_link','watch'}
 MUTATION={'create_symlink','copy_file','rename','remove_dir','remove_file'}
 def symbols_for(f):
@@ -72,7 +73,7 @@ def record(path):
         marker=f"fs.rs:L{c['line']}:C{i:04d}"
         lines+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
         comments.append(dict(source_line=c['line'],marker=marker,text=c['text'],v_file='zedfs/source_comments.v'))
-    (ROOT/'zedfs/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
+    (ROOT/'modules/storage/zedfs/source_comments.v').write_text('\n'.join(lines).rstrip()+'\n')
     write('fs_comment_preservation.json',dict(source=SOURCE,source_commit=COMMIT,comments=comments))
     masked,_=mask_rust(''.join(raw.decode().splitlines(keepends=True)[:4037]))
     macros=[];excluded=[]

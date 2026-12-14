@@ -8,9 +8,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # adapters for native Zed APIs. Compile every production declaration first,
 # then link and run their shared example.
 for module in buffersearch vimmotion openaicompletion; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
     -path "$PWD|@vlib|@vmodules" \
-    -shared -o "build/lib${module}.so" "$module"
+    -shared -o "build/lib${module}.so" "$module_path"
 done
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" \

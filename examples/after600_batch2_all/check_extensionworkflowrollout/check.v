@@ -1,6 +1,6 @@
-// Public ownership integration control from extensionworkflowrollout/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from tooling/extensionworkflowrollout/ownership_fixtures/positive.v.txt.
 module check_extensionworkflowrollout
-import extensionworkflowrollout
+import tooling.extensionworkflowrollout
 pub fn run() {
  ci := extensionworkflowrollout.Output{expression: 'ci'}
  shared := extensionworkflowrollout.Output{expression: 'shared'}

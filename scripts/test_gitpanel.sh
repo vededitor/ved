@@ -8,7 +8,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 # The pinned compiler's `v test` driver does not itself pass -ownership.
 # Compile each test executable directly so the translated module and every
 # regression are still checked with ownership enabled.
-for test_file in gitpanel/*_test.v; do
+for test_file in modules/git/gitpanel/*_test.v; do
     test_name="${test_file##*/}"
     test_binary="build/tests/${test_name%.v}"
     printf 'Ownership-checking and running %s\n' "$test_file"

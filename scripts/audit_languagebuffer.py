@@ -4,6 +4,7 @@
 This validates the pinned source and declaration coverage. Native behavior,
 resource lifetimes and public ownership rejection have separate test gates.
 """
+from repository_layout import repo_path
 import hashlib
 import json
 from pathlib import Path
@@ -81,7 +82,7 @@ def main():
 
     locations = {}
     rx = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
-    for file in sorted((ROOT / 'languagebuffer').glob('*.v')):
+    for file in sorted((ROOT / 'modules/language/languagebuffer').glob('*.v')):
         if file.name.endswith('_test.v'):
             continue
         text = file.read_text()
@@ -145,8 +146,8 @@ def main():
         },
     }
     for name, value in artifacts.items():
-        (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
-    (ROOT / 'languagebuffer/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+        (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (ROOT / 'modules/language/languagebuffer/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     print('languagebuffer: exact pinned source; 251 production bodies, 12 trait declarations, 17 excluded helpers, 535 prefix comments')
 
 

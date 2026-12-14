@@ -5,7 +5,7 @@ V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/tmp
 export TMPDIR="$PWD/build/tmp"
 sources=("$@")
-if [ "${#sources[@]}" -eq 0 ]; then sources=(lspcommand/*_test.v); fi
+if [ "${#sources[@]}" -eq 0 ]; then sources=(modules/project/lspcommand/*_test.v); fi
 for source in "${sources[@]}"; do
     name="$(basename "$source" .v)"
     binary="build/lspcommand_${name}"

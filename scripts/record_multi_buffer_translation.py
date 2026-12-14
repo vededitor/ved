@@ -5,6 +5,7 @@ Usage: python scripts/record_multi_buffer_translation.py SOURCE_MULTI_BUFFER_RS
 The source ends in production conversions/debug helpers, so inventory the entire
 file and exclude the eleven explicitly test/test-support-only helper bodies.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -116,7 +117,7 @@ ALIASES = {
 
 def v_functions():
     found = {}
-    for path in sorted((ROOT / 'multibuffer').glob('*.v')):
+    for path in sorted((ROOT / 'modules/text/multibuffer').glob('*.v')):
         if path.name.endswith('_test.v'):
             continue
         data = path.read_text()
@@ -153,7 +154,7 @@ def choose_symbols(fn):
 
 
 def save(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -195,7 +196,7 @@ def record(path):
     for comment in inv['comments']:
         source_comments += [f'// multi_buffer.rs:{comment["line"]}', *['// ' + line for line in comment['text'].splitlines()], '']
         ledger.append({'source_line': comment['line'], 'text': comment['text'], 'v_files': ['multibuffer/source_comments.v']})
-    (ROOT / 'multibuffer/source_comments.v').write_text('\n'.join(source_comments))
+    (ROOT / 'modules/text/multibuffer/source_comments.v').write_text('\n'.join(source_comments))
     save('multi_buffer_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     # The file has production suffixes after both cfg(test-support) impl blocks.
     excluded_sections = [[2320, 2323], [3232, 3459], [7021, 7153]]

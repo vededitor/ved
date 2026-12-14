@@ -1,6 +1,6 @@
 module main
 
-import contextmenu
+import modules.ui.contextmenu
 
 fn main() {
 	println(contextmenu.example_summary())

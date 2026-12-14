@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import textbuffer as tb
+import modules.text.textbuffer as tb
 import sync.arc
 
 fn buffer(replica u16, text string) tb.Buffer {

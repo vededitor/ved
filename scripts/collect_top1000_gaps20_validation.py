@@ -7,6 +7,7 @@ status fields in the current selection, after all aggregate checks succeed.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import copy
 import hashlib
@@ -21,8 +22,8 @@ import time
 from validate_top1000_gaps20 import FLAGS, ROOT, audit, dependency_fingerprints, digest
 
 
-SELECTION = ROOT / 'docs/top1000_gaps20_selection.json'
-GATE_SELECTION = ROOT / 'docs/top1000_gaps20_gate_selection.json'
+SELECTION = ROOT / 'translations/reports/top1000_gaps20_selection.json'
+GATE_SELECTION = ROOT / 'translations/reports/top1000_gaps20_gate_selection.json'
 EXAMPLE = ROOT / 'examples/top1000_gaps20/main.v'
 RECEIPTS = (
     ('docs/top1000_gaps20_remotemock_validation.json', ('remotemock',)),
@@ -133,13 +134,13 @@ def compiler_identity(compiler):
 
 def module_files(module):
     return {relative(path): digest(path)
-            for path in sorted((ROOT / module).rglob('*')) if path.is_file()}
+            for path in sorted((repo_path(ROOT, module)).rglob('*')) if path.is_file()}
 
 
 def verify_check_coverage(record, sanitized):
     module = record['module']
     expected = {module + '_production': False}
-    tests = sorted((ROOT / module).glob('*_test.v'))
+    tests = sorted((repo_path(ROOT, module)).glob('*_test.v'))
     require(bool(tests), f'{module}: no behavior test files')
     groups = 0
     for test in tests:
@@ -148,7 +149,7 @@ def verify_check_coverage(record, sanitized):
         for suffix in ('_compile', '_run') + (('_asan_compile', '_asan_run') if sanitized else ()):
             expected[label + suffix] = False
     positive_count = rejection_count = 0
-    for fixture in sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt')):
+    for fixture in sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt')):
         label = module + '_' + fixture.name.removesuffix('.v.txt')
         positive = 'positive' in fixture.name
         expected[label + '_compile'] = not positive
@@ -188,7 +189,7 @@ def verify_receipts(documents, original, compiler_info, source_root):
             'Unexpected source ranks')
     ranks = {int(rank): (int(size), int(lines), path) for rank, size, lines, path in re.findall(
         r'^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s*$',
-        (ROOT / 'top1000.txt').read_text(), re.M)}
+        (ROOT / 'translations/rankings/top1000.txt').read_text(), re.M)}
     audits = {}
     for module, row in rows.items():
         require(ranks.get(row['rank']) == (row['source_bytes'], row['source_lines'], row['source_path']),
@@ -200,7 +201,7 @@ def verify_receipts(documents, original, compiler_info, source_root):
     receipt_records = []
     for path, chosen in RECEIPTS:
         document = documents[path]
-        receipt_raw = (ROOT / path).read_bytes()
+        receipt_raw = (repo_path(ROOT, path)).read_bytes()
         require(json.loads(receipt_raw) == document, f'{path}: receipt changed after it was read')
         require(document['status'] == 'passed', f'{path}: receipt is not passing')
         require(document['source_revision'] == original['source_revision'], f'{path}: Rust revision differs')
@@ -225,7 +226,7 @@ def verify_receipts(documents, original, compiler_info, source_root):
                 # The replaced systemspecs record is retained as historical evidence only.
                 excluded_inputs[input_path] = expected_hash
                 continue
-            actual_path = GATE_SELECTION if input_path == relative(SELECTION) else ROOT / input_path
+            actual_path = GATE_SELECTION if input_path == relative(SELECTION) else repo_path(ROOT, input_path)
             require(digest(actual_path) == expected_hash, f'{path}: changed input {input_path}')
             verified_inputs[input_path] = expected_hash
         receipt_hash = sha256(receipt_raw)
@@ -251,7 +252,7 @@ def verify_receipts(documents, original, compiler_info, source_root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, default=ROOT / 'build/upstream')
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/top1000_gaps20_validation.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/top1000_gaps20_validation.json')
     parser.add_argument('--sanitizers', action='store_true')
     args = parser.parse_args()
     os.chdir(ROOT)
@@ -266,7 +267,7 @@ def main():
         atomic_write(output, json_bytes(report))
 
     try:
-        documents = {path: json.loads((ROOT / path).read_bytes()) for path, _ in RECEIPTS}
+        documents = {path: json.loads((repo_path(ROOT, path)).read_bytes()) for path, _ in RECEIPTS}
         original, current = preserve_gate_selection(documents)
         selection_before = SELECTION.read_bytes()
         compiler = Path(os.environ.get('V_COMPILER', ROOT / 'build/toolchain/v/v')).resolve()
@@ -275,12 +276,12 @@ def main():
         require(EXAMPLE.is_file(), 'Combined smoke source is missing')
         example_files = {relative(path): digest(path)
                          for path in sorted(EXAMPLE.parent.rglob('*')) if path.is_file()}
-        shared_inputs = {path: digest(ROOT / path) for path in SHARED_INPUTS - {relative(SELECTION)}}
-        maps = {row['translation_map']: digest(ROOT / row['translation_map']) for row in original['modules']}
+        shared_inputs = {path: digest(repo_path(ROOT, path)) for path in SHARED_INPUTS - {relative(SELECTION)}}
+        maps = {row['translation_map']: digest(repo_path(ROOT, row['translation_map'])) for row in original['modules']}
         collector_path = relative(Path(__file__))
         inputs = {**shared_inputs, **maps, collector_path: digest(__file__),
                   relative(GATE_SELECTION): digest(GATE_SELECTION), **example_files,
-                  **{path: digest(ROOT / path) for path in (
+                  **{path: digest(repo_path(ROOT, path)) for path in (
                       'docs/top1000_gaps20_selection_proof.json',
                       'docs/top1000_gaps20_toolchain.json',
                       'docs/top1000_gaps20_licenses.json')}}
@@ -337,14 +338,14 @@ def main():
         report['combined']['status'] = 'passed'
         report['phase'] = 'final_input_verification'
         require(SELECTION.read_bytes() == selection_before, 'Selection changed during aggregate checks')
-        require(inputs == {path: digest(ROOT / path) for path in inputs},
+        require(inputs == {path: digest(repo_path(ROOT, path)) for path in inputs},
                 'Shared, mapping, collector, snapshot, or smoke inputs changed during aggregate checks')
         require(example_files == {relative(path): digest(path)
                                   for path in sorted(EXAMPLE.parent.rglob('*')) if path.is_file()},
                 'Combined smoke files changed during aggregate checks')
         require(compiler_identity(compiler) == compiler_info, 'Compiler changed during aggregate checks')
         for receipt in receipts:
-            require(digest(ROOT / receipt['path']) == receipt['sha256'],
+            require(digest(repo_path(ROOT, receipt['path'])) == receipt['sha256'],
                     'Historical receipt changed during aggregate checks: ' + receipt['path'])
         final_records, final_receipts = verify_receipts(documents, original, compiler_info, args.source_root)
         require(final_records == records and final_receipts == receipts,

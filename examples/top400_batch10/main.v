@@ -1,16 +1,16 @@
 module main
 
-import dbrooms
-import debuggerbreakpointlist
-import gituiinit
-import gpuistylemacros
-import lsplogstore
-import lsplogview
-import mentionset
-import ratepredictionmodal
-import themecontent
-import uidatatable
-import webevents
+import modules.collaboration.dbrooms
+import modules.debugger.debuggerbreakpointlist
+import modules.git.gituiinit
+import modules.gpui.gpuistylemacros
+import modules.project.lsplogstore
+import modules.language.lsplogview
+import modules.agent.mentionset
+import modules.agent.edit_prediction.ratepredictionmodal
+import modules.settings.themecontent
+import modules.ui.uidatatable
+import modules.platform.web.webevents
 
 // This executable links every production declaration from all ten ports.
 // It exercises local algorithms; native GUI, DOM and database adapters are

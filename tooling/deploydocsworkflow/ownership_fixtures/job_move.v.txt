@@ -1,0 +1,11 @@
+module main
+import tooling.deploydocsworkflow
+import tooling.workflowsteps
+fn main() {
+	deps := deploydocsworkflow.Dependencies{}
+	job := deploydocsworkflow.Job{}
+	output := workflowsteps.StepOutput{'resolve', 'project'}
+	built := deploydocsworkflow.docs_deploy_steps(job, &output, &deps)
+	println(built.runner)
+	println(job.runner) // expected: use of moved value: `job`
+}

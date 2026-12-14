@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the pinned renderer's production functions, comments and captures."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib, json, re, sys
 from source_inventory import inventory, mask_rust
@@ -39,7 +40,7 @@ OWNERSHIP = ('Shared Rust Rc/Arc GPU handles are Resource wrappers around sync.a
  'Immediate closure bodies execute synchronously over borrowed local values. The asynchronous map callback is an owning native mapping ticket retaining its buffer, consumed/cancelled through final Drop; its adapter preserves sender failure logging and timeout/error distinctions.')
 
 def write(suffix, data):
- (ROOT/'docs'/f'wgpu_renderer_{suffix}.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (f'wgpu_renderer_{suffix}.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 
 def adapt(text, line):
  text=re.sub(r'^\s*//[!/]* ?', '',text)
@@ -102,9 +103,9 @@ def record(path):
   blocks.setdefault(symbol,[]).append(adapted)
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':ledger,
    'translated_comment':adapted,'translated_v_file':declared[symbol],'implementation_symbols':symbols})
- (ROOT/ledger).write_text('\n'.join(lines).rstrip()+'\n')
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip()+'\n')
  for name in sorted({declared[s] for s in blocks}):
-  content=(ROOT/name).read_text()
+  content=(repo_path(ROOT, name)).read_text()
   content=re.sub(r'// BEGIN WGPU SOURCE COMMENTS [^\n]*\n.*?// END WGPU SOURCE COMMENTS\n','',content,flags=re.S)
   for symbol,block in blocks.items():
    if declared[symbol]!=name:continue
@@ -115,7 +116,7 @@ def record(path):
    match=re.search(pattern,content);assert match,(symbol,name)
    text='// BEGIN WGPU SOURCE COMMENTS '+symbol+'\n'+'\n'.join(block)+'\n// END WGPU SOURCE COMMENTS\n'
    content=content[:match.start()]+text+content[match.start():]
-  (ROOT/name).write_text(content)
+  (repo_path(ROOT, name)).write_text(content)
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  production=''.join(raw.decode().splitlines(keepends=True)[:2573]); masked,_=mask_rust(production)
  line_at=lambda offset:masked[:offset].count('\n')+1
@@ -125,7 +126,7 @@ def record(path):
  asyncs=[{'source_line':line_at(m.start()),'ownership':OWNERSHIP,**mapped(line_at(m.start()))} for m in re.finditer(r'\basync\s+(?:move\s+)?\{',masked)]
  write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'wgpurenderer','functions':funcs,'macros':macros,'closures':closures,'async_blocks':asyncs,'derives':derives,'ownership_adaptations':{'mode':'Unmodified V -ownership; no suppression or compiler patches.','captures':OWNERSHIP},'external_boundaries':'Native wgpu/device/platform resources; sibling WgpuContext, WgpuAtlas, PaintedPath.append_to, scene POD encoding, quad depth and gamma helpers. Local renderer decisions, descriptors, transport, recovery and readback execute in V. Bench-support headless API retained.'})
  assets=[]
- for asset in sorted((ROOT/'wgpurenderer/shaders').glob('*.wgsl')):
+ for asset in sorted((ROOT/'modules/platform/graphics/wgpurenderer/shaders').glob('*.wgsl')):
   data=asset.read_bytes();assets.append({'path':'crates/gpui_wgpu/src/'+asset.name,'v_file':str(asset.relative_to(ROOT)),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()})
  write('upstream',{'rank':97,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':blob,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_sections':inv['production_sections'],'production_functions':61,'interface_declarations':0,'production_comments':141,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'separate_async_blocks':len(asyncs),'excluded_test_helpers':0,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'Apache-2.0','license_source':'crates/gpui_wgpu/Cargo.toml','shader_assets':assets})
  assert check('wgpurenderer','wgpu_renderer_translation_map.json','wgpu_renderer_source_inventory.json',61)

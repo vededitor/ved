@@ -1,6 +1,6 @@
 module main
 
-import contextserveroauth as oauth
+import modules.agent.contextserveroauth as oauth
 
 fn main() {
 	header := 'scope="read write", error=insufficient_scope'

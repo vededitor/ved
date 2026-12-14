@@ -2,7 +2,7 @@
 // Behavioral fixture: native dependencies are injected only in this example.
 module main
 
-import projectcore as pc
+import modules.project.projectcore as pc
 
 struct Written implements IClone {
 	path string

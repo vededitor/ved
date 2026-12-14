@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 92 production bodies, comments, macros and captured continuations."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -41,7 +42,7 @@ CLOSURES = [
 OWNERS = ['new_native', 'clone_native', 'retain_native', 'native_count', 'downgrade_native', 'upgrade_native', 'release_native', 'call', 'one_handle', 'drop_editor', 'drop_task', 'consume_task', 'new_highlight_map', 'drop_map_core', 'drop_highlight_set', 'highlight_map_count', 'snapshot_highlights', 'editor_highlights', 'new_editor', 'Native.clone', 'Native.drop', 'NativeCore.drop', 'WeakNative.clone', 'WeakNative.drop', 'Editor.drop', 'RefreshTask.drop', 'HighlightMap.clone', 'HighlightMap.drop', 'MapCore.drop', 'HighlightSet.clone', 'HighlightSet.drop', 'HighlightSetCore.drop', 'missing_request', 'missing_color']
 
 def write(stem, value):
-    (ROOT / 'docs' / ('semantic_tokens_' + stem + '.json')).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / ('semantic_tokens_' + stem + '.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def closure_symbols(line):
     if line < 100: return ['supports_semantic_tokens']
@@ -84,8 +85,8 @@ def record(path):
         marker = f"semantic_tokens.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker] + ['// ' + text for text in comment['text'].splitlines()] + ['']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger, 'semantictokens/style.v'], 'implementation_symbol': 'server_precedences'})
-    (ROOT / ledger).write_text('\n'.join(lines))
-    implementation = (ROOT / 'semantictokens/style.v').read_text()
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
+    implementation = (ROOT / 'modules/editor/semantictokens/style.v').read_text()
     comment_block = '\n'.join('\t' + comment['text'] for comment in inv['comments'])
     assert comment_block + '\n\tbase :=' in implementation, 'server precedence rationale must remain beside its translated calculation'
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
@@ -136,7 +137,7 @@ def record(path):
             'dependency_values': 'Global.changed_since is locally translated vector-clock comparison. Rules retain exact active-payload equality; HighlightStyleInterner Eq/Hash, anchor cmp and Rgba->Hsla remain typed pinned-native leaves.',
         },
     })
-    dependencies = json.loads((ROOT / 'docs/semantic_tokens_dependency_contracts.json').read_text())
+    dependencies = json.loads((ROOT / 'translations/reports/semantic_tokens_dependency_contracts.json').read_text())
     write('upstream', {
         'rank': 92, 'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
         'path': SOURCE, 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

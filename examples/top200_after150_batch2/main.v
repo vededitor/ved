@@ -1,15 +1,15 @@
 module main
 
-import copilotchat
-import threadsarchive
-import selectionscollection
-import pullexamples
-import noderuntime
-import titlebar
-import cosmictext
-import inlineprompt
-import copilotclient
-import nativeviews
+import modules.agent.copilotchat
+import modules.agent.threadsarchive
+import modules.editor.selectionscollection
+import modules.agent.edit_prediction.pullexamples
+import modules.runtime.noderuntime
+import modules.workspace.titlebar
+import modules.platform.graphics.cosmictext
+import modules.agent.inlineprompt
+import modules.agent.edit_prediction.copilotclient
+import modules.platform.macos.nativeviews
 
 fn main() {
 	configuration := copilotchat.Configuration{}

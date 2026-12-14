@@ -1,6 +1,6 @@
 module main
 
-import buffercodegen
+import modules.agent.buffercodegen
 
 fn main() {
 	mut filter := buffercodegen.new_strip_invalid_spans()

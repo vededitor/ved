@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile real ownership rejection fixtures and run a valid clone/borrow control."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -22,7 +23,7 @@ expected={
 }
 records=[]
 for name,(diagnostic,line) in expected.items():
-    source=BUILD/(name+'.v');shutil.copyfile(ROOT/'inlaymap/fixtures'/(name+'.vv'),source)
+    source=BUILD/(name+'.v');shutil.copyfile(ROOT/'modules/editor/inlaymap/fixtures'/(name+'.vv'),source)
     result=subprocess.run(flags+['-o',str(BUILD/name),str(source)],cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     (BUILD/(name+'.log')).write_text(result.stdout)
     assert result.returncode != 0,(name,'unexpectedly accepted')
@@ -31,7 +32,7 @@ for name,(diagnostic,line) in expected.items():
     records.append({'fixture':name,'rejected':True,'expected_diagnostic':diagnostic,'line':line})
 positives=[]
 for name in ('positive','retained_chunks'):
-    source=BUILD/(name+'.v');shutil.copyfile(ROOT/'inlaymap/fixtures'/(name+'.vv'),source)
+    source=BUILD/(name+'.v');shutil.copyfile(ROOT/'modules/editor/inlaymap/fixtures'/(name+'.vv'),source)
     result=subprocess.run(flags+['-o',str(BUILD/name),str(source)],cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     (BUILD/(name+'_build.log')).write_text(result.stdout)
     assert result.returncode == 0,result.stdout
@@ -40,5 +41,5 @@ for name in ('positive','retained_chunks'):
     assert result.returncode == 0,result.stdout
     positives.append({'fixture':name,'compiled':True,'executed':True,'output':result.stdout.strip()})
 record={'negative_fixtures':records,'positive_controls':positives,'compiler':subprocess.check_output([v,'version'],text=True).strip(),'flags':flags[1:]}
-(ROOT/'docs/inlay_map_ownership_validation.json').write_text(json.dumps(record,indent=2)+'\n')
+(validation_output(ROOT, 'inlay_map_ownership_validation.json')).write_text(json.dumps(record,indent=2)+'\n')
 print(f'{len(records)} expected ownership rejections and {len(positives)} positive controls passed')

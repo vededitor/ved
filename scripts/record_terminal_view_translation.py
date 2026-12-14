@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Trace every rank-66 production body, macro, closure, and comment."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -55,7 +56,7 @@ def primary(function):
     return 'terminal_view_' + name
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
     raw = path.read_bytes()
@@ -76,7 +77,7 @@ def record(path):
         marker = f"terminal_view.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
-    (ROOT / ledger).write_text('\n'.join(lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
     write('terminal_view_comment_preservation.json', {'source': SOURCE, 'comments': comments})
     found = declarations('terminalview')
     mapped = []

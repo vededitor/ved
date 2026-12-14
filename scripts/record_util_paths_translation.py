@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank68 against the exact pinned source; coverage is not behavioral equivalence."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -36,7 +37,7 @@ DERIVES = [
          lowering='Compact Rust field names/order, exact OsString Debug/equality, deep owned clone.'),
 ]
 def symbols(f):return LINE_SYMBOLS.get(f['source_line'],[f['rust_name']])
-def write(name,data):(ROOT/'docs'/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+def write(name,data):(repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def main(source):
  raw=source.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA
  inv=inventory(source,include_production_suffix=True,include_const_fns=True,classify_nested_test_cfg=True,include_qualified_fns=True);inv['file']=SOURCE
@@ -55,7 +56,7 @@ def main(source):
  comments=[];out=['// SPDX-License-Identifier: Apache-2.0','// Exact source comment ledger; V algorithm commentary lives beside the translated bodies.','module utilpaths','']
  for i,c in enumerate(inv['comments'],1):
   marker=f"paths.rs:L{c['line']}:C{i:04d}";out+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+[''];comments.append(dict(source_line=c['line'],marker=marker,text=c['text'],v_file='utilpaths/source_comments.v'))
- (ROOT/'utilpaths/source_comments.v').write_text('\n'.join(out).rstrip()+'\n')
+ (ROOT/'modules/foundation/utilpaths/source_comments.v').write_text('\n'.join(out).rstrip()+'\n')
  write('util_paths_comment_preservation.json',dict(source=SOURCE,source_commit=COMMIT,comments=comments))
  masked,_=mask_rust(''.join(raw.decode().splitlines(keepends=True)[:1604]));macros=[];closures=[]
  def owner(line):

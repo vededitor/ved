@@ -1,6 +1,6 @@
-// Public ownership integration control from copilotresponses/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/agent/copilotresponses/ownership_fixtures/positive.v.txt.
 module check_copilotresponses
-import copilotresponses
+import modules.agent.copilotresponses
 import sync.arc
 pub fn run() {
  client := arc.new(copilotresponses.HttpClient{})

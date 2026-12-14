@@ -2,16 +2,16 @@
 // Combined ownership smoke for the ten third-batch ports after rank 300.
 module main
 
-import projectcontent
-import copilotpredictiondelegate
-import googlecompletion
-import compliancechecks
-import mistralprovider
-import bufferdiagnostics
-import clienttelemetry
-import modelselector
-import uniformlist
-import watcherdebug
+import modules.settings.projectcontent
+import modules.agent.edit_prediction.copilotpredictiondelegate
+import modules.llm.providers.googlecompletion
+import tooling.compliancechecks
+import modules.llm.providers.mistralprovider
+import modules.telemetry.bufferdiagnostics
+import modules.collaboration.clienttelemetry
+import modules.agent.modelselector
+import modules.gpui.uniformlist
+import modules.application.watcherdebug
 
 fn main() {
 	// Project settings preserve their wire spelling in both directions.

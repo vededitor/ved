@@ -5,6 +5,7 @@ Refresh the unmodified compiler with bash scripts/update_v.sh before running.
 Use --module to validate completed modules independently.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -17,7 +18,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build/top200_batch_115_149"
-MANIFEST = ROOT / "docs/top200_batch_115_149/source_manifest.json"
+MANIFEST = ROOT / 'translations/reports/top200_batch_115_149/source_manifest.json'
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 ERROR = re.compile(r"^(.+?\.v):(\d+):(\d+): error: (.+)$", re.M)
 RUNTIME_FAILURE = re.compile(r"AddressSanitizer:|ERROR: AddressSanitizer|runtime error:|double .*free\(\) detected")
@@ -25,9 +26,9 @@ RUNTIME_FAILURE = re.compile(r"AddressSanitizer:|ERROR: AddressSanitizer|runtime
 
 def fingerprint(module: str) -> str:
     digest = hashlib.sha256()
-    for path in sorted((ROOT / module).rglob("*")):
+    for path in sorted((repo_path(ROOT, module)).rglob("*")):
         if path.is_file():
-            digest.update(str(path.relative_to(ROOT / module)).encode() + b"\0")
+            digest.update(str(path.relative_to(repo_path(ROOT, module))).encode() + b"\0")
             digest.update(path.read_bytes() + b"\0")
     return digest.hexdigest()
 
@@ -63,7 +64,7 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
     result = {"module": module, "fingerprint": fingerprint(module), "production": {},
               "behavior": [], "ownership": [], "passed": True}
     command = [compiler, *flags, "-no-skip-unused", "-shared", "-o",
-               str(destination / f"{module}.so"), module]
+               str(destination / f"{module}.so"), repo_path(ROOT, module).as_posix()]
     code, output = run_command(command, destination / "production.log", env)
     result["production"] = {"command": command, "exit_code": code, "passed": code == 0}
     if code:
@@ -71,7 +72,7 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
         result["passed"] = False
         return result
     print(f"PRODUCTION_PASS {module}", flush=True)
-    tests = sorted((ROOT / module).glob("*_test.v"))
+    tests = sorted((repo_path(ROOT, module)).glob("*_test.v"))
     for source in tests:
         binary = destination / source.stem
         command = [compiler, *flags, *sanitizers, "-o", str(binary), str(source)]
@@ -86,7 +87,7 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
         if not item["passed"]:
             result["passed"] = False
             print(output, flush=True)
-    fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
+    fixtures = sorted((repo_path(ROOT, module) / "ownership_fixtures").glob("*.v.txt"))
     positives = negatives = 0
     for fixture in fixtures:
         text = fixture.read_text()

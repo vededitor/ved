@@ -63,7 +63,7 @@ def main():
             selection_baseline=selection['selection_baseline'],
             module_validation_mode=report.get('module_validation_mode', 'fresh aggregate execution'),
             scope='Committed module file sets, complete local production dependency closure, validator inputs and combined example match the final successful module and combined receipt. The published source commit is reachable from the fetched origin/main. This publication proof itself is committed subsequently.')
-        (ROOT / 'docs/after800_batch5_publication.json').write_text(json.dumps(output, indent=2) + '\n')
+        (ROOT / 'translations/validation/after800_batch5_publication.json').write_text(json.dumps(output, indent=2) + '\n')
         print(json.dumps({key: output[key] for key in ['status', 'published_source_commit', 'module_count',
             'module_file_count', 'behavior_groups', 'ownership_positive_controls', 'expected_ownership_rejections']}, indent=2))
     finally:

@@ -5,6 +5,7 @@ Usage: python3 scripts/audit_ranks_35_37_73.py /path/to/pinned/zed [--rank N]
 The rank selector permits an independent audit before each incremental main push.
 This is a source-coverage audit; it does not establish behavioral equivalence.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import argparse
 import hashlib
@@ -61,7 +62,7 @@ def git_blob(raw):
 
 
 def read_record(stem, suffix):
-    return json.loads((ROOT / 'docs' / f'{stem}_{suffix}.json').read_text())
+    return json.loads((repo_path(ROOT, Path("docs") / (f'{stem}_{suffix}.json'))).read_text())
 
 
 def production_text(text, sections):
@@ -94,7 +95,7 @@ def audit_sites(port, group, items, lines, declared, functions):
             assert symbol in declared, (rank, group, 'missing V declaration', symbol)
             assert declared[symbol] in item['v_files'], (
                 rank, group, 'mapped file does not declare symbol', symbol)
-        assert item.get('v_files') and all((ROOT / file).is_file() for file in item['v_files'])
+        assert item.get('v_files') and all((repo_path(ROOT, file)).is_file() for file in item['v_files'])
         if group in ('closures', 'async_blocks'):
             assert item.get('ownership'), (rank, group, 'missing capture ownership adaptation')
 
@@ -170,7 +171,7 @@ def audit(source_root, selected=None):
         for item in mapping.get('derives', []):
             assert item.get('v_symbols') or item.get('adaptation'), (rank, 'unexplained derive')
             assert all(symbol in declared for symbol in item.get('v_symbols', []))
-            assert item.get('v_files') and all((ROOT / file).is_file() for file in item['v_files'])
+            assert item.get('v_files') and all((repo_path(ROOT, file)).is_file() for file in item['v_files'])
 
         ledger = read_record(stem, 'comment_preservation')
         assert [(c['line'], c['text']) for c in actual['comments']] == [
@@ -179,7 +180,7 @@ def audit(source_root, selected=None):
             original = '// ' + comment['marker'] + '\n' + '\n'.join(
                 '// ' + line for line in comment['text'].splitlines())
             files = comment.get('v_files') or [comment['v_file']]
-            assert any(original in (ROOT / file).read_text() for file in files)
+            assert any(original in (repo_path(ROOT, file)).read_text() for file in files)
             symbols = comment.get('implementation_symbols') or (
                 [comment['implementation_symbol']] if comment.get('implementation_symbol') else [])
             assert symbols and all(symbol in declared for symbol in symbols), (
@@ -195,10 +196,10 @@ def audit(source_root, selected=None):
             else:
                 assert translated_text.lstrip().startswith('//')
                 adapted = '\n'.join(line.lstrip() for line in translated_text.splitlines())
-            implementation = '\n'.join(line.lstrip() for line in (ROOT / translated_file).read_text().splitlines())
+            implementation = '\n'.join(line.lstrip() for line in (repo_path(ROOT, translated_file)).read_text().splitlines())
             assert adapted in implementation, (rank, 'adapted comment missing', comment['marker'])
 
-        for source in (ROOT / module).glob('*.v'):
+        for source in (repo_path(ROOT, module)).glob('*.v'):
             assert f'// SPDX-License-Identifier: {port["license"]}' in source.read_text()
         totals['production_bodies'] += port['bodies']
         totals['interface_declarations'] += port['interfaces']

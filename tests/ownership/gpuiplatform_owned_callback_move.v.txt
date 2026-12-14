@@ -1,5 +1,5 @@
 module main
-import gpuiplatform
+import modules.gpui.gpuiplatform
 fn dispatch(mut capture gpuiplatform.CallbackCapture,_ gpuiplatform.Unit) gpuiplatform.Unit {return gpuiplatform.Unit{}}
 fn main(){
  callback:=gpuiplatform.owned_callback[gpuiplatform.Unit,gpuiplatform.Unit](gpuiplatform.CallbackCapture{},unsafe {gpuiplatform.static_dispatch[gpuiplatform.Unit,gpuiplatform.Unit](dispatch)})

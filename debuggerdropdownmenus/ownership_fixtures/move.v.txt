@@ -1,9 +1,0 @@
-module main
-import debuggerdropdownmenus
-fn release(_ u64) {}
-fn main() {
-	entry:=debuggerdropdownmenus.SessionListEntry{leaf:debuggerdropdownmenus.entity(7,release)}
-	moved:=entry
-	println(entry.leaf.get().id) // expected: use of moved value: `entry`
-	println(moved.leaf.get().id)
-}

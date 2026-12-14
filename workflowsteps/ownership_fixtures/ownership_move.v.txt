@@ -1,7 +1,0 @@
-import workflowsteps
-fn main() {
- builder := workflowsteps.checkout_repo()
- step := builder.with_full_history().into_step()
- println(step.name)
- println(builder.fetch_tags) // expected: use of moved value
-}

@@ -5,6 +5,7 @@ This reads source text; it does not execute or create behavioral tests. The
 source has both a leading external test declaration and an inline test module.
 Production helpers after the inline module must remain in the inventory.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -19,7 +20,7 @@ SHA256 = '0d4a4e847d0355218b2c6eb0e5e37ae0a39d5cae35f6b24e3bc1d5075e3dc176'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 ROOT_SYMBOLS = {
@@ -59,7 +60,7 @@ def common_records(path):
         line = comment['line']
         comments.extend([f'// agent.rs:{line}', *['// ' + text for text in comment['text'].splitlines()], ''])
         ledger.append({'source_line': line, 'text': comment['text'], 'v_files': ['nativeagent/source_comments.v']})
-    (ROOT / 'nativeagent/source_comments.v').write_text('\n'.join(comments))
+    (ROOT / 'modules/agent/nativeagent/source_comments.v').write_text('\n'.join(comments))
     write('native_agent_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     write('native_agent_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
@@ -83,7 +84,7 @@ def record(path):
     found = declarations('nativeagent')
     by_line = {}
     for part in ['catalog', 'execution', 'protocol']:
-        document = json.loads((ROOT / f'docs/native_agent_{part}_map.json').read_text())
+        document = json.loads((repo_path(ROOT, f'docs/native_agent_{part}_map.json')).read_text())
         for item in document['functions']:
             line = item['source_line']
             assert line not in by_line and line not in ROOT_SYMBOLS, f'Duplicate ownership at {line}'

@@ -6,6 +6,7 @@ Usage: python3 scripts/audit_ranks_57_59_61.py /path/to/pinned/zed
 This is an independent source-coverage audit, not proof of behavioral equivalence.
 Runtime regressions and ownership rejection checks provide separate evidence.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -150,7 +151,7 @@ def audit_sites(port, text, actual, mapping):
 
     found = declarations(port['module'])
     declared_types = set()
-    for path in (ROOT / port['module']).glob('*.v'):
+    for path in (repo_path(ROOT, port['module'])).glob('*.v'):
         if path.name.endswith('_test.v'):
             continue
         declared_types.update(re.findall(
@@ -187,7 +188,7 @@ def audit_rpc_registrations(source):
         expected.append((message, handler, kind))
     assert len(expected) == 176
     assert len({message for message, _, _ in expected}) == 176
-    translated = (ROOT / 'collabrpc' / 'registrations.v').read_text()
+    translated = (ROOT / 'modules/collaboration/collabrpc' / 'registrations.v').read_text()
     actual = []
     for match in re.finditer(r'Registration\s*\{([^}]+)\}', translated):
         message = re.search(r"message\s*:\s*'([^']+)'", match[1])
@@ -204,7 +205,7 @@ def audit_rpc_registrations(source):
             if kind == 'stream':
                 # Both source stream registrations share the same policy body;
                 # run_handler invokes it directly after classifying the packet.
-                dispatch = (ROOT / 'collabrpc' / 'server.v').read_text()
+                dispatch = (ROOT / 'modules/collaboration/collabrpc' / 'server.v').read_text()
                 assert re.search(r'if\s+kind\s*==\s*\.stream\s*\{[\s\S]*?\b' +
                                  handler + r'\(', dispatch), (
                     f'RPC stream dispatch does not invoke {handler}')
@@ -224,7 +225,7 @@ def audit(source_root):
             f"rank {rank}: expected {port['path']} from Zed {COMMIT}")
         assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == port['blob_sha']
         actual = source_inventory(path)
-        recorded = json.loads((ROOT / 'docs' / f'{prefix}_source_inventory.json').read_text())
+        recorded = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_source_inventory.json'))).read_text())
         fields = ('rust_owner', 'rust_name', 'source_line', 'end_line', 'test_only', 'declaration_only')
 
         def signature(item):
@@ -243,7 +244,7 @@ def audit(source_root):
         assert sum(bool(item['test_only']) for item in actual['functions']) == port['excluded_helpers']
         assert len(actual['comments']) == port['comments']
 
-        mapping = json.loads((ROOT / 'docs' / f'{prefix}_translation_map.json').read_text())
+        mapping = json.loads((repo_path(ROOT, Path("docs") / (f'{prefix}_translation_map.json'))).read_text())
         key = lambda item: (item['source_line'], item['rust_owner'], item['rust_name'])
         mapped_entries = {key(item): item for item in mapping['functions']}
         for item in actual['functions']:

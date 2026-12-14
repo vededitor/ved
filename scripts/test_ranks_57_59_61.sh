@@ -20,7 +20,8 @@ run_binary() {
 }
 
 for module in gpuiapp collabrpc gpuiplatform; do
-  for source_file in "$module"/*_test.v; do
+  module_path="$(python3 scripts/repository_layout.py "$module")"
+  for source_file in "$module_path"/*_test.v; do
     [ -f "$source_file" ] || continue
     suite_name="${source_file##*/}"
     suite_name="${suite_name%.v}"
@@ -34,7 +35,7 @@ done
 # The platform frame-signal source has a separate profiler feature branch.
 binary=build/ranks_57_59_61/tests/gpuiplatform_profiler
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -d profiler \
-  -path "$PWD|@vlib|@vmodules" -o "$binary" gpuiplatform/platform_regression_test.v
+  -path "$PWD|@vlib|@vmodules" -o "$binary" modules/gpui/gpuiplatform/platform_regression_test.v
 run_binary "$binary"
 
 # Imported modules exercise cleanup metadata across a real module boundary.

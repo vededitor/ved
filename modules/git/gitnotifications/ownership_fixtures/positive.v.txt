@@ -1,0 +1,15 @@
+module main
+
+import modules.git.gitnotifications
+import modules.network.protoerror
+
+fn consume(toast gitnotifications.ErrorToast) {
+	assert toast.title == 'git fetch failed'
+	assert toast.message == 'offline'
+}
+
+fn main() {
+	failure := protoerror.untyped('offline', [])
+	toast := gitnotifications.show_error_toast('fetch', &failure) or { panic('missing toast') }
+	consume(toast)
+}

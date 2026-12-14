@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact pinned rank70 production bodies, comments, macros, closures and command order."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -36,7 +37,7 @@ CAPTURES={
 2477:('async_block',['run_shell','finish_terminal_status'],['terminal status receiver'],'The terminal status continuation owns its native receiver and Host executor independently of the originating Vim/workspace lifetime.'),
 2541:('async_closure',['run_shell','finish_shell_prepare','finish_shell_output'],['process factory receiver','snapshot','edit anchors','read/EOF flags','weak Vim'],'Vim retains cancellation control; output continuations retain only Weak control and Weak Vim, plus owning native receiver/process captures. Cancelled control prevents stale edits.'),
 2566:('async_block',['finish_shell_prepare','finish_stdin_write'],['stdin','snapshot','point range'],'Detached stdin continuation independently owns stdin, text snapshot and Host executor through write and flush, even after the outer command is cancelled.')}
-def write(name,obj): (ROOT/'docs'/name).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+def write(name,obj): (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 def record(path):
  raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA256
  inv=inventory(path,include_production_suffix=True,include_const_fns=True,classify_nested_test_cfg=True,include_qualified_fns=True)
@@ -48,7 +49,7 @@ def record(path):
  for i,c in enumerate(inv['comments'],1):
   marker=f"command.rs:L{c['line']}:C{i:03d}";lines+=['// '+marker]+['// '+s for s in c['text'].splitlines()]+['']
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
- (ROOT/ledger).write_text('\n'.join(lines))
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
  write('vim_command_comment_preservation.json',{'source':SOURCE,'comments':comments})
  found=declarations('vimcommand');mapped=[]
  for f in inv['functions']:
@@ -92,7 +93,7 @@ def record(path):
  for m in re.finditer(r'VimCommand::(new|str)\(\s*\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)',production):
   registry.append({'source_line':production[:m.start()].count('\n')+1,'kind':m[1],'prefix':m[2],'suffix':m[3],'v_order':len(registry),'v_symbols':['generate_commands']})
  assert len(registry)==79
- vtable=(ROOT/'vimcommand/registry.v').read_text()
+ vtable=(ROOT/'modules/vim/vimcommand/registry.v').read_text()
  actual=[(m[1],m[2], 'str' if 'action_name:' in m[3] else 'new') for m in re.finditer(r"Command\{\s*prefix:\s*'([^']*)',\s*suffix:\s*'([^']*)',([^\n]*)",vtable)]
  assert actual==[(x['prefix'],x['suffix'],x['kind']) for x in registry]
  write('vim_command_translation_map.json',{'source':SOURCE,'commit':COMMIT,'module':'vimcommand','functions':mapped,'macros':macros,'action_callbacks':registrations,'closures':closures,'async_blocks':async_blocks,'move_capture_ownership':captures,'command_registry':registry,'ownership_adaptations':{

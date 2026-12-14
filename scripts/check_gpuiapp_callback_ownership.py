@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the public owned-callback API, including its static dispatch boundary."""
+from repository_layout import validation_output
 from pathlib import Path
 import json, os, re, subprocess
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,7 +9,7 @@ BUILD.mkdir(parents=True, exist_ok=True)
 COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-W', '-check', '-path', str(ROOT) + '|@vlib|@vmodules']
 PREFIX = '''module main
-import gpuiapp
+import modules.gpui.gpuiapp
 fn release(_ u64) {}
 fn call(mut _ gpuiapp.CallbackCapture, mut _ gpuiapp.App) {}
 '''
@@ -120,5 +121,5 @@ for name, (body, phrase) in CASES.items():
     assert result.returncode != 0 and errors and all(p == path.resolve() and n == line and phrase in message for p, n, message in errors), name + ': expected diagnostic missing or unrelated errors:\n' + result.stdout
     records.append({'case': name, 'status': 'rejected', 'exit_code': result.returncode, 'expected_line': line, 'expected_diagnostic': phrase, 'diagnostics': [{'line': n, 'message': message} for _, n, message in errors]})
     print(name + ': rejected at intended use', flush=True)
-(ROOT / 'docs' / 'gpui_app_callback_ownership_validation.json').write_text(json.dumps({'module': 'gpuiapp', 'flags': FLAGS[:5], 'cases': records, 'all_passed': True}, indent=2) + '\n')
+(validation_output(ROOT, 'gpui_app_callback_ownership_validation.json')).write_text(json.dumps({'module': 'gpuiapp', 'flags': FLAGS[:5], 'cases': records, 'all_passed': True}, indent=2) + '\n')
 print('gpuiapp callbacks: positive control and 11 ownership/API-negative probes passed')

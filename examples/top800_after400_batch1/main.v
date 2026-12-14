@@ -2,16 +2,16 @@
 // Public API smoke checks for the ten translations selected from top800.txt.
 module main
 
-import agenttemplates
-import cppconfig
-import gpuicrategraph
-import patternextraction
-import platformscheduler
-import tabstop
-import terminalpathtarget
-import terminalupdates
-import utilarchive
-import vscodetasks
+import modules.agent.agenttemplates
+import modules.language.languages.cppconfig
+import tooling.gpuicrategraph
+import modules.agent.patternextraction
+import modules.gpui.platformscheduler
+import modules.gpui.tabstop
+import modules.terminal.terminalpathtarget
+import modules.agent.terminalupdates
+import modules.foundation.utilarchive
+import modules.tasks.vscodetasks
 
 // A typed sample asset/parser pair supplies the external grammar boundary.
 fn grammar_asset(path &string) ?cppconfig.GrammarFile {

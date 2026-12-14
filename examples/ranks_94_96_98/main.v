@@ -1,8 +1,8 @@
 module main
 
-import openlistener
-import hyperlinks
-import contextserveroauth as oauth
+import modules.application.openlistener
+import modules.terminal.hyperlinks
+import modules.agent.contextserveroauth as oauth
 
 fn main() {
 	host := openlistener.disconnected_host()

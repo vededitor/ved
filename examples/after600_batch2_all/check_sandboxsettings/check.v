@@ -1,6 +1,6 @@
-// Public ownership integration control from sandboxsettings/ownership_fixtures/positive.v.txt.
+// Public ownership integration control from modules/settings/sandboxsettings/ownership_fixtures/positive.v.txt.
 module check_sandboxsettings
-import sandboxsettings
+import modules.settings.sandboxsettings
 pub fn run() {
 	mut cx := sandboxsettings.Context{}
 	row := sandboxsettings.render_host_row(0, 'example.com'.to_owned(), &cx)

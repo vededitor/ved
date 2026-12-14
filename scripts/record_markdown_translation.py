@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-19 provenance, complete function coverage and exact comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '3ca628075c44450160c9528d5936948f63bab28bd3d9e42bb0530bfa42f2fc54'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def struct_fields(source, name):
@@ -71,7 +72,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + line for line in item['text'].splitlines()], ''])
         comments.append({'source_line': item['line'], 'text': item['text'], 'marker': marker,
                          'v_file': 'markdownview/source_comments.v'})
-    (ROOT / 'markdownview/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/ui/markdownview/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('markdown_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
 
     special = {

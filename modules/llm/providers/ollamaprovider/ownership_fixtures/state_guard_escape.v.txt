@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference to local storage
+module main
+import modules.llm.providers.ollamaprovider
+fn escape(guard ollamaprovider.StateGuard) &ollamaprovider.State {
+	return guard.get()
+}
+fn main() {}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Positive resource lifetimes and exact-location consuming/borrow diagnostics."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -14,7 +15,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 CASES = {
     'metadata_move': ('''module main
-import threadmetadatastore as metadata
+import modules.agent.threadmetadatastore as metadata
 fn release(_ metadata.NativeKind, _ u64) {}
 fn main() {
  database := metadata.native_handle(1, .database, release)
@@ -25,7 +26,7 @@ fn main() {
 }
 ''', 8, 'moved value'),
     'operation_batch_move': ('''module main
-import threadmetadatastore as metadata
+import modules.agent.threadmetadatastore as metadata
 fn main() {
  operations := [metadata.upsert_operation(metadata.ThreadMetadata{title: metadata.some_text('owned'.to_owned())})]
  remaining := metadata.dedup_db_operations(operations)
@@ -34,7 +35,7 @@ fn main() {
 }
 ''', 6, 'moved value'),
     'task_move': ('''module main
-import threadmetadatastore as metadata
+import modules.agent.threadmetadatastore as metadata
 fn release(_ metadata.NativeKind, _ u64) {}
 fn consume(task metadata.DbTask) { drop_owned(task) }
 fn main() {
@@ -45,7 +46,7 @@ fn main() {
 }
 ''', 9, 'moved value'),
     'borrow_live_during_move': ('''module main
-import threadmetadatastore as metadata
+import modules.agent.threadmetadatastore as metadata
 fn consume(owner metadata.SharedText) { drop_owned(owner) }
 fn main() {
  owner := metadata.shared_text('owned'.to_owned())
@@ -58,7 +59,7 @@ fn main() {
 
 positive = OUT / 'borrow_clone_release_positive.v'
 positive.write_text('''module main
-import threadmetadatastore as metadata
+import modules.agent.threadmetadatastore as metadata
 __global released = 0
 fn release(_ metadata.NativeKind, _ u64) { released++ }
 fn consume(owner metadata.SharedText) { assert metadata.text_copy(&owner) == 'owned'; drop_owned(owner) }
@@ -107,7 +108,7 @@ for name, (source, line, expected) in CASES.items():
                     'passed': True, 'diagnostics': diagnostics})
     print(f'threadmetadatastore ownership: {name} rejected at {path.name}:{line}')
 identity = compiler_identity(COMPILER)
-(ROOT / 'docs/thread_metadata_store_ownership_validation.json').write_text(json.dumps({
+(validation_output(ROOT, 'thread_metadata_store_ownership_validation.json')).write_text(json.dumps({
     'module': 'threadmetadatastore', 'mode': '-ownership', 'flags': FLAGS,
     **identity,
     'positive': {'fixture': positive.name, 'compiled': True, 'executed': True,

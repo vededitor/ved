@@ -1,0 +1,14 @@
+module main
+
+import tooling.afterreleaseworkflow
+import tooling.xtaskworkflows
+
+fn consume(workflow xtaskworkflows.Workflow) {
+	assert workflow.name == 'after_release'
+}
+
+fn main() {
+	workflow := afterreleaseworkflow.after_release()
+	consume(workflow)
+	consume(workflow)
+}

@@ -3,10 +3,10 @@
 // console demonstration of independently translated modules.
 module main
 
-import editorapp
-import editorhost
-import editorplatform
-import editorui
+import modules.application.editorapp
+import modules.application.editorhost
+import modules.platform.native.editorplatform
+import modules.application.editorui
 import os
 
 fn main() {

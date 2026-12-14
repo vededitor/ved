@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Audit exact sources, production function mappings and translated comments."""
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -19,8 +20,8 @@ def normalized_comment(text):
 
 
 def audit(source_root, selected):
-    manifest = json.loads((ROOT / 'docs/top200_batch_161_200/source_manifest.json').read_text())
-    ranking = (ROOT / 'top 200.txt').read_text()
+    manifest = json.loads((ROOT / 'translations/reports/top200_batch_161_200/source_manifest.json').read_text())
+    ranking = (ROOT / 'translations/rankings/top200.txt').read_text()
     results = []
     for spec in manifest['modules']:
         module = spec['module']
@@ -38,19 +39,19 @@ def audit(source_root, selected):
         assert len(actual['comments']) == spec['production_comments']
         assert actual['production_sections'] == spec['production_sections']
         assert actual['excluded_inline_test_modules'] == spec['excluded_inline_test_modules']
-        mapping = json.loads((ROOT / spec['translation_map']).read_text())
+        mapping = json.loads((repo_path(ROOT, spec['translation_map'])).read_text())
         entries = [entry for entry in mapping['functions'] if not entry.get('test_only') and entry.get('status') != 'excluded_test']
         assert {(e['source_line'], e['rust_name']) for e in entries} == {(f['source_line'], f['rust_name']) for f in functions}, (module, 'incomplete function mapping')
         for entry in entries:
             files = entry.get('v_files', [entry.get('v_file')])
             symbols = entry.get('v_symbols', [entry.get('v_symbol')])
             assert files and all(name and not name.endswith('_test.v') for name in files), entry
-            code = '\n'.join((ROOT / name).read_text() for name in files)
+            code = '\n'.join((repo_path(ROOT, name)).read_text() for name in files)
             for symbol in symbols:
                 assert symbol, entry
                 name = symbol.rsplit('.', 1)[-1]
                 assert re.search(r'\bfn\s+(?:\([^)]*\)\s*)?' + re.escape(name) + r'(?:\[|\s*\()', code), (module, symbol)
-        production = '\n'.join(p.read_text() for p in sorted((ROOT / module).glob('*.v')) if not p.name.endswith('_test.v'))
+        production = '\n'.join(p.read_text() for p in sorted((repo_path(ROOT, module)).glob('*.v')) if not p.name.endswith('_test.v'))
         corpus = normalized_comment(production)
         for comment in actual['comments']:
             adapted = spec.get('comment_adaptations', {}).get(str(comment['line']), comment['text'])

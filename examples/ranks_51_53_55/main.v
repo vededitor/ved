@@ -1,8 +1,8 @@
 module main
 
-import keymapeditor
-import migrator
-import collabpanel
+import modules.settings.keymapeditor
+import modules.settings.migrator
+import modules.collaboration.collabpanel
 
 fn main() {
 	$if !ownership ? {

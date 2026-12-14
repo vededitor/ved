@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record the complete pinned rank-100 production translation and adapted comments."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -88,7 +89,7 @@ COMMENT_GROUPS = [
 
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'buffer_codegen_{suffix}.json').write_text(
+    (repo_path(ROOT, Path("docs") / (f'buffer_codegen_{suffix}.json'))).write_text(
         json.dumps(value, indent=2, ensure_ascii=False)+'\n')
 
 
@@ -103,12 +104,12 @@ def record(path):
     write('source_inventory', inv)
     found = declarations('buffercodegen')
     for filename in {group[2] for group in COMMENT_GROUPS}:
-        target = ROOT / 'buffercodegen' / filename
+        target = ROOT / 'modules/agent/buffercodegen' / filename
         value = re.sub(r'^[ \t]*// BEGIN adapted buffer_codegen L\d+-L\d+\n.*?^[ \t]*// END adapted buffer_codegen\n', '', target.read_text(), flags=re.M | re.S)
         target.write_text(value)
     translated = {}
     for first, last, filename, anchor, symbols, explanation in COMMENT_GROUPS:
-        target = ROOT / 'buffercodegen' / filename
+        target = ROOT / 'modules/agent/buffercodegen' / filename
         value = target.read_text()
         position = value.find(anchor)
         assert position >= 0, (filename, anchor)
@@ -186,7 +187,7 @@ def record(path):
         adapted = translated[comment['line']]
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger, adapted['translated_v_file']], **adapted})
-    (ROOT / ledger).write_text('\n'.join(lines).rstrip()+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(lines).rstrip()+'\n')
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     write('upstream', {'rank': 100, 'repository': 'https://github.com/zed-industries/zed',
           'commit': COMMIT, 'path': SOURCE, 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',

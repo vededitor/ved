@@ -3,16 +3,16 @@
 // Native UI, network and filesystem adapters are exercised by module fixtures.
 module main
 
-import bracketcolorization
-import chatcompletion
-import copilotmodel
-import hangdetector
-import lspbutton
-import mermaid
-import pendingkeystrokes
-import projectsettings
-import promptformat
-import worktreeservice
+import modules.editor.bracketcolorization
+import modules.llm.chatcompletion
+import modules.agent.copilotmodel
+import modules.gpui.hangdetector
+import modules.language.lspbutton
+import modules.ui.mermaid
+import modules.vim.pendingkeystrokes
+import modules.project.projectsettings
+import modules.agent.edit_prediction.promptformat
+import modules.git.worktreeservice
 
 fn main() {
 	assert bracketcolorization.oklab_distance(bracketcolorization.Oklab{}, bracketcolorization.Oklab{ l: 3, a: 4 }) == 5

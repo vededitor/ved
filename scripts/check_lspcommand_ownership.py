@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Require public ownership violations at their exact fixture file and line."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -17,7 +18,7 @@ COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel', '-check']
 ENV = dict(os.environ, TMPDIR=str(TMP))
 HEADER = '''module main
-import lspcommand
+import modules.project.lspcommand
 fn release(_ u64) {}
 fn buffer() lspcommand.BufferHandle { return lspcommand.new_buffer(lspcommand.Snapshot{id: 40, text: 'owned'.to_owned()}, 0, release) or { panic(err) } }
 fn consume(value lspcommand.BufferHandle) { println(value.id()) }
@@ -158,4 +159,4 @@ record = {'compiler': compiler_path.name, 'compiler_sha256': hashlib.sha256(comp
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(record['passed'] for record in records):
     raise SystemExit(1)
-(ROOT / 'docs' / 'lsp_command_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'lsp_command_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

@@ -1,0 +1,16 @@
+module main
+
+import modules.storage.dbkvp
+
+fn save(store dbkvp.KeyValueStore) ! {
+	namespace := 'preferences'
+	scope := store.scoped(&namespace)
+	scope.write('theme', 'dark')!
+}
+
+fn main() {
+	db := dbkvp.open(':memory:')!
+	store := dbkvp.from_app_db(&db)
+	save(store)!
+	save(store)!
+}

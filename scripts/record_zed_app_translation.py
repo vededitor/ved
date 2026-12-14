@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank-18 source coverage without creating or running tests."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -27,7 +28,7 @@ ROOT_SYMBOLS = {
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def action_macros(source):
@@ -71,13 +72,13 @@ def record(path):
         line = comment['line']
         comment_source.extend([f'// zed.rs:{line}', *['// ' + text for text in comment['text'].splitlines()], ''])
         ledger.append({'source_line': line, 'text': comment['text'], 'v_files': ['zedapp/source_comments.v']})
-    (ROOT / 'zedapp/source_comments.v').write_text('\n'.join(comment_source))
+    (ROOT / 'modules/application/zedapp/source_comments.v').write_text('\n'.join(comment_source))
     write('zed_app_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
 
     found = declarations('zedapp')
     by_line = {}
     for part in ['workspace', 'actions', 'settings']:
-        document = json.loads((ROOT / f'docs/zed_app_{part}_map.json').read_text())
+        document = json.loads((repo_path(ROOT, f'docs/zed_app_{part}_map.json')).read_text())
         for item in document['functions']:
             line = item['source_line']
             assert line not in ROOT_SYMBOLS and line not in by_line, f'Duplicate ownership at {line}'

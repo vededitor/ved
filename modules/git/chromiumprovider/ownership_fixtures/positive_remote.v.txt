@@ -1,0 +1,9 @@
+module main
+import modules.git.chromiumprovider
+
+fn main() {
+	source := 'https://chromium.googlesource.com/chromium/src.git'.to_owned()
+	remote := chromiumprovider.Chromium{}.parse_remote_url(&source) or { panic('remote') }
+	assert remote.repo == 'chromium/src'
+	assert source.ends_with('.git')
+}

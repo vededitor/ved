@@ -6,6 +6,7 @@ identity follows audit_top400_coverage.py; every examined file is a Git blob fro
 selection_baseline, independently of current working-tree completion statuses.
 """
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -31,7 +32,7 @@ def canonical(value):
 def prove():
     if not __debug__:
         raise RuntimeError('Selection proof requires Python assertions; disable -O/PYTHONOPTIMIZE.')
-    selected = json.loads((ROOT / SELECTION).read_text())
+    selected = json.loads((repo_path(ROOT, SELECTION)).read_text())
     assert selected['selection_baseline'] == BASELINE
     assert selected['source_revision'] == SOURCE_REVISION
     assert selected['selected_source_count'] == len(selected['modules'])
@@ -56,7 +57,7 @@ def prove():
         eligible_after700 = [row for row in after700 if row['status'] == 'no_published_primary_translation']
         assert {row['source_path'] for row in eligible_after700} == sources, 'selection must exhaust the remaining unclaimed in-scope sources'
         ranking = snapshot.read('top800.txt')
-        assert ranking == (ROOT / 'top800.txt').read_bytes(), 'ranking changed since selection'
+        assert ranking == (ROOT / 'translations/rankings/top800.txt').read_bytes(), 'ranking changed since selection'
         ranked = {int(rank): path for rank, path in re.findall(
             r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', ranking.decode(), re.M)}
         provenance = snapshot.json('docs/top800_ranking.json')
@@ -153,7 +154,7 @@ def prove():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path,
-                        default=ROOT / 'docs/after700_batch2_selection_proof.json')
+                        default=ROOT / 'translations/validation/after700_batch2_selection_proof.json')
     args = parser.parse_args()
     result = prove()
     args.output.parent.mkdir(parents=True, exist_ok=True)

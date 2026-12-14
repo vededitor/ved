@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prove move/borrow rejection at its intended line, then build/run a positive control."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -18,7 +19,7 @@ cases = {'match_move': 'use of moved value', 'term_move': 'use of moved value',
          'reassign_borrow': r'cannot assign .*borrowed'}
 records = []
 for name, diagnostic in cases.items():
-    source = ROOT / 'hyperlinks/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/terminal/hyperlinks/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -31,7 +32,7 @@ for name, diagnostic in cases.items():
     records.append({'fixture': str(source.relative_to(ROOT)), 'line': line, 'expected': diagnostic,
                     'verified': True, 'exit_code': run.returncode, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
     print(name + ': rejected at intended line ' + str(line), flush=True)
-source = ROOT / 'hyperlinks/ownership_fixtures/positive.v.txt'
+source = ROOT / 'modules/terminal/hyperlinks/ownership_fixtures/positive.v.txt'
 target = BUILD / 'positive.v'
 target.write_bytes(source.read_bytes())
 binary = BUILD / 'positive'
@@ -50,5 +51,5 @@ report = {'compiler_source_commit': revision.stdout.strip() if revision.returnco
           'positive_control': {'compiled': True, 'executed': True, 'exit_code': run.returncode, 'output': output.strip(),
                                'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
                                'log_sha256': hashlib.sha256(output.encode()).hexdigest()}}
-(ROOT / 'docs/hyperlinks_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'hyperlinks_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
 print(output, end='')

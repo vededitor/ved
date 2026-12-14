@@ -2,6 +2,7 @@
 """Verify all twenty frozen ports and run their public controls in one process."""
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -20,7 +21,7 @@ def digest(path):
 
 def files(directory):
     return {str(path.relative_to(ROOT)): digest(path)
-            for path in sorted((ROOT / directory).rglob('*')) if path.is_file()}
+            for path in sorted((repo_path(ROOT, directory)).rglob('*')) if path.is_file()}
 
 
 def save_report(path, report):
@@ -63,7 +64,7 @@ def finalize(args, report):
 
     # Hash executable validation code before importing or running it. Keep the
     # transitive ranking and historical-inventory proof dependencies frozen too.
-    inputs = {filename: digest(ROOT / filename) for filename in (
+    inputs = {filename: digest(repo_path(ROOT, filename)) for filename in (
         'scripts/finalize_after600_batch2_all.py', 'scripts/generate_after600_batch2_example.py',
         'scripts/verify_after600_batch2_selection.py', 'scripts/verify_after800_batch1_selection.py',
         'scripts/audit_top400_coverage.py', 'scripts/rank_rust_sources.py',
@@ -78,8 +79,8 @@ def finalize(args, report):
     from generate_after600_batch2_example import render
 
     selection_paths = ['docs/after600_batch2_selection.json', 'docs/after800_batch1_selection.json']
-    inputs.update({path: digest(ROOT / path) for path in selection_paths})
-    manifests = [json.loads((ROOT / path).read_text()) for path in selection_paths]
+    inputs.update({path: digest(repo_path(ROOT, path)) for path in selection_paths})
+    manifests = [json.loads((repo_path(ROOT, path)).read_text()) for path in selection_paths]
     selected = [row for manifest in manifests for row in manifest['modules']]
     assert len(selected) == len({row['module'] for row in selected}) == 20
     assert all(row['status'] == 'completed' for row in selected)
@@ -106,7 +107,7 @@ def finalize(args, report):
     behavior_groups = negatives = positives = production_lines = 0
     for row in selected:
         name = row['module']
-        path = ROOT / row['validation_receipt']
+        path = repo_path(ROOT, row['validation_receipt'])
         receipt = json.loads(path.read_text())
         assert receipt['status'] == 'passed' and receipt['flags'] == FLAGS
         assert receipt['source_revision'] == source_revision
@@ -133,7 +134,7 @@ def finalize(args, report):
             assert files(dependency) == expected, (dependency, 'Dependency changed')
             snapshots[dependency] = expected
         for filename, expected in receipt['validation_input_fingerprints'].items():
-            assert digest(ROOT / filename) == expected, (filename, 'Validation input changed')
+            assert digest(repo_path(ROOT, filename)) == expected, (filename, 'Validation input changed')
             assert filename not in inputs or inputs[filename] == expected, (filename, 'Validation input changed during preflight')
             inputs[filename] = expected
         behavior_groups += data['behavior_groups']
@@ -152,22 +153,22 @@ def finalize(args, report):
     expected_examples, expected_entries = render()
     assert len(expected_entries) == 20
     for filename, expected in expected_examples.items():
-        assert (ROOT / filename).read_bytes() == expected.encode(), (filename, 'Integration control transformation changed')
+        assert (repo_path(ROOT, filename)).read_bytes() == expected.encode(), (filename, 'Integration control transformation changed')
     expected_names = {filename for filename in expected_examples if filename.startswith(integration + '/')}
     assert set(example_files) == expected_names, 'Unexpected or missing integration source files'
     inputs['examples/after800_batch1/main.v'] = digest(ROOT / 'examples/after800_batch1/main.v')
-    controls = json.loads((ROOT / integration / 'controls.json').read_text())
+    controls = json.loads((repo_path(ROOT, integration) / 'controls.json').read_text())
     assert controls['source_count'] == len(controls['controls']) == 20
     assert {item['module'] for item in controls['controls']} == {row['module'] for row in selected}
     for item in controls['controls']:
-        assert digest(ROOT / item['source']) == item['source_sha256']
-        assert digest(ROOT / item['file']) == item['sha256']
+        assert digest(repo_path(ROOT, item['source'])) == item['source_sha256']
+        assert digest(repo_path(ROOT, item['file'])) == item['sha256']
     snapshots[integration] = example_files
 
     baseline = manifests[0]['selection_baseline']
     # No pre-existing production V source may have been changed by this batch.
     changed_existing = unchanged_existing_sources(baseline)
-    assert subprocess.check_output(['git', 'show', baseline + ':top800.txt']) == (ROOT / 'top800.txt').read_bytes()
+    assert subprocess.check_output(['git', 'show', baseline + ':top800.txt']) == (ROOT / 'translations/rankings/top800.txt').read_bytes()
 
     report.update(status='in_progress', phase='integration', source_revision=source_revision, compiler=identity,
         flags=FLAGS, request_completion=dict(requested=20, completed=20,
@@ -232,15 +233,15 @@ def finalize(args, report):
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--quiet'], check=True)
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--cached', '--quiet'], check=True)
     assert all(files(name) == expected for name, expected in snapshots.items())
-    assert all(digest(ROOT / filename) == expected for filename, expected in inputs.items())
-    assert all(digest(ROOT / row['receipt']) == row['receipt_sha256'] for row in receipt_rows)
+    assert all(digest(repo_path(ROOT, filename)) == expected for filename, expected in inputs.items())
+    assert all(digest(repo_path(ROOT, row['receipt'])) == row['receipt_sha256'] for row in receipt_rows)
     unchanged_existing_sources(baseline)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/after600_batch2_all_validation.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'translations/validation/after600_batch2_all_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
     args.output = args.output.resolve()

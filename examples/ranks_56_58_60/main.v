@@ -1,8 +1,8 @@
 module main
 
-import bufferdiff
-import contextmenu
-import gpuilist
+import modules.text.bufferdiff
+import modules.ui.contextmenu
+import modules.gpui.gpuilist
 
 fn main() {
 	$if !ownership ? {

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile rank-43 behavior and require intended move/borrow diagnostics."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -28,7 +29,7 @@ def run(name, arguments):
 
 records = []
 for name in ['host_move', 'entity_move', 'action_move', 'lease_move', 'editor_move', 'executor_move', 'link_move', 'live_borrow', 'reassign_borrow']:
-    source = ROOT / 'hoverlinks/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/editor/hoverlinks/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1) if 'expected ownership error' in text)
@@ -45,10 +46,10 @@ for name in ['host_move', 'entity_move', 'action_move', 'lease_move', 'editor_mo
 # Keep the removed scalar-field-reference API as a separate, non-production
 # compiler probe. The public accessor now returns a Copy value, so accepting
 # this old shape cannot create a dangling reference in the translated module.
-probe_source = ROOT / 'hoverlinks/ownership_fixtures/scalar_field_reference_gap.v.txt'
+probe_source = ROOT / 'modules/editor/hoverlinks/ownership_fixtures/scalar_field_reference_gap.v.txt'
 probe_dir = BUILD / 'scalar_field_reference_probe'
 probe_dir.mkdir(exist_ok=True)
-for source in (ROOT / 'hoverlinks').glob('*.v'):
+for source in (ROOT / 'modules/editor/hoverlinks').glob('*.v'):
     shutil.copyfile(source, probe_dir / source.name)
 (probe_dir / 'probe.v').write_bytes(probe_source.read_bytes())
 probe_result, probe_output = run('removed_scalar_field_reference', ['-check', '-no-skip-unused', '-shared', str(probe_dir)])
@@ -60,7 +61,7 @@ else:
 print('removed scalar-field-reference probe: ' + probe_status, flush=True)
 
 module_output = BUILD / 'hoverlinks.so'
-module_result, output = run('whole_module', ['-no-skip-unused', '-shared', '-o', str(module_output), str(ROOT / 'hoverlinks')])
+module_result, output = run('whole_module', ['-no-skip-unused', '-shared', '-o', str(module_output), str(ROOT / 'modules/editor/hoverlinks')])
 assert module_result.returncode == 0, output
 print('whole module: every declaration compiled with ownership', flush=True)
 
@@ -103,5 +104,5 @@ report = {
         'exact target-buffer release through direct reveal, hover, click, picker, action and cached-link loops'],
     'limitations': 'Native CRDT/GPUI/linkify/URI/project/executor primitives use deterministic test doubles. These checks verify the translated source algorithms and ownership contracts, not live Zed integration.'
 }
-(ROOT / 'docs/hover_links_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'hover_links_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
 print('Nine intended ownership rejections and behavior/lifetime checks passed.')

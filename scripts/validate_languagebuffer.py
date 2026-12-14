@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run and record matching-byte rank-38 ownership/native/ASAN/shared gates."""
+from repository_layout import repo_path, validation_output
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
@@ -25,7 +26,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def hashes():
-    return {str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'languagebuffer').glob('*.v'))}
+    return {str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'modules/language/languagebuffer').glob('*.v'))}
 
 before = hashes()
 started = datetime.now(timezone.utc).isoformat()
@@ -35,15 +36,15 @@ commands = [
     ('native', ['bash','scripts/test_languagebuffer.sh'], 'build/languagebuffer_native_gate.log'),
     ('asan', ['bash','scripts/test_languagebuffer_asan.sh'], 'build/languagebuffer_asan_gate.log'),
     ('public_ownership', ['python3','scripts/check_languagebuffer_ownership.py'], 'build/languagebuffer_ownership_gate.log'),
-    ('shared_library', [str(COMPILER),*FLAGS,'-shared','-o','build/liblanguagebuffer.so','languagebuffer'], 'build/languagebuffer_shared.log'),
+    ('shared_library', [str(COMPILER),*FLAGS,'-shared','-o','build/liblanguagebuffer.so','modules/language/languagebuffer'], 'build/languagebuffer_shared.log'),
 ]
 for name, command, log in commands:
-    with (ROOT/log).open('w') as stream:
+    with (repo_path(ROOT, log)).open('w') as stream:
         proc = subprocess.run(command, cwd=ROOT, env=ENV, stdout=stream, stderr=subprocess.STDOUT)
-    gates[name] = dict(exit_code=proc.returncode, command=command, log=log, log_sha256=digest(ROOT/log))
+    gates[name] = dict(exit_code=proc.returncode, command=command, log=log, log_sha256=digest(repo_path(ROOT, log)))
     print(f'{name}: exit {proc.returncode}', flush=True)
     if proc.returncode:
-        print((ROOT/log).read_text(), flush=True)
+        print((repo_path(ROOT, log)).read_text(), flush=True)
         (ROOT/'build/languagebuffer_failed_validation.json').write_text(json.dumps(dict(started_at_utc=started,source_files_sha256=before,gates=gates),indent=2)+'\n')
         raise SystemExit(proc.returncode)
 after = hashes()
@@ -52,10 +53,10 @@ if before != after:
 ownership = json.loads((ROOT/'build/languagebuffer_ownership_checks/results.json').read_text())
 if ownership['source_sha256'] != after or not all(c['passed'] for c in ownership['cases']):
     raise SystemExit('Ownership evidence is failed or does not match the final module.')
-shutil.copyfile(ROOT/'build/languagebuffer_ownership_checks/results.json', ROOT/'docs/language_buffer_ownership_validation.json')
+shutil.copyfile(ROOT/'build/languagebuffer_ownership_checks/results.json', ROOT/'translations/validation/language_buffer_ownership_validation.json')
 negative = sum('expected_diagnostic' in c for c in ownership['cases'])
 positive = sum('run_exit_code' in c for c in ownership['cases'])
-tests = {str(p.relative_to(ROOT)):re.findall(r'^fn (test_\w+)\(',p.read_text(),re.M) for p in sorted((ROOT/'languagebuffer').glob('*_test.v'))}
+tests = {str(p.relative_to(ROOT)):re.findall(r'^fn (test_\w+)\(',p.read_text(),re.M) for p in sorted((ROOT/'modules/language/languagebuffer').glob('*_test.v'))}
 count = sum(map(len,tests.values()))
 gates['native']['test_functions'] = count
 gates['asan'].update(test_functions=count, additional_flags=['-gc','none','-cc','gcc','-cflags','-fsanitize=address -fno-omit-frame-pointer -g','-ldflags','-fsanitize=address'], environment={'ASAN_OPTIONS':'detect_leaks=0:halt_on_error=1'},leak_detection_enabled=False,memory_error_diagnostics=False)
@@ -63,13 +64,13 @@ gates['public_ownership'].update(rejected_invalid_cases=negative,accepted_valid_
 artifact = ROOT/'build/liblanguagebuffer.so'
 gates['shared_library'].update(artifact='build/liblanguagebuffer.so',artifact_bytes=artifact.stat().st_size,artifact_sha256=digest(artifact))
 script_paths = ['scripts/test_languagebuffer.sh','scripts/test_languagebuffer_asan.sh','scripts/check_languagebuffer_ownership.py','scripts/validate_languagebuffer.py','scripts/v_toolchain.py']
-record = dict(rank=38,module='languagebuffer',started_at_utc=started,validated_at_utc=datetime.now(timezone.utc).isoformat(),upstream=json.loads((ROOT/'docs/language_buffer_upstream.json').read_text()),
+record = dict(rank=38,module='languagebuffer',started_at_utc=started,validated_at_utc=datetime.now(timezone.utc).isoformat(),upstream=json.loads((ROOT/'translations/upstream/language_buffer_upstream.json').read_text()),
     compiler=dict(binary=COMPILER.name,version=IDENTITY['compiler_version'],upstream_commit=IDENTITY['compiler_commit'],binary_sha256=IDENTITY['compiler_sha256'],ownership_documentation='https://github.com/vlang/v/blob/master/doc/ownership.md',flags=FLAGS,tmpdir='build/tmp'),
-    source_files_sha256=after,source_hashes_unchanged_during_all_final_gates=True,validation_scripts_sha256={p:digest(ROOT/p) for p in script_paths},gates=gates,test_functions=tests,test_function_count=count,
+    source_files_sha256=after,source_hashes_unchanged_during_all_final_gates=True,validation_scripts_sha256={p:digest(repo_path(ROOT, p)) for p in script_paths},gates=gates,test_functions=tests,test_function_count=count,
     test_log_sha256={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'build').glob('languagebuffer_*test*.log'))},
     ownership_lowering=dict(borrowed=['TextView','BufferChunks','Diagnostics','BufferDiagnostics','DiagnosticGroups','SelectionViews','SyntaxLayers'],retained_shared_owners=['Chunk/SharedTextRange: existing text Arc','SelectionView: existing selection-array Arc','SyntaxLayerView/SyntaxNodeView: native tree resource Arc'],copied_payloads=['DiagnosticRef/BufferDiagnosticRef: selected diagnostic','DiagnosticGroupView: group entries','SyntaxLayerView/SyntaxNodeView: selected layer/node DTO']),
     limitations=['Native CRDT/history, parser/query, encoding, file, settings and executor services require typed adapters.','The 17 Rust test/support helpers and trailing inline tests are excluded under top 200.txt; V coverage is listed separately.','ASAN leak scanning is disabled; final Arc owner and native release/cancellation counts are asserted separately.','Known returned-view and optional-owner gaps use explicit ownership lowering. The unresolved chained call-result projection checker gap is documented in docs/language_buffer_compiler_limitations.md; the negative fixtures establish only their recorded expression forms.','No full graphical application or Rust end-to-end test run is claimed.'])
-(ROOT/'docs/language_buffer_validation.json').write_text(json.dumps(record,indent=2)+'\n')
+(validation_output(ROOT, 'language_buffer_validation.json')).write_text(json.dumps(record,indent=2)+'\n')
 report = f'''# Language buffer validation
 
 All final gates ran against unchanged module and test bytes with compiler SHA-256
@@ -119,5 +120,5 @@ Leak detection is disabled in ASAN. Explicit resource counts supplement its
 memory-error checks; this is not a global leak-freedom claim. Neither the
 excluded Rust tests nor a complete editor application was run.
 '''
-(ROOT/'docs/language_buffer_validation.md').write_text(report)
+(validation_output(ROOT, 'language_buffer_validation.md')).write_text(report)
 print(f'Validated {count} tests, {negative} strict ownership rejections and {positive} positive consumer.',flush=True)

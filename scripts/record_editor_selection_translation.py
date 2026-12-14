@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank 95 provenance, executable symbol map and complete comment ledger."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -52,7 +53,7 @@ def insert_adapted_comments(found):
     paths = {found[symbol] for _, _, symbol, _ in ADAPTED}
     declaration = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
     for file in paths:
-        path = ROOT / file
+        path = repo_path(ROOT, file)
         source = re.sub(r'^// selection\.rs adapted L\d+-L\d+\n.*?^// end selection\.rs adapted L\d+-L\d+\n', '', path.read_text(), flags=re.M|re.S)
         insertions = {}
         for match in declaration.finditer(source):
@@ -70,7 +71,7 @@ def insert_adapted_comments(found):
         path.write_text(source)
 
 def write(suffix, value):
-    (ROOT / 'docs' / f'editor_selection_{suffix}.json').write_text(
+    (repo_path(ROOT, Path("docs") / (f'editor_selection_{suffix}.json'))).write_text(
         json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 def record(path):
@@ -118,7 +119,7 @@ def record(path):
                          'translated_v_file':found[group[2]],
                          'translated_marker':adapted_marker,
                          'translated_comment':group[3]})
-    (ROOT / ledger).write_text('\n'.join(text))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(text))
     write('comment_preservation', {'source':SOURCE, 'comments':comments})
     source = raw.decode()
     masked, _ = mask_rust(source)

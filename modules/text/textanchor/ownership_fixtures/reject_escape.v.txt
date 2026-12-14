@@ -1,0 +1,15 @@
+module main
+
+import modules.text.textanchor
+import modules.text.textbuffer
+
+fn escape['a](other &'a textbuffer.Anchor, s &textbuffer.BufferSnapshot) &'a textbuffer.Anchor {
+	local := textanchor.min_for_buffer(other.buffer_id)
+	return textanchor.min(&local, other, s)
+}
+
+fn main() {
+	s := textbuffer.BufferSnapshot{}
+	a := textanchor.min_for_buffer(textbuffer.BufferId{1})
+	assert textanchor.is_min(escape(&a, &s))
+}

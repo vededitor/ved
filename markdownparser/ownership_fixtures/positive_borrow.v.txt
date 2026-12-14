@@ -1,9 +1,0 @@
-module main
-import markdownparser
-fn main() {
-	text := 'src/main.v#L9'
-	parsed := markdownparser.path_with_range(&text)
-	copy := parsed.clone()
-	assert copy.path.strong_count() == 2
-	assert parsed.path.copy_text() == 'src/main.v'
-}

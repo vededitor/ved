@@ -1,8 +1,0 @@
-module main
-import remotemock
-fn consume(receiver remotemock.Receiver) { assert !receiver.poll().ready }
-fn main() {
- _, receiver := remotemock.channel(0)
- consume(receiver)
- consume(receiver)
-}

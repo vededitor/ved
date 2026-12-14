@@ -10,7 +10,7 @@ source_path='crates/language_models/src/provider/bedrock.rs'
 commit='1ee5d079e0c70319134f3579db345be210b808bb'
 inv=inventory(source,include_production_suffix=True,include_const_fns=True,classify_nested_test_cfg=True)
 inv['file']=source_path
-(root/'docs/bedrock_source_inventory.json').write_text(json.dumps(inv,indent=2)+'\n')
+(root/'translations/inventories/bedrock_source_inventory.json').write_text(json.dumps(inv,indent=2)+'\n')
 found=declarations('bedrock')
 functions=[]
 for entry in inv['functions']:
@@ -28,15 +28,15 @@ for entry in inv['functions']:
     else:symbols=[name]
     assert all(s in found for s in symbols),(entry,symbols)
     functions.append({**{k:entry[k] for k in ['source_line','end_line','rust_owner','rust_name']},'status':'translated','v_symbols':symbols,'v_files':sorted({found[s] for s in symbols})})
-(root/'docs/bedrock_translation_map.json').write_text(json.dumps({'source':source_path,'source_commit':commit,'module':'bedrock','scope':'All 101 production functions in lines 1–3620; trailing Rust test module excluded. External SDK, catalog, OpenAI, keychain, filesystem and GPUI calls use typed native adapters.','functions':functions},indent=2)+'\n')
+(root/'translations/mappings/llm/bedrock_translation_map.json').write_text(json.dumps({'source':source_path,'source_commit':commit,'module':'bedrock','scope':'All 101 production functions in lines 1–3620; trailing Rust test module excluded. External SDK, catalog, OpenAI, keychain, filesystem and GPUI calls use typed native adapters.','functions':functions},indent=2)+'\n')
 comments=[];ledger=['// SPDX-License-Identifier: GPL-3.0-or-later','// Exact source comment ledger; adapted ownership notes accompany executable V logic.','module bedrock','']
 for index,comment in enumerate(inv['comments'],1):
     marker=f"bedrock.rs:L{comment['line']}:C{index:03d}"
     comments.append({'source_line':comment['line'],'marker':marker,'text':comment['text'],'v_file':'bedrock/source_comments.v'})
     ledger.extend(['// '+marker,*['// '+line for line in comment['text'].splitlines()],''])
-(root/'bedrock/source_comments.v').write_text('\n'.join(ledger))
-(root/'docs/bedrock_comment_preservation.json').write_text(json.dumps({'source':source_path,'source_commit':commit,'comments':comments},indent=2)+'\n')
+(root/'modules/llm/providers/bedrock/source_comments.v').write_text('\n'.join(ledger))
+(root/'translations/mappings/llm/bedrock_comment_preservation.json').write_text(json.dumps({'source':source_path,'source_commit':commit,'comments':comments},indent=2)+'\n')
 raw=source.read_bytes();blob=hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()
 provenance={'repository':'https://github.com/zed-industries/zed','commit':commit,'path':source_path,'rank':32,'rank_file':'top 200.txt','blob_sha':blob,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_sections':inv['production_sections'],'production_lines':inv['production_lines'],'production_bytes':inv['production_bytes'],'production_function_entries':len(functions),'production_bodies':len(functions),'excluded_test_helpers':0,'comments':len(comments),'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_evidence':f'https://github.com/zed-industries/zed/blob/{commit}/crates/language_models/Cargo.toml','inventory_options':['--include-production-suffix','--include-const-fns','--classify-nested-test-cfg']}
-(root/'docs/bedrock_upstream.json').write_text(json.dumps(provenance,indent=2)+'\n')
+(root/'translations/upstream/bedrock_upstream.json').write_text(json.dumps(provenance,indent=2)+'\n')
 print(f"bedrock: {len(functions)} functions and {len(comments)} exact comments inventoried")

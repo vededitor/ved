@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import modules.agent.edit_prediction.ratepredictionmodal as rate
+fn escape() &rate.Snapshot {
+	owner := rate.snapshot('source'.to_owned(), none)
+	return owner.get()
+}
+fn main() {println(escape().text)}

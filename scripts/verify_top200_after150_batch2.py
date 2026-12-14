@@ -5,6 +5,7 @@ Use build_top200_after150_batch2.sh to refresh/build upstream V automatically.
 V_COMPILER may instead point to an already prepared ownership-enabled compiler.
 ZED_SOURCE_DIR selects the pinned Rust checkout used by the source audit.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -91,23 +92,23 @@ def main():
 
     print(f"Compiler: {version} ({revision}), unmodified", flush=True)
     for module in selected:
-        meta_path = ROOT / "docs" / f"{module}_translation.json"
+        meta_path = repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))
         metadata = json.loads(meta_path.read_text())
-        files = sorted([*(ROOT / module).rglob("*.v"),
-                        *(ROOT / module).rglob("*.sql")])
+        files = sorted([*(repo_path(ROOT, module)).rglob("*.v"),
+                        *(repo_path(ROOT, module)).rglob("*.sql")])
         hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in files}
         for path, expected in metadata.get("validated_files_sha256", {}).items():
             # Some modules also bind their typed adapter contract to the run.
             # Verify those declared documents alongside V and SQL sources.
             if path not in hashes:
-                hashes[path] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                hashes[path] = hashlib.sha256((repo_path(ROOT, path)).read_bytes()).hexdigest()
             if hashes.get(path) != expected:
                 raise RuntimeError(f"Source changed after module validation: {path}")
         step(f"{module}_production", [str(compiler), *flags, "-no-skip-unused",
-             "-shared", "-o", str(OUT / f"lib{module}.so"), module])
+             "-shared", "-o", str(OUT / f"lib{module}.so"), repo_path(ROOT, module).as_posix()])
         tests = []
-        for test in sorted((ROOT / module).glob("*_test.v")):
+        for test in sorted((repo_path(ROOT, module)).glob("*_test.v")):
             binary = OUT / f"{module}_{test.stem}"
             step(f"{module}_{test.stem}_build", [str(compiler), *flags,
                  "-o", str(binary), str(test)])

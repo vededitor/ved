@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run the real private path dependency helpers against pinned Rust cases."""
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -9,8 +10,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build/ranks_29_31_33/project_paths'
-SOURCE = ROOT / 'projectcore/path_primitives.v'
-FIXTURE = ROOT / 'projectcore/ownership_fixtures/path_primitives_positive.v.txt'
+SOURCE = ROOT / 'modules/project/projectcore/path_primitives.v'
+FIXTURE = ROOT / 'modules/project/projectcore/ownership_fixtures/path_primitives_positive.v.txt'
 BUILD.mkdir(parents=True, exist_ok=True)
 TMP = ROOT / 'build/tmp'
 TMP.mkdir(parents=True, exist_ok=True)
@@ -24,7 +25,7 @@ compiler = os.environ.get('V_COMPILER', 'v')
 )
 fixture = FIXTURE.read_text()
 enum_pattern = r'(?:pub\s+)?enum PathStyle\s*\{[^}]*\}'
-declared = re.search(enum_pattern, (ROOT / 'projectcore/types.v').read_text())
+declared = re.search(enum_pattern, (ROOT / 'modules/project/projectcore/types.v').read_text())
 assert declared, 'Missing production PathStyle enum'
 fixture, count = re.subn(enum_pattern, declared.group(0), fixture)
 assert count == 1, 'The fixture must have exactly one PathStyle declaration'
@@ -58,5 +59,5 @@ report = {
     'output': output.strip(),
     'scope': 'Actual private helper implementation in isolation, using the production PathStyle enum; full projectcore builds are checked separately.',
 }
-(ROOT / 'docs/project_core_paths_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'project_core_paths_validation.json')).write_text(json.dumps(report, indent=2) + '\n')
 print(output, end='')

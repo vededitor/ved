@@ -1,9 +1,0 @@
-module main
-import messageeditor as me
-fn misuse(owner me.SessionCapabilities) {
-    snapshot := owner.available_commands()
-    moved := snapshot
-    println(snapshot.len()) // expected ownership error
-    println(moved.len())
-}
-fn main() {}

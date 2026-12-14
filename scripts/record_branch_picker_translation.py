@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-77 production coverage, comment preservation and provenance."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -76,7 +77,7 @@ GROUPS = [
 ]
 
 def write(suffix, data):
-    (ROOT/'docs'/f'branch_picker_{suffix}.json').write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'branch_picker_{suffix}.json'))).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
 
 def blob(raw):
     return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
@@ -104,7 +105,7 @@ def record(path):
         functions.append(result)
     adapted={}
     for first,last,name,symbols,comment in GROUPS:
-        assert comment in (ROOT/'branchpicker'/name).read_text(), (name,comment)
+        assert comment in (ROOT/'modules/git/branchpicker'/name).read_text(), (name,comment)
         assert all(s in declared for s in symbols)
         for line in range(first,last+1):
             adapted[line]={'translated_v_file':'branchpicker/'+name,'translated_comment':comment,'implementation_symbols':symbols}
@@ -115,7 +116,7 @@ def record(path):
         marker=f"branch_picker.rs:L{c['line']}:C{i:03d}"
         out+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':ledger,**adapted[c['line']]})
-    (ROOT/ledger).write_text('\n'.join(out).rstrip()+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(out).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     production=''.join(raw.decode().splitlines(keepends=True)[:2187])
     masked,_=mask_rust(production)

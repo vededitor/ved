@@ -34,7 +34,7 @@ for name,(source,expected) in cases.items():
  results.append({'case':name,'exit_code':run.returncode,'expected_line':line,'expected_diagnostic':expected,'passed':passed,'diagnostics':[{'file':Path(a).name,'line':int(b),'column':int(c),'message':d} for a,b,c,d in diagnostics]})
  print(name+': '+('passed' if passed else 'FAILED\n'+out),flush=True)
 positive="""module main
-import x11client as x
+import modules.platform.linux.x11.x11client as x
 __global service_live bool
 __global releases [3]int
 fn release(kind x.NativeKind,id u64) {
@@ -91,5 +91,7 @@ print('borrow_clone_positive: '+('passed' if passed else 'FAILED\n'+compiled.std
 record={**compiler_identity(compiler),'flags':flags[:4],'negative_checks':len(cases),'positive_checks':1,'cases':results}
 (build/'results.json').write_text(json.dumps(record,indent=2)+'\n')
 if not all(x['passed'] for x in results):raise SystemExit(1)
-(root/'docs/x11_client_ownership_validation.json').write_text(json.dumps(record,indent=2)+'\n')
+report_path = root / "build/validation" / 'x11_client_ownership_validation.json'
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(record,indent=2)+'\n')
 PYCODE

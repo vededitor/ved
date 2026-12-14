@@ -11,10 +11,11 @@ if [ "$#" -eq 0 ]; then
   set -- buffersearch vimmotion openaicompletion
 fi
 for module in "$@"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
-    buffersearch) source_file=buffersearch/buffer_search_test.v ;;
-    vimmotion) source_file=vimmotion/behavior_test.v ;;
-    openaicompletion) source_file=openaicompletion/behavior_test.v ;;
+    buffersearch) source_file=modules/search/buffersearch/buffer_search_test.v ;;
+    vimmotion) source_file=modules/vim/vimmotion/behavior_test.v ;;
+    openaicompletion) source_file=modules/llm/providers/openaicompletion/behavior_test.v ;;
     *) printf 'Unknown module: %s\n' "$module" >&2; exit 2 ;;
   esac
   "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \

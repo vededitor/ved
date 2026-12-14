@@ -3,6 +3,7 @@
 
 This inventories source text and declarations; it does not run behavioral tests.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -17,7 +18,7 @@ SHA256 = '7cd155fec327867a487ee795c4d6f40b3c97b5d4c9872c80fa79d8200aedd9ce'
 
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def root_symbols(item):
@@ -93,7 +94,7 @@ def record(path):
     mapping = []
     by_line = {}
     for part in ['state', 'editing', 'events']:
-        document = json.loads((ROOT / f'docs/editor_{part}_map.json').read_text())
+        document = json.loads((repo_path(ROOT, f'docs/editor_{part}_map.json')).read_text())
         for item in document['functions']:
             by_line[item['source_line']] = item
     for item in inv['functions']:
@@ -128,7 +129,7 @@ def record(path):
         if part == 'source':
             comments.extend([f'// editor.rs:{line}', *['// ' + text for text in comment['text'].splitlines()], ''])
         ledger.append({'source_line': line, 'text': comment['text'], 'v_files': ['editorcore/editor_events_comments.v' if part == 'events' else f'editorcore/{part}_comments.v']})
-    (ROOT / 'editorcore/source_comments.v').write_text('\n'.join(comments))
+    (ROOT / 'modules/editor/editorcore/source_comments.v').write_text('\n'.join(comments))
     write('editor_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
     excluded = [{'rust_name': f['rust_owner'] + '::' + f['rust_name'], 'range': [f['source_line'], f['end_line']]} for f in inv['functions'] if f.get('test_only')]
     write('editor_upstream.json', {

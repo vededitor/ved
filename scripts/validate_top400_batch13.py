@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit and compile the remaining complete top400 ports (ranks <=300) with unmodified latest V."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -43,7 +44,7 @@ def local_dependencies(module):
         if name in visited:
             continue
         visited.add(name)
-        for path in sorted((ROOT / name).glob("*.v")):
+        for path in sorted((repo_path(ROOT, name)).glob("*.v")):
             if path.name.endswith("_test.v"):
                 continue
             code = path.read_text()
@@ -52,7 +53,7 @@ def local_dependencies(module):
                 imports.extend(re.findall(r"(?m)^\s*([A-Za-z_]\w*(?:\.\w+)*)", block))
             for imported in imports:
                 relative = imported.replace(".", "/")
-                if relative != module and (ROOT / relative).is_dir():
+                if relative != module and (repo_path(ROOT, relative)).is_dir():
                     found.add(relative)
                     pending.append(relative)
     return sorted(found)
@@ -61,13 +62,13 @@ def validation_inputs(row):
     dependencies = local_dependencies(row["module"])
     dependency_files = {
         str(path.relative_to(ROOT)): sha256(path)
-        for name in dependencies for path in sorted((ROOT / name).rglob("*"))
+        for name in dependencies for path in sorted((repo_path(ROOT, name)).rglob("*"))
         if path.is_file() and path.name != ".DS_Store" and "__pycache__" not in path.parts
     }
     identity = {key: row[key] for key in SOURCE_IDENTITY_KEYS}
     return {"local_dependencies": dependencies,
             "local_dependency_files_sha256": dependency_files,
-            "validation_support_sha256": {name: sha256(ROOT / name) for name in SUPPORT_FILES},
+            "validation_support_sha256": {name: sha256(repo_path(ROOT, name)) for name in SUPPORT_FILES},
             "selection_identity_sha256": hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()}
 
 def expected_error(output, expected):
@@ -96,7 +97,7 @@ def audit(row, revision):
     if not __debug__:
         raise RuntimeError('Source auditing requires Python assertions.')
     module = row["module"]
-    spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+    spec = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
     assert spec["rank"] == row["rank"]
     assert spec["source_path"] == row["source_path"]
     assert spec["source_revision"] == revision
@@ -142,8 +143,8 @@ def audit(row, revision):
     for entry in entries:
         assert entry["source_line"] in selected
         for target in [entry, *entry.get("additional_targets", [])]:
-            path = ROOT / target["file"]
-            assert path.suffix == ".v" and path.parent == ROOT / module, (module, "target outside production module", path)
+            path = repo_path(ROOT, target["file"])
+            assert path.suffix == ".v" and path.parent == repo_path(ROOT, module), (module, "target outside production module", path)
             assert not path.name.endswith("_test.v")
             symbols = declared_symbols(path.read_text())
             for symbol in target["symbols"]:
@@ -152,7 +153,7 @@ def audit(row, revision):
     assert len(comments) == row["production_comments"], (module, "selected comment count")
     recorded_comments = {(c["source_line"], c["text"]) for c in spec["comments"]}
     assert comments == recorded_comments, (module, "comment coverage", sorted(comments-recorded_comments), sorted(recorded_comments-comments))
-    corpus = "\n".join(p.read_text() for p in (ROOT / module).glob("*.v") if not p.name.endswith("_test.v"))
+    corpus = "\n".join(p.read_text() for p in (repo_path(ROOT, module)).glob("*.v") if not p.name.endswith("_test.v"))
     for line, comment in comments:
         for text in comment.splitlines():
             assert text.strip() in corpus, (module, "missing source comment", line)
@@ -178,16 +179,16 @@ def validate(row, revision, compiler, sanitizers=False):
                  "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules"]
         # Keep imported generic destructors reachable in behavior and ownership
         # fixtures too; latest V can otherwise omit a required native drop.
-        code, _ = run(flags + ["-shared", "-o", out / f"lib{module}.so", module], out / "build.log", environment)
+        code, _ = run(flags + ["-shared", "-o", out / f"lib{module}.so", repo_path(ROOT, module).as_posix()], out / "build.log", environment)
         result["checks"].append({"name": "all_production_declarations", "passed": code == 0})
         if code:
             return result
-        tests = sorted((ROOT / module).glob("*_test.v"))
+        tests = sorted((repo_path(ROOT, module)).glob("*_test.v"))
         assert tests, (module, "missing behavior tests")
         result["behavior_groups"] = sum(
             len(re.findall(r"(?m)^fn test_\w+\(", test.read_text())) for test in tests)
         assert result["behavior_groups"] > 0, (module, "no behavior groups")
-        spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+        spec = json.loads((repo_path(ROOT, Path("docs") / (f"{module}_translation.json"))).read_text())
         lifetime_tests = spec.get("native_lifetime_tests")
         assert isinstance(lifetime_tests, list), (module, "declare native_lifetime_tests in source map")
         test_symbols = set().union(*(declared_symbols(test.read_text()) for test in tests))
@@ -210,7 +211,7 @@ def validate(row, revision, compiler, sanitizers=False):
                 if code == 0:
                     result["sanitized_behavior_groups"] = result.get("sanitized_behavior_groups", 0) + len(
                         re.findall(r"(?m)^fn test_\w+\(", test.read_text()))
-        fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
+        fixtures = sorted((repo_path(ROOT, module) / "ownership_fixtures").glob("*.v.txt"))
         assert fixtures, (module, "missing ownership fixtures")
         result["positive_ownership_fixtures"] = sum(
             fixture.name.endswith("_positive.v.txt") for fixture in fixtures)
@@ -246,7 +247,7 @@ def validate(row, revision, compiler, sanitizers=False):
         # Preserve those probes as explicit runtime guard checks; they must not
         # be counted as compile-time ownership rejections or pass via a memory
         # error. The guard must reject destruction before native owner release.
-        runtime_fixtures = sorted((ROOT / module / "runtime_fixtures").glob("*.v.txt"))
+        runtime_fixtures = sorted((repo_path(ROOT, module) / "runtime_fixtures").glob("*.v.txt"))
         result["runtime_ownership_guards"] = len(runtime_fixtures)
         for fixture in runtime_fixtures:
             expected = re.search(r"(?m)^// expect-runtime-error: (.+)$", fixture.read_text())
@@ -289,11 +290,11 @@ def main():
         parser.error("--jobs must be between 1 and 4")
     if args.require_complete and args.module:
         parser.error("--require-complete checks the entire batch; omit --module")
-    manifest = json.loads((ROOT / "docs/top400_batch13_selection.json").read_text())
+    manifest = json.loads((ROOT / 'translations/reports/top400_batch13_selection.json').read_text())
     assert len(manifest["modules"]) == manifest["selected_source_count"]
     for key in ["module", "rank", "source_path"]:
         assert len({row[key] for row in manifest["modules"]}) == len(manifest["modules"]), ("duplicate selection", key)
-    ranking = (ROOT / manifest["ranking_file"]).read_text()
+    ranking = (repo_path(ROOT, manifest["ranking_file"])).read_text()
     assert f"Source commit: {manifest['source_revision']}" in ranking
     ranked = {
         int(rank): (int(size), int(lines), path)
@@ -309,7 +310,7 @@ def main():
         assert manifest["completed_source_count"] == manifest["selected_source_count"]
         assert all(row["status"] == "completed" for row in manifest["modules"])
         for row in manifest["modules"]:
-            spec = json.loads((ROOT / "docs" / f"{row['module']}_translation.json").read_text())
+            spec = json.loads((repo_path(ROOT, Path("docs") / (f"{row['module']}_translation.json"))).read_text())
             assert spec.get("status") == "completed", (row["module"], "incomplete source map")
     OUT.mkdir(parents=True, exist_ok=True)
     temp = ROOT / "build/tmp"
@@ -337,7 +338,7 @@ def main():
     for row in manifest["modules"]:
         if args.module and row["module"] not in args.module:
             continue
-        if not (ROOT / "docs" / f"{row['module']}_translation.json").exists():
+        if not (repo_path(ROOT, Path("docs") / (f"{row['module']}_translation.json"))).exists():
             report["pending"].append(row["module"])
             print(f"{row['module']}: pending translation", flush=True)
             continue
@@ -346,8 +347,8 @@ def main():
     def validate_and_record(row):
         def fingerprints():
             return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                    for path in sorted((ROOT / row["module"]).rglob("*")) if path.is_file()}
-        map_path = ROOT / "docs" / f"{row['module']}_translation.json"
+                    for path in sorted((repo_path(ROOT, row["module"])).rglob("*")) if path.is_file()}
+        map_path = repo_path(ROOT, Path("docs") / (f"{row['module']}_translation.json"))
         inputs_before = fingerprints()
         map_before = hashlib.sha256(map_path.read_bytes()).hexdigest()
         support_before = validation_inputs(row)
@@ -422,7 +423,7 @@ def main():
     report["compiler_unchanged_after_validation"] = compiler_identity(compiler) == compiler_before
     report["passed"] = report["passed"] and report["compiler_unchanged_after_validation"]
     report["batch_input_files_sha256"] = {
-        name: sha256(ROOT / name) for name in [*SUPPORT_FILES, "docs/top400_batch13_selection.json"]
+        name: sha256(repo_path(ROOT, name)) for name in [*SUPPORT_FILES, "docs/top400_batch13_selection.json"]
     }
     if (ROOT / "examples/top400_batch13").exists():
         report["batch_input_files_sha256"].update({

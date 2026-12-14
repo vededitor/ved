@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank86 from the exact pinned Rust source, including every lexical closure."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -45,7 +46,7 @@ OWNERSHIP={
 DERIVES={53:('Copy, Clone',['clone_display_cursor']),76:('Copy, Clone, Debug, Default',['clone_layout_point','debug_layout_point','default_layout_point']),97:('Debug',['debug_batched_text_run']),188:('Clone, Debug',['clone_block_rect','debug_block_rect']),231:('Clone, Debug, Default',['clone_layout_rect','debug_layout_rect','default_layout_rect']),271:('Debug, Clone',['debug_background_region','clone_background_region'])}
 
 def write(name,data):
- (ROOT/'docs'/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+ (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 
 def record(path):
  raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA256
@@ -58,7 +59,7 @@ def record(path):
  for i,c in enumerate(inv['comments'],1):
   marker=f"terminal_element.rs:L{c['line']}:C{i:03d}";lines+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
- (ROOT/ledger).write_text('\n'.join(lines))
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines))
  write('terminal_element_comment_preservation.json',{'source':SOURCE,'comments':comments})
  found={symbol:path for symbol,path in declarations('terminalelement').items() if not path.endswith('_test.v')}
  def v_record(symbols):

@@ -2,16 +2,16 @@
 // Link every declaration in the ten translated modules; native services are not invoked.
 module main
 
-import keystrokeinput
-import documentsymbols
-import tasksui
-import remoteconnections
-import devcontainerdocker
-import taskmodal
-import lspcommandselector
-import anthropicprovider
-import editordiagnostics
-import textdiffview
+import modules.settings.keystrokeinput
+import modules.editor.documentsymbols
+import modules.tasks.tasksui
+import modules.project.remoteconnections
+import modules.project.devcontainerdocker
+import modules.tasks.taskmodal
+import modules.lsp.lspcommandselector
+import modules.llm.providers.anthropicprovider
+import modules.editor.editordiagnostics
+import modules.git.textdiffview
 
 fn main() {
 	assert sizeof(keystrokeinput.Modifiers) > 0

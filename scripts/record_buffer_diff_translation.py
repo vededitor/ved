@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pinned rank-56 production bodies, comments, macros and ownership provenance."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = '926c3b05a08f0413cf49166d49b9bb2a540306f2a4a8f60d5fd1f3ecf6cf4dd5'
 
 
 def write(name, value):
-    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -66,7 +67,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'text': comment['text'],
                          'marker': marker, 'v_file': 'bufferdiff/source_comments.v'})
-    (ROOT / 'bufferdiff/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/text/bufferdiff/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('buffer_diff_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT, 'comments': comments})
     found = declarations('bufferdiff')
     functions = []

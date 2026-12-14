@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank 96 production bodies, all comments, closures, derives and macros."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -51,7 +52,7 @@ CLOSURES = [
 
 
 def write(stem, value):
-    (ROOT / 'docs' / ('hyperlinks_' + stem + '.json')).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / ('hyperlinks_' + stem + '.json'))).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -89,11 +90,11 @@ def record(path):
                   'first_unbalanced_open_paren' if comment['line'] < 313 else
                   'advance_point_by_str' if comment['line'] in (383, 384) else
                   'read_grid_line' if comment['line'] in (334, 335, 336, 337) else 'match_one_regex')
-        implementation = ROOT / found[symbol]
+        implementation = repo_path(ROOT, found[symbol])
         assert comment['text'] in implementation.read_text(), (marker, 'comment must also be adjacent to translated logic')
         comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
                          'v_file': ledger, 'v_files': [ledger, found[symbol]], 'implementation_symbol': symbol})
-    (ROOT / ledger).write_text('\n'.join(ledger_lines))
+    (repo_path(ROOT, ledger)).write_text('\n'.join(ledger_lines))
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     production = ''.join(raw.decode().splitlines(keepends=True)[:481])
     masked, _ = mask_rust(production)

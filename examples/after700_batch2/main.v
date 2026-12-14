@@ -1,14 +1,14 @@
 // Combined ownership controls for the seven available after-700 sources.
 module main
 
-import deriverefineable
-import editorrenderbench
-import iosplatform
-import linuxseccomp
-import maplookuplint
-import primitivesbench
+import modules.foundation.deriverefineable
+import tooling.editorrenderbench
+import modules.platform.ios.iosplatform
+import modules.sandbox.linuxseccomp
+import tooling.maplookuplint
+import modules.platform.common.primitivesbench
 import sync.arc
-import visualtestcontext
+import modules.gpui.visualtestcontext
 
 fn static_release(_ u64) {}
 

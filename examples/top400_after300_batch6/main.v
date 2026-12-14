@@ -2,16 +2,16 @@
 // Combined ownership smoke for the sixth ten-file batch after rank 300.
 module main
 
-import entryviewstate
-import editorheader
-import imageviewer
-import toolchainselector
-import branchdiff
-import wasmhostv080
-import externalagents
-import copilotsignin
-import daplog
-import elementcore
+import modules.agent.entryviewstate
+import modules.editor.editorheader
+import modules.ui.imageviewer
+import modules.project.toolchainselector
+import modules.git.branchdiff
+import modules.extensions.wasmhostv080
+import modules.settings.externalagents
+import modules.agent.edit_prediction.copilotsignin
+import modules.debugger.daplog
+import modules.gpui.elementcore
 
 // Example leases have no native allocation. Production adapters must provide
 // release callbacks for their actual native resources.

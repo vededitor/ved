@@ -1,8 +1,0 @@
-module main
-import contextlistener
-fn main() {
-	queue := contextlistener.new_queue[string]()
-	moved := queue
-	queue.send('bad') // expected: use of moved value
-	moved.close()
-}

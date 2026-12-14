@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce rank-75 source, function, closure, ownership and comment records."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -50,7 +51,7 @@ GROUPS = [
 ]
 
 def write(suffix, value):
-    (ROOT/'docs'/f'editor_items_{suffix}.json').write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'editor_items_{suffix}.json'))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 
 def blob(raw):
     return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
@@ -80,7 +81,7 @@ def record(root):
         functions.append(mapped);byline[item['source_line']]=symbols
     adapted={}
     for start,end,file,symbols,comment in GROUPS:
-        assert comment in (ROOT/'editoritems'/file).read_text(),(file,comment)
+        assert comment in (ROOT/'modules/editor/editoritems'/file).read_text(),(file,comment)
         target(symbols)
         for line in range(start,end+1):
             adapted[line]={'translated_v_file':'editoritems/'+file,'translated_comment':comment,'implementation_symbols':symbols}
@@ -90,7 +91,7 @@ def record(root):
         marker=f"items.rs:L{c['line']}:C{i:03d}"
         ledger+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':'editoritems/source_comments.v',**adapted[c['line']]})
-    (ROOT/'editoritems/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
+    (ROOT/'modules/editor/editoritems/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
     write('source_inventory',inv)
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     production=''.join(raw.decode().splitlines(keepends=True)[:2604])

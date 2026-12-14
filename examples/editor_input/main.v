@@ -1,6 +1,6 @@
 module main
 
-import editorinput
+import modules.editor.editorinput
 
 fn main() {
 	s := editorinput.Snapshot{ text: 'a😀b' }

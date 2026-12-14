@@ -1,26 +1,26 @@
 module main
 
-import contextserverhttp
-import debuggeruicore
-import editordocumentcolors
-import filediffview
-import gitblame
-import googleprovider
-import hangtelemetry
-import lspdocumentcolors
-import lspinlayhints
-import lspservertree
-import ollamaclient
-import openaicompatible
-import perfrunner
-import pickerpreview
-import pickerrender
-import predictioncontextretrieval
-import predictionjumps
-import storedprompts
+import modules.agent.contextserverhttp
+import modules.debugger.debuggeruicore
+import modules.editor.editordocumentcolors
+import modules.git.filediffview
+import modules.git.gitblame
+import modules.llm.providers.googleprovider
+import modules.telemetry.hangtelemetry
+import modules.project.lspdocumentcolors
+import modules.project.lspinlayhints
+import modules.project.lspservertree
+import modules.llm.providers.ollamaclient
+import modules.llm.providers.openaicompatible
+import tooling.perfrunner
+import modules.ui.pickerpreview
+import modules.ui.pickerrender
+import modules.agent.edit_prediction.predictioncontextretrieval
+import modules.agent.edit_prediction.predictionjumps
+import modules.agent.storedprompts
 import sync.arc
-import tabulartable
-import uiindentguides
+import modules.ui.tabulartable
+import modules.ui.uiindentguides
 
 fn check_text_and_prompts() {
 	text := 'α\n界'.to_owned()

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank76 exact production scope, comments, closures, derives and native mappings."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -127,7 +128,7 @@ HELPERS={657:['seed_rng','data_new','registry_new'],707:['seed_rng','data_new','
 DERIVES={22:['action_clone','action_default','action_equal','action_metadata'],27:['topology_clone','topology_equal','topology_debug'],62:['config_clone','config_equal','config_debug'],168:['bounds_clone','bounds_equal','bounds_debug'],238:['work_counters_clone','work_counters_default','work_counters_equal','work_counters_debug'],314:['snapshot_clone','snapshot_equal','snapshot_debug'],410:['mutation_kind_clone','mutation_kind_equal','mutation_kind_debug'],498:['mutation_clone','mutation_equal','mutation_debug'],610:['locality_clone','locality_equal','locality_debug'],622:['recolored_clone','recolored_equal','recolored_debug'],1348:['render_options_clone','render_options_equal','render_options_debug'],1408:['node_clone','node_equal','node_debug'],1453:['features_clone','features_equal','features_debug'],1476:['style_clone','style_equal','style_debug'],1498:['rich_clone','rich_equal','rich_debug'],1565:['popup_clone','popup_equal','popup_debug'],1923:['text_clone','text_equal','text_debug'],2079:['text_kind_clone','text_kind_equal','text_kind_debug'],2086:['measured_clone','measured_equal','measured_debug'],2330:['child_mutation_clone']}
 CLOSURES={1250:['tree_synchronize_entities','clone_data','downgrade_registry','clone_host'],1267:['tree_notify_owner','host_call'],2139:['rem_scope_request_layout','host_child_phase'],2154:['rem_scope_prepaint','host_child_phase'],2169:['rem_scope_paint','host_child_phase'],2202:['measured_leaf_measure'],2386:['styled_highlights'],2420:['interactive_hover_handler'],2573:['action_handler'],2592:['spinner_opacity'],2636:['uniform_list_handle'],2663:['uniform_list_rows'],2665:['list_row'],2683:['list_handle','list_scroll'],2706:['list_row'],2740:['canvas_prepaint'],2741:['canvas_paths','canvas_paint'],2770:['render_node'],2799:['attach_scroll','scroll_handle'],2807:['click_handler']}
 CAPTURES={1250:'EntityCore owns shared snapshot/cache state and Host, with a Weak registry link; registry owns child entities without a strong cycle.',2202:'MeasuredLeaf copies intrinsic Size; the layout leaf must retain this scalar measurement capture.',2592:'RenderSpec owns copied spinner color,800ms repeat metadata and unchanged node ID; spinner_opacity evaluates the callback locally.',2663:'RenderSpec owns item dimensions/color; RenderPlan retains the native uniform-list handle with its Host parent.',2706:'RenderSpec owns item dimensions/color; RenderPlan retains the native ListState with its Host parent.',2741:'RenderSpec owns paths flag,border color/width and bend; six path geometries are generated in V and dispatched to typed tessellation/paint leaves.'}
-def write(name,value):(ROOT/'docs'/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+def write(name,value):(repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
 def record(path):
  raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA256
  inv=inventory(path,include_production_suffix=True,include_const_fns=True,classify_nested_test_cfg=True,include_qualified_fns=True);inv['file']=SOURCE
@@ -137,7 +138,7 @@ def record(path):
  ledger='randomizedelementtree/source_comments.v';lines=['// SPDX-License-Identifier: Apache-2.0','// Original production comments from Zed Industries, Inc., preserved verbatim.','module randomizedelementtree',''];comments=[]
  for index,item in enumerate(inv['comments'],1):
   marker=f"randomized_element_tree.rs:L{item['line']}:C{index:03d}";lines+=['// '+marker]+['// '+text for text in item['text'].splitlines()]+[''];comments.append({'source_line':item['line'],'text':item['text'],'marker':marker,'v_files':[ledger]})
- (ROOT/ledger).write_text('\n'.join(lines));write('randomized_element_tree_comment_preservation.json',{'source':SOURCE,'comments':comments})
+ (repo_path(ROOT, ledger)).write_text('\n'.join(lines));write('randomized_element_tree_comment_preservation.json',{'source':SOURCE,'comments':comments})
  found=declarations('randomizedelementtree');functions=[]
  for original in inv['functions']:
   item={k:original[k] for k in ['rust_owner','rust_name','source_line','end_line']}

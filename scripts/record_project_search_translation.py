@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record exact rank-21 provenance, production coverage, and comment preservation."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +16,7 @@ SHA256 = 'e0200809091c9f50d1ccaf3138dc4a1c817ca5073d5e524b4748914cd353f431'
 
 
 def write(name, data):
-    (ROOT / 'docs' / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    (repo_path(ROOT, Path("docs") / (name))).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
 def record(path):
@@ -43,7 +44,7 @@ def record(path):
         'rust_toolchain': '1.100.0', 'unicode_version': '18.0.0',
         'unicode_source': 'https://github.com/rust-lang/rust/blob/1.100.0/library/core/src/unicode/unicode_data.rs',
         'unicode_license': 'MIT OR Apache-2.0',
-        'unicode_license_notice': 'docs/licenses/rust_unicode_MIT.txt',
+        'unicode_license_notice': 'LICENSES/rust_unicode_MIT.txt',
         'uppercase_ranges': 678, 'uppercase_codepoints': 2026,
         'inventory_options': ['--include-production-suffix', '--include-const-fns',
                               '--classify-nested-test-cfg'],
@@ -59,7 +60,7 @@ def record(path):
         lines.extend(['// ' + marker, *['// ' + text for text in comment['text'].splitlines()], ''])
         comments.append({'source_line': comment['line'], 'marker': marker,
                          'text': comment['text'], 'v_file': 'projectsearch/source_comments.v'})
-    (ROOT / 'projectsearch/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
+    (ROOT / 'modules/search/projectsearch/source_comments.v').write_text('\n'.join(lines).rstrip() + '\n')
     write('project_search_comment_preservation.json', {'source': SOURCE, 'source_commit': COMMIT,
                                                       'comments': comments})
 

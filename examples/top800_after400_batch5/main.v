@@ -2,26 +2,26 @@
 module main
 
 import sync.arc
-import workspacestatusbar
-import dapadapterregistry
-import workspacesearchable
-import editorsettingscore
-import fuzzynucleopaths
-import projectenvironment
-import gpuidebugoverlay
-import zedappmenus
-import customagentserver
-import mistralclient
-import gitruntimediagnostics
-import replstorecore
-import predictioncontextview
-import replsessionsui
-import threadswitcher
-import platformtitlebar
-import extensionhostproxy
-import sidebarrecentprojects
-import webdispatcher
-import predictiondatacollection
+import modules.workspace.workspacestatusbar
+import modules.debugger.dapadapterregistry
+import modules.workspace.workspacesearchable
+import modules.editor.editorsettingscore
+import modules.search.fuzzynucleopaths
+import modules.project.projectenvironment
+import modules.gpui.gpuidebugoverlay
+import modules.application.zedappmenus
+import modules.agent.customagentserver
+import modules.llm.providers.mistralclient
+import modules.git.gitruntimediagnostics
+import modules.terminal.replstorecore
+import modules.agent.edit_prediction.predictioncontextview
+import modules.terminal.replsessionsui
+import modules.workspace.threadswitcher
+import modules.platform.common.platformtitlebar
+import modules.extensions.extensionhostproxy
+import modules.project.sidebarrecentprojects
+import modules.platform.web.webdispatcher
+import modules.agent.edit_prediction.predictiondatacollection
 
 struct ExampleFs {}
 

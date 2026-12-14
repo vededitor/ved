@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module main
 
-import sandbox
-import rustlang
-import gpuigestures
+import modules.sandbox.sandbox
+import modules.language.languages.rustlang
+import modules.gpui.gpuigestures
 
 fn main() {
 	$if !ownership ? {

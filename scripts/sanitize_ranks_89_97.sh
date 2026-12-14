@@ -12,7 +12,9 @@ export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=1}"
 if [[ $# -eq 0 ]]; then
   modules=()
   for module in remotessh wgpurenderer; do
-    if [[ -d "$module" ]]; then modules+=("$module"); fi
+    if module_path="$(python3 scripts/repository_layout.py "$module" 2>/dev/null)" && [[ -d "$module_path" ]]; then
+      modules+=("$module")
+    fi
   done
   if [[ ${#modules[@]} -eq 0 ]]; then
     echo "No rank 89/97 translation is present in this checkout" >&2
@@ -21,12 +23,13 @@ if [[ $# -eq 0 ]]; then
   set -- "${modules[@]}"
 fi
 for module in "$@"; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
   case "$module" in
     remotessh|wgpurenderer) ;;
     *) echo "Unknown module: $module" >&2; exit 2 ;;
   esac
   count=0
-  for source in "$module"/*_test.v; do
+  for source in "$module_path"/*_test.v; do
     [[ -f "$source" ]] || continue
     count=$((count + 1))
     name="$(basename "$source" .v)"

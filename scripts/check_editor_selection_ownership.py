@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build/editor_selection/ownership'
 CASES = {
     'editor_use_after_move': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn main() {
     original := es.new_editor()
     moved := original
@@ -19,7 +19,7 @@ fn main() {
 }
 ''',
     'snapshot_use_after_move': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn main() {
     snapshot := es.text_fixture('owned')
     moved := snapshot
@@ -28,7 +28,7 @@ fn main() {
 }
 ''',
     'local_snapshot_escape': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn leak() &es.Snapshot {
     snapshot := es.text_fixture('owned')
     return &snapshot
@@ -36,7 +36,7 @@ fn leak() &es.Snapshot {
 fn main() { println(leak().text) }
 ''',
     'arc_history_borrow_escape': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn leak() &es.SelectionSet {
     editor := es.new_editor()
     history := editor.selection_history_entry()
@@ -45,7 +45,7 @@ fn leak() &es.SelectionSet {
 fn main() { println(leak().values.len) }
 ''',
     'history_use_after_move': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn main() {
     editor := es.new_editor()
     history := editor.selection_history_entry()
@@ -55,7 +55,7 @@ fn main() {
 }
 ''',
     'match_results_use_after_move': '''module main
-import editorselection as es
+import modules.editor.editorselection as es
 fn main() {
     query := es.build_query(&['x'], true) or { panic(err) }
     text := 'x'

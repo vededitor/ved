@@ -15,14 +15,14 @@ BASELINE = 'aa69ab6ba1d75d9302b4ed242261098178544a74'
 
 
 def main():
-    selection = json.loads((ROOT / 'docs/after800_batch4_selection.json').read_text())
+    selection = json.loads((ROOT / 'translations/reports/after800_batch4_selection.json').read_text())
     assert selection['selection_baseline'] == BASELINE
     assert selection['requested_source_count'] == selection['selected_source_count'] == 20
     assert [r['rank'] for r in selection['modules']] == EXPECTED_RANKS
     snapshot = Snapshot(BASELINE)
     try:
         ranking = snapshot.read('top1000.txt')
-        assert (ROOT / 'top1000.txt').read_bytes() == ranking
+        assert (ROOT / 'translations/rankings/top1000.txt').read_bytes() == ranking
         provenance = snapshot.json('docs/top1000_ranking.json')
         assert selection['source_revision'] == provenance['source_revision']
         assert hashlib.sha256(ranking).hexdigest() == provenance['ranking_sha256']
@@ -73,7 +73,7 @@ def main():
             claim_metadata_files=len(inspected), ignored_nonclaim_metadata_files=len(ignored),
             production_v_files=len(production), modules=checked, excluded=excluded,
             scope='Eligibility in the immutable baseline, pinned ranking identity, and reviewed basename references. Source bytes/functions/comments are independently checked by validate_after800_batch4.py.')
-        (ROOT / 'docs/after800_batch4_selection_proof.json').write_text(json.dumps(report, indent=2) + '\n')
+        (ROOT / 'translations/validation/after800_batch4_selection_proof.json').write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps({k: report[k] for k in ['status', 'selection_baseline', 'selected_ranks', 'claim_metadata_files', 'production_v_files']}, indent=2))
     finally:
         snapshot.close()

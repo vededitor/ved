@@ -3,28 +3,28 @@
 // All native effects are excluded: UI2 output is inspected as typed data.
 module main
 
-import agenttools
-import cargolocator
-import collabcli
-import collabextensionsapi
-import collabserver
-import commandpalettepersistence
-import commitcontextmenu
+import modules.agent.agenttools
+import modules.project.cargolocator
+import modules.collaboration.collabcli
+import modules.collaboration.collabextensionsapi
+import modules.collaboration.collabserver
+import modules.ui.commandpalettepersistence
+import modules.git.commitcontextmenu
 import db.sqlite
-import dbnotifications
-import featureflags
-import gpuiinspector
-import gpuipublishplan
-import linuxpower
-import modelselectorcomponents
-import openaibatches
-import releasechannel
-import schedulercore
+import modules.collaboration.dbnotifications
+import modules.settings.featureflags
+import modules.gpui.gpuiinspector
+import tooling.gpuipublishplan
+import modules.platform.linux.linuxpower
+import modules.llm.modelselectorcomponents
+import modules.llm.providers.openaibatches
+import modules.application.releasechannel
+import modules.runtime.schedulercore
 import sync.arc
-import systemspecs
-import toolschema
-import uilistheader
-import zedpredictiondelegate
+import modules.telemetry.systemspecs
+import modules.llm.toolschema
+import modules.ui.uilistheader
+import modules.agent.edit_prediction.zedpredictiondelegate
 
 // Rank 981: probability scheduling preserves the medium default and weights.
 fn check_scheduler() {

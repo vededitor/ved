@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Record rank-78 source, function, callback, comment and ownership coverage."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib,json,re,sys
 from source_inventory import inventory,mask_rust
@@ -41,7 +42,7 @@ COMMENTS=[
 (2254,2255,'actions.v','// Deleting recent projects updates', ['RecentProjects.apply_completion']),
 (2350,2351,'picker.v',"// Prefer a loaded workspace's live connection", ['RecentProjectsDelegate.path_style_for_project_group']),
 ]
-def write(suffix,data): (ROOT/'docs'/f'recent_projects_{suffix}.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+def write(suffix,data): (repo_path(ROOT, Path("docs") / (f'recent_projects_{suffix}.json'))).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def blob(raw):return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
 def record(path):
  raw=path.read_bytes();assert hashlib.sha256(raw).hexdigest()==SHA
@@ -56,7 +57,7 @@ def record(path):
   functions.append({**{k:f[k] for k in ('source_line','end_line','rust_owner','rust_name')},'status':'translated',**targets(FUNCTIONS[f['source_line']])})
  adapted={}
  for first,last,name,prefix,symbols in COMMENTS:
-  lines=(ROOT/'recentprojects'/name).read_text().splitlines();start=next(i for i,line in enumerate(lines) if line.lstrip().startswith(prefix))
+  lines=(ROOT/'modules/project/recentprojects'/name).read_text().splitlines();start=next(i for i,line in enumerate(lines) if line.lstrip().startswith(prefix))
   end=start+1
   while end<len(lines) and lines[end].lstrip().startswith('//'):end+=1
   text='\n'.join(lines[start:end]).lstrip()
@@ -67,7 +68,7 @@ def record(path):
   marker=f"recent_projects.rs:L{c['line']}:C{i:03d}"
   output+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
   comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':ledger,**adapted[c['line']]})
- (ROOT/ledger).write_text('\n'.join(output).rstrip()+'\n')
+ (repo_path(ROOT, ledger)).write_text('\n'.join(output).rstrip()+'\n')
  write('comment_preservation',{'source':SOURCE,'comments':comments})
  production=''.join(raw.decode().splitlines(keepends=True)[:2424]);masked,_=mask_rust(production)
  def mapped(line):

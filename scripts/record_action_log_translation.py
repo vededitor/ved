@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the rank-71 source inventory, coverage, comments and provenance."""
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -100,7 +101,7 @@ GROUPS = [
 ]
 
 def write(suffix, data):
-    (ROOT/'docs'/f'action_log_{suffix}.json').write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
+    (repo_path(ROOT, Path("docs") / (f'action_log_{suffix}.json'))).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
 
 def blob(raw):
     return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
@@ -126,12 +127,12 @@ def record(path):
             result.update(status='translated',**targets(FUNCTIONS[f['source_line']]))
         funcs.append(result)
     for name in {g[2] for g in GROUPS}:
-        p=ROOT/'actionlog'/name
+        p=ROOT/'modules/text/actionlog'/name
         cleaned=re.sub(r'^[ \t]*// BEGIN action_log source comments L\d+-L\d+\n.*?^[ \t]*// END action_log source comments\n','',p.read_text(),flags=re.M|re.S)
         p.write_text(cleaned)
     translated={}
     for first,last,name,anchor,symbols,comment in GROUPS:
-        p=ROOT/'actionlog'/name
+        p=ROOT/'modules/text/actionlog'/name
         text=p.read_text(); start=text.find(anchor)
         assert start>=0,(name,anchor)
         start=text.rfind('\n',0,start)+1
@@ -148,7 +149,7 @@ def record(path):
         out+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
         adapted=translated[c['line']]
         comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_file':ledger,'v_files':[ledger,adapted['translated_v_file']],**adapted})
-    (ROOT/ledger).write_text('\n'.join(out).rstrip()+'\n')
+    (repo_path(ROOT, ledger)).write_text('\n'.join(out).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     production=''.join(raw.decode().splitlines(keepends=True)[:1305])
     masked,_=mask_rust(production)

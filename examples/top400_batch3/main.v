@@ -2,16 +2,16 @@
 // Link every declaration in the ten ownership translations. Native adapters are not invoked.
 module main
 
-import multiregion
-import vimsurround
-import greptool
-import hashedregions
-import acpthreadiff
-import gotoline
-import vimrepeat
-import eslintadapter
-import filecontent
-import agenttoolpermissions
+import modules.agent.edit_prediction.multiregion
+import modules.vim.vimsurround
+import modules.agent.greptool
+import modules.agent.edit_prediction.hashedregions
+import modules.agent.acp.acpthreadiff
+import modules.editor.gotoline
+import modules.vim.vimrepeat
+import modules.language.languages.eslintadapter
+import modules.storage.filecontent
+import modules.agent.agenttoolpermissions
 
 fn main() {
 	assert sizeof(multiregion.ByteRange) > 0

@@ -20,12 +20,13 @@ if [[ -f scripts/audit_ranks_151_155.py ]]; then
     python3 scripts/audit_ranks_151_155.py || status=1
 fi
 for module in codelens projectdiff markdownparser macosseatbelt vimvisual; do
+    module_path="$(python3 scripts/repository_layout.py "$module")"
     # This permits incremental commits while the five source ports are prepared.
-    [[ -d "$module" ]] || continue
+    [[ -d "$module_path" ]] || continue
     module_status=0
-    if "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_151_155/lib${module}.so" "$module"; then
+    if "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_151_155/lib${module}.so" "$module_path"; then
         printf 'PORT_PRODUCTION_PASS %s\n' "$module"
-        for test_file in "$module"/*_test.v; do
+        for test_file in "$module_path"/*_test.v; do
             [[ -f "$test_file" ]] || continue
             test_name="$(basename "$test_file" .v)"
             test_binary="build/ranks_151_155/${module}_${test_name}"

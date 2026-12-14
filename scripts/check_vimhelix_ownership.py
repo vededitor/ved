@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify real Helix consuming APIs and direct native lease borrows."""
+from repository_layout import validation_output
 from pathlib import Path
 import json
 import os
@@ -15,8 +16,8 @@ FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 PATH_FLAGS = ['-path', f'{ROOT}|@vlib|@vmodules']
 CASES = {
     'motion_consumed_by_helix_normal': ('''module main
-import vimhelix
-import vimmotion
+import modules.vim.vimhelix
+import modules.vim.vimmotion
 fn main() {
  mut vim := vimhelix.new_vim(vimhelix.new_editor('one two'.to_owned(), [vimhelix.Selection{}], vimmotion.SnapshotOptions{}), vimhelix.Host{}, vimhelix.SearchAdapter{})
  movement := vimmotion.Motion{kind: .next_word_start}
@@ -25,8 +26,8 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'motion_consumed_by_helix_select': ('''module main
-import vimhelix
-import vimmotion
+import modules.vim.vimhelix
+import modules.vim.vimmotion
 fn main() {
  mut vim := vimhelix.new_vim(vimhelix.new_editor('one two'.to_owned(), [vimhelix.Selection{}], vimmotion.SnapshotOptions{}), vimhelix.Host{}, vimhelix.SearchAdapter{})
  movement := vimmotion.Motion{kind: .next_word_start}
@@ -35,8 +36,8 @@ fn main() {
 }
 ''', 'use of moved value', 8),
     'editor_moved_into_vim': ('''module main
-import vimhelix
-import vimmotion
+import modules.vim.vimhelix
+import modules.vim.vimmotion
 fn main() {
  editor := vimhelix.new_editor('one two'.to_owned(), [vimhelix.Selection{}], vimmotion.SnapshotOptions{})
  vim := vimhelix.new_vim(editor, vimhelix.Host{}, vimhelix.SearchAdapter{})
@@ -45,7 +46,7 @@ fn main() {
 }
 ''', 'use of moved value', 7),
     'move_borrowed_native_lease': ('''module main
-import vimhelix
+import modules.vim.vimhelix
 fn release(_ u64) {}
 fn consume(lease vimhelix.SearchLease) { _ = lease.id }
 fn main() {
@@ -56,7 +57,7 @@ fn main() {
 }
 ''', 'borrowed', 8),
     'native_lease_use_after_move': ('''module main
-import vimhelix
+import modules.vim.vimhelix
 fn release(_ u64) {}
 fn consume(lease vimhelix.SearchLease) { _ = lease.id }
 fn main() {
@@ -68,8 +69,8 @@ fn main() {
 }
 
 positive = '''module main
-import vimhelix
-import vimmotion
+import modules.vim.vimhelix
+import modules.vim.vimmotion
 __global (released int)
 fn release(_ u64) { released++ }
 fn consume(lease vimhelix.SearchLease) { assert lease.id == 7 }
@@ -122,4 +123,4 @@ record = {**identity, 'flags': FLAGS,
           'negative_checks': len(CASES), 'positive_checks': 1, 'cases': results}
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(r['passed'] for r in results): raise SystemExit(1)
-(ROOT / 'docs/vim_helix_ownership_validation.json').write_text(json.dumps(record, indent=2) + '\n')
+(validation_output(ROOT, 'vim_helix_ownership_validation.json')).write_text(json.dumps(record, indent=2) + '\n')

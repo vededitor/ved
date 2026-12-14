@@ -7,6 +7,7 @@ the compile-only upstream ownership-gap check are new executions.
 """
 from __future__ import annotations
 
+from repository_layout import repo_path
 import argparse
 import copy
 import hashlib
@@ -53,7 +54,7 @@ def project_path(relative):
     path = Path(relative)
     require(not path.is_absolute() and '..' not in path.parts,
             f'Invalid repository-relative path: {relative!r}')
-    resolved = (ROOT / path).resolve()
+    resolved = (repo_path(ROOT, path)).resolve()
     require(resolved.is_relative_to(ROOT), f'Path escapes the repository: {relative}')
     return resolved
 
@@ -115,7 +116,7 @@ def local_dependencies(module, compiler):
                 continue
             for imported in imported_modules(source.read_text()):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     pending.append(candidate)
                 else:
                     require((compiler.parent / 'vlib' / candidate).is_dir(),
@@ -247,7 +248,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
     parser.add_argument('--output', type=Path,
-                        default=ROOT / 'docs/top400_after300_batch2_validation.json')
+                        default=ROOT / 'translations/validation/top400_after300_batch2_validation.json')
     args = parser.parse_args()
     os.chdir(ROOT)
     output = args.output.resolve()
@@ -286,12 +287,12 @@ def main():
         names = [row['module'] for row in selection['modules']]
         require(len(names) == 10 and len(set(names)) == 10, 'Expected ten unique selected modules')
         require(all(re.fullmatch(r'[a-z][a-z0-9_]*', name) for name in names), 'Invalid module name')
-        receipt_paths = {name: ROOT / f'docs/top400_after300_batch2_{name}_validation.json' for name in names}
+        receipt_paths = {name: repo_path(ROOT, f'docs/top400_after300_batch2_{name}_validation.json') for name in names}
         protected.update(receipt_paths.values())
         protected.update(project_path(f'docs/{name}_translation.json') for name in names)
-        protected.add(ROOT / 'docs/top400_after300_batch2_selection.json')
-        protected_roots.extend(ROOT / name for name in names)
-        require(not any(output.is_relative_to(ROOT / name) for name in names),
+        protected.add(ROOT / 'translations/reports/top400_after300_batch2_selection.json')
+        protected_roots.extend(repo_path(ROOT, name) for name in names)
+        require(not any(output.is_relative_to(repo_path(ROOT, name)) for name in names),
                 'The final report must not be written into a module source directory')
         # Discover all provenance files before writing the in-progress report.
         receipts = {}
@@ -326,7 +327,7 @@ def main():
         for source in [EXAMPLE, GAP]:
             for imported in imported_modules(project_path(source).read_text()):
                 candidate = imported.replace('.', '/')
-                if (ROOT / candidate).is_dir():
+                if (repo_path(ROOT, candidate)).is_dir():
                     require(candidate in all_modules,
                             f'{source}: imported local module lacks a verified receipt/dependency: {imported}')
                 else:
@@ -432,7 +433,7 @@ def main():
                 flags += ['-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
                           '-ldflags', '-fsanitize=address,undefined']
             try:
-                run([str(compiler), *flags, '-o', str(executable), str(ROOT / EXAMPLE)], label + '_compile')
+                run([str(compiler), *flags, '-o', str(executable), str(repo_path(ROOT, EXAMPLE))], label + '_compile')
                 require(executable.is_file(), f'{label}: compiler produced no executable')
                 _, text = run([str(executable)], label + '_run')
                 if sanitized:
@@ -443,7 +444,7 @@ def main():
                 executable.unlink(missing_ok=True)
         report['combined_elapsed_seconds'] = round(time.monotonic() - combined_started, 3)
 
-        gap_source = (ROOT / GAP).read_text()
+        gap_source = (repo_path(ROOT, GAP)).read_text()
         offending = [line for line, text in enumerate(gap_source.splitlines(), 1)
                      if 'syntax_overrides(&style)' in text and not text.lstrip().startswith('//')]
         require(len(offending) == 1, 'Known-gap source needs one identifiable consumed-owner borrow')

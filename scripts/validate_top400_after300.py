@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build every after-300 declaration, run behavior suites and ownership rejections."""
 from __future__ import annotations
+from repository_layout import repo_path
 import argparse
 import hashlib
 import json
@@ -56,7 +57,7 @@ def main():
 
     def fingerprints(module):
         return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                for path in sorted((ROOT / module).rglob('*')) if path.is_file()}
+                for path in sorted((repo_path(ROOT, module)).rglob('*')) if path.is_file()}
 
     def local_dependencies(module):
         pending, found = [module], set()
@@ -65,10 +66,10 @@ def main():
             if name in found:
                 continue
             found.add(name)
-            for source in (ROOT / name).glob('*.v'):
+            for source in (repo_path(ROOT, name)).glob('*.v'):
                 for imported in re.findall(r'^import ([a-zA-Z_][\w.]*)', source.read_text(), re.M):
                     candidate = imported.replace('.', '/')
-                    if (ROOT / candidate).is_dir():
+                    if (repo_path(ROOT, candidate)).is_dir():
                         pending.append(candidate)
         return sorted(found)
 
@@ -96,10 +97,10 @@ def main():
                       local_dependency_fingerprints=dependencies)
         report['modules'].append(result)
         library = build / (module + '.so')
-        run([str(compiler), *FLAGS, '-shared', '-o', str(library), module], module + '_production')
+        run([str(compiler), *FLAGS, '-shared', '-o', str(library), repo_path(ROOT, module).as_posix()], module + '_production')
         library.unlink()
         result['production_compile'] = 'passed'
-        for test in sorted((ROOT / module).glob('*_test.v')):
+        for test in sorted((repo_path(ROOT, module)).glob('*_test.v')):
             label = module + '_' + test.stem
             executable = build / label
             run([str(compiler), *FLAGS, '-o', str(executable), str(test)], label + '_compile')
@@ -116,7 +117,7 @@ def main():
                 sanitized.unlink()
                 test_result['asan_ubsan'] = 'passed'
             result['tests'].append(test_result)
-        for fixture in sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt')):
+        for fixture in sorted((repo_path(ROOT, module) / 'ownership_fixtures').glob('*.v.txt')):
             label = module + '_' + fixture.name.removesuffix('.v.txt')
             code = fixture.read_text()
             marked = [(n, line.split('expected:', 1)[1].strip())

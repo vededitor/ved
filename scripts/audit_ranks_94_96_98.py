@@ -5,6 +5,7 @@ Usage: python3 scripts/audit_ranks_94_96_98.py /path/to/pinned/zed
 The argument may also contain the three source files directly. This validates
 source identity and traceability; runtime equivalence is checked separately.
 """
+from repository_layout import repo_path
 from pathlib import Path
 import hashlib
 import json
@@ -27,7 +28,7 @@ PORTS = [
 
 
 def read_record(stem, suffix):
-    return json.loads((ROOT / 'docs' / f'{stem}_{suffix}.json').read_text())
+    return json.loads((repo_path(ROOT, Path("docs") / (f'{stem}_{suffix}.json'))).read_text())
 
 
 def closure_sites(masked):
@@ -76,7 +77,7 @@ def audit(source_root):
                 assert item.get('status') == 'translated', (rank, group, item)
                 assert item.get('v_symbols'), (rank, group, 'empty mapping', item)
                 assert all(symbol in declared for symbol in item['v_symbols']), (rank, group, 'missing declaration', item)
-                assert all((ROOT / name).is_file() for name in item['v_files'])
+                assert all((repo_path(ROOT, name)).is_file() for name in item['v_files'])
 
         production = ''.join(raw.decode().splitlines(keepends=True)[:last])
         masked, _ = mask_rust(production)
@@ -93,7 +94,7 @@ def audit(source_root):
         assert derives == sorted({d['source_line'] for d in mapping['derives']}), f'rank {rank}: derive coverage mismatch'
         for derive in mapping['derives']:
             assert derive.get('v_symbols') or derive.get('adaptation'), (rank, 'unexplained derive', derive)
-            assert all((ROOT / name).is_file() for name in derive['v_files'])
+            assert all((repo_path(ROOT, name)).is_file() for name in derive['v_files'])
         async_blocks = [masked[:m.start()].count('\n') + 1 for m in re.finditer(r'\basync\s+(?:move\s+)?\{', masked)]
         assert async_blocks == [a['source_line'] for a in mapping['async_blocks']], f'rank {rank}: async-block coverage mismatch'
 
@@ -102,7 +103,7 @@ def audit(source_root):
         for comment in ledger['comments']:
             block = '// ' + comment['marker'] + '\n' + '\n'.join('// ' + line for line in comment['text'].splitlines())
             files = comment.get('v_files') or [comment['v_file']]
-            assert any(block in (ROOT / file).read_text() for file in files), (rank, 'missing original comment', comment['marker'])
+            assert any(block in (repo_path(ROOT, file)).read_text() for file in files), (rank, 'missing original comment', comment['marker'])
             symbols = comment.get('implementation_symbols') or ([comment['implementation_symbol']] if comment.get('implementation_symbol') else [])
             assert symbols and all(symbol in declared for symbol in symbols), (rank, 'comment lacks implementation mapping', comment['marker'])
 

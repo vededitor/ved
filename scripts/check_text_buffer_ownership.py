@@ -5,6 +5,7 @@ V_COMPILER selects the unmodified V compiler (an ownership-enabled binary avoids
 rebuilding the compiler for each probe). Builds, logs and executables stay under
 build/text_buffer. No source inventory is accepted as a substitute for execution.
 """
+from repository_layout import validation_output
 from pathlib import Path
 import hashlib
 import json
@@ -43,7 +44,7 @@ for name, diagnostic in [
     ('iterator_move', 'use of moved value'),
     ('wait_task_move', 'use of moved value'),
 ]:
-    source = ROOT / 'textbuffer/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/text/textbuffer/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     expected_line = next(i for i, line in enumerate(target.read_text().splitlines(), 1)
@@ -63,7 +64,7 @@ for name, diagnostic in [
 # getters and iterators return independent owners, never these references.
 reference_probes = []
 for name in ['escape_shared_text', 'escape_snapshot']:
-    source = ROOT / 'textbuffer/ownership_fixtures' / (name + '.v.txt')
+    source = ROOT / 'modules/text/textbuffer/ownership_fixtures' / (name + '.v.txt')
     target = BUILD / (name + '.v')
     target.write_bytes(source.read_bytes())
     result, output = run(name, ['-check', '-no-skip-unused', str(target)])
@@ -77,7 +78,7 @@ for name in ['escape_shared_text', 'escape_snapshot']:
 
 result, output = run('whole_module', ['-no-skip-unused', '-shared',
                                      '-o', str(BUILD / 'textbuffer.so'),
-                                     str(ROOT / 'textbuffer')])
+                                     str(ROOT / 'modules/text/textbuffer')])
 assert result.returncode == 0, output
 
 # Custom Drop replaces recursive field cleanup. Inspect the emitted destructor
@@ -170,4 +171,4 @@ report = {
     ],
     'limitations': 'Returned-field and iterator loans are not enforced by this compiler, so public getters and iterators return independent owning copies. Subscription batch payloads are explicitly destroyed, but the compiler-created shared wrapper and the empty replacement version-map header remain runtime allocations under -gc none. Complete allocator-level reclamation is not claimed. Rope and SumTree are ordered-array/UTF-8 dependency adapters; complexity and allocation sharing differ. Native executor scheduling is a typed WaitTask.poll boundary. These checks validate the selected text source and dependencies, not a running Zed application.',
 }
-(ROOT / 'docs/text_buffer_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')
+(validation_output(ROOT, 'text_buffer_ownership_validation.json')).write_text(json.dumps(report, indent=2) + '\n')

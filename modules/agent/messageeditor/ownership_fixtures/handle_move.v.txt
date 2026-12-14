@@ -1,0 +1,8 @@
+module main
+import modules.agent.messageeditor as me
+fn misuse(owner me.NativeHandle) {
+    moved := owner
+    println(owner.id) // expected ownership error
+    println(moved.id)
+}
+fn main() {}

@@ -3,16 +3,16 @@
 // Native services are supplied by the required integration contracts.
 module main
 
-import agentthreadimport
-import agentuiinit
-import editormovement
-import googleaiclient
-import linuxsandboxpolicy
-import lsplocations
-import opencodeprovider
-import projectsemantics
-import utilcore
-import xaisubscribed
+import modules.agent.agentthreadimport
+import modules.agent.agentuiinit
+import modules.editor.editormovement
+import modules.llm.providers.googleaiclient
+import modules.sandbox.linuxsandboxpolicy
+import modules.lsp.lsplocations
+import modules.llm.providers.opencodeprovider
+import modules.project.projectsemantics
+import modules.foundation.utilcore
+import modules.llm.providers.xaisubscribed
 
 fn main() {
 	assert sizeof(agentthreadimport.ThreadMetadata) > 0

@@ -1,0 +1,11 @@
+module main
+import modules.telemetry.zlogcore
+import modules.telemetry.zlogfilter
+import modules.telemetry.zlogsink
+fn consume(runtime zlogcore.Runtime) { runtime.flush() }
+fn main() {
+ runtime := zlogcore.new_runtime(zlogfilter.new_filter(),zlogsink.new_sink(zlogsink.Backend{}),zlogcore.Hooks{})
+ borrowed := &runtime
+ consume(runtime)
+ borrowed.flush()
+}
