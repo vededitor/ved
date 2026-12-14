@@ -740,9 +740,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 		drop_owned(query)
 		drop_owned(replacement)
 	}
-	// Replace Next confirms even the default first result. A disk reload
-	// during validation may need to follow its excerpt to a new position.
-	if !all { editor.project_search.chosen = true }
+	if !all { editor.project_search.confirm_default_match() }
 	first := if all { 0 } else { editor.project_search.selected }
 	end := if all { count } else { first + 1 }
 	// Validate the entire batch before the first edit. Another tab may

@@ -5533,7 +5533,7 @@ fn check_capped_refresh_state(root &string) ! {
 
 fn check_partial_refresh_selection(root &string) ! {
 	$if macos {
-		for action in ['resume', 'select', 'open'] {
+		for action in ['resume', 'select', 'open', 'stale open', 'stale replace'] {
 			project := os.join_path(*root, 'partial refresh selection ${action}')
 			os.mkdir_all(project.clone())!
 			if !init_project_test_repository(&project)! { return }
@@ -5552,7 +5552,23 @@ fn check_partial_refresh_selection(root &string) ! {
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 100
 			assert editor.project_match_paths().last() == 'b.txt'
-			if action == 'select' {
+			mut expected := if action == 'resume' { inserted.len } else { 0 }
+			if action in ['stale open', 'stale replace'] {
+				// A rejected command on the temporary match must leave F5
+				// looking for the original excerpt beyond the result limit.
+				os.write_file(selected, 'new ' + inserted + 'cat original')!
+				expected = 'new '.len + inserted.len
+				if action == 'stale open' {
+					open_project_match(mut editor)
+				} else {
+					send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+					send(mut editor, 0, 0, 'dog')
+					send(mut editor, platform.key_enter, 0, '')
+				}
+				assert editor.prompt == .project_search && editor.status.contains('match changed'), editor.status
+				assert !editor.search_tab_unsaved()
+				settle_project_search(mut editor)
+			} else if action == 'select' {
 				editor.select_project_match(99)
 			} else if action == 'open' {
 				// Opening the fallback confirms it even without arrow-key navigation.
@@ -5569,7 +5585,7 @@ fn check_partial_refresh_selection(root &string) ! {
 			assert editor.project_match_paths() == ['b.txt', 'b.txt']
 			open_project_match(mut editor)
 			assert editor.document().path == os.real_path(selected)
-			assert editor.document().anchor == if action == 'resume' { inserted.len } else { 0 }
+			assert editor.document().anchor == expected, action
 		}
 	}
 }

@@ -620,6 +620,12 @@ fn (mut editor Editor) toggle_project_search_option(key u64) {
 	editor.needs_redraw = true
 }
 
+// Follow the default result when retrying a stale command. If F5 is
+// still restoring a selection, the visible result may be temporary.
+fn (mut search ProjectTextSearch) confirm_default_match() {
+	if search.refresh_path.len == 0 { search.chosen = true }
+}
+
 fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	result := &search.matches[selected]
 	search.refresh_path = result.path.clone()
@@ -1359,9 +1365,7 @@ fn (mut editor Editor) open_project_match() {
 			// A reload can move the selected occurrence without changing
 			// the count. Only the exact tab supplies results for this path.
 			if exact_tab >= 0 {
-				// Follow the default first result on retry unless F5 is
-				// already restoring a previous selection.
-				if editor.project_search.refresh_path.len == 0 { editor.project_search.chosen = true }
+				editor.project_search.confirm_default_match()
 				editor.queue_stale_search_match(&result.path)
 			} else {
 				editor.report(project_match_changed_message)
@@ -1388,7 +1392,7 @@ fn (mut editor Editor) open_project_match() {
 				editor.report(project_match_changed_message)
 				return
 			}
-			editor.project_search.chosen = true
+			editor.project_search.confirm_default_match()
 			editor.refresh_stale_search_file(target)
 			editor.report(project_match_refresh_message)
 			return
