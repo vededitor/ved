@@ -1198,7 +1198,9 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 // A repeated line may be reformatted without changing its occurrence.
 // Whitespace-only matches have no spacing key and need an exact comparison.
 fn (search &ProjectTextSearch) same_refresh_occurrence(result &editorapp.ProjectTextMatch) bool {
-	if result.ordinal != search.refresh_ordinal || search.refresh_excerpt.len == 0 { return false }
+	if result.ordinal != search.refresh_ordinal { return false }
+	if result.range.start == search.refresh_start { return true }
+	if search.refresh_excerpt.len == 0 { return false }
 	if search.refresh_spacing.column > 0 { return result.spacing == search.refresh_spacing }
 	return result.location.column == search.refresh_column
 		&& result.indent.source_hash == search.refresh_indent_hash
@@ -1220,21 +1222,18 @@ fn (mut editor Editor) restore_project_match() {
 	// Another occurrence can move onto the old offset.
 	mut selected := editor.project_search.refreshed_excerpt_index()
 	if selected < 0 {
-		mut same_occurrence := -1
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path { continue }
-			// Keep the same occurrence of a repeated line if the old offset is gone.
-			if editor.project_search.same_refresh_occurrence(&result) { same_occurrence = index }
-			if result.range.start != editor.project_search.refresh_start { continue }
-			// Adjacent deletions can share an offset with the next match.
-			// Keep the first offset match if the old ordinal is gone.
-			if selected < 0 { selected = index }
-			if result.ordinal == editor.project_search.refresh_ordinal {
+			if editor.project_search.same_refresh_occurrence(&result) {
 				selected = index
 				break
 			}
+			// Adjacent deletions can share an offset. Keep the first match
+			// there as a fallback while looking for the original occurrence.
+			if selected < 0 && result.range.start == editor.project_search.refresh_start {
+				selected = index
+			}
 		}
-		if selected < 0 { selected = same_occurrence }
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected

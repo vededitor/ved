@@ -923,7 +923,7 @@ fn check_project_refresh_moved_match(root &string) ! {
 }
 
 fn check_project_refresh_existing_duplicates(root &string) ! {
-	for mode in ['unchanged', 'changed', 'indent', 'spacing'] {
+	for mode in ['unchanged', 'changed', 'indent', 'spacing', 'collision', 'indent collision'] {
 		project := os.join_path(*root, 'refresh existing duplicates ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
@@ -938,8 +938,11 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 		send(mut editor, platform.key_down, 0, '')
 		// A heading shifts every offset. If the selected line changed,
 		// the remaining copy cannot identify the old selection by itself.
-		heading := 'π\n'
-		indent := if mode == 'indent' { '\t  ' } else { '' }
+		indent := if mode in ['indent', 'indent collision'] { '\t  ' } else { '' }
+		// Shift the first copy onto the selected second copy's old offset.
+		heading := if mode.ends_with('collision') {
+			'x'.repeat(line.len - indent.len - 1) + '\n'
+		} else { 'π\n' }
 		formatted := if mode == 'spacing' { 'needle \t repeated\n' } else { indent + line }
 		last := if mode == 'changed' { 'needle changed\n' } else { formatted.clone() }
 		os.write_file(path, heading + first + formatted + last)!
