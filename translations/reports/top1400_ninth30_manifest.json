@@ -34,7 +34,7 @@
     1338,
     1385
   ],
-  "status": "30 draft ports written; ownership checks pending",
+  "status": "30 draft ports written; ownership and parity verification pending",
   "compiler": "not run",
   "ui": "V UI",
   "entries": [
@@ -308,5 +308,17 @@
       "comment_reference_lines": 7,
       "status": "draft_unvalidated"
     }
-  ]
+  ],
+  "validation_script": "scripts/check_top1400_ninth30.sh",
+  "progress_report": "translations/reports/top1400_ninth30_progress.md",
+  "workflow": ".github/workflows/top1400-ninth30.yml",
+  "test_files": [
+    "modules/agent/symbollocator/behavior_test.v",
+    "modules/agent/agentoutline/behavior_test.v",
+    "modules/llm/providers/providerheaders/behavior_test.v",
+    "modules/agent/applycodeactiontool/behavior_test.v",
+    "modules/vim/whichkeymodal/behavior_test.v",
+    "modules/gpui/profileractions/behavior_test.v"
+  ],
+  "validation_status": "not_run"
 }
