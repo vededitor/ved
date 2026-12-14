@@ -4893,6 +4893,48 @@ fn check_refresh_replacements(root &string) ! {
 	}
 }
 
+fn check_project_replace_limit_history(root &string, separate bool) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'replace limit history ${separate}')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		extra := os.join_path(project, 'extra.txt')
+		os.write_file(source, 'cat\n'.repeat(100))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		if separate {
+			os.write_file(extra, '')!
+			editor.open_path(extra.clone())!
+		}
+		// The hidden match can be the only match in its tab. Removing it
+		// leaves all 100 visible results unchanged.
+		send(mut editor, platform.key_end, cmd, '')
+		send(mut editor, 0, 0, 'cat')
+		assert editor.document().text() == if separate { 'cat' } else { 'cat\n'.repeat(100) + 'cat' }
+		find_project_text(mut editor, 'cat')
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		for redo in [false, true, false] {
+			send(mut editor, if separate { `3` } else { `2` }, cmd, '')
+			send(mut editor, `z`, if redo { cmd | platform.mod_shift } else { cmd }, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 100
+			send(mut editor, `9`, cmd, '')
+			if redo {
+				send(mut editor, platform.key_enter, cmd, '')
+				assert editor.status.contains('More than 100 matches'), editor.status
+			}
+		}
+		send(mut editor, platform.key_enter, cmd, '')
+		assert editor.search_tab_unsaved(), editor.status
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == 'dog\n'.repeat(100), editor.status
+		if separate { assert os.read_file(extra)! == '' }
+	}
+}
+
 fn check_project_replace_limit(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'replace limit')
@@ -4933,6 +4975,8 @@ fn check_project_replace_limit(root &string) ! {
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
+	check_project_replace_limit_history(root, false)!
+	check_project_replace_limit_history(root, true)!
 	check_refresh_replacements(root)!
 	check_project_replacement_alias(root)!
 	check_saved_search_replacement_alias(root)!

@@ -252,9 +252,11 @@ fn (mut editor Editor) recheck_search_history(index int) {
 	}
 	mut current := []editorapp.ProjectTextMatch{}
 	defer { drop_owned(current) }
-	limit := if search.file_scan_complete(&relative) { count + 1 } else { count }
-	document.search_project_buffer(&relative, &search.searched, limit, mut current, editor.project_search_options)
-	if current.len == count {
+	// Replace All depends on the hidden match even when every visible
+	// row is unchanged. Only the overflow file should have an extra row.
+	document.search_project_buffer(&relative, &search.searched, count + 1, mut current, editor.project_search_options)
+	expected := if relative == search.overflow_path { count + 1 } else { count }
+	if current.len == expected {
 		mut matched := 0
 		for result in search.matches {
 			if result.path != relative { continue }
