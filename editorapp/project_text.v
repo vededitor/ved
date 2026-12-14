@@ -158,12 +158,23 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			// excerpt can look identical to one from a different line.
 			line_hash = hash.sum64_string((*text)[content_start..line_end], 0)
 		}
+		mut context_hash := line_hash
+		if found.end > line_end {
+			// Include the final line's suffix, but never the next line
+			// when the match itself ends with a newline.
+			last_end := if (*text)[found.end - 1] == `\n` {
+				found.end
+			} else {
+				text.index_after('\n', found.end) or { text.len }
+			}
+			context_hash = hash.sum64_string((*text)[line_end..last_end], line_hash)
+		}
 		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
 			excerpt: excerpt
-			line_hash: line_hash
+			line_hash: context_hash
 			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found

@@ -947,6 +947,40 @@ fn check_project_refresh_clipped_lines(root &string) ! {
 	}
 }
 
+fn check_project_refresh_multiline_match(root &string) ! {
+	$if macos {
+		for regex in [false, true] {
+			project := os.join_path(*root, 'multiline refresh ${regex}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			// Both results start at the same column on identical lines.
+			// Only the middle of the regex or the final line's suffix differs.
+			first := if regex { 'needle\nA\nπ\n' } else { 'needle\nπ A\n' }
+			second := first.replace('A', 'B')
+			os.write_file(path, first + second)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			if regex {
+				find_project_text(mut editor, r'needle\n[AB]\nπ')
+				send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+			} else {
+				find_project_text(mut editor, 'needle')
+				send(mut editor, platform.key_enter, platform.mod_control, '')
+				send(mut editor, 0, 0, 'π')
+			}
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 2
+			editor.select_project_match(1)
+			os.write_file(path, second + first)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().anchor == 0, editor.status
+			assert editor.document().selected_text() == if regex { 'needle\nB\nπ' } else { 'needle\nπ' }
+		}
+	}
+}
+
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
 		for route in ['partial', 'complete', 'rename', 'undo'] {
@@ -1237,6 +1271,7 @@ fn check_project_text_search(root &string) ! {
 	}
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_clipped_lines(root)!
+	check_project_refresh_multiline_match(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!
