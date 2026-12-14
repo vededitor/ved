@@ -1,7 +1,7 @@
 // Zed crates/session/src/session.rs @ 1ee5d079e0c70319134f3579db345be210b808bb.
 module appsessionstore
 
-import json
+import json2
 
 pub const session_id_key = 'session_id'
 pub const session_window_stack_key = 'session_window_stack'
@@ -39,7 +39,7 @@ pub fn new(session_id string, mut host SessionHost) Session {
 	encoded := host.read_kvp(&stack_key) or { ReadValue{} }
 	mut windows := ?[]u64(none)
 	if value := encoded.value {
-		if ids := json.decode([]u64, value) { windows = ids }
+		if ids := json2.decode[[]u64](value) { windows = ids }
 	}
 	return Session{session_id: session_id, old_session_id: old, old_window_ids: windows}
 }
@@ -91,7 +91,7 @@ pub fn (app &AppSession) last_session_window_stack() ?[]u64 {
 }
 pub fn window_stack(mut host SessionHost) ?[]u64 { return host.window_stack() }
 pub fn store_window_stack(mut host SessionHost, windows &[]u64) {
-	encoded := json.encode(*windows)
+	encoded := json2.encode(windows.clone(), escape_unicode: true, time_as_unix: true)
 	host.write_kvp(session_window_stack_key, encoded) or {
 		message := err.msg()
 		host.log_error(&message)

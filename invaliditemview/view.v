@@ -50,7 +50,7 @@ pub fn (view &InvalidItemView) tab_content_text(detail int) string {
 	mut remaining := detail + 1
 	mut prefix := view.abs_path.clone()
 	for remaining > 0 {
-		parent := os.dir(prefix)
+		parent := os.dir(prefix.clone())
 		if parent == prefix || prefix == '' || parent == '.' { break }
 		prefix = parent
 		remaining--
