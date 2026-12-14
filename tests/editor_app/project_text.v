@@ -1039,6 +1039,38 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 	}
 }
 
+fn check_project_refresh_case_variants(root &string) ! {
+	for mode in ['merge', 'spacing', 'removed', 'preserved'] {
+		project := os.join_path(*root, 'refresh case variants ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		first := if mode == 'spacing' { 'STRASSE  then STRASSE\n' } else { 'STRASSE then STRASSE\n' }
+		second := 'Straße then Straße\n'
+		os.write_file(path, first + second)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'strasse')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		// Select the second word on the second line.
+		for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+		prefix := 'strasse plus strasse\n'
+		line := 'strasse then strasse\n'
+		updated := match mode {
+			'removed' { line.clone() }
+			'preserved' { second + first }
+			else { line + line }
+		}
+		os.write_file(path, prefix + updated)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		// An exact surviving line takes priority. Losing a copy keeps the old offset.
+		expected := if mode in ['merge', 'spacing'] { line.len } else { 0 }
+		assert editor.document().anchor == prefix.len + expected + 'strasse then '.len, project
+		assert editor.document().selected_text() == if mode == 'preserved' { 'Straße' } else { 'strasse' }
+	}
+}
+
 fn check_project_refresh_case_change(root &string) ! {
 	for mode in ['expand', 'contract', 'format', 'duplicate before', 'duplicate after', 'exact'] {
 		reverse := mode == 'contract'
@@ -1800,6 +1832,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_duplicate_order(root)!
 	check_project_refresh_repeated_multiline_case(root)!
 	check_project_refresh_duplicate_variants(root)!
+	check_project_refresh_case_variants(root)!
 	check_project_refresh_case_change(root)!
 	check_project_refresh_case_ellipsis(root)!
 	check_project_refresh_clipped_case(root)!

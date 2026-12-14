@@ -22,6 +22,20 @@ mut:
 	below int
 }
 
+struct ProjectMatchOrder {
+	count int
+	index int
+}
+
+fn project_match_order(copies []int, selected int) ProjectMatchOrder {
+	return ProjectMatchOrder{ count: copies.len, index: copies.index(selected) }
+}
+
+fn (order &ProjectMatchOrder) restored_index(copies []int) int {
+	if order.index < 0 || order.count != copies.len || copies.len == 0 { return -1 }
+	return copies[order.index]
+}
+
 struct ProjectTextSearch implements Owned {
 mut:
 	files        editorapp.ProjectFiles
@@ -55,6 +69,8 @@ mut:
 	refresh_variant_count int
 	refresh_variant_index int
 	refresh_case_context editorapp.ProjectMatchCase
+	refresh_case_order ProjectMatchOrder
+	refresh_case_spacing_order ProjectMatchOrder
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_indent_hash u64
 	refresh_line_hash u64
@@ -685,15 +701,20 @@ fn (mut editor Editor) remember_project_match(selected int) {
 	search.refresh_case_context = editorapp.ProjectMatchCase{}
 	if editor.project_search_options.ignore_case && !search.refresh_partial
 		&& (search.refresh_excerpt_unique || search.refresh_copy_count > 1)
-		&& result.case_context.byte_column > 0
-		&& search.case_context_index(result.case_context, false) == selected {
+		&& result.case_context.byte_column > 0 && result.replacement == none {
 		spacing := &result.case_context.spacing
 		search.refresh_case_context = editorapp.ProjectMatchCase{
 			line_hash: result.case_context.line_hash
 			byte_column: result.case_context.byte_column
-			spacing: if spacing.column > 0 && search.case_context_index(result.case_context, true) == selected {
+			spacing: if spacing.column > 0 {
 				editorapp.ProjectMatchSpacing{ line_hash: spacing.line_hash, column: spacing.column }
 			} else { editorapp.ProjectMatchSpacing{} }
+		}
+		// Case folding can merge distinct spellings. Record their order
+		// separately from exact copies and case-sensitive spacing variants.
+		search.refresh_case_order = project_match_order(search.case_context_copies(false), selected)
+		if spacing.column > 0 {
+			search.refresh_case_spacing_order = project_match_order(search.case_context_copies(true), selected)
 		}
 	}
 	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
@@ -1236,28 +1257,18 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
-fn (search &ProjectTextSearch) case_context_index(key editorapp.ProjectMatchCase, ignore_spacing bool) int {
-	// Compare the same group before and after folding. Ignoring spacing
-	// includes variants that can precede the selected exact copy.
-	mut expected := if search.refresh_excerpt_unique { 1 } else { search.refresh_copy_count }
-	mut target := if search.refresh_excerpt_unique { 0 } else { search.refresh_copy_index }
-	if ignore_spacing {
-		expected = search.refresh_variant_count
-		target = search.refresh_variant_index
-	}
-	mut count := 0
-	mut found := -1
+fn (search &ProjectTextSearch) case_context_copies(ignore_spacing bool) []int {
+	key := &search.refresh_case_context
+	mut copies := []int{}
 	for index, result in search.matches {
 		if result.path != search.refresh_path || result.replacement != none { continue }
 		if ignore_spacing {
 			if result.case_context.spacing != key.spacing { continue }
 		} else if result.case_context.line_hash != key.line_hash
 			|| result.case_context.byte_column != key.byte_column { continue }
-		if count == target { found = index }
-		count++
-		if count > expected { return -1 }
+		copies << index
 	}
-	return if count == expected { found } else { -1 }
+	return copies
 }
 
 // Fold each preview once. The occurrence marker stays in its word when
@@ -1298,9 +1309,9 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if !partial && search.refresh_case_context.byte_column > 0
 		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
 		&& search.matches[index].spacing != search.refresh_spacing)) {
-		mut candidate := search.case_context_index(search.refresh_case_context, false)
+		mut candidate := search.refresh_case_order.restored_index(search.case_context_copies(false))
 		if candidate < 0 && search.refresh_case_context.spacing.column > 0 {
-			candidate = search.case_context_index(search.refresh_case_context, true)
+			candidate = search.refresh_case_spacing_order.restored_index(search.case_context_copies(true))
 		}
 		if candidate >= 0 { index = candidate }
 	}
