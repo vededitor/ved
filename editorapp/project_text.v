@@ -15,6 +15,8 @@ pub struct ProjectTextMatch implements IClone {
 pub mut:
 	path     string
 pub:
+	// Zero-based occurrence within the file, stable across replacements.
+	ordinal  int
 	excerpt  string
 	location FileLocation
 	range    SelectionRange
@@ -93,9 +95,11 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 	// A resumed search may already show the first matches in this file.
 	// Keep their replacement ranges and evaluate boundaries on the full text.
 	mut resume_at := 0
+	mut next_ordinal := 0
 	for i := results.len - 1; i >= 0; i-- {
 		if results[i].path == *path {
 			resume_at = results[i].range.end
+			next_ordinal = results[i].ordinal + 1
 			break
 		}
 	}
@@ -107,7 +111,7 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 	mut line := u32(1)
 	mut column := u32(1)
 	mut column_at := 0
-	for found in matches {
+	for index, found in matches {
 		// A match beginning on the newline belongs to the preceding line.
 		for found.start > line_end {
 			line_start = line_end + 1
@@ -121,6 +125,7 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 			column++
 		}
 		results << ProjectTextMatch{
+			ordinal: next_ordinal + index
 			path: path.clone()
 			excerpt: project_match_excerpt(text, line_start, line_end, found.start)
 			location: FileLocation{ line: line, column: column }

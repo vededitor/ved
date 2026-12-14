@@ -785,6 +785,7 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 			replacement = previous.clone()
 		}
 		editor.project_search.matches[index] = editorapp.ProjectTextMatch{
+			ordinal: editor.project_search.matches[index].ordinal
 			replacement: replacement
 			line_breaks: line_breaks
 			path: editor.project_search.matches[index].path.clone()
@@ -1537,16 +1538,15 @@ fn (mut editor Editor) draw_search_view_frame() ! {
 	editor.needs_redraw = false
 }
 
-// sort_project_matches orders the matches by path, comparing components as
-// Zed's paths do, and by offset in each file. The selected match stays
-// selected.
+// Sort by path and occurrence so the selection survives a reorder even
+// when adjacent deletions leave multiple matches at the same offset.
 fn (mut editor Editor) sort_project_matches() {
 	selected := editor.project_search.selected
 	mut key_path := ''
-	mut key_start := -1
+	mut key_ordinal := -1
 	if selected >= 0 && selected < editor.project_search.matches.len {
 		key_path = editor.project_search.matches[selected].path.clone()
-		key_start = editor.project_search.matches[selected].range.start
+		key_ordinal = editor.project_search.matches[selected].ordinal
 	}
 	defer { drop_owned(key_path) }
 	editor.project_search.matches.sort_with_compare(compare_project_matches)
@@ -1556,7 +1556,7 @@ fn (mut editor Editor) sort_project_matches() {
 	}
 	for index in 0 .. editor.project_search.matches.len {
 		if editor.project_search.matches[index].path == key_path
-			&& editor.project_search.matches[index].range.start == key_start {
+			&& editor.project_search.matches[index].ordinal == key_ordinal {
 			editor.project_search.selected = index
 			break
 		}
@@ -1565,7 +1565,7 @@ fn (mut editor Editor) sort_project_matches() {
 
 fn compare_project_matches(a &editorapp.ProjectTextMatch, b &editorapp.ProjectTextMatch) int {
 	if a.path != b.path { return compare_relative_paths(&a.path, &b.path) }
-	return if a.range.start < b.range.start { -1 } else if a.range.start > b.range.start { 1 } else { 0 }
+	return a.ordinal - b.ordinal
 }
 
 // compare_relative_paths compares paths component by component, so `a/b`

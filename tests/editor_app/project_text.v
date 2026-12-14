@@ -3239,6 +3239,7 @@ fn check_project_search_replace(root &string) ! {
 		assert editor.document().is_dirty() && os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
 	}
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
+	check_resumed_project_deletions(root)!
 	check_project_search_ignore_limit(root)!
 	check_project_search_ignore_changes(root)!
 	check_project_search_ignored(root)!
@@ -3251,6 +3252,38 @@ fn wait_for_search_ignore_state(mut editor editorui.Editor, path &string, ignore
 	}
 	assert editor.project_ignores(os.real_path(*path)) == ignored
 	settle_project_search(mut editor)
+}
+
+fn check_resumed_project_deletions(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'resume adjacent deletions')
+		os.mkdir_all(project.clone())!
+		if !init_project_test_repository(&project)! { return }
+		first := os.join_path(project, 'a.txt')
+		last := os.join_path(project, 'b.txt')
+		os.write_file(first, 'cat\n'.repeat(97))!
+		os.write_file(last, 'catcatcatcat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 100
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		select_project_match_in(mut editor, 'b.txt', 0)
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		// Two empty results and the selected third match now start at zero.
+		// Adding the fourth match must leave Replace Next on the third.
+		os.write_file(os.join_path(project, '.gitignore'), 'a.txt\n')!
+		wait_for_search_ignore_state(mut editor, &first, true)!
+		assert editor.project_match_paths() == ['b.txt', 'b.txt', 'b.txt', 'b.txt']
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(last)! == 'dogcat'
+	}
 }
 
 fn check_project_search_ignore_limit(root &string) ! {
