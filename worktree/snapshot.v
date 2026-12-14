@@ -257,6 +257,12 @@ pub fn (snapshot &Snapshot) root_dir() ?string {
 	return none
 }
 
+// Manifest queries only need the entry kind, so avoid cloning the entry.
+pub fn (snapshot &Snapshot) entry_is_dir(path &string) ?bool {
+	if *path !in snapshot.entries_by_path { return none }
+	return snapshot.entries_by_path[*path].is_dir()
+}
+
 pub fn (snapshot &Snapshot) entry_for_path(path string) ?Entry {
 	if entry := snapshot.entries_by_path[path] { return entry.clone() }
 	return none

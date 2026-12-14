@@ -104,3 +104,35 @@ pub fn (mut trie RootPathTrie) remove(path &TriePath) {
 		trie.nodes[index] = Node{}
 	}
 }
+
+// A missing mark leaves every component and the worktree root to explore.
+// A negative mark excludes the marked directory and all its ancestors.
+pub struct Lookup implements Owned {
+pub:
+	path string
+	presence LabelPresence
+	depth int
+}
+
+pub fn (trie &RootPathTrie) lookup(path &TriePath, label &string) Lookup {
+	parts := path.components.get()
+	mut current := 0
+	mut marked := -1
+	mut depth := parts.len + 1
+	mut presence := LabelPresence.known_absent
+	for i in 0 .. parts.len + 1 {
+		if found := trie.nodes[current].labels[*label] {
+			assert presence != .present || found == .present, 'label presence decreased along path'
+			marked = current
+			depth = parts.len - i
+			presence = found
+		}
+		if i == parts.len { break }
+		current = trie.nodes[current].children[(*parts)[i]] or { break }
+	}
+	return Lookup{
+		path: if marked >= 0 { trie.nodes[marked].path.clone() } else { '' }
+		presence: presence
+		depth: depth
+	}
+}

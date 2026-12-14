@@ -139,21 +139,21 @@ pub fn (mut state BackgroundScannerState) insert_git_repository(dot_git_path str
 	state.insert_git_repository_for_path(WorkDirectory{ relative_path: parent }, abs_path, fs, watcher) or { state.snapshot.snapshot.logs << err.msg() }
 }
 
-pub fn (mut state BackgroundScannerState) insert_git_repository_for_path(directory WorkDirectory, dot_git string, fs &FsBridge, watcher Watcher) !LocalRepositoryEntry {
+pub fn (mut state BackgroundScannerState) insert_git_repository_for_path(directory WorkDirectory, dot_git string, fs &FsBridge, watcher &Watcher) !LocalRepositoryEntry {
 	entry := state.snapshot.snapshot.entry_for_path(directory.path_key().path) or { return error('working directory ${directory.path_key().path} not indexed') }
 	work_path := state.snapshot.snapshot.work_directory_abs_path(directory.clone())
 	paths := discover_git_paths(dot_git.clone(), fs)
 	watcher.add(paths.common_dir.clone(), fs) or { state.snapshot.snapshot.logs << err.msg() }
 	watcher.add(paths.git_dir.clone(), fs) or { state.snapshot.snapshot.logs << err.msg() }
-	watch_git_dir_subdirectories(paths.common_dir.clone(), fs, watcher)
+	watch_git_dir_subdirectories(paths.common_dir.clone(), fs, watcher.clone())
 	if !paths_component_equal(paths.git_dir.clone(), paths.common_dir.clone(), fs.style) {
-		watch_git_dir_subdirectories(paths.git_dir.clone(), fs, watcher)
+		watch_git_dir_subdirectories(paths.git_dir.clone(), fs, watcher.clone())
 	}
 	mut source := ?string(none)
 	if directory.path_key().path.len == 0 {
 		startup_source := state.snapshot.snapshot.source_common_dir
 		state.snapshot.snapshot.source_common_dir = none
-		watch_delta_source_inputs(paths.common_dir.clone(), fs, watcher) or { state.snapshot.snapshot.logs << err.msg() }
+		watch_delta_source_inputs(paths.common_dir.clone(), fs, watcher.clone()) or { state.snapshot.snapshot.logs << err.msg() }
 		if discovered := discover_delta_source_common_dir(paths.common_dir.clone(), fs) {
 			source = discovered.value
 		} else {

@@ -1,0 +1,11 @@
+module main
+import manifesttree
+struct Snapshot {}
+fn (_ &Snapshot) id() u64 { return 7 }
+fn (_ &Snapshot) entry_is_dir(_ &string) ?bool { return none }
+fn inspect(delegate &manifesttree.ManifestQueryDelegate) { assert delegate.worktree_id() == 7 }
+fn main() {
+	delegate := manifesttree.new_delegate(Snapshot{})
+	inspect(&delegate)
+	inspect(&delegate)
+}

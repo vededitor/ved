@@ -36,13 +36,13 @@ pub:
 }
 
 pub fn (resource &OwnedNativeResource) clone() OwnedNativeResource {
-	if value := resource.value { return OwnedNativeResource{ value: value.clone() } }
+	if resource.value != none { return OwnedNativeResource{ value: resource.value.clone() } }
 	return OwnedNativeResource{}
 }
 
 pub fn (resource &OwnedNativeResource) lease() !NativeLease {
-	if owner := resource.value {
-		lease := owner.lease()
+	if resource.value != none {
+		lease := resource.value.lease()
 		if lease.token != 0 && lease.resource != 0 { return lease }
 	}
 	return error('native resource has no owning lease')

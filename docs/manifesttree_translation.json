@@ -1,0 +1,143 @@
+{
+  "module": "manifesttree",
+  "rank": 1045,
+  "source_path": "crates/project/src/manifest_tree.rs",
+  "source_blob": "8c28601b54447b535f65f07fee4e7344931a5089",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      225
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl WorktreeRoots",
+      "rust": "new",
+      "source_line": 35,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "new_worktree_roots"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestTree",
+      "rust": "new",
+      "source_line": 76,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestTree",
+      "rust": "root_for_path",
+      "source_line": 93,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "root_for_path"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestTree",
+      "rust": "root_for_path_or_worktree_root",
+      "source_line": 176,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "root_for_path_or_worktree_root"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestTree",
+      "rust": "on_worktree_store_event",
+      "source_line": 193,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "on_worktree_store_event"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestQueryDelegate",
+      "rust": "new",
+      "source_line": 210,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestDelegate for ManifestQueryDelegate",
+      "rust": "exists",
+      "source_line": 216,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "exists"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestDelegate for ManifestQueryDelegate",
+      "rust": "worktree_id",
+      "source_line": 222,
+      "file": "manifesttree/tree.v",
+      "symbols": [
+        "worktree_id"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! This module defines a Manifest Tree.",
+      "file": "manifesttree/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "manifesttree/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! A Manifest Tree is responsible for determining where the manifests for subprojects are located in a project.",
+      "file": "manifesttree/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! This then is used to provide those locations to language servers & determine locations eligible for toolchain selection.",
+      "file": "manifesttree/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "// Some part of the path is unexplored.",
+      "file": "manifesttree/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// Backwards-compat: Fill in any adapters for which we did not detect the root as having the project root at the root of a worktree.",
+      "file": "manifesttree/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The host supplies provider lookup, subscriptions, entry resolution and delivery of store and settings events. Manifest queries use the worktree snapshot through an interface and return LSP project paths."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "manifesttree/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "integration": [
+      "lspservertree/tree_test.v",
+      "worktree/manifest_query_test.v"
+    ],
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. Worktree snapshot integration used -enable-globals in normal and sanitizer builds. Native GPUI event delivery and the live provider registry were not exercised.",
+    "ownership_positive": "manifesttree/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "manifesttree/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
