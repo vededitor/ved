@@ -116,8 +116,17 @@ fn (mut editor Editor) read_file_tab(path string, allow_new bool) !Tab {
 
 // Project Search passes the same buffer it validated before taking ownership.
 fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, buffer int) !Tab {
-	document := if buffer >= 0 {
-		editor.take_search_document(buffer)
+	// A saved search replacement still owns its undo history. Only reuse
+	// the exact path, after resolving unsaved edits and open aliases.
+	mut source := buffer
+	if source < 0 {
+		if index := editor.search_buffer_index(&path) {
+			cached := &editor.project_search.buffers[index].document
+			if !cached.is_dirty() && cached.disk_snapshot_is_current() { source = index }
+		}
+	}
+	document := if source >= 0 {
+		editor.take_search_document(source)
 	} else if allow_new {
 		editorapp.open_or_new_document(path)!
 	} else {

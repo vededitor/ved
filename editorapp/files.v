@@ -199,6 +199,17 @@ fn (d &Document) has_canonical_parent() bool {
 	return is_canonical_path(&parent)
 }
 
+// A cached document can stand in for a fresh open only while its file and
+// saved contents still match. A replacement at the same path starts fresh.
+pub fn (d &Document) disk_snapshot_is_current() bool {
+	stamp := d.observed_disk or { return false }
+	if !d.has_disk_snapshot || d.disk_status_value != .current || stamp.status != .current
+		|| disk_stamp(&d.path) != stamp || !is_canonical_path(&d.path) { return false }
+	bytes := read_document_file(&d.path) or { return false }
+	defer { drop_owned(bytes) }
+	return bytes == d.disk_bytes
+}
+
 fn (d &Document) check_save_path() ! {
 	if d.path.len == 0 { return error('Untitled documents require Save As.') }
 	if !d.has_disk_snapshot && os.exists(d.path) {

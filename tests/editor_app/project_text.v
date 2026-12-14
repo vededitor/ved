@@ -2019,6 +2019,16 @@ fn check_search_save_retries(mut editor editorui.Editor, pending &string, saved 
 		assert !editor.search_tab_unsaved() && os.read_file(target)! == 'lynx'
 		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
 		assert editor.document().text() == 'external' && !editor.document().is_dirty()
+
+		// Opening the saved search result must retain its replacement transaction.
+		editor.open_path(target.clone())!
+		assert editor.document().text() == 'lynx' && !editor.document().is_dirty()
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'fox' && editor.document().is_dirty()
+		assert editor.search_tab_unsaved() && os.read_file(target)! == 'lynx'
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'lynx' && !editor.document().is_dirty()
+		assert !editor.search_tab_unsaved() && os.read_file(*pending)! == 'external'
 	}
 }
 
@@ -2046,7 +2056,7 @@ fn check_reopened_save_failure(mut editor editorui.Editor, alias &string, filena
 fn check_project_replacement_history(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for route in ['path', 'result', 'preview'] {
+		for route in ['path', 'result', 'preview', 'saved result', 'changed after save', 'recreated after save'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2059,6 +2069,30 @@ fn check_project_replacement_history(root &string) ! {
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, 0, '')
 			send(mut editor, platform.key_enter, 0, '')
+			if route in ['saved result', 'changed after save', 'recreated after save'] {
+				send(mut editor, `s`, cmd, '')
+				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route == 'saved result' {
+					open_project_match(mut editor)
+					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'cat cat' && os.read_file(path)! == 'dog dog'
+				} else {
+					// A new file at this path must not inherit the old file's history.
+					if route == 'recreated after save' {
+						os.rename(path, os.join_path(project, 'old.txt'))!
+						os.write_file(path, 'dog dog')!
+					} else {
+						os.write_file(path, 'external edit')!
+					}
+					editor.open_path(path.clone())!
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == os.read_file(path)! && !editor.document().is_dirty()
+				}
+				continue
+			}
 			os.write_file(path, 'external edit')!
 			match route {
 				'result' { open_project_match(mut editor) }
