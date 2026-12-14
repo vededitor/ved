@@ -883,7 +883,11 @@ fn test_project_checkpoint_before_first_replacement_excludes_unrelated_redo() {
 	texts := ['dog']
 	document.replace_project_ranges(&ranges, &texts, 7) or { panic(err) }
 	document.insert('later') or { panic(err) }
+	assert !document.at_project_replacement(7)
+	assert document.has_pending_project_replacement(7)
+	assert !document.has_pending_project_replacement(8)
 	assert document.undo() && document.undo()
+	assert !document.has_pending_project_replacement(7)
 	assert document.text() == 'cat!'
 	assert document.project_history_checkpoint(8) == none
 	checkpoint := document.project_history_checkpoint(7) or { panic('missing search checkpoint') }

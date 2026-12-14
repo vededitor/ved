@@ -649,8 +649,12 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	// A refresh can remove the last match. Undo may also have returned
 	// to an earlier replacement from the same search tab.
 	origin := &editor.tabs[index].saved_search
-	if origin.tab_id != 0 && origin.path == editor.tabs[index].document.path
-		&& editor.tabs[index].document.at_project_replacement(origin.tab_id) { return true }
+	document := &editor.tabs[index].document
+	if origin.tab_id != 0 && origin.path == document.path {
+		if editor.pending == .save_all {
+			if document.has_pending_project_replacement(origin.tab_id) { return true }
+		} else if document.at_project_replacement(origin.tab_id) { return true }
+	}
 	if editor.project_search.matches.len == 0 && editor.project_search.pending_save_paths.len == 0 { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
@@ -659,7 +663,6 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	}
 	// Save All checks the entire group for conflicts. A search-only save
 	// must not use stale replacement rows to include a later manual draft.
-	document := &editor.tabs[index].document
 	check_draft := editor.pending != .save_all && origin.tab_id != 0 && origin.path == document.path
 		&& document.has_manual_edit_after(&origin.checkpoint)
 	mut matched := false

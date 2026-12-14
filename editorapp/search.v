@@ -232,6 +232,22 @@ pub fn (mut d Document) replace_project_ranges(ranges &[]SelectionRange, texts &
 pub fn (d &Document) at_project_replacement(search_id u64) bool {
 	if search_id == 0 { return false }
 	transaction := d.last_applied_transaction_id() or { return false }
+	return d.pending_project_transaction(transaction, search_id)
+}
+
+// Save All must still check the replacement group when a later manual
+// edit obscures the replacement and a refresh removes the last match.
+pub fn (d &Document) has_pending_project_replacement(search_id u64) bool {
+	if search_id == 0 { return false }
+	for index := d.undo_depth() - 1; index >= 0; index-- {
+		if d.pending_project_transaction(d.buffer.history.undo_stack[index].transaction_id(), search_id) {
+			return true
+		}
+	}
+	return false
+}
+
+fn (d &Document) pending_project_transaction(transaction tb.Lamport, search_id u64) bool {
 	key := transaction.key()
 	defer { drop_owned(key) }
 	entry := d.transaction_history[key] or { return false }

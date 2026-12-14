@@ -1727,6 +1727,13 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
+		if refresh_first {
+			// The draft still has an unsaved replacement beneath it after the final batch.
+			settle_project_search(mut editor)
+			send(mut editor, `s`, cmd | platform.mod_alt, '')
+			assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+			assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
+		}
 		// Retrying from Search saves just the remaining replacement.
 		os.write_file(preview, 'needle')!
 		send(mut editor, `s`, cmd, '')
@@ -1735,6 +1742,7 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 		assert !editor.search_tab_unsaved()
 		send(mut editor, `2`, cmd, '')
 		assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
+		if refresh_first { return }
 		// A fresh match qualifies the draft for Search even before the last disk batch.
 		send(mut editor, 0, 0, ' needle')
 		send(mut editor, `3`, cmd, '')
