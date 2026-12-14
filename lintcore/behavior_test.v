@@ -66,7 +66,9 @@ fn test_registration_exposes_local_and_external_passes() {
 	assert store.configuration_initialized
 	assert store.lints.len == 7
 	assert !store.lints[0].external
-	assert store.lints[2].external
+	assert store.lints[2].name == 'BLOCKING_IO_ON_FOREGROUND'
+	assert !store.lints[2].external
+	assert store.lints[3].external
 }
 
 fn test_await_visitor_follows_named_operands_and_closure_bodies() {

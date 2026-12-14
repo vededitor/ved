@@ -33,6 +33,7 @@ pub:
 	from_expansion bool
 }
 
+// ADT identity after peeling references.
 pub struct TypeInfo {
 pub:
 	is_adt     bool
@@ -43,11 +44,28 @@ pub:
 pub struct Definition {
 pub:
 	name                   string
+	path                   string
+	inputs                 []TypeInfo
 	is_function            bool
 	is_associated_function bool
 	has_impl               bool
 	impl_type              TypeInfo
 	trait_path             string
+}
+
+pub enum ParentKind {
+	other
+	closure
+	function
+	impl_function
+	trait_function
+	non_function_item
+}
+
+pub struct HirParent {
+pub:
+	kind  ParentKind
+	owner int = -1 // index into Context.definitions for functions
 }
 
 pub struct Expr {
@@ -62,6 +80,7 @@ pub:
 	method_name            string
 	literal                string
 	definition             ?int
+	parents                []HirParent // nearest first
 	closure_kind           ClosureKind
 	enclosing_trait_method bool
 	body                   int = -1
@@ -87,8 +106,7 @@ pub mut:
 	lints                     []LintRegistration
 }
 
-// The five sibling passes are typed registrations. Their implementations are
-// supplied by the rustc/dylint host; the two passes in this source live below.
+// The rustc/dylint host supplies the remaining external passes.
 pub fn register_lints(mut store LintStore) {
 	store.configuration_initialized = true
 	names := ['SHARED_STRING_FROM_STR_LITERAL', 'ASYNC_BLOCK_WITHOUT_AWAIT', 'BLOCKING_IO_ON_FOREGROUND',
@@ -97,7 +115,7 @@ pub fn register_lints(mut store LintStore) {
 	passes := ['SharedStringFromStrLiteral', 'AsyncBlockWithoutAwait', 'BlockingIoOnForeground',
 		'EntityUpdateInRender', 'MapLookupThenInsert', 'NotifyInRender', 'OwnedStringIntoShared']
 	for i, name in names {
-		store.lints << LintRegistration{ name: name.clone(), pass: passes[i].clone(), external: i >= 2 }
+		store.lints << LintRegistration{ name: name.clone(), pass: passes[i].clone(), external: i >= 3 }
 	}
 }
 

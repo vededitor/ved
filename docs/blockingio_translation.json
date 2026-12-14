@@ -1,0 +1,248 @@
+{
+  "module": "lintcore",
+  "rank": 1053,
+  "source_path": "tooling/lints/src/blocking_io_on_foreground.rs",
+  "source_blob": "d8d7fe16e917fe66518d38b28527eb7d343d3a67",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      246
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "is_blocking_call",
+      "source_line": 117,
+      "file": "lintcore/blocking_io.v",
+      "symbols": [
+        "is_blocking_call"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_gpui_foreground_type",
+      "source_line": 155,
+      "file": "lintcore/blocking_io.v",
+      "symbols": [
+        "is_gpui_foreground_type"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_in_foreground_fn",
+      "source_line": 171,
+      "file": "lintcore/blocking_io.v",
+      "symbols": [
+        "is_in_foreground_fn"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "owner_has_foreground_param",
+      "source_line": 208,
+      "file": "lintcore/blocking_io.v",
+      "symbols": [
+        "owner_has_foreground_param"
+      ]
+    },
+    {
+      "rust_owner": "impl<'tcx> LateLintPass<'tcx> for BlockingIoOnForeground",
+      "rust": "check_expr",
+      "source_line": 223,
+      "file": "lintcore/blocking_io.v",
+      "symbols": [
+        "check_expr"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// ### What it does",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 11,
+      "text": "///",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 12,
+      "text": "/// Flags calls to known blocking IO functions from the standard library",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// (`std::fs`, `std::thread::sleep`, `std::process::Command`, `std::net`)",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// when they appear inside a function that receives a synchronous GPUI",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 15,
+      "text": "/// context parameter (`&App`, `&mut App`, `&Context<T>`,",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// `&mut Context<T>`, `&mut Window`) or directly inside a",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// `Render::render` / `RenderOnce::render` method.",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 18,
+      "text": "///",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// ### Why is this bad?",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 20,
+      "text": "///",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// In GPUI, code that receives a synchronous context type runs on the",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// foreground (UI) thread. A blocking IO call on this thread freezes the",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// application until the syscall returns.",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 34,
+      "text": "// std::fs free functions",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 52,
+      "text": "// std::fs::File associated functions",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 56,
+      "text": "// std::thread",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 58,
+      "text": "// std::path::Path methods (resolved via method call def_id)",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 69,
+      "text": "// std::net associated functions",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// std::process",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 83,
+      "text": "// std::fs::File instance methods",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 90,
+      "text": "// std::net \u2014 TCP",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 96,
+      "text": "// std::net \u2014 UDP",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// std::sync",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 111,
+      "text": "// std::sync::mpsc",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// Returns `true` if `ty` (after peeling references) is a synchronous GPUI",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// foreground type: `App`, `Context`, or `Window`.",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// Walks up the HIR parent chain from `hir_id` to find the enclosing",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// function. Returns `true` if that function has a parameter whose type is a",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// synchronous GPUI context type. Returns `false` if a closure boundary is",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// crossed first (the closure might run on a background thread).",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 208,
+      "text": "/// Checks whether the function identified by `local_def_id` has any parameter",
+      "file": "lintcore/blocking_io.v"
+    },
+    {
+      "source_line": 209,
+      "text": "/// whose type is a synchronous GPUI foreground type.",
+      "file": "lintcore/blocking_io.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The lintcore context supplies resolved definition paths, peeled ADT identities, signature inputs and nearest-first HIR parents. Direct render detection follows render_helpers.rs."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "lintcore/behavior_test.v",
+      "lintcore/blocking_io_test.v"
+    ],
+    "test_functions": 12,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Compared 35 paths and 32 method pairs against the pinned Rust tables.",
+    "ownership_positive": "lintcore/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "lintcore/ownership_fixtures/moved_context.v.txt"
+    ]
+  }
+}
