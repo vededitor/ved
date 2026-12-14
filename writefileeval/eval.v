@@ -3,6 +3,7 @@
 // 1ee5d079e0c70319134f3579db345be210b808bb. Copyright Zed contributors.
 module writefileeval
 
+import encoding.utf8
 import json2
 import sync.arc
 
@@ -558,7 +559,7 @@ fn inspect_completion_event(event &CompletionEvent, mut state StreamAccumulation
 	match event {
 		ToolUseEvent {
 			if event.tool_use.is_input_complete && *event.tool_use.name.get() == 'write_file' {
-				input := json2.decode[WriteFileInput](event.tool_use.input_json.clone()) or {
+				input := json2.decode[WriteFileInput](event.tool_use.input_json.clone(), strict: true) or {
 					return error('Failed to parse tool input as WriteFileToolInput: ${err.msg()}')
 				}
 				return ParsedCompletion{ input: input }
@@ -588,7 +589,13 @@ mut:
 }
 
 fn missing_tool_message(streamed_text &string, stop &StopDetails, parse_errors &[]string) string {
-	trimmed := streamed_text.trim_space()
+	// Rust str::trim uses Unicode whitespace. Keep the stream limit in bytes.
+	runes := streamed_text.runes()
+	mut start := 0
+	mut end := runes.len
+	for start < end && utf8.is_space(runes[start]) { start++ }
+	for end > start && utf8.is_space(runes[end - 1]) { end-- }
+	trimmed := runes[start..end].string()
 	mut result := 'Stream ended without a write_file tool use'.to_owned()
 	if stop.present { result += '\nStop reason: ${stop.text}' }
 	if parse_errors.len > 0 {

@@ -3,7 +3,7 @@
 The pinned source is `crates/agent/src/tools/evals/write_file.rs` at Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb`. All 12 production functions are mapped in
 `writefileeval_translation.json`. The two standalone Rust evaluation tests are
-excluded by the common inventory rules; eight local behavior groups exercise
+excluded by the common inventory rules; ten local behavior groups exercise
 the translated production logic. There are no original production comment tokens.
 
 ## Implemented local behavior
@@ -24,11 +24,12 @@ language registry and retains only a weak reference to the thread.
 
 The stream is read one event at a time. The first complete `write_file` event is
 parsed immediately, and all remaining input is dropped without reading it.
-Required `path` and `content` JSON fields are checked by `json2`'s required-field
-decoder. Other tools, incomplete calls and unrelated events are ignored.
+Required `path` and `content` JSON fields are decoded as strings in strict mode.
+Invalid input ends the stream immediately. Other tools, incomplete calls and unrelated events are ignored.
 Text buffering tests the existing byte length before adding a whole chunk, so
 the last included chunk may exceed 2,000 bytes, as in Rust. Stop reasons and
-write-file parse errors are retained for exhaustion diagnostics. Stream-start
+write-file parse errors are retained for exhaustion diagnostics. Diagnostics
+trim Unicode whitespace at both ends and omit whitespace-only text. Stream-start
 and per-event transport errors retain their completion-error context.
 
 Retries stop after at most 20 requests. Only failures are classified. The final
@@ -96,4 +97,4 @@ Behavior tests verify native and stream weak-reference expiration after normal
 completion, early stream return, stream failure and tool failure. Imported
 positive and moved-input rejection fixtures supplement the behavior tests.
 The compiler remains unmodified; compiler identity and sanitizer results are
-recorded in the batch validation report.
+recorded in the translation map.

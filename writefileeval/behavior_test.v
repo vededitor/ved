@@ -496,3 +496,34 @@ fn test_message_helpers_owned_json_and_output_format() {
 	out := WriteEvalOutput{ tool_input: WriteFileInput{ path: 'root/a', content: 'line\n' }, text_after: 'line\n' }
 	assert out.str() == 'Tool Input:\nWriteFileToolInput {\n    path: "root/a",\n    content: "line\\n",\n}\nText After:\nline\n\n'
 }
+
+fn test_write_tool_rejects_non_string_fields_before_reading_next_event() {
+	for raw in ['{"path":42,"content":"ok"}', '{"path":"root/a","content":false}',
+		'{"path":"root/a","content":null}'] {
+		event := CompletionEvent(ToolUseEvent{ tool_use: ToolUse{
+			id: arc.new[string]('id')
+			name: arc.new[string]('write_file')
+			input_json: raw.clone()
+			is_input_complete: true
+		} })
+		mut host := TestRuntime{ event_batches: [[event, complete_tool('unread', 'other')]] }
+		test := new_test(mut host) or { panic(err) }
+		if _ := test.extract_tool_use(Request{}, mut host) {
+			assert false, raw
+		} else {
+			assert err.msg().starts_with('Failed to parse tool input as WriteFileToolInput')
+		}
+		assert host.stream_statuses[0].get().calls == 1
+		assert host.stream_weaks[0].upgrade() == none
+	}
+}
+
+fn test_missing_tool_diagnostics_trim_unicode_whitespace() {
+	stop := StopDetails{}
+	errors := []string{}
+	blank := '\u00a0\u2003\u3000'
+	answer := '\u2003first\u00a0second\u3000'
+	base := 'Stream ended without a write_file tool use'
+	assert missing_tool_message(&blank, &stop, &errors) == base
+	assert missing_tool_message(&answer, &stop, &errors) == base + '\nStreamed text:\nfirst\u00a0second'
+}

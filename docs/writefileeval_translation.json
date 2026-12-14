@@ -6,7 +6,7 @@
   "source_lines": 537,
   "source_blob": "a4235b602009cbe5289bcca47a5d20f7769fa24b",
   "production_lines": 472,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/writefileeval_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -130,5 +130,21 @@
       ]
     }
   ],
-  "comments": []
+  "comments": [],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -b c -cc clang -gc none -no-parallel -W -no-skip-unused",
+    "tests": [
+      "writefileeval/behavior_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Shared library compiled. Behavior tests and imported positive fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "scripts/audit_top800_after400_batch11.py verified the pinned blob and 12 production functions.",
+    "ownership_fixture": "writefileeval/ownership_fixtures/moved_input.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Direct checks with the managed V compiler and a fixture runtime. No live model evaluation or combined batch example was run."
+  }
 }
