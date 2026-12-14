@@ -426,9 +426,12 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_start = result.range.start
 	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
-	// Replacements retain old excerpts, and an unfinished file can hide
-	// duplicates. Neither provides a unique context for tracking a move.
-	search.refresh_excerpt = if result.replacement == none
+	// Replacements update ranges and columns but leave the original excerpt
+	// on every match sharing the edited line. Use the updated offset there.
+	edited_line := search.matches.any(it.path == result.path && it.replacement != none
+		&& it.location.line <= result.location.line
+		&& result.location.line - it.location.line <= u32(it.line_breaks))
+	search.refresh_excerpt = if !edited_line
 		&& search.file_scan_complete(&result.path)
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 		result.excerpt.clone()
