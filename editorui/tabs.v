@@ -388,17 +388,21 @@ fn (mut editor Editor) advance_close_tabs() {
 	}
 }
 
-// Only the search that supplied this unchanged document can reclaim its undo history.
+// Only the originating search can reclaim a closing document at its saved transaction.
 fn (mut editor Editor) can_return_search_document(index int) bool {
 	$if macos {
 		origin := &editor.tabs[index].saved_search
 		document := &editor.tabs[index].document
-		if origin.tab_id == 0 || origin.path != document.path || document.is_dirty() { return false }
-		transaction := document.last_applied_transaction_id() or { return false }
-		if transaction != origin.transaction { return false }
+		if origin.tab_id == 0 || origin.path != document.path { return false }
 		search := editor.search_view_tab() or { return false }
 		if editor.tabs[search].navigation_id != origin.tab_id
 			|| editor.search_buffer_index(&origin.path) != none { return false }
+		if document.is_dirty() {
+			if !editor.tabs[index].document.restore_discarded_transaction(origin.transaction) { return false }
+		} else {
+			transaction := document.last_applied_transaction_id() or { return false }
+			if transaction != origin.transaction { return false }
+		}
 		return editor.tabs[index].document.retain_saved_history()
 	}
 	return false

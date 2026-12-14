@@ -132,6 +132,26 @@ pub fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
 	return d.buffer.history.undo_stack.last().transaction_id()
 }
 
+// Only for a document being discarded. The saved transaction can be on
+// either stack, or absent if a new edit replaced the redo branch.
+pub fn (mut d Document) restore_discarded_transaction(id tb.Lamport) bool {
+	for i := d.buffer.history.undo_stack.len - 1; i >= 0; i-- {
+		if d.buffer.history.undo_stack[i].transaction_id() != id { continue }
+		for d.buffer.history.undo_stack.len > i + 1 {
+			if !d.undo() { return false }
+		}
+		return !d.is_dirty()
+	}
+	for i := d.buffer.history.redo_stack.len - 1; i >= 0; i-- {
+		if d.buffer.history.redo_stack[i].transaction_id() != id { continue }
+		for d.buffer.history.redo_stack.len > i {
+			if !d.redo() { return false }
+		}
+		return !d.is_dirty()
+	}
+	return false
+}
+
 pub fn (mut d Document) discard_redo() {
 	d.buffer.history.redo_stack.clear()
 }
