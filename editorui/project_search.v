@@ -1179,14 +1179,12 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if search.refresh_spacing.column > 0
 		&& (index < 0 || search.matches[index].trimmed_hash != search.refresh_trimmed_hash) {
 		candidate := search.unique_spacing(search.refresh_spacing)
-		// Either scan can hide a duplicate past the result limit. Only
-		// follow a reordered spacing match when both scans saw the file.
-		if candidate >= 0 && (search.matches[candidate].ordinal == search.refresh_ordinal
-			|| (!search.refresh_partial && search.file_scan_complete(&search.refresh_path))) {
-			index = candidate
-		}
+		if candidate >= 0 { index = candidate }
 	}
-	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
+	// Either scan can hide a duplicate past the result limit. Follow a
+	// reordered match only when both scans finished this file.
+	if index >= 0 && search.matches[index].ordinal != search.refresh_ordinal
+		&& (search.refresh_partial || !search.file_scan_complete(&search.refresh_path)) {
 		return -1
 	}
 	return index
@@ -1203,8 +1201,7 @@ fn (mut editor Editor) restore_project_match() {
 	}
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }
-	// Another occurrence can move onto the old offset. For a partial
-	// original scan, refreshed_excerpt_index also checks the ordinal.
+	// Another occurrence can move onto the old offset.
 	mut selected := editor.project_search.refreshed_excerpt_index()
 	if selected < 0 {
 		for index, result in editor.project_search.matches {

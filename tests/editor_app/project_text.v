@@ -1071,8 +1071,9 @@ fn check_project_refresh_whitespace_twins(root &string) ! {
 
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
-		for route in ['partial', 'complete', 'rename', 'undo'] {
-			partial := route != 'complete'
+		for route in ['partial', 'complete', 'rename', 'undo', 'rescan', 'reindent'] {
+			partial := route in ['partial', 'rename', 'undo']
+			capped_rescan := route in ['rescan', 'reindent']
 			project := os.join_path(*root, 'capped excerpt ${route}')
 			os.mkdir_all(project.clone())!
 			mut path := os.join_path(project, 'a.txt')
@@ -1110,12 +1111,16 @@ fn check_capped_refresh_excerpt(root &string) ! {
 				send(mut editor, `2`, platform.mod_super, '')
 			}
 			changed := 'needle changed\n'
-			os.write_file(path, prefix + changed + 'needle original\n')!
+			// On a newly capped scan the only visible copy can be misleading.
+			indent := if route == 'reindent' { '    ' } else { '' }
+			tail := if capped_rescan { 'needle filler\n'.repeat(100) + 'needle original\n' } else { '' }
+			os.write_file(path, prefix + changed + indent + 'needle original\n' + tail)!
 			send(mut editor, platform.key_f5, 0, '')
 			settle_project_search(mut editor)
 			open_project_match(mut editor)
 			assert editor.document().path == os.real_path(path)
-			assert editor.document().anchor == if partial { prefix.len } else { prefix.len + changed.len }
+			expected := if partial || capped_rescan { prefix.len } else { prefix.len + changed.len }
+			assert editor.document().anchor == expected, route
 		}
 	}
 }
