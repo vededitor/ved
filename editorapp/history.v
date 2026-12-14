@@ -142,15 +142,10 @@ pub fn (d &Document) history_checkpoint() ?HistoryCheckpoint {
 	}
 }
 
-// A file saved between two replacements owns both sides of that history.
+// A save point can sit before, between or after search replacements.
 // Keep only consecutive redo steps from this search, excluding later typing.
 pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoint {
 	if search_id == 0 { return none }
-	transaction := d.last_applied_transaction_id()?
-	key := transaction.key()
-	defer { drop_owned(key) }
-	current := d.transaction_history[key] or { return none }
-	if current.project_search_id != search_id { return none }
 	redo := &d.buffer.history.redo_stack
 	mut start := redo.len
 	for start > 0 {
@@ -159,6 +154,16 @@ pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoin
 		entry := d.transaction_history[next] or { break }
 		if entry.project_search_id != search_id { break }
 		start--
+	}
+	// At depth zero there is no preceding transaction. The next redo
+	// step alone can associate this save point with the search.
+	transaction := d.last_applied_transaction_id() or { tb.Lamport{} }
+	if start == redo.len {
+		if d.undo_depth() == 0 { return none }
+		key := transaction.key()
+		defer { drop_owned(key) }
+		current := d.transaction_history[key] or { return none }
+		if current.project_search_id != search_id { return none }
 	}
 	mut saved_redo := []tb.HistoryEntry{}
 	for i in start .. redo.len { saved_redo << (*redo)[i].clone() }
@@ -175,8 +180,12 @@ pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoin
 // A separate edit at the same depth has a different transaction ID.
 pub fn (d &Document) at_checkpoint_since_save(checkpoint &HistoryCheckpoint) bool {
 	// A successful save or reload ends the original pending edit.
-	if d.baseline_generation != checkpoint.baseline_generation { return false }
+	return d.baseline_generation == checkpoint.baseline_generation && d.at_history_position(checkpoint)
+}
+
+fn (d &Document) at_history_position(checkpoint &HistoryCheckpoint) bool {
 	if d.undo_depth() != checkpoint.depth || d.len() != checkpoint.text_len { return false }
+	if checkpoint.depth == 0 { return true }
 	transaction := d.last_applied_transaction_id() or { return false }
 	return transaction == checkpoint.transaction
 }
@@ -218,8 +227,7 @@ pub fn (mut d Document) restore_saved_checkpoint(checkpoint &HistoryCheckpoint) 
 		d.buffer.history.redo_stack << checkpoint.undone[i].clone()
 		if !d.redo_transaction() { return false }
 	}
-	transaction := d.last_applied_transaction_id() or { return false }
-	if transaction != checkpoint.transaction || d.is_dirty() { return false }
+	if !d.at_history_position(checkpoint) || d.is_dirty() { return false }
 	for entry in checkpoint.saved_redo { d.buffer.history.redo_stack << entry.clone() }
 	return true
 }

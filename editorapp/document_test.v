@@ -875,6 +875,22 @@ fn test_history_checkpoint_distinguishes_redo_from_retyping() {
 	assert !document.at_checkpoint_since_save(&checkpoint)
 }
 
+fn test_project_checkpoint_before_first_replacement_excludes_unrelated_redo() {
+	mut document := new_document('cat') or { panic(err) }
+	document.set_cursor(3, false)
+	document.insert('!') or { panic(err) }
+	ranges := [SelectionRange{ start: 0, end: 3 }]
+	texts := ['dog']
+	document.replace_project_ranges(&ranges, &texts, 7) or { panic(err) }
+	document.insert('later') or { panic(err) }
+	assert document.undo() && document.undo()
+	assert document.text() == 'cat!'
+	assert document.project_history_checkpoint(8) == none
+	checkpoint := document.project_history_checkpoint(7) or { panic('missing search checkpoint') }
+	assert document.at_checkpoint_since_save(&checkpoint)
+	assert checkpoint.saved_redo.len == 1
+}
+
 fn test_edit_history_restores_selections_and_groups_typing() {
 	mut document := new_document('alpha βeta') or { panic(err) }
 	document.select_range(6, document.len())

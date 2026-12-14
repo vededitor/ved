@@ -1879,6 +1879,22 @@ fn check_partial_search_undo(root &string) ! {
 				send(mut editor, `z`, cmd | platform.mod_shift, '')
 				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
 			}
+			// Save before the first replacement, with both edits on the redo stack.
+			send(mut editor, `z`, cmd, '')
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(first)! == 'cat cat' && !editor.document().is_dirty()
+			for _ in 0 .. 2 {
+				send(mut editor, `w`, cmd, '')
+				editor.open_path(first.clone())!
+				assert editor.document().text() == 'cat cat' && !editor.document().is_dirty()
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert editor.document().text() == 'dog dog'
+				send(mut editor, `z`, cmd, '')
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'cat cat' && !editor.document().is_dirty()
+			}
 		}
 	}
 }
