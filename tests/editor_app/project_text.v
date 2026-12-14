@@ -991,6 +991,40 @@ fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 	}
 }
 
+fn check_project_refresh_trailing_whitespace(root &string) ! {
+	$if macos {
+		for mode in ['short', 'clipped', 'multiline'] {
+			project := os.join_path(*root, 'refresh trailing whitespace ${mode}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			line := match mode {
+				'clipped' { 'needle' + 'π'.repeat(90) }
+				'multiline' { 'needle\nπ' }
+				else { 'needle' }
+			}
+			first := line + ' A\n'
+			selected := line + ' B'
+			last := line + ' C\n'
+			os.write_file(path, first + selected + ' \t\n' + last)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			if mode == 'multiline' {
+				send(mut editor, platform.key_enter, platform.mod_control, '')
+				send(mut editor, 0, 0, 'π')
+				settle_project_search(mut editor)
+			}
+			assert editor.project_match_paths().len == 3
+			editor.select_project_match(1)
+			os.write_file(path, first + last + selected + '\n')!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().anchor == first.len + last.len, mode
+		}
+	}
+}
+
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
 		for route in ['partial', 'complete', 'rename', 'undo'] {
@@ -1284,6 +1318,7 @@ fn check_project_text_search(root &string) ! {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!
 	}
+	check_project_refresh_trailing_whitespace(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!

@@ -48,7 +48,7 @@ mut:
 	refresh_ordinal int
 	refresh_excerpt string
 	refresh_line_hash u64
-	refresh_unindented_hash u64
+	refresh_trimmed_hash u64
 	refresh_partial bool
 	refresh_column u32
 	refresh_indent ?editorapp.ProjectMatchIndent
@@ -636,7 +636,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
 	search.refresh_line_hash = result.line_hash
-	search.refresh_unindented_hash = result.unindented_hash
+	search.refresh_trimmed_hash = result.trimmed_hash
 	// Replacements update ranges and columns but leave the original excerpt
 	// on every match sharing the edited line. Use the updated offset there.
 	edited_line := search.matches.any(it.path == result.path && it.replacement != none
@@ -1112,12 +1112,12 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 			other := result.indent
 			if column <= original.columns || result.location.column <= other.columns
 				|| result.location.column - other.columns != column - original.columns
-				|| result.excerpt[other.excerpt_bytes..] != (*excerpt)[original.excerpt_bytes..] { continue }
+				|| result.excerpt[other.excerpt_bytes..].trim_right(' ') != (*excerpt)[original.excerpt_bytes..].trim_right(' ') { continue }
 		} else if result.location.column != column || result.excerpt != *excerpt { continue }
 		found = index
 		candidates++
 		same_context := if indent != none {
-			result.unindented_hash == search.refresh_unindented_hash
+			result.trimmed_hash == search.refresh_trimmed_hash
 		} else {
 			result.line_hash == search.refresh_line_hash
 		}
@@ -1138,7 +1138,7 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if search.refresh_indent != none && (index < 0 || search.matches[index].line_hash != search.refresh_line_hash) {
 		candidate := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt,
 			search.refresh_column, search.refresh_indent)
-		if candidate >= 0 && (index < 0 || search.matches[candidate].unindented_hash == search.refresh_unindented_hash) {
+		if candidate >= 0 && (index < 0 || search.matches[candidate].trimmed_hash == search.refresh_trimmed_hash) {
 			index = candidate
 		}
 	}

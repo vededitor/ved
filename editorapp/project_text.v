@@ -28,7 +28,7 @@ pub:
 	ordinal  int
 	excerpt  string
 	line_hash u64
-	unindented_hash u64
+	trimmed_hash u64
 	indent   ProjectMatchIndent
 	location FileLocation
 	range    SelectionRange
@@ -133,6 +133,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	mut line_start := 0
 	mut content_start := -1
 	mut line_hash := u64(0)
+	mut trimmed_line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
 	mut column := u32(1)
@@ -158,9 +159,16 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			// Hash once per matched line, excluding indentation. A clipped
 			// excerpt can look identical to one from a different line.
 			line_hash = hash.sum64_string((*text)[content_start..line_end], 0)
+			mut content_end := line_end
+			for content_end > content_start && (*text)[content_end - 1] in [` `, `\t`] { content_end-- }
+			trimmed_line_hash = if content_end == line_end {
+				line_hash
+			} else {
+				hash.sum64_string((*text)[content_start..content_end], 0)
+			}
 		}
 		mut context_hash := line_hash
-		mut unindented_hash := line_hash
+		mut trimmed_hash := trimmed_line_hash
 		if found.end > line_end {
 			// Include the final line's suffix, but never the next line
 			// when the match itself ends with a newline.
@@ -170,7 +178,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 				text.index_after('\n', found.end) or { text.len }
 			}
 			continuation := (*text)[line_end..last_end]
-			unindented_hash = continuation_hash(&continuation, line_hash)
+			trimmed_hash = continuation_hash(&continuation, trimmed_line_hash)
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
 		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
@@ -179,7 +187,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			path: path.clone()
 			excerpt: excerpt
 			line_hash: context_hash
-			unindented_hash: unindented_hash
+			trimmed_hash: trimmed_hash
 			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found
@@ -195,9 +203,13 @@ fn continuation_hash(text &string, seed u64) u64 {
 	mut leading := false
 	for ch in *text {
 		if leading && ch in [` `, `\t`] { continue }
+		if ch == `\n` {
+			for content.len > 0 && content.last() in [` `, `\t`] { content.delete_last() }
+		}
 		content << ch
 		leading = ch == `\n`
 	}
+	for content.len > 0 && content.last() in [` `, `\t`] { content.delete_last() }
 	return hash.sum64(content, seed)
 }
 
