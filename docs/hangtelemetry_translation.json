@@ -4,7 +4,7 @@
   "source_bytes": 26946,
   "source_lines": 719,
   "source_blob": "f659580f694696cbf588413ce445b09e38c79e10",
-  "status": "reserved",
+  "status": "completed",
   "production_lines": 399,
   "module": "hangtelemetry",
   "translation_map": "docs/hangtelemetry_translation.json",
@@ -431,5 +431,21 @@
     }
   ],
   "ownership": "Telemetry, callback interfaces, monitor polls, and reported incidents move to their next owner; observers borrow serialized slices. Existing journal/detector modules perform real incident serialization. Arc/Atomic test owners prove sink/observer cleanup after monitor disposal.",
-  "adapters": "docs/hangtelemetry.md"
+  "adapters": "docs/hangtelemetry.md",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "hangtelemetry/telemetry_test.v"
+    ],
+    "test_functions": 8,
+    "execution": "Behavior tests, positive reporter fixture and examples/top800_after400_batch10 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1). Behavior tests also passed with -g.",
+    "source_check": "scripts/audit_top800_after400_batch10.py verified the pinned blob, 15 production functions and 68 comments.",
+    "ownership_fixture": "hangtelemetry/ownership_fixtures/incident_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use a fixture monitor and event sink. Live telemetry delivery was not exercised."
+  }
 }

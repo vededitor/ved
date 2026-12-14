@@ -203,8 +203,12 @@ pub fn (mut reporter Reporter) add(incident hangdetector.SerializedHangIncident)
 	reporter.pending << incident
 	if reporter.pending.len > max_reported_incidents {
 		reporter.pending.sort_with_compare(compare_incidents)
-		for reporter.pending.len > max_reported_incidents { drop_owned(reporter.pending.pop()) }
+		// Each add exceeds the cap by at most one incident.
+		discard_shortest(mut reporter.pending)
 	}
+}
+fn discard_shortest(mut sorted []hangdetector.SerializedHangIncident) {
+	drop_owned(sorted.pop())
 }
 pub fn (mut reporter Reporter) take_event(now u64) HangIncidentsEvent {
 	report_window_seconds := elapsed(now, reporter.last_send) / 1_000_000_000
@@ -336,7 +340,23 @@ fn serialize_incident_values(incidents &[]hangdetector.SerializedHangIncident) !
 	for incident in incidents { encoded << incident.to_json() }
 	return json2.decode[json2.Any]('[' + encoded.join(',') + ']', strict: true)!
 }
-fn serialize_contributor_values(totals &[]ContributorTotal) !json2.Any { return json2.decode[json2.Any](json2.encode(*totals), strict: true)! }
+fn serialize_contributor_values(totals &[]ContributorTotal) !json2.Any {
+	// Preserve u64 counts without a floating-point JSON round trip.
+	mut values := []json2.Any{cap: totals.len}
+	for total in totals {
+		duration := if math.is_nan(total.total_ms) || math.is_inf(total.total_ms, 0) {
+			json2.Any(json2.Null{})
+		} else {
+			json2.Any(total.total_ms)
+		}
+		values << json2.Any({
+			'name':      json2.Any(total.name.clone())
+			'incidents': json2.Any(total.incidents)
+			'total_ms':  duration
+		})
+	}
+	return json2.Any(values)
+}
 
 
 fn truncate_totals(mut values []ContributorTotal, count int) { for values.len > count { drop_owned(values.pop()) } }

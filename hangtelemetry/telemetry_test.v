@@ -150,3 +150,24 @@ fn add_sources(mut reporter Reporter, contributors []gpuijournal.ForegroundEvent
 fn property_number(event &FlexibleEvent, key string) u64 { value := event.event_properties[key] or { panic('missing property') }; return value.u64() }
 fn property_null(event &FlexibleEvent, key string) bool { value := event.event_properties[key] or { panic('missing property') }; return value is json2.Null }
 fn property_length(event &FlexibleEvent, key string) int { value := event.event_properties[key] or { panic('missing property') }; if value is []json2.Any { return value.len }; panic('not an array') }
+
+fn test_contributor_wire_preserves_unsigned_counts_and_nonfinite_durations() {
+	totals := [
+		ContributorTotal{ name: 'action:"paste"', incidents: max_u64, total_ms: 12.345 },
+		ContributorTotal{ name: 'draw', incidents: 2, total_ms: math.inf(1) },
+		ContributorTotal{ name: 'present', incidents: 3, total_ms: math.nan() },
+	]
+	encoded := serialize_contributor_values(&totals)!
+	values := encoded.as_array()
+	assert values.len == 3
+	first := values[0].as_map()
+	assert first['name']!.str() == 'action:"paste"'
+	assert json2.encode(first['incidents']!) == '18446744073709551615'
+	assert first['total_ms']!.f64() == 12.345
+	for i in 1 .. 3 {
+		fields := values[i].as_map()
+		duration := fields['total_ms']!
+		assert duration is json2.Null
+		assert fields['incidents']!.u64() == u64(i + 1)
+	}
+}
