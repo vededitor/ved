@@ -90,7 +90,16 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
 	if query.len == 0 || query.contains('\r') { return }
 	validate_document_text(query) or { return }
-	matches := search_ranges(text, query, options, limit - results.len)
+	// A resumed search may already show the first matches in this file.
+	// Keep their replacement ranges and evaluate boundaries on the full text.
+	mut resume_at := 0
+	for i := results.len - 1; i >= 0; i-- {
+		if results[i].path == *path {
+			resume_at = results[i].range.end
+			break
+		}
+	}
+	matches := search_ranges(text, query, options, limit - results.len, resume_at)
 	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	mut line_start := 0

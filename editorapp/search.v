@@ -17,7 +17,7 @@ pub mut:
 	include_ignored bool
 }
 
-fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int) []SelectionRange {
+fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int, resume_at int) []SelectionRange {
 	mut matches := []SelectionRange{}
 	if query.len == 0 || query.len > text.len { return matches }
 	mut offset := 0
@@ -29,7 +29,7 @@ fn matching_ranges(original &string, text &string, query &string, spans &[]Folde
 		end := unfolded_search_offset(found.end, spans) or { continue }
 		range := SelectionRange{ start: start, end: end }
 		if whole_word && !is_whole_word_match(original, range) { continue }
-		matches << range
+		if start >= resume_at { matches << range }
 		offset = found.end
 	}
 	return matches
@@ -57,21 +57,21 @@ fn next_literal_match(text &string, query &string, offset int) ?SelectionRange {
 	return SelectionRange{ start: start, end: start + query.len }
 }
 
-fn search_ranges(text &string, query &string, options SearchOptions, limit int) []SelectionRange {
+fn search_ranges(text &string, query &string, options SearchOptions, limit int, resume_at int) []SelectionRange {
 	if query.len == 0 || limit <= 0 { return []SelectionRange{} }
-	if options.regex { return regex_search_ranges(text, query, options, limit) }
+	if options.regex { return regex_search_ranges(text, query, options, limit, resume_at) }
 	if !options.ignore_case {
-		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word, limit)
+		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word, limit, resume_at)
 	}
 	folded_text := fold_search_text(text, true)
 	folded_query := fold_case(query)
 	defer { drop_owned(folded_query) }
-	return matching_ranges(text, &folded_text.text, &folded_query, &folded_text.spans, options.whole_word, limit)
+	return matching_ranges(text, &folded_text.text, &folded_query, &folded_text.spans, options.whole_word, limit, resume_at)
 }
 
 pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRange {
 	validate_document_text(query) or { return []SelectionRange{} }
-	return search_ranges(&d.buffer.snapshot_value.visible_text, query, options, d.len())
+	return search_ranges(&d.buffer.snapshot_value.visible_text, query, options, d.len(), 0)
 }
 
 pub fn (mut d Document) find_next(query &string, backwards bool, options SearchOptions) bool {

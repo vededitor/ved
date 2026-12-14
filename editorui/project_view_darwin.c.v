@@ -620,7 +620,7 @@ fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout, valid_qu
 	// Replace All needs the complete set of results.
 	enabled := valid_query && editor.project_search.matches.len > 0 && !editor.project_search_pending()
 	editor.draw_search_button(.replace_next, layout.modes_left, center, false, enabled)!
-	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, enabled && !editor.project_search.truncated)!
+	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, enabled && !editor.project_search.truncated())!
 }
 
 // Normal disk polling pauses while the search prompt is open. Refresh
@@ -677,7 +677,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	query_error := editor.project_search_error()
 	defer { drop_owned(query_error) }
 	if query_error.len > 0 { return }
-	if all && editor.project_search.truncated {
+	if all && editor.project_search.truncated() {
 		editor.report('More than ${project_search_limit} matches. Narrow the search to replace all.')
 		return
 	}
@@ -861,7 +861,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	editor.draw_search_button(.chevron_left, divider + 7, center, false, navigation)!
 	editor.draw_search_button(.chevron_right, divider + 7 + search_button_size, center, false, navigation)!
 	label := if navigation {
-		limit := if editor.project_search.truncated { '+' } else { '' }
+		limit := if editor.project_search.truncated() { '+' } else { '' }
 		'${editor.project_search.selected + 1}/${count}${limit}'
 	} else {
 		'0/0'.to_owned()

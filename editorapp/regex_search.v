@@ -10,7 +10,7 @@ import regex
 // alternation and repetition. Ignoring case lowercases the text and the
 // pattern's literal letters.
 
-fn regex_search_ranges(text &string, pattern &string, options SearchOptions, limit int) []SelectionRange {
+fn regex_search_ranges(text &string, pattern &string, options SearchOptions, limit int, resume_at int) []SelectionRange {
 	mut matches := []SelectionRange{}
 	// Ownership frees these parameter-derived locals itself.
 	parse_error := regex_parse_error(pattern)
@@ -30,7 +30,7 @@ fn regex_search_ranges(text &string, pattern &string, options SearchOptions, lim
 		for index := 0; index + 1 < found.len; index += 2 {
 			start := line_start + found[index]
 			end := line_start + found[index + 1]
-			if end <= start { continue }
+			if end <= start || start < resume_at { continue }
 			range := SelectionRange{ start: start, end: end }
 			if options.whole_word && !is_whole_word_match(text, range) { continue }
 			matches << range
@@ -52,7 +52,7 @@ fn regex_range_matches(text &string, range SelectionRange, pattern &string, opti
 	mut end := range.end
 	for end < text.len && (*text)[end] != `\n` { end++ }
 	line := (*text)[start..end]
-	found := regex_search_ranges(&line, pattern, options, line.len + 1)
+	found := regex_search_ranges(&line, pattern, options, line.len + 1, 0)
 	defer { drop_owned(found) }
 	for candidate in found {
 		if candidate.start + start == range.start && candidate.end + start == range.end { return true }

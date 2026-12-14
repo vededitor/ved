@@ -960,6 +960,9 @@ fn check_project_search_newlines(root &string) ! {
 	options := editorapp.SearchOptions{ regex: true, ignore_case: true }
 	relative := 'notes.txt'
 	mut results := []editorapp.ProjectTextMatch{}
+	// Resume after the first multiline match, keeping original line numbers.
+	editorapp.search_project_file(&path, &relative, &query, 1, mut results, options)
+	assert results.len == 1
 	editorapp.search_project_file(&path, &relative, &query, 10, mut results, options)
 	assert results.len == 2
 	assert results[0].location.line == 2 && results[0].line_breaks == 1
@@ -3202,6 +3205,7 @@ fn check_project_search_replace(root &string) ! {
 		assert editor.document().is_dirty() && os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
 	}
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
+	check_project_search_ignore_limit(root)!
 	check_project_search_ignore_changes(root)!
 	check_project_search_ignored(root)!
 }
@@ -3213,6 +3217,45 @@ fn wait_for_search_ignore_state(mut editor editorui.Editor, path &string, ignore
 	}
 	assert editor.project_ignores(os.real_path(*path)) == ignored
 	settle_project_search(mut editor)
+}
+
+fn check_project_search_ignore_limit(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search ignore limit')
+		os.mkdir_all(project.clone())!
+		if !init_project_test_repository(&project)! { return }
+		rules := os.join_path(project, '.gitignore')
+		first := os.join_path(project, 'a.txt')
+		middle := os.join_path(project, 'b.txt')
+		last := os.join_path(project, 'c.txt')
+		extra := os.join_path(project, 'd.txt')
+		os.write_file(first, 'cat\n'.repeat(70))!
+		os.write_file(middle, 'cat\n'.repeat(90))!
+		os.write_file(last, 'cat\n'.repeat(10))!
+		os.write_file(extra, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 100
+		assert editor.project_match_paths().filter(it == 'b.txt').len == 30
+		os.write_file(rules, 'a.txt\n')!
+		wait_for_search_ignore_state(mut editor, &first, true)!
+		assert editor.project_match_paths().filter(it == 'b.txt').len == 90
+		assert editor.project_match_paths().filter(it == 'c.txt').len == 10
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert !editor.search_tab_unsaved() && editor.status.contains('100')
+		// Only the extra match disappeared. Exactly 100 can now be replaced.
+		os.write_file(rules, 'a.txt\nd.txt\n')!
+		wait_for_search_ignore_state(mut editor, &extra, true)!
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert editor.search_tab_unsaved(), editor.status
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(middle)! == 'dog\n'.repeat(90)
+		assert os.read_file(last)! == 'dog\n'.repeat(10)
+		assert os.read_file(first)! == 'cat\n'.repeat(70) && os.read_file(extra)! == 'cat'
+	}
 }
 
 fn check_project_search_ignore_changes(root &string) ! {

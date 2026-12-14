@@ -28,7 +28,8 @@ mut:
 	// The query searched for; the prompt edits it.
 	query        string
 	matches      []editorapp.ProjectTextMatch
-	truncated    bool
+	// The file containing the first match beyond the visible limit.
+	overflow_path string
 	seen         map[string]bool
 	edited_links map[string]bool
 	next_tab     int
@@ -167,6 +168,10 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		stale[old.clone()] = true
 	}
 	editor.project_search.remove_search_results(&stale)
+	if editor.project_search.overflow_path in renamed {
+		editor.project_search.overflow_path = renamed[editor.project_search.overflow_path].clone()
+	}
+	editor.project_search.retry_overflow()
 	// A moved tab or search buffer may have entered the search folder.
 	// Revisit live documents before scanning their on-disk counterparts.
 	editor.project_search.next_tab = 0
@@ -308,7 +313,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.queue_search_edits(true)
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.expansions = []SearchExpansion{}
-	editor.project_search.truncated = false
+	editor.project_search.overflow_path = ''
 	editor.project_search.seen = map[string]bool{}
 	editor.project_search.edited_links = map[string]bool{}
 	editor.project_search.next_tab = 0
@@ -475,11 +480,6 @@ fn (editor &Editor) project_search_skips_ignored(path &string) bool {
 // of seen so a removed rule can expose them without rerunning replacements.
 fn (mut editor Editor) refresh_search_ignores() {
 	if editor.project_search_options.include_ignored || editor.project_search.searched.len == 0 { return }
-	if editor.project.tree.git_ignore_removed() {
-		editor.project_search.next_tab = 0
-		editor.queue_search_edits(false)
-		editor.project_search.next_file = 0
-	}
 	mut stale := map[string]bool{}
 	for i in 0 .. editor.project_search.matches.len {
 		relative := &editor.project_search.matches[i].path
@@ -492,6 +492,20 @@ fn (mut editor Editor) refresh_search_ignores() {
 		}
 	}
 	editor.project_search.remove_search_results(&stale)
+	mut retry := editor.project.tree.git_ignore_removed()
+	if editor.project_search.truncated() {
+		probe := os.join_path(editor.project_search.files.root, editor.project_search.overflow_path)
+		defer { drop_owned(probe) }
+		if stale.len > 0 || editor.project_search_skips_ignored(&probe) {
+			editor.project_search.retry_overflow()
+			retry = true
+		}
+	}
+	if retry {
+		editor.project_search.next_tab = 0
+		editor.queue_search_edits(false)
+		editor.project_search.next_file = 0
+	}
 }
 
 // record_project_search_history keeps the confirmed search's query and
@@ -538,9 +552,21 @@ fn (editor &Editor) project_search_error() string {
 	return editorapp.regex_parse_error(&editor.project_search.query)
 }
 
+fn (search &ProjectTextSearch) truncated() bool {
+	return search.overflow_path.len > 0
+}
+
+// The discarded probe may be the first match of a file or follow a
+// partial set of excerpts. Revisit that file before declaring completion.
+fn (mut search ProjectTextSearch) retry_overflow() {
+	if !search.truncated() { return }
+	search.seen.delete(search.overflow_path.clone())
+	search.overflow_path = ''
+}
+
 fn (editor &Editor) project_search_pending() bool {
 	return editor.project_search.searched.len > 0
-		&& !editor.project_search.truncated
+		&& !editor.project_search.truncated()
 		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.pending_paths.len > 0
 		|| editor.project_search.files.scanning()
 		|| editor.project_search.next_file < editor.project_search.files.len())
@@ -555,8 +581,8 @@ fn (mut editor Editor) advance_project_search() {
 	for _ in 0 .. 32 {
 		if !editor.project_search_pending() || !editor.search_next_project_candidate(&query) { break }
 		if editor.project_search.matches.len > project_search_limit {
+			editor.project_search.overflow_path = editor.project_search.matches.last().path.clone()
 			editor.project_search.matches.delete_last()
-			editor.project_search.truncated = true
 			break
 		}
 		if time.sys_mono_now() >= deadline { break }
@@ -836,7 +862,7 @@ fn (mut editor Editor) draw_project_search() ! {
 		'Searching…'
 	} else if count == 0 {
 		'No matches     F5  Refresh'
-	} else if editor.project_search.truncated {
+	} else if editor.project_search.truncated() {
 		'First ${project_search_limit} matches     ↑ ↓  Select     Enter  Open     F5  Refresh'
 	} else {
 		'${count} found     ↑ ↓  Select     Enter  Open     F5  Refresh     Esc  Close'
