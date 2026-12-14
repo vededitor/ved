@@ -1,0 +1,44 @@
+module main
+import macscreencapture as screen
+import sync.arc
+
+struct Pending {
+mut:
+ starts []screen.StartCompletion
+}
+
+fn main() {
+ queue := arc.new(Pending{})
+ weak := queue.downgrade()
+ api := arc.new(screen.NativeApi{
+  create_stream:fn (display &screen.NativeDisplay, _ &screen.StreamConfiguration) !screen.NativeStream {
+   return screen.NativeStream{id:u64(display.id) + 100}
+  }
+  add_output:fn (_ &screen.NativeStream, _ &screen.StreamOutput) ! {}
+  start_capture:fn [weak] (start &screen.StartCompletion) {
+   if owner := weak.upgrade() {
+    mut pending := unsafe { owner.get() }
+    pending.starts << start.clone()
+   }
+  }
+  remove_output:fn (_ &screen.NativeStream, _ &screen.StreamOutput) ! {}
+  stop_capture:fn (_ &screen.NativeStream) ! {}
+ })
+ first := screen.MacScreenCaptureSource{display:arc.new(screen.NativeDisplay{id:7})}
+ second := screen.MacScreenCaptureSource{display:arc.new(screen.NativeDisplay{id:8})}
+ a := first.stream(api.clone(),fn (_ &screen.Frame) {})
+ b := second.stream(api.clone(),fn (_ &screen.Frame) {})
+ pending := queue.get()
+ assert pending.starts.len == 2
+ assert pending.starts[1].stream_id() == 108
+ pending.starts[1].complete('')
+ assert pending.starts[0].stream_id() == 107
+ pending.starts[0].complete('unavailable')
+ stream := b.receive()!
+ assert stream.metadata()!.id == 8
+ a.receive() or {
+  assert err.msg() == 'failed to start screen capture stream: unavailable'
+  return
+ }
+ assert false
+}

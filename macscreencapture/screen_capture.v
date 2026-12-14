@@ -164,6 +164,10 @@ pub struct StartCompletion implements Drop {
 }
 fn (mut completion StartCompletion) drop() { completion.once.drop(); completion.sender.drop(); completion.native.drop(); completion.output.drop(); completion.api.drop(); completion.metadata.drop() }
 pub fn (completion &StartCompletion) clone() StartCompletion { return StartCompletion{once:completion.once.clone(),sender:completion.sender.clone(),native:completion.native.clone(),output:completion.output.clone(),api:completion.api.clone(),metadata:completion.metadata.clone()} }
+// Identify the retained stream even when several starts are pending on one API.
+pub fn (completion &StartCompletion) stream_id() u64 {
+ return completion.native.get().id
+}
 pub fn (completion &StartCompletion) complete(native_error string) {
  if completion.once.swap(true) { return }
  if native_error != '' {

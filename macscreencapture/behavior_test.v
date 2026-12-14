@@ -220,3 +220,47 @@ fn test_metadata_and_stream_query_current_resolution() {
  stream:=source.stream(api,noop_frame).receive()!
  assert stream.metadata()!.width==1024
 }
+
+fn test_add_output_error_releases_stream_without_starting() {
+ releases := arc.new_atomic(0)
+ count := releases.clone()
+ source := MacScreenCaptureSource{display:arc.new(NativeDisplay{id:4})}
+ api := NativeApi{
+  create_stream:fn [count] (_ &NativeDisplay, _ &StreamConfiguration) !NativeStream {
+   return NativeStream{id:12,release:fn [count] (_ u64) { count.add(1) }}
+  }
+  add_output:fn (_ &NativeStream, _ &StreamOutput) ! { return error('output unavailable') }
+  start_capture:fn (_ &StartCompletion) { panic('started without an output') }
+ }
+ source.stream(arc.new(api),noop_frame).receive() or {
+  assert err.msg() == 'failed to add stream output: output unavailable'
+  assert releases.load() == 1
+  return
+ }
+ assert false
+}
+
+fn test_shutdown_logs_both_failures_once_in_order() {
+ events := arc.new_atomic(0)
+ logged := events.clone()
+ source := MacScreenCaptureSource{display:arc.new(NativeDisplay{id:1,width:800,height:600})}
+ base := make_api(arc.new_atomic(0))
+ api := NativeApi{
+  ...base
+  remove_output:fn (_ &NativeStream, _ &StreamOutput) ! { return error('remove failed') }
+  stop_capture:fn (_ &NativeStream) ! { return error('stop failed') }
+  log_error:fn [logged] (message string) {
+   if logged.load() == 0 {
+    assert message == 'failed to remove screen capture stream output: remove failed'
+   } else {
+    assert message == 'failed to stop screen capture stream: stop failed'
+   }
+   logged.add(1)
+  }
+ }
+ {
+  mut stream := source.stream(arc.new(api),noop_frame).receive()!
+  stream.stop()
+ }
+ assert events.load() == 2
+}
