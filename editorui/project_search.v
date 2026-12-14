@@ -663,6 +663,8 @@ fn (mut editor Editor) restore_project_match() {
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected
+	// Keep this occurrence selected if later batches reorder the results.
+	editor.project_search.chosen = true
 	$if macos { editor.reveal_search_view_match() }
 }
 
