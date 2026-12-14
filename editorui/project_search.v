@@ -87,15 +87,14 @@ mut:
 	saved_replacement bool
 }
 
-// The destination may have disappeared since the last search. Remove its
-// old excerpts before the source takes the same name, using the old root
-// so a search scoped to the moved folder keeps its own results.
-fn (mut search ProjectTextSearch) forget_move_destination(move &editorapp.ProjectEntryMove, destination &string) {
+// Drop the excerpts and view state for one end of a move. The search
+// buffers retain their edits and history independently of the results.
+fn (mut search ProjectTextSearch) forget_move_results(move &editorapp.ProjectEntryMove, entry &string) {
 	mut stale := map[string]bool{}
 	for i := search.matches.len - 1; i >= 0; i-- {
 		absolute := os.join_path(search.files.root, search.matches[i].path)
 		defer { drop_owned(absolute) }
-		if !move.destination_contains(&absolute, destination) { continue }
+		if !move.destination_contains(&absolute, entry) { continue }
 		stale[search.matches[i].path.clone()] = true
 		search.matches.delete(i)
 		if i < search.selected { search.selected-- }
@@ -140,7 +139,8 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 			editor.project_search.seen.delete(relative.clone())
 		}
 	}
-	editor.project_search.forget_move_destination(move, destination)
+	// Remove stale destination excerpts before changing the search root.
+	editor.project_search.forget_move_results(move, destination)
 	// A moved tab or search buffer may have entered the search folder.
 	// Revisit live documents before scanning their on-disk counterparts.
 	editor.project_search.next_tab = 0
@@ -161,7 +161,9 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		path := move.retarget(&absolute, destination) or { continue }
 		defer { drop_owned(path) }
 		relative := editor.project_search_relative(&path) or {
-			editor.restart_project_search(true)
+			// The whole entry left the folder. Rerunning the query would
+			// lose replaced excerpts for files that stayed in the folder.
+			editor.project_search.forget_move_results(move, &move.source.path)
 			return
 		}
 		renamed[editor.project_search.matches[i].path.clone()] = relative.clone()

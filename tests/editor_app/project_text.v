@@ -2101,6 +2101,61 @@ fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	assert editor.document().text() == 'cat cat' && os.read_file(*path)! == 'dog dog'
 }
 
+fn check_move_out_of_search_folder(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for folder in [false, true] {
+			project := os.join_path(*root, 'move out of search folder ' + folder.str())
+			scope := os.join_path(project, 'src')
+			relative := if folder { 'a/note.txt' } else { 'a.txt' }
+			source := os.join_path(scope, relative)
+			target := os.join_path(project, relative)
+			kept := os.join_path(scope, 'keep.txt')
+			os.mkdir_all(os.dir(source))!
+			os.write_file(source, 'cat')!
+			os.write_file(kept, 'cat cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			search_first_project_folder(mut editor)!
+			send(mut editor, 0, 0, 'cat')
+			settle_project_search(mut editor)
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			assert editor.project_match_paths() == [relative, 'keep.txt', 'keep.txt']
+			if !folder { send(mut editor, `s`, cmd, '') }
+			send(mut editor, `1`, cmd, '')
+			send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+			send(mut editor, platform.key_home, 0, '')
+			send(mut editor, platform.key_right, 0, '')
+			send(mut editor, platform.key_home, 0, '')
+			send(mut editor, platform.key_down, 0, '')
+			open_command_palette(mut editor, 'Move Project Entry')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .move_project_entry
+			send(mut editor, 0, 0, if folder { 'a' } else { 'a.txt' })
+			send(mut editor, platform.key_enter, 0, '')
+			assert os.exists(target) && !os.exists(source), editor.status
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == ['keep.txt', 'keep.txt']
+			editor.focus_document()
+			send(mut editor, `2`, cmd, '')
+			if folder {
+				assert editor.search_tab_unsaved()
+				send(mut editor, `s`, cmd, '')
+			}
+			assert os.read_file(target)! == 'dog' && os.read_file(kept)! == 'dog dog'
+			open_project_match(mut editor)
+			assert editor.document().path == os.real_path(kept)
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'cat cat' && editor.document().is_dirty()
+			editor.open_path(target.clone())!
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'cat' && editor.document().is_dirty()
+		}
+	}
+}
+
 fn check_move_into_search_folder(root &string) ! {
 	$if macos {
 		for state in ['disk', 'folder', 'search root', 'unsaved', 'unsaved removal', 'search edit'] {
@@ -3036,6 +3091,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
+	check_move_out_of_search_folder(root)!
 	check_move_into_search_folder(root)!
 	check_search_move_destination(root)!
 	check_closed_search_folds(root)!
