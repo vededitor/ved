@@ -4991,6 +4991,36 @@ fn check_project_replace_limit_paste(root &string, separate bool, close_after_sa
 	}
 }
 
+fn check_project_open_moved_match(root &string) ! {
+	$if macos {
+		for count in [2, 101] {
+			project := os.join_path(*root, 'moved search match ${count}')
+			os.mkdir_all(project)!
+			source := os.join_path(project, 'source.txt')
+			text := 'cat first\ncat selected\n' + 'cat other\n'.repeat(count - 2)
+			os.write_file(source, text)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			select_project_match_in(mut editor, 'source.txt', 1)
+			editor.frame()!
+			// A partial file cannot identify a unique excerpt. Leave only
+			// the moved match in that case and verify the cap clears.
+			updated := if count == 101 { '🐾\nfirst\ncat selected\n' } else { '🐾\n' + text }
+			os.write_file(source, updated)!
+			open_project_match(mut editor)
+			assert editor.prompt == .project_search
+			assert editor.status.contains('match changed'), editor.status
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == if count == 101 { 1 } else { 2 }
+			// Retry the same occurrence without an explicit refresh or reselection.
+			open_project_match(mut editor)
+			assert editor.document().selected_text() == 'cat', editor.status
+			assert editor.document().position(editor.document().anchor).row == 2
+		}
+	}
+}
+
 fn check_project_replace_opened_positions(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -5165,6 +5195,7 @@ fn check_project_replace_limit(root &string) ! {
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	check_project_replace_limit_preview(root)!
+	check_project_open_moved_match(root)!
 	check_project_replace_opened_positions(root)!
 	for route in ['discard', 'reload', 'auto reload', 'replace', 'open'] {
 		check_project_replace_limit_restore(root, route)!

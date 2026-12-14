@@ -1291,6 +1291,17 @@ fn (mut editor Editor) click_project_match(x f64, y f64) {
 	}
 }
 
+fn (mut editor Editor) refresh_stale_search_file(path string) {
+	editor.invalidate_document_matches(&path, &path)
+	if editor.project_search.truncated() {
+		// The changed file may free slots for previously omitted results.
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
+	} else {
+		editor.project_search.pending_paths << path
+	}
+	editor.report('This match changed. Refreshing results.')
+}
+
 fn (mut editor Editor) open_project_match() {
 	if editor.project_search.matches.len == 0 { return }
 	result := editor.project_search.matches[editor.project_search.selected].clone()
@@ -1325,13 +1336,19 @@ fn (mut editor Editor) open_project_match() {
 			editor.report(project_match_changed_message)
 			return
 		}
-		tab := editor.read_file_tab_with_buffer(target, false, buffer) or {
+		tab := editor.read_file_tab_with_buffer(target.clone(), false, buffer) or {
 			editor.report(err.msg())
 			return
 		}
 		if buffer < 0 && !tab.document.project_match_is_current(&result, &query, options) {
 			drop_owned(tab)
-			editor.report(project_match_changed_message)
+			// Keep replacement rows attached to their original undo history.
+			if editor.project_search.matches.any(it.path == result.path && it.replacement != none) {
+				editor.report(project_match_changed_message)
+				return
+			}
+			editor.project_search.chosen = true
+			editor.refresh_stale_search_file(target)
 			return
 		}
 		editor.insert_tab(tab, editor.tabs.len)
