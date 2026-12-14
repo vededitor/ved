@@ -2090,6 +2090,51 @@ fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	assert editor.document().text() == 'cat cat' && os.read_file(*path)! == 'dog dog'
 }
 
+fn check_closed_search_folds(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for route in ['ordinary preview', 'saved preview', 'saved tab'] {
+			project := os.join_path(*root, 'project folds ' + route)
+			os.mkdir_all(project.clone())!
+			path := os.join_path(project, 'note.txt')
+			os.write_file(path, 'heading\n    cat\nend\n')!
+			os.write_file(os.join_path(project, 'other.txt'), 'other')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if route != 'ordinary preview' {
+				find_project_text(mut editor, 'cat')
+				send(mut editor, `h`, cmd | platform.mod_shift, '')
+				send(mut editor, 0, 0, 'dog')
+				send(mut editor, platform.key_enter, 0, '')
+				send(mut editor, `s`, cmd, '')
+				assert os.read_file(path)! == 'heading\n    dog\nend\n'
+				send(mut editor, `1`, cmd, '')
+			}
+			if route == 'saved tab' {
+				editor.open_path(path.clone())!
+			} else {
+				open_picker(mut editor, 'note.txt')
+				send(mut editor, platform.key_enter, platform.mod_alt, '')
+			}
+			editor.document().fold_rows(0, 1)
+			assert editor.is_folded(0)
+			if route == 'saved tab' {
+				send(mut editor, `w`, cmd, '')
+			} else {
+				open_picker(mut editor, 'other.txt')
+				send(mut editor, platform.key_enter, platform.mod_alt, '')
+				assert editor.document().text() == 'other'
+			}
+			editor.open_path(path.clone())!
+			assert editor.document().fold_ranges().len == 0, route
+			if route != 'ordinary preview' {
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'heading\n    cat\nend\n' && editor.document().is_dirty()
+			}
+		}
+	}
+}
+
 // Opening a search buffer must preserve its disk baseline and each
 // replacement transaction, even if another program changed the file.
 fn check_project_replacement_history(root &string) ! {
@@ -2816,6 +2861,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
+	check_closed_search_folds(root)!
 	check_project_replacement_history(root)!
 	check_project_replace_scope(root)!
 	check_project_close_decisions(root)!

@@ -103,6 +103,7 @@ pub fn (d &Document) line_ending_label() string { return d.line_ending().label()
 pub fn (mut d Document) clear_closed_tab_state() {
 	d.read_only = false
 	d.bookmarks.clear()
+	d.unfold_all()
 	d.update_selection(0, 0, false)
 	d.select_next = SelectNextState{}
 	d.selection_undo.clear()
