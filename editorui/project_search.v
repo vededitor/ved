@@ -234,22 +234,36 @@ fn (mut editor Editor) recheck_search_tab(index int) {
 	}
 }
 
-// A restored match can leave the pending set before the next undo or
-// redo. Keep valid rows immediately usable and revisit stale ones only.
+// Undo or redo can add matches without invalidating any existing range.
+// Probe one extra row and keep unchanged results immediately usable.
 fn (mut editor Editor) recheck_search_history(index int) {
-	if editor.project_search.matches.len == 0 || editor.project_search_pending()
-		|| editor.project_search.only_open_files() { return }
+	search := &editor.project_search
+	if search.searched.len == 0 || editor.project_search_pending() || search.only_open_files() { return }
 	document := &editor.tabs[index].document
 	relative := editor.project_search_relative(&document.path) or { return }
 	defer { drop_owned(relative) }
-	for result in editor.project_search.matches {
-		if result.path != relative || result.replacement != none { continue }
-		if !document.project_match_is_current(&result, &editor.project_search.searched,
-			editor.project_search_options) {
-			editor.refresh_search_link(&document.path, index)
-			return
-		}
+	if relative !in search.seen || !search.included(&relative) { return }
+	mut count := 0
+	for result in search.matches {
+		if result.path != relative { continue }
+		// Replacement rows retain their own transaction history.
+		if result.replacement != none { return }
+		count++
 	}
+	mut current := []editorapp.ProjectTextMatch{}
+	defer { drop_owned(current) }
+	limit := if search.file_scan_complete(&relative) { count + 1 } else { count }
+	document.search_project_buffer(&relative, &search.searched, limit, mut current, editor.project_search_options)
+	if current.len == count {
+		mut matched := 0
+		for result in search.matches {
+			if result.path != relative { continue }
+			if current[matched] != result { break }
+			matched++
+		}
+		if matched == count { return }
+	}
+	editor.refresh_search_link(&document.path, index)
 }
 
 fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {

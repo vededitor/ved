@@ -1829,6 +1829,36 @@ fn check_search_replacement_after_format(root &string, refresh bool) ! {
 	}
 }
 
+fn check_search_added_matches_after_undo(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for draft in ['cat', 'none'] {
+			project := os.join_path(*root, 'search added matches ${draft}')
+			os.mkdir_all(project)!
+			source := os.join_path(project, 'source.txt')
+			os.write_file(source, 'cat cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(source.clone())!
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, draft.clone())
+			find_project_text(mut editor, 'cat')
+			before := editor.project_match_paths()
+			assert before.len == if draft == 'cat' { 1 } else { 0 }
+			send(mut editor, `2`, cmd, '')
+			send(mut editor, `z`, cmd, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == ['source.txt', 'source.txt'], draft
+			assert !editor.search_tab_unsaved()
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == before
+			assert editor.search_tab_unsaved() == (draft == 'cat')
+			assert os.read_file(source)! == 'cat cat'
+		}
+	}
+}
+
 fn check_search_edit_after_undo(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4935,6 +4965,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_draft_save_before_rescan(root, true)!
 	check_search_replacement_after_format(root, true)!
 	check_search_replacement_after_format(root, false)!
+	check_search_added_matches_after_undo(root)!
 	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
