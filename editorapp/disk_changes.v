@@ -123,6 +123,28 @@ fn read_monitored_file(path &string, stamp DiskStamp) !string {
 
 pub fn (d &Document) disk_status() DiskStatus { return d.disk_status_value }
 
+// A search preview has no user-visible reload transaction. Start a fresh
+// history when the file changes, even if a replacement has identical bytes.
+// Dirty previews keep their edits and use normal conflict detection.
+pub fn (mut d Document) check_preview_disk() ?Document {
+	if d.is_dirty() {
+		d.check_disk()
+		return none
+	}
+	if d.disk_stamp_is_current() { return none }
+	stamp := disk_stamp(&d.path)
+	d.disk_status_value = stamp.status
+	if stamp.status != .current { return none }
+	if stamp.size > auto_reload_max_bytes {
+		d.disk_status_value = .changed
+		return none
+	}
+	d.disk_status_value = .unavailable
+	if !d.has_canonical_parent() { return none }
+	bytes := read_monitored_file(&d.path, stamp) or { return none }
+	return document_from_disk(d.path.clone(), bytes, stamp) or { return none }
+}
+
 // Return true when a clean document accepted a newer disk snapshot. Remember
 // the examined metadata so unchanged files do not cause reads or redraws.
 pub fn (mut d Document) check_disk() bool {

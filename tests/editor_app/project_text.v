@@ -2057,7 +2057,8 @@ fn check_project_replacement_history(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for route in ['path', 'result', 'preview', 'saved result', 'refreshed result',
-			'changed after save', 'recreated after save', 'changed before refresh'] {
+			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
+			'recreated before retry'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2098,11 +2099,27 @@ fn check_project_replacement_history(root &string) ! {
 					assert editor.document().text() == 'external cat' && !editor.document().is_dirty()
 				} else {
 					// A new file at this path must not inherit the old file's history.
-					if route == 'recreated after save' {
+					if route in ['recreated after save', 'recreated before retry'] {
 						os.rename(path, os.join_path(project, 'old.txt'))!
 						os.write_file(path, 'dog dog')!
+						if route == 'recreated before retry' {
+							send(mut editor, `a`, cmd, '')
+							send(mut editor, 0, 0, 'fox')
+							send(mut editor, platform.key_enter, cmd, '')
+							assert editor.search_tab_unsaved(), editor.status
+							editor.open_path(path.clone())!
+							assert editor.document().text() == 'fox fox'
+							send(mut editor, `z`, cmd, '')
+						}
 					} else {
 						os.write_file(path, 'external edit')!
+						if route == 'changed before retry' {
+							// Validating a stale replacement must not turn the external
+							// edit into an undoable change in a newly opened file.
+							send(mut editor, platform.key_enter, cmd, '')
+							assert editor.status.contains('match changed'), editor.status
+							assert !editor.search_tab_unsaved()
+						}
 					}
 					editor.open_path(path.clone())!
 					send(mut editor, `z`, cmd, '')

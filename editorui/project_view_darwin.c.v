@@ -629,7 +629,13 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 		if !editor.project_search.buffers[buffer].document.has_saved_file() {
 			return error(project_match_changed_message)
 		}
-		if editor.project_search.buffers[buffer].document.check_disk() { editor.needs_redraw = true }
+		if fresh := editor.project_search.buffers[buffer].document.check_preview_disk() {
+			editor.project_search.buffers[buffer] = SearchViewBuffer{
+				absolute_path: path.clone()
+				document: fresh
+			}
+			editor.needs_redraw = true
+		}
 	}
 	status := if tab >= 0 {
 		editor.tabs[tab].document.disk_status()

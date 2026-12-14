@@ -77,6 +77,10 @@ pub fn open_document(path string) !Document {
 	target := os.real_path(absolute)
 	stamp := disk_stamp(&target)
 	bytes := read_document_file(&target)!
+	return document_from_disk(target, bytes, stamp)
+}
+
+fn document_from_disk(target string, bytes string, stamp DiskStamp) !Document {
 	bom := document_bom_length(&bytes)
 	contents := bytes[bom..]
 	mut document := new_document(contents)!
