@@ -89,7 +89,7 @@ mut:
 	absolute_path     string
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
-	saved_replacement bool
+	saved_search      SavedSearchOrigin
 }
 
 // Remove hidden excerpts and their view state without dropping edits or
@@ -281,6 +281,9 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
 		if path := move.retarget(&editor.project_search.buffers[i].absolute_path, destination) {
 			editor.project_search.buffers[i].document.path = path.clone()
+			if editor.project_search.buffers[i].saved_search.tab_id != 0 {
+				editor.project_search.buffers[i].saved_search.path = path.clone()
+			}
 			editor.project_search.buffers[i].absolute_path = path
 		} else if move.destination_contains(&editor.project_search.buffers[i].absolute_path, destination) {
 			// The previous destination's clean cache belongs to a different file.
@@ -517,7 +520,7 @@ fn (mut editor Editor) queue_search_edits(prune_cache bool) {
 	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
 		if editor.project_search.buffers[index].document.is_dirty() {
 			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
-		} else if prune_cache && (!editor.project_search.buffers[index].saved_replacement
+		} else if prune_cache && (editor.project_search.buffers[index].saved_search.tab_id == 0
 			|| !editor.project_search.buffers[index].document.retain_saved_history()) {
 			editor.project_search.buffers.delete(index)
 		}
@@ -617,7 +620,9 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 		editor.project.save_tracked_document(mut editor.project_search.buffers[index].document) or {
 			return error('Cannot save ${editor.project_search.buffers[index].document.path}. ${err.msg()}')
 		}
-		editor.project_search.buffers[index].saved_replacement = true
+		$if macos {
+			editor.project_search.buffers[index].saved_search = editor.saved_search_origin(&editor.project_search.buffers[index].document)
+		}
 		if refresh_links { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 		progress.saved++
 	}
@@ -651,7 +656,7 @@ fn (editor &Editor) unsaved_search_file(path &string) ?int {
 
 // Transfer the edited document without reopening its disk copy. The original
 // baseline and undo history stay available even if the file disappeared.
-fn (mut editor Editor) take_search_document(buffer int) editorapp.Document {
+fn (mut editor Editor) take_search_buffer(buffer int) SearchViewBuffer {
 	// Pop owns the removed value. Preserve the save order of the other buffers.
 	mut tail := []SearchViewBuffer{}
 	for editor.project_search.buffers.len > buffer + 1 {
@@ -661,7 +666,7 @@ fn (mut editor Editor) take_search_document(buffer int) editorapp.Document {
 	for tail.len > 0 { editor.project_search.buffers << tail.pop() }
 	owned.document.select_range(0, 0)
 	owned.document.check_disk()
-	return owned.document
+	return owned
 }
 
 // project_search_skips_ignored reports whether the search leaves a file

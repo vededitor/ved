@@ -126,16 +126,17 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 		}
 	}
 	mut saved_search := SavedSearchOrigin{}
-	$if macos {
-		// An unsaved replacement may be saved in the tab. Keep the
-		// original document path even when opened through a hard link.
-		if source >= 0 && (editor.project_search.buffers[source].saved_replacement
-			|| editor.project_search.buffers[source].document.is_dirty()) {
-			saved_search = editor.saved_search_origin(&editor.project_search.buffers[source].document)
-		}
-	}
 	document := if source >= 0 {
-		editor.take_search_document(source)
+		owned := editor.take_search_buffer(source)
+		// Preserve the last saved history even if another replacement has
+		// already cleared the document's live redo stack.
+		saved_search = owned.saved_search
+		$if macos {
+			if saved_search.tab_id == 0 && owned.document.is_dirty() {
+				saved_search = editor.saved_search_origin(&owned.document)
+			}
+		}
+		owned.document
 	} else if allow_new {
 		editorapp.open_or_new_document(path)!
 	} else {
@@ -408,10 +409,13 @@ fn (mut editor Editor) return_last_tab_to_search() {
 	// Permanent tabs restore their settings from ClosedFileTab. Preview
 	// settings expire when the preview is closed or replaced.
 	previous.document.clear_closed_tab_state()
+	$if macos {
+		previous.saved_search = editor.saved_search_origin(&previous.document)
+	}
 	editor.project_search.buffers << SearchViewBuffer{
 		absolute_path: previous.document.path.clone()
 		document: previous.document
-		saved_replacement: true
+		saved_search: previous.saved_search
 	}
 }
 
