@@ -5057,24 +5057,25 @@ fn check_project_open_moved_match(root &string) ! {
 fn check_project_replace_opened_positions(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for from_result in [false, true] {
-			project := os.join_path(*root, 'opened match positions ${from_result}')
+		for route in ['direct', 'result', 'reload'] {
+			project := os.join_path(*root, 'opened match positions ${route}')
 			os.mkdir_all(project)!
 			source := os.join_path(project, 'source.txt')
 			os.write_file(source, 'cat cat')!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
+			if route == 'reload' { editor.open_path(source.clone())! }
 			find_project_text(mut editor, 'cat')
 			assert editor.project_match_paths().len == 2
 			// Only the second match moves, keeping the count and first range intact.
 			os.write_file(source, 'cat\n🐾 cat')!
-			if from_result {
+			if route != 'direct' {
 				open_project_match(mut editor)
 				assert editor.document().selected_text() == 'cat'
 			} else {
 				editor.open_path(source.clone())!
 			}
-			send(mut editor, `2`, cmd, '')
+			send(mut editor, if route == 'reload' { `3` } else { `2` }, cmd, '')
 			assert editor.prompt == .project_search
 			settle_project_search(mut editor)
 			send(mut editor, `h`, cmd | platform.mod_shift, '')

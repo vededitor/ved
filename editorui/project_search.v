@@ -1346,7 +1346,13 @@ fn (mut editor Editor) open_project_match() {
 	index := if buffer >= 0 { -1 } else { editor.tab_for_path(&target) or { -1 } }
 	// Polling pauses during search. Reload clean tabs before validating the
 	// result and capturing the navigation origin in the updated document.
-	if index >= 0 { editor.check_tab_disk(index) }
+	reloaded := index >= 0 && editor.reload_changed_tab(index)
+	// Finish navigation before refreshing the results. Once the prompt
+	// closes, the reload check compares every range, including matches
+	// that moved while the selected occurrence stayed in place.
+	defer {
+		if reloaded { editor.recheck_reloaded_search_tab(index) }
+	}
 	origin := editor.navigation_location()
 	if index >= 0 {
 		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {
