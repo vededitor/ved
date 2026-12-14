@@ -1624,7 +1624,8 @@ fn check_search_drafts_during_refresh(root &string) ! {
 		cmd := platform.mod_super
 		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
 			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
-			'partial disk', 'partial disk matching'] {
+			'partial disk', 'partial disk matching', 'partial auto reload', 'partial reload',
+			'partial matching auto reload'] {
 			open_later := route == 'open' || route.starts_with('partial disk')
 			new_tab := open_later || route == 'reopen'
 			save := route.starts_with('save')
@@ -1677,14 +1678,28 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			} else if route in ['undo', 'redo'] {
 				send(mut editor, `z`, if route == 'redo' { cmd | platform.mod_shift } else { cmd }, '')
 				assert !editor.document().is_dirty()
-			} else if route in ['reload', 'auto reload'] {
-				os.write_file(source, 'new contents')!
-				if route == 'reload' {
+			} else if route.ends_with('reload') {
+				matching_reload := route == 'partial matching auto reload'
+				contents := if matching_reload { 'cat and cat' } else { 'new contents' }
+				os.write_file(source, contents)!
+				if !route.ends_with('auto reload') {
 					send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
 				} else {
+					// Reload the source while a later tab is active.
+					if route.starts_with('partial') { send(mut editor, `n`, cmd, '') }
 					editor.check_disk_changes()
+					if route.starts_with('partial') { send(mut editor, `2`, cmd, '') }
 				}
-				assert editor.document().text() == 'new contents', editor.status
+				assert editor.document().text() == contents, editor.status
+				if route.starts_with('partial') {
+					assert editor.project_match_paths().len == 0, route
+					settle_project_search(mut editor)
+					if matching_reload {
+						assert editor.project_match_paths() == ['source.txt', 'source.txt']
+						continue
+					}
+					assert editor.project_match_paths().len == 0, route
+				}
 			}
 			saved := os.read_file(source)!
 			before := match route {

@@ -487,19 +487,14 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			&& editor.tabs[active].document.revision() != revision {
 			document := &editor.tabs[active].document
 			dirty := document.is_dirty()
-			// A running scan can visit the file on disk before its tab opens.
-			// Opening a tab alone also makes a completed search look pending.
-			if editor.project_search_pending() && (active < editor.project_search.next_tab
-				|| editor.project_search.has_pending_files()) {
-				editor.refresh_search_link(&document.path, true)
-			}
+			editor.recheck_search_tab(active)
 			// A pending match belongs to the pre-edit revision, even when
 			// the file was already dirty. Replacements track their own transactions.
 			if dirty { editor.forget_pending_search_save(&document.path) }
 			if dirty != was_dirty {
 				editor.refresh_search_link_edit(&document.path, dirty)
 			} else if dirty && editor.project_search.has_edited_link(&document.path) {
-				editor.refresh_search_link(&document.path, true)
+				editor.refresh_search_link(&document.path, active)
 			}
 		}
 	}

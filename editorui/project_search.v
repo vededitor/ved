@@ -172,40 +172,49 @@ fn (mut editor Editor) refresh_search_link_edit(path &string, dirty bool) {
 		}
 		editor.project_search.remove_search_results(&stale)
 	}
-	editor.refresh_search_link(path, false)
+	editor.refresh_search_link(path, none)
 }
 
 fn (mut editor Editor) refresh_discarded_search_link(path &string) {
-	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path, false) }
+	if editor.project_search.has_edited_link(path) { editor.refresh_search_link(path, none) }
 }
 
-fn (mut editor Editor) refresh_search_link(path &string, continued_edit bool) {
+fn (mut editor Editor) recheck_search_tab(index int) {
+	// A running scan can visit the file on disk before its tab opens.
+	// Opening a tab alone also makes a completed search look pending.
+	if editor.project_search_pending() && (index < editor.project_search.next_tab
+		|| editor.project_search.has_pending_files()) {
+		editor.refresh_search_link(&editor.tabs[index].document.path, index)
+	}
+}
+
+fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 	// Replacement rows keep the search tab connected to undo and redo.
 	// Revisit suppressed aliases without dropping those rows.
 	if relative := editor.project_search_relative(path) {
 		defer { drop_owned(relative) }
-		if continued_edit && relative !in editor.project_search.seen { return }
+		if changed_tab != none && relative !in editor.project_search.seen { return }
 		mut matched := false
 		for result in editor.project_search.matches {
 			if result.path != relative { continue }
 			matched = true
 			if result.replacement != none {
-				if !continued_edit { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
+				if changed_tab == none { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 				return
 			}
 		}
 		if matched {
 			editor.project_search.pending_save_paths[relative.clone()] = true
 		}
-		if continued_edit && !editor.project_search.truncated() {
-			// Aliases are already hidden. Revisit the active buffer on the
+		if changed_tab != none && !editor.project_search.truncated() {
+			// Aliases are already hidden. Revisit the changed buffer on the
 			// next batch without restarting the project file scan.
 			editor.invalidate_document_matches(path, path)
-			editor.project_search.next_tab = imin(editor.project_search.next_tab, editor.active_tab)
+			editor.project_search.next_tab = imin(editor.project_search.next_tab, changed_tab)
 		} else {
 			editor.refresh_search_after_document_change(path, path)
 		}
-	} else if !continued_edit {
+	} else if changed_tab == none {
 		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
 }
@@ -502,7 +511,10 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		for index in 0 .. editor.tabs.len {
 			relative := editor.project_search_relative(&editor.tabs[index].document.path) or { continue }
 			drop_owned(relative)
-			editor.check_tab_disk(index)
+			// Keep the old rows until we capture the selection below.
+			if editor.reload_changed_tab(index) {
+				editor.forget_pending_search_save(&editor.tabs[index].document.path)
+			}
 		}
 		editor.needs_redraw = true
 	}

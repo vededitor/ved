@@ -25,10 +25,16 @@ pub fn (mut editor Editor) check_disk_changes() {
 // Search can request a disk check while normal polling is paused. Keep
 // the viewport anchored without replacing the search prompt's status.
 fn (mut editor Editor) check_tab_disk(index int) bool {
+	if !editor.reload_changed_tab(index) { return false }
+	editor.recheck_search_tab(index)
+	editor.forget_pending_search_save(&editor.tabs[index].document.path)
+	return true
+}
+
+fn (mut editor Editor) reload_changed_tab(index int) bool {
 	top := editor.tabs[index].viewport_offset()
 	adjusted := editor.tabs[index].document.check_disk_tracking(top) or { return false }
 	editor.tabs[index].restore_reloaded_view(adjusted)
-	editor.forget_pending_search_save(&editor.tabs[index].document.path)
 	editor.needs_redraw = true
 	return true
 }
