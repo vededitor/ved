@@ -201,19 +201,49 @@ pub fn parse_lookup(cx &Context, id int) ?Lookup {
 }
 
 pub fn find_matching_insert(cx &Context, lookup Lookup, id int) ?bool {
-	expr := &cx.expressions[id]
-	if expr.kind == .closure { return none }
-	if insert := parse_insert(cx, id) {
-		if spanless_equal(cx, lookup.map, insert.map) {
-			if converted := keys_match(cx, lookup.key, insert.key) { return converted }
+	mut pending := [id]
+	for pending.len > 0 {
+		current := pending.pop()
+		expr := &cx.expressions[current]
+		if expr.kind == .closure { continue }
+		if insert := parse_insert(cx, current) {
+			if spanless_equal(cx, lookup.map, insert.map) {
+				if converted := keys_match(cx, lookup.key, insert.key) { return converted }
+			}
+		}
+		// Push in reverse so the first matching expression determines the note.
+		if expr.children.len > 0 {
+			push_reversed(mut pending, &expr.children)
+			continue
+		}
+		// Compact snapshots may only have the kind-specific HIR operands.
+		match expr.kind {
+			.if_expr {
+				if expr.else_expr >= 0 { pending << expr.else_expr }
+				if expr.then_expr >= 0 { pending << expr.then_expr }
+				if expr.condition >= 0 { pending << expr.condition }
+			}
+			.match_expr {
+				push_reversed(mut pending, &expr.arms)
+				if expr.scrutinee >= 0 { pending << expr.scrutinee }
+			}
+			.let_expr {
+				if expr.initializer >= 0 { pending << expr.initializer }
+			}
+			else {
+				push_reversed(mut pending, &expr.arguments)
+				if expr.callee >= 0 { pending << expr.callee }
+				if expr.receiver >= 0 { pending << expr.receiver }
+			}
 		}
 	}
-	// The host lists all HIR child expressions, including blocks and branches.
-	// The visitor deliberately never descends through a closure.
-	for child in expr.children {
-		if converted := find_matching_insert(cx, lookup, child) { return converted }
-	}
 	return none
+}
+
+fn push_reversed(mut pending []int, operands &[]int) {
+	for i := operands.len - 1; i >= 0; i-- {
+		pending << operands[i]
+	}
 }
 
 pub fn parse_insert(cx &Context, id int) ?Lookup {
@@ -347,22 +377,42 @@ pub fn emit_lint(cx &Context, start int, end int, lookup Lookup, converted bool)
 	}
 }
 
-// Structural comparison is the typed placeholder for Clippy's SpanlessEq. The
-// adapter provides resolved binding and method IDs, never names alone for paths.
+struct ExprPair {
+	left  int
+	right int
+}
+
+// Compare normalized operands by structure, ignoring spans. A host can include
+// the same operand in both a named slot and children, so visit each pair once.
 pub fn spanless_equal(cx &Context, left int, right int) bool {
 	if left == right { return true }
-	if left < 0 || right < 0 { return false }
-	a := &cx.expressions[left]
-	b := &cx.expressions[right]
-	if a.kind != b.kind || a.symbol != b.symbol || a.resolved_binding != b.resolved_binding || a.method_definition != b.method_definition || a.function_definition != b.function_definition || a.arguments.len != b.arguments.len || a.children.len != b.children.len {
-		return false
+	mut pending := [ExprPair{left, right}]
+	mut seen := map[u64]bool{}
+	for pending.len > 0 {
+		pair := pending.pop()
+		if pair.left == pair.right { continue }
+		if pair.left < 0 || pair.right < 0 { return false }
+		key := (u64(pair.left) << 32) | u64(pair.right)
+		if key in seen { continue }
+		seen[key] = true
+		a := &cx.expressions[pair.left]
+		b := &cx.expressions[pair.right]
+		if a.kind != b.kind || a.symbol != b.symbol || a.resolved_binding != b.resolved_binding
+			|| a.method_definition != b.method_definition || a.function_definition != b.function_definition
+			|| a.arguments.len != b.arguments.len || a.children.len != b.children.len
+			|| a.arms.len != b.arms.len || a.match_is_normal != b.match_is_normal {
+			return false
+		}
+		if a.receiver != b.receiver { pending << ExprPair{a.receiver, b.receiver} }
+		if a.callee != b.callee { pending << ExprPair{a.callee, b.callee} }
+		if a.condition != b.condition { pending << ExprPair{a.condition, b.condition} }
+		if a.then_expr != b.then_expr { pending << ExprPair{a.then_expr, b.then_expr} }
+		if a.else_expr != b.else_expr { pending << ExprPair{a.else_expr, b.else_expr} }
+		if a.scrutinee != b.scrutinee { pending << ExprPair{a.scrutinee, b.scrutinee} }
+		if a.initializer != b.initializer { pending << ExprPair{a.initializer, b.initializer} }
+		for i, arm in a.arms { pending << ExprPair{arm, b.arms[i]} }
+		for i, argument in a.arguments { pending << ExprPair{argument, b.arguments[i]} }
+		for i, child in a.children { pending << ExprPair{child, b.children[i]} }
 	}
-	if !spanless_equal(cx, a.receiver, b.receiver) || !spanless_equal(cx, a.callee, b.callee) {
-		return false
-	}
-	for i, argument in a.arguments {
-		if !spanless_equal(cx, argument, b.arguments[i]) { return false }
-	}
-	for i, child in a.children { if !spanless_equal(cx, child, b.children[i]) { return false } }
 	return true
 }

@@ -6,7 +6,7 @@
   "source_lines": 450,
   "source_blob": "7bf2a193b44f1301108a04cd746b8f4726f73bd8",
   "production_lines": 450,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/maplookupdetector_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -56,7 +56,7 @@
     {
       "rust": "find_matching_insert",
       "rust_owner": "free",
-      "source_line": 175,
+      "source_line": 178,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "find_matching_insert"
@@ -74,7 +74,7 @@
     {
       "rust": "keys_match",
       "rust_owner": "free",
-      "source_line": 207,
+      "source_line": 220,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "keys_match"
@@ -83,7 +83,7 @@
     {
       "rust": "resolve_local_aliases",
       "rust_owner": "free",
-      "source_line": 244,
+      "source_line": 248,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "resolve_local_aliases"
@@ -92,7 +92,7 @@
     {
       "rust": "peel_key_expr",
       "rust_owner": "free",
-      "source_line": 262,
+      "source_line": 264,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "peel_key_expr"
@@ -101,7 +101,7 @@
     {
       "rust": "peel_value_preserving_conversion",
       "rust_owner": "free",
-      "source_line": 285,
+      "source_line": 296,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "peel_value_preserving_conversion"
@@ -110,7 +110,7 @@
     {
       "rust": "is_assoc_of_diag_trait",
       "rust_owner": "free",
-      "source_line": 342,
+      "source_line": 346,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "is_assoc_of_diag_trait"
@@ -128,7 +128,7 @@
     {
       "rust": "clippy_covers_get_then_check",
       "rust_owner": "free",
-      "source_line": 362,
+      "source_line": 368,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "clippy_covers_get_then_check"
@@ -137,7 +137,7 @@
     {
       "rust": "is_std_set",
       "rust_owner": "free",
-      "source_line": 387,
+      "source_line": 390,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "is_std_set"
@@ -146,7 +146,7 @@
     {
       "rust": "has_inherent_entry_method",
       "rust_owner": "free",
-      "source_line": 397,
+      "source_line": 403,
       "file": "maplookupdetector/detector.v",
       "symbols": [
         "has_inherent_entry_method"
@@ -555,5 +555,21 @@
       "source_line": 402,
       "text": "/// resolve to the underlying map type."
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "maplookupdetector/behavior_test.v"
+    ],
+    "test_functions": 9,
+    "execution": "Direct behavior tests and positive ownership fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, 16 Rust function declarations, V targets and 98 original comments.",
+    "ownership_fixture": "maplookupdetector/ownership_fixtures/moved_context.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use normalized Context snapshots. Native rustc and Clippy integration is outside the detector. See docs/maplookupdetector_adapters.md."
+  }
 }
