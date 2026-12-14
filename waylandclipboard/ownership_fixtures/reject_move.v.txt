@@ -1,0 +1,12 @@
+module main
+import waylandclipboard
+fn inspect(offer waylandclipboard.DataOffer) {
+	mime := 'UTF8_STRING'
+	assert offer.has_mime_type(&mime)
+}
+fn main() {
+	mut offer := waylandclipboard.new_offer(1)
+	offer.add_mime_type('UTF8_STRING'.to_owned())
+	inspect(offer)
+	inspect(offer)
+}

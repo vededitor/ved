@@ -1,0 +1,257 @@
+{
+  "module": "waylandclipboard",
+  "rank": 1057,
+  "source_path": "crates/gpui_linux/src/linux/wayland/clipboard.rs",
+  "source_blob": "86dc7da97b97834acc32206b4b31b143b77b4967",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      257
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "pub(crate) trait ReceiveData",
+      "rust": "receive_data",
+      "source_line": 41,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "receive_data"
+      ]
+    },
+    {
+      "rust_owner": "impl ReceiveData for WlDataOffer",
+      "rust": "receive_data",
+      "source_line": 45,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "receive_data"
+      ]
+    },
+    {
+      "rust_owner": "impl ReceiveData for ZwpPrimarySelectionOfferV1",
+      "rust": "receive_data",
+      "source_line": 51,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "receive_data"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "new",
+      "source_line": 64,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "new_offer"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "add_mime_type",
+      "source_line": 71,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "add_mime_type"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "has_mime_type",
+      "source_line": 75,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "has_mime_type"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "read_bytes",
+      "source_line": 79,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "read_bytes"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "read_text",
+      "source_line": 98,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "read_text"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: ReceiveData> DataOffer<T>",
+      "rust": "read_image",
+      "source_line": 120,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "read_image"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "new",
+      "source_line": 139,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "set",
+      "source_line": 155,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "set"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "set_primary",
+      "source_line": 159,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "set_primary"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "set_offer",
+      "source_line": 163,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "set_offer"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "set_primary_offer",
+      "source_line": 168,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "set_primary_offer"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "self_mime",
+      "source_line": 173,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "self_mime"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "send",
+      "source_line": 177,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "send"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "send_primary",
+      "source_line": 183,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "send_primary"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "read",
+      "source_line": 193,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "read"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "read_primary",
+      "source_line": 211,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "read_primary"
+      ]
+    },
+    {
+      "rust_owner": "impl Clipboard",
+      "rust": "send_bytes",
+      "source_line": 229,
+      "file": "waylandclipboard/clipboard.v",
+      "symbols": [
+        "send_bytes"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Text mime types that we'll offer to other programs.",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// Text mime types that we'll accept from other programs.",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 29,
+      "text": "// Internal clipboard",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 33,
+      "text": "// External clipboard",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// Wrapper for `WlDataOffer` and `ZwpPrimarySelectionOfferV1`, used to help track mime types.",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 113,
+      "text": "// Normalize the text to unix line endings, otherwise",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// copying from eg: firefox inserts a lot of blank",
+      "file": "waylandclipboard/clipboard.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// lines, and that is super annoying.",
+      "file": "waylandclipboard/clipboard.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The host supplies Wayland offer IDs, pipes, connection flush and level-triggered write registration. Selection distinguishes ordinary and primary protocol requests. The module uses linuxplatform timed reads and gpuiplatform clipboard items and image hashes."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "waylandclipboard/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Linux target type check passed. Tested with simulated Wayland offers, descriptors and event loop, without a live compositor.",
+    "ownership_positive": "waylandclipboard/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "waylandclipboard/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
