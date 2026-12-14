@@ -100,8 +100,15 @@ pub fn (dropdown &EnumVariantDropdown[T]) choose(index int,window u64) {
  if dropdown.disabled||index<0||index>=dropdown.variants.len{return}
  dropdown.callback.get().change(dropdown.variants[index],window)
 }
-// Host binds accessibility, toggleable menu entries, and their index
-// callbacks to the V UI window. The model owns its labels and callback.
+// Use V UI's native dropdown element and numeric menu IDs. The owning
+// host forwards selection IDs to choose(), and applies tab order and the
+// supplementary accessibility description from menu_model().
 pub fn (dropdown &EnumVariantDropdown[T]) render(frame ui.Rect) ui.Element {
- return ui.Element{kind:.button,id:dropdown.id.clone(),action_id:dropdown.id.clone(),text:dropdown.display_label(dropdown.selected_index)+' ▾',frame:frame,enabled:!dropdown.disabled}
+ mut entries:=[]ui.MenuEntry{}
+ for i in 0 .. dropdown.labels.len {
+  entries << ui.MenuEntry{id:i.str(),title:dropdown.display_label(i)}
+ }
+ label:=dropdown.display_label(dropdown.selected_index)
+ accessible:=dropdown.aria_label or {label.clone()}
+ return ui.Element{kind:.dropdown,id:dropdown.id.clone(),action_id:dropdown.id.clone(),text:label,frame:frame,enabled:!dropdown.disabled,accessibility_label:accessible,menu:entries,box:ui.BoxStyle{border_left:1,border_right:1,border_top:1,border_bottom:1,radius:4}}
 }

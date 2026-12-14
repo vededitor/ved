@@ -136,7 +136,9 @@ pub fn (mut layer ToastLayer) timer_fired(id u64,mut host Host) {
 }
 pub fn (layer &ToastLayer) run_action(mut host Host) {
  if layer.active.len==0 { return }
- if action := layer.active[0].action { host.defer_action(action) }
+ if action := layer.active[0].action {
+  if action.callback!=none {host.defer_action(action)}
+ }
 }
 pub fn (mut layer ToastLayer) hover(started bool,now i64,mut host Host) {
  if started { layer.pause_dismiss_timer(now) }

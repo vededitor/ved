@@ -82,7 +82,7 @@ pub fn (overlay &DisconnectedOverlay) render(frame ui.Rect,restore_unsaved bool,
  mut children:=[]ui.Element{}
  children << ui.label('','Disconnected',ui.rect(16,12,width-32,28),ui.TextStyle{color:theme.text,size:18})
  children << ui.Element{kind:.button,id:'cancel',action_id:'cancel',text:'×',frame:ui.rect(width-42,8,32,32),enabled:true}
- children << ui.label('',overlay.message(restore_unsaved),ui.rect(16,48,width-32,90),ui.TextStyle{color:theme.text,size:13})
+ children << ui.label('',overlay.message(restore_unsaved),ui.rect(16,48,width-32,90),ui.TextStyle{color:theme.text,size:13,lines:0})
  x:=if overlay.can_reconnect(){width-244}else{width-132}
  children << ui.Element{kind:.button,id:'close-window',action_id:'close-window',text:'Close Window',frame:ui.rect(x,height-44,116,32),enabled:true}
  if overlay.can_reconnect(){children << ui.Element{kind:.button,id:'reconnect',action_id:'reconnect',text:'Reconnect',frame:ui.rect(width-120,height-44,104,32),enabled:true}}

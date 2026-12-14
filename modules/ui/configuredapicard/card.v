@@ -48,9 +48,11 @@ pub fn (card ConfiguredApiCard) render(frame ui.Rect,theme Theme) RenderedCard {
  mut children:=[]ui.Element{}
  children << ui.label('','✓',ui.rect(8,4,16,24),ui.TextStyle{color:theme.success})
  children << ui.label('',card.label,ui.rect(28,4,frame.width-156,24),ui.TextStyle{color:theme.text})
- children << ui.Element{kind:.button,id:id.clone(),action_id:id.clone(),text:'↶ ${label}',frame:ui.rect(frame.width-120,4,116,26),enabled:!card.disabled}
+ children << ui.Element{kind:.button,id:id.clone(),action_id:id.clone(),text:'↶ ${label}',frame:ui.rect(frame.width-120,4,116,26),enabled:!card.disabled,tooltip:card.tooltip_label or {''}}
  element:=ui.view('configured-api-card',frame,ui.BoxStyle{bg:theme.background,border_color:theme.border_variant,border_left:1,border_right:1,border_top:1,border_bottom:1,radius:6},children)
- return RenderedCard{element:element,button_id:id,tooltip:card.tooltip_label,tab_index:card.button_tab_index,disabled:card.disabled,handlers:if card.disabled{[]ClickHandler{}}else{card.handlers}}
+ mut handlers:=card.handlers
+ if card.disabled {handlers.clear()}
+ return RenderedCard{element:element,button_id:id,tooltip:card.tooltip_label,tab_index:card.button_tab_index,disabled:card.disabled,handlers:handlers}
 }
 pub fn scope() string {return 'Agent'}
 pub fn description() string {

@@ -96,3 +96,17 @@ pub fn (mut state SvgAnimationExample) render(mut host SvgHost,frame ui.Rect,ela
  }
  return ui.view('svg-animation',frame,ui.BoxStyle{bg:0xffffff},children)
 }
+
+// The application adapter runs V UI's event loop and owns the animation
+// state after opening the centered 720x480 window.
+pub interface ExampleHost {
+mut:
+ load_fonts() bool
+ activate(bool)
+ open_centered(f64,f64,SvgAnimationExample) !
+}
+pub fn run_example(args &[]string,mut host ExampleHost) ! {
+ if !host.load_fonts(){return}
+ host.activate(false)
+ host.open_centered(720,480,from_args(args))!
+}

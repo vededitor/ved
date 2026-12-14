@@ -110,11 +110,11 @@ pub fn (prompt &ZedPromptRenderer) render(frame ui.Rect,decorations Decorations,
   children << element
  }
  for i in 0 .. prompt.actions.len {
-  children << ui.Element{kind:.button,id:'prompt-action-${i}',action_id:'prompt-action-${i}',text:prompt.actions[i].clone(),frame:ui.rect(16,y,width-32,32),enabled:true}
+  children << ui.Element{kind:.button,id:'prompt-action-${i}',action_id:'prompt-action-${i}',text:prompt.actions[i].clone(),frame:ui.rect(16,y,width-32,32),enabled:true,box:ui.BoxStyle{bg:if i==prompt.active_action_id{theme.accent}else{theme.bg},border_color:theme.accent,border_left:1,border_right:1,border_top:1,border_bottom:1,radius:4},text_style:ui.TextStyle{color:theme.text,align:.center}}
   y+=36
  }
  height:=y+12
- return ui.view('prompt-overlay',bounds,ui.BoxStyle{bg:0x333333},[
+ return ui.view('prompt-overlay',bounds,ui.BoxStyle{bg:0,opacity:0.2},[
   ui.view('Prompt',ui.rect((bounds.width-width)/2,(bounds.height-height)/2,width,height),ui.BoxStyle{bg:theme.bg,radius:8},children)
  ])
 }

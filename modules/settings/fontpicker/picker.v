@@ -24,14 +24,11 @@ pub fn (mut picker FontPickerDelegate) set_selected_index(index int,mut host nam
 pub fn (mut picker FontPickerDelegate) update_matches(query &string,mut host names.Host) {picker.state.update_matches(query,mut host)}
 pub fn (picker &FontPickerDelegate) confirm(window u64) {picker.state.confirm(window)}
 pub fn (picker &FontPickerDelegate) dismissed(mut host names.Host) {picker.state.dismissed(mut host)}
-// Font family must match the candidate being previewed. V UI's host font
-// resolver supplies the styled label and preserves its owned text.
-pub interface FontHost {
- font_label(string,string,ui.Rect,u32) ui.Element
-}
-pub fn (picker &FontPickerDelegate) render_match(index int,selected bool,frame ui.Rect,theme names.Theme,host &FontHost) ?ui.Element {
+// Font family must match the candidate being previewed; the V UI TextStyle
+// carries the candidate family and owned text directly to its backend.
+pub fn (picker &FontPickerDelegate) render_match(index int,selected bool,frame ui.Rect,theme names.Theme) ?ui.Element {
  font:=picker.state.match_name(index) or {return none}
- label:=host.font_label(font.clone(),font,ui.rect(8,0,frame.width-16,frame.height),theme.text)
+ label:=ui.label('',font.clone(),ui.rect(8,0,frame.width-16,frame.height),ui.TextStyle{font_family:font,color:theme.text})
  return ui.view('font-${index}',frame,ui.BoxStyle{bg:if selected{theme.selected}else{theme.bg},radius:4},[label])
 }
 pub fn font_picker(current_font string,on_font_changed arc.Arc[names.ChangeCallback],cache &FontFamilyCache) FontPickerDelegate {

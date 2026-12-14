@@ -93,9 +93,9 @@ pub fn (demo &AnchorDemo) render(frame ui.Rect) ui.Element {
   x := start_x + f64(i%3)*(bw+gap)
   y := start_y + f64(i/3)*(bh+gap)
   hovered := demo.hovered_button == i
-  children << ui.view('anchor-${i}',ui.rect(x,y,bw,bh),ui.BoxStyle{bg:if hovered {u32(0)} else {u32(0xffffff)},border_color:0,border_left:1,border_right:1,border_top:1,border_bottom:1,radius:8},[
+  children << ui.Element{kind:.view,id:'anchor-${i}',hoverable:true,frame:ui.rect(x,y,bw,bh),box:ui.BoxStyle{bg:if hovered {u32(0)} else {u32(0xffffff)},border_color:0,border_left:1,border_right:1,border_top:1,border_bottom:1,radius:8},children:[
    ui.label('',data[i].label.clone(),ui.rect(0,0,bw,bh),ui.TextStyle{align:.center,color:if hovered {u32(0xffffff)} else {u32(0)}})
-  ])
+  ]}
  }
  if i := demo.hovered_button {
   if i >= 0 && i < data.len {

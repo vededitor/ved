@@ -65,7 +65,7 @@ pub fn (view &ApiKeysWithProviders) render(frame ui.Rect,theme Theme,host &IconH
  message:='Start now using API keys from your environment for the following providers:'
  info:=IconOrSvg{icon:.info}
  children << host.render_icon(&info,ui.rect(8,8,12,12),theme.muted)
- children << ui.label('',message,ui.rect(26,4,frame.width-42,44),ui.TextStyle{color:theme.muted})
+ children << ui.label('',message,ui.rect(26,4,frame.width-42,44),ui.TextStyle{color:theme.muted,lines:0})
  mut x:=f64(10)
  mut y:=f64(52)
  for i in 0 .. view.configured_providers.len {
