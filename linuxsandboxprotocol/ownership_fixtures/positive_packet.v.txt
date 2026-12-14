@@ -1,0 +1,14 @@
+module main
+import linuxsandboxprotocol as protocol
+import sandboxhelper
+
+fn release(fd int) { assert fd == 17 }
+
+fn main() {
+	packet := protocol.Received[protocol.AttachInfo]{
+		messages: [protocol.AttachInfo{helper_pid: 3}]
+		descriptors: [sandboxhelper.owned_fd(17, release)]
+	}
+	assert packet.descriptors[0].raw() == 17
+	assert packet.messages[0].helper_pid == 3
+}

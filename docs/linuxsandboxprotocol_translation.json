@@ -1,0 +1,305 @@
+{
+  "module": "linuxsandboxprotocol",
+  "rank": 1018,
+  "source_path": "crates/sandbox_linux/src/protocol.rs",
+  "source_blob": "5ce6983d3d473bd8134fa8ea3fe23173c042c329",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      275
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "send_message",
+      "source_line": 174,
+      "file": "linuxsandboxprotocol/protocol.v",
+      "symbols": [
+        "send_message"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "receive_message",
+      "source_line": 215,
+      "file": "linuxsandboxprotocol/protocol.v",
+      "symbols": [
+        "receive_message"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "body_memfd",
+      "source_line": 265,
+      "file": "linuxsandboxprotocol/protocol.v",
+      "symbols": [
+        "body_memfd"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Messages between Zed, the supervisor and the helper.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Every channel is an anonymous `SOCK_SEQPACKET` socketpair, so each message",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! is one packet: a JSON body plus any descriptors as `SCM_RIGHTS`. Packets",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! are capped by the socket buffer (~200 KiB by default), so larger bodies",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! (e.g. a big environment) travel in a memfd passed as the first fd.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//!",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! ```text",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Zed    <--control-->  supervisor  ZedMessage / SupervisorMessage",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! Zed    --setup----->  helper      HelperSetup (once)",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! helper --attach---->  supervisor  AttachInfo + the seccomp listener (once)",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! helper <-attach---->  supervisor  FactoryRequest / FactoryResponse (then)",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! ```",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Appended to the sandbox's policy before the syscall is answered.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// `sandbox` is chosen by Zed, so it can register the policy's handlers",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// under it before the supervisor can ask any of them.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Descriptors: the supervisor's end of a fresh attach socketpair, whose",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// other end goes to the helper of one execution in `sandbox`.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// The syscall behind a prompt was abandoned or timed out; a reply is no",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// longer needed.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// The handler (in Zed's table) that decides.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "/// An operation the policy, or a handler answering an [`Access::Ask`],",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// denied.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "///",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "/// [`Access::Ask`]: crate::Access::Ask",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "/// What the denied syscall needed that wasn't granted.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "/// The thread that made the syscall.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "/// A file a sandboxed process still has open with access the current policy",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "/// no longer grants. Revoking a grant never affects open descriptors.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Sent by the helper's command (before it execs) with its seccomp listener,",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// followed by the sandbox's DNS sockets.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "/// Every process of the execution descends from the helper, which is a",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "/// child subreaper.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// Asks the helper for a socket in the sandbox's network namespace, where",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "/// only it can create them, or for a duplicate of a descriptor of one of its",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// processes. Answered with a [`FactoryResponse`], carrying the socket if",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// there was one.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "/// Fetching a descriptor is `pidfd_getfd(2)`, which the kernel gates on",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "/// ptrace access. The supervisor may be denied that as a mere sibling of",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// the command (by Yama's `ptrace_scope`, or AppArmor's restriction of",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// unprivileged user namespaces), so it asks the helper, every command's",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// parent, instead.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "/// Everything the helper needs to set up the sandbox and run the command.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "/// Receive one message. `Ok(None)` means the peer closed the channel.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "text": "// SAFETY: the kernel installed each received descriptor",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "text": "// fresh in our table; we take sole ownership here.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "// SAFETY: valid NUL-terminated name.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    },
+    {
+      "source_line": 270,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "linuxsandboxprotocol/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Typed messages reuse sandboxhelper, sandboxnet and linuxsandboxpolicy values. The generic transport accepts channel-specific JSON codecs. Helper setup and attach codecs are included. Control and factory channel codecs remain caller supplied.",
+    "The C shim handles platform socket macros, descriptor transfer and bounded file I/O. Received messages use a zero-or-one array for explicit ownership transfer. No end-to-end supervisor launch was tested."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "linuxsandboxprotocol/behavior_test.v"
+    ],
+    "test_functions": 8,
+    "execution": "All eight tests ran on Linux aarch64 using a static aarch64-linux-musl-gcc cross-build with ownership checking. macOS normal, optimized and ASan/UBSan runs used datagram socketpairs and an unlinked test file, with the Linux truncation test gated and sanitizer leak detection disabled.",
+    "ownership_positive": "linuxsandboxprotocol/ownership_fixtures/positive_packet.v.txt",
+    "ownership_rejections": [
+      "linuxsandboxprotocol/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
