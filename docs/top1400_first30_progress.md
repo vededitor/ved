@@ -16,3 +16,15 @@ Initial implementation files (not compiler-validated; not counted as completed s
 The working environment did not provide a V compiler or an independent agent runner. Build validation and complete inventory mapping are pending. The ports preserve production comments; inline test modules are outside the ranking's translation scope. Code-label highlighting uses an explicit sibling placeholder; returned text slices/history iteration use independent copies where V cannot expose Rust's iterator/slice shape directly.
 
 Validate using the repository's latest upstream compiler policy: `bash scripts/update_v.sh`, then `build/toolchain/v/v -ownership -check -shared MODULE` for each new module.
+
+## Second batch (implementation, validation pending)
+
+| Rank | Source blob | V module |
+| --- | --- | --- |
+| 1304 | 1fc0bf5ca481fb33c86233bb7267105d41eb90c3 | bufferrowchunks |
+| 1312 | 3177cea39f3db3d180e7e30a3af8f3ccadd6d74e | sqlsavepoint |
+| 1357 | a0d8978444f0c952bc70e39cf427a7efd3a6136f | settingsserdehelper |
+| 1369 | 102ff03abd9de9c8f58f151f46b32d1a1561d40e | textselection |
+| 1377 | 4adf8fe10e3131c03f136e46ddf4ac940855b363 | gitcloneprogress |
+
+Row chunks and selections reference the existing textbuffer module. Row chunk cache mutation uses exclusive borrows instead of implicit interior mutation. Savepoints and stderr progress have typed executor/reader boundaries; the Rust nested Result<Option<T>> is represented as a result carrying a struct with an optional field. The f32 serializers return clean JSON fragments instead of using Serde. Generic selection operations still require compiler instantiation checks.
