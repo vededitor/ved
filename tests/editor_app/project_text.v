@@ -2058,7 +2058,8 @@ fn check_project_replacement_history(root &string) ! {
 		cmd := platform.mod_super
 		for route in ['path', 'result', 'preview', 'saved result', 'refreshed result',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
-			'recreated before retry'] {
+			'recreated before retry', 'permissions before open', 'permissions before refresh',
+			'permissions before retry'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2074,8 +2075,21 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
-				if route in ['saved result', 'refreshed result'] {
-					if route == 'refreshed result' {
+				if route.starts_with('permissions ') { os.chmod(path, 0o444)! }
+				if route == 'permissions before retry' {
+					send(mut editor, `a`, cmd, '')
+					send(mut editor, 0, 0, 'fox')
+					send(mut editor, platform.key_enter, cmd, '')
+					assert editor.search_tab_unsaved(), editor.status
+					send(mut editor, `s`, cmd, '')
+					assert editor.status.contains('read-only') && os.read_file(path)! == 'dog dog'
+					editor.open_path(path.clone())!
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
+				} else if route in ['saved result', 'refreshed result', 'permissions before open', 'permissions before refresh'] {
+					if route in ['refreshed result', 'permissions before refresh'] {
 						send(mut editor, platform.key_f5, 0, '')
 						settle_project_search(mut editor)
 						assert editor.project_match_paths().len == 0

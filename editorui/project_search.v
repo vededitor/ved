@@ -213,7 +213,7 @@ fn (mut editor Editor) retain_search_edits() {
 		if editor.project_search.buffers[index].document.is_dirty() {
 			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
 		} else if !editor.project_search.buffers[index].saved_replacement
-			|| !editor.project_search.buffers[index].document.disk_stamp_is_current() {
+			|| !editor.project_search.buffers[index].document.refresh_cached_stamp() {
 			// Keep undo history for unchanged saved replacements. Only dirty
 			// documents belong in the queue ahead of the regular disk scan.
 			editor.project_search.buffers.delete(index)

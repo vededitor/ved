@@ -131,8 +131,10 @@ pub fn (mut d Document) check_preview_disk() ?Document {
 		d.check_disk()
 		return none
 	}
-	if d.disk_stamp_is_current() { return none }
 	stamp := disk_stamp(&d.path)
+	if previous := d.observed_disk {
+		if d.disk_status_value == .current && previous == stamp { return none }
+	}
 	d.disk_status_value = stamp.status
 	if stamp.status != .current { return none }
 	if stamp.size > auto_reload_max_bytes {
@@ -142,6 +144,12 @@ pub fn (mut d Document) check_preview_disk() ?Document {
 	d.disk_status_value = .unavailable
 	if !d.has_canonical_parent() { return none }
 	bytes := read_monitored_file(&d.path, stamp) or { return none }
+	if stamp.identity() == d.saved_file_identity() && bytes == d.disk_bytes {
+		drop_owned(bytes)
+		d.observed_disk = stamp
+		d.disk_status_value = .current
+		return none
+	}
 	return document_from_disk(d.path.clone(), bytes, stamp) or { return none }
 }
 

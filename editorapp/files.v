@@ -203,20 +203,40 @@ fn (d &Document) has_canonical_parent() bool {
 	return is_canonical_path(&parent)
 }
 
-// Screen cached documents without rereading file contents on every query.
-pub fn (d &Document) disk_stamp_is_current() bool {
-	stamp := d.observed_disk or { return false }
-	return d.has_disk_snapshot && d.disk_status_value == .current && stamp.status == .current
-		&& disk_stamp(&d.path) == stamp && is_canonical_path(&d.path)
+// Permission changes can leave the same file and contents in place.
+// Never carry history across a replacement, even with identical bytes.
+fn (d &Document) cached_file_stamp() ?DiskStamp {
+	previous := d.observed_disk or { return none }
+	if !d.has_disk_snapshot || d.disk_status_value != .current || previous.status != .current {
+		return none
+	}
+	stamp := disk_stamp(&d.path)
+	if stamp.status != .current || stamp.identity() != previous.identity()
+		|| stamp.size != previous.size || !is_canonical_path(&d.path) { return none }
+	return stamp
 }
 
-// A cached document can stand in for a fresh open only while its file and
-// saved contents still match. A replacement at the same path starts fresh.
+// Avoid rereading contents on each query. Confirm a changed stamp once
+// against the saved bytes before accepting metadata-only changes.
+pub fn (mut d Document) refresh_cached_stamp() bool {
+	stamp := d.cached_file_stamp() or { return false }
+	if previous := d.observed_disk {
+		if previous == stamp { return true }
+	}
+	if stamp.size > auto_reload_max_bytes { return false }
+	bytes := read_monitored_file(&d.path, stamp) or { return false }
+	defer { drop_owned(bytes) }
+	if bytes != d.disk_bytes { return false }
+	d.observed_disk = stamp
+	return true
+}
+
+// Opening a cached document always verifies the contents.
 pub fn (d &Document) disk_snapshot_is_current() bool {
-	if !d.disk_stamp_is_current() { return false }
+	stamp := d.cached_file_stamp() or { return false }
 	bytes := read_document_file(&d.path) or { return false }
 	defer { drop_owned(bytes) }
-	return bytes == d.disk_bytes
+	return bytes == d.disk_bytes && disk_stamp(&d.path) == stamp
 }
 
 fn (d &Document) check_save_path() ! {
