@@ -1002,15 +1002,16 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 }
 
 fn check_project_refresh_duplicate_variants(root &string) ! {
-	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'merge', 'distinct removed'] {
+	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'merge', 'distinct removed',
+		'case before', 'case distinct', 'case removed'] {
 		project := os.join_path(*root, 'refresh duplicate variants ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		line := 'needle repeated\n'
 		variant := 'needle\trepeated\n'
 		before := match mode {
-			'before' { variant + line + line }
-			'distinct', 'merge', 'distinct removed' { variant + line + 'needle   repeated\n' }
+			'before', 'case before' { variant + line + line }
+			'distinct', 'merge', 'distinct removed', 'case distinct' { variant + line + 'needle   repeated\n' }
 			'indent' { line + '\t' + line + '    ' + line }
 			else { line + line + variant }
 		}
@@ -1020,16 +1021,19 @@ fn check_project_refresh_duplicate_variants(root &string) ! {
 		find_project_text(mut editor, 'needle')
 		$if macos { send(mut editor, platform.key_enter, 0, '') }
 		// Select the last copy when the tab variant precedes two exact copies.
-		selected := if mode == 'before' { 2 } else { 1 }
+		selected := if mode.ends_with('before') { 2 } else { 1 }
 		for _ in 0 .. selected { send(mut editor, platform.key_down, 0, '') }
-		prefix := 'needle added\n'
-		formatted := if mode == 'merge' { line.clone() } else { 'needle  repeated\n' }
+		// Keep the original offset available when a case change loses a copy.
+		prefix := if mode == 'case removed' { 'needle inserted\n' } else { 'needle added\n' }
+		formatted := if mode.starts_with('case ') {
+			'NEEDLE  REPEATED\n'
+		} else if mode == 'merge' { line.clone() } else { 'needle  repeated\n' }
 		count := if mode.ends_with('removed') { 2 } else { 3 }
 		os.write_file(path, prefix + formatted.repeat(count))!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
-		// If a copy disappeared, retain the file ordinal as the fallback.
+		// If a copy disappeared, fall back to the old offset or file ordinal.
 		index := if count == 2 { 0 } else { selected }
 		assert editor.document().anchor == prefix.len + index * formatted.len, project
 	}

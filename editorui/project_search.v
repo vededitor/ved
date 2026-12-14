@@ -1237,10 +1237,14 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 }
 
 fn (search &ProjectTextSearch) case_context_index(key editorapp.ProjectMatchCase, ignore_spacing bool) int {
-	// Folding must not merge other variants into the group of identical
-	// copies. Require the same count before and after the refresh.
-	expected := if search.refresh_excerpt_unique { 1 } else { search.refresh_copy_count }
-	target := if search.refresh_excerpt_unique { 0 } else { search.refresh_copy_index }
+	// Compare the same group before and after folding. Ignoring spacing
+	// includes variants that can precede the selected exact copy.
+	mut expected := if search.refresh_excerpt_unique { 1 } else { search.refresh_copy_count }
+	mut target := if search.refresh_excerpt_unique { 0 } else { search.refresh_copy_index }
+	if ignore_spacing {
+		expected = search.refresh_variant_count
+		target = search.refresh_variant_index
+	}
 	mut count := 0
 	mut found := -1
 	for index, result in search.matches {
