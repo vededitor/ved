@@ -1,0 +1,71 @@
+name: Top1400 third 30 ownership
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'ownedstringintoshared/**'
+      - 'lineendingselector/**'
+      - 'languagedetection/**'
+      - 'assembleexcerpts/**'
+      - 'vecmap/**'
+      - 'invaliditemview/**'
+      - 'workspaceerror/**'
+      - 'commandpalettehooks/**'
+      - 'acpauthmethods/**'
+      - 'typedprotoenvelope/**'
+      - 'windowsplatformutil/**'
+      - 'projectyarn/**'
+      - 'feedbackactions/**'
+      - 'mcpstdiotransport/**'
+      - 'extensioncapabilitygranter/**'
+      - 'maconlyinstance/**'
+      - 'keymapactioncompletion/**'
+      - 'appsessionstore/**'
+      - 'editpredictionuiinit/**'
+      - 'externalsourceprompt/**'
+      - 'highlightedmatchpaths/**'
+      - 'endtrialupsell/**'
+      - 'reliabilityhangdetection/**'
+      - 'basedpyrightbanner/**'
+      - 'predictioncligit/**'
+      - 'agentserversapi/**'
+      - 'ztracingcore/**'
+      - 'exampletextarea/**'
+      - 'cloudnativewebsocket/**'
+      - 'cliprotocol/**'
+      - 'scripts/check_top1400_third30.sh'
+      - 'scripts/update_v.sh'
+      - 'scripts/install_ui.sh'
+      - '.github/workflows/top1400-third30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top1400-third30-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V UI native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libcairo2-dev libpango1.0-dev
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Install upstream V UI
+        run: bash scripts/install_ui.sh
+      - name: Check 30 draft modules
+        run: bash scripts/check_top1400_third30.sh
+      - name: Retain actual compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top1400-third30-ownership
+          path: build/top1400_third30/
