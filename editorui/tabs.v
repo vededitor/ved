@@ -125,6 +125,14 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 			if !cached.is_dirty() && cached.verify_cached_snapshot() { source = index }
 		}
 	}
+	mut saved_search_id := u64(0)
+	$if macos {
+		if source >= 0 && editor.project_search.buffers[source].saved_replacement {
+			if search := editor.search_view_tab() {
+				saved_search_id = editor.tabs[search].navigation_id
+			}
+		}
+	}
 	document := if source >= 0 {
 		editor.take_search_document(source)
 	} else if allow_new {
@@ -134,10 +142,12 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 	}
 	if document.has_saved_file() {
 		if closed := editor.closed_tab_for_path(&document.path) {
-			return editor.closed_tabs[closed].restore_tab(document)
+			mut restored := editor.closed_tabs[closed].restore_tab(document)
+			restored.saved_search_id = saved_search_id
+			return restored
 		}
 	}
-	return Tab{ document: document }
+	return Tab{ document: document, saved_search_id: saved_search_id }
 }
 
 fn (editor &Editor) tab_for_exact_path(path &string) ?int {
@@ -258,8 +268,8 @@ fn (mut editor Editor) reorder_tab(source int, target int) {
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) swap_tabs(index int, target int) {
-	// The adjacent slots are disjoint. Use byte storage for the exchange so
+fn (mut editor Editor) swap_tab_slots(index int, target int) {
+	// The two slots are disjoint. Use byte storage for the exchange so
 	// only the array owns the documents and no slice retains its backing buffer.
 	unsafe {
 		from := &editor.tabs[index]
@@ -270,6 +280,10 @@ fn (mut editor Editor) swap_tabs(index int, target int) {
 		vmemcpy(from, to, size)
 		vmemcpy(to, &temporary[0], size)
 	}
+}
+
+fn (mut editor Editor) swap_tabs(index int, target int) {
+	editor.swap_tab_slots(index, target)
 	if editor.active_tab == index {
 		editor.active_tab = target
 	} else if editor.active_tab == target {

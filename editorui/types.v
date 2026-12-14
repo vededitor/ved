@@ -90,6 +90,7 @@ mut:
 	navigation_id     u64
 	last_activation   u64
 	preview           bool
+	saved_search_id   u64
 	// macOS's project search tab, whose document stays empty.
 	project_search    bool
 	document          editorapp.Document

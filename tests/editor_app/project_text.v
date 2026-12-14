@@ -2056,7 +2056,8 @@ fn check_reopened_save_failure(mut editor editorui.Editor, alias &string, filena
 fn check_project_replacement_history(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for route in ['path', 'result', 'preview', 'saved result', 'refreshed result',
+		for route in ['path', 'result', 'preview', 'saved preview', 'missing during preview',
+			'saved result', 'refreshed result',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
@@ -2141,7 +2142,8 @@ fn check_project_replacement_history(root &string) ! {
 					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
-				} else if route in ['saved result', 'refreshed result', 'permissions before open',
+				} else if route in ['saved preview', 'missing during preview', 'saved result',
+					'refreshed result', 'permissions before open',
 					'permissions before refresh', 'restored before open', 'restored before refresh',
 					'unreadable before open', 'unreadable before refresh'] {
 					if route == 'refreshed result' || route.ends_with(' before refresh') {
@@ -2151,7 +2153,21 @@ fn check_project_replacement_history(root &string) ! {
 						find_project_text(mut editor, 'dog')
 						assert editor.project_match_paths() == ['note.txt', 'note.txt']
 					}
-					open_project_match(mut editor)
+					if route.ends_with(' preview') {
+						send(mut editor, `1`, cmd, '')
+						open_picker(mut editor, 'note.txt')
+						send(mut editor, platform.key_enter, platform.mod_alt, '')
+						assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+						moved := os.join_path(project, 'moved.txt')
+						if route == 'missing during preview' { os.rename(path, moved)! }
+						open_picker(mut editor, 'other.txt')
+						send(mut editor, platform.key_enter, platform.mod_alt, '')
+						assert editor.document().text() == 'other'
+						if route == 'missing during preview' { os.rename(moved, path)! }
+						editor.open_path(path.clone())!
+					} else {
+						open_project_match(mut editor)
+					}
 					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 					assert editor.document().disk_status() == .current
 					send(mut editor, `z`, cmd, '')
