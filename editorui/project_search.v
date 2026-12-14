@@ -49,6 +49,7 @@ mut:
 	refresh_excerpt string
 	refresh_excerpt_unique bool
 	refresh_spacing editorapp.ProjectMatchSpacing
+	refresh_spacing_unique bool
 	refresh_indent_hash u64
 	refresh_line_hash u64
 	refresh_trimmed_hash u64
@@ -656,10 +657,12 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
-	search.refresh_spacing = if search.refresh_indent != none
-		&& result.spacing.column > 0 && search.unique_spacing(result.spacing) == selected {
-		result.spacing
-	} else { editorapp.ProjectMatchSpacing{} }
+	search.refresh_spacing = editorapp.ProjectMatchSpacing{
+		line_hash: result.spacing.line_hash
+		column: result.spacing.column
+	}
+	search.refresh_spacing_unique = search.refresh_indent != none && result.spacing.column > 0
+		&& search.unique_spacing(result.spacing) == selected
 }
 
 // Rerun the stored query without changing the field being edited. F5 also
@@ -1178,7 +1181,7 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	}
 	// A clipped preview at the old column can belong to a different line.
 	// Prefer a unique full-line match over a preview-only match.
-	if search.refresh_spacing.column > 0
+	if search.refresh_spacing_unique
 		&& (index < 0 || search.matches[index].trimmed_hash != search.refresh_trimmed_hash) {
 		candidate := search.unique_spacing(search.refresh_spacing)
 		if candidate >= 0 { index = candidate }
@@ -1192,6 +1195,16 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	return index
 }
 
+// A repeated line may be reformatted without changing its occurrence.
+// Whitespace-only matches have no spacing key and need an exact comparison.
+fn (search &ProjectTextSearch) same_refresh_occurrence(result &editorapp.ProjectTextMatch) bool {
+	if result.ordinal != search.refresh_ordinal || search.refresh_excerpt.len == 0 { return false }
+	if search.refresh_spacing.column > 0 { return result.spacing == search.refresh_spacing }
+	return result.location.column == search.refresh_column
+		&& result.indent.source_hash == search.refresh_indent_hash
+		&& result.line_hash == search.refresh_line_hash && result.excerpt == search.refresh_excerpt
+}
+
 fn (mut editor Editor) restore_project_match() {
 	partial := editor.project_search.may_resume_file(&editor.project_search.refresh_path)
 	defer {
@@ -1199,7 +1212,7 @@ fn (mut editor Editor) restore_project_match() {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
 			editor.project_search.refresh_excerpt_unique = false
-			editor.project_search.refresh_spacing = editorapp.ProjectMatchSpacing{}
+			editor.project_search.refresh_spacing_unique = false
 		}
 	}
 	// Navigation during the scan takes precedence over the old selection.
@@ -1211,14 +1224,7 @@ fn (mut editor Editor) restore_project_match() {
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path { continue }
 			// Keep the same occurrence of a repeated line if the old offset is gone.
-			if result.ordinal == editor.project_search.refresh_ordinal
-				&& editor.project_search.refresh_excerpt.len > 0
-				&& result.location.column == editor.project_search.refresh_column
-				&& result.indent.source_hash == editor.project_search.refresh_indent_hash
-				&& result.line_hash == editor.project_search.refresh_line_hash
-				&& result.excerpt == editor.project_search.refresh_excerpt {
-				same_occurrence = index
-			}
+			if editor.project_search.same_refresh_occurrence(&result) { same_occurrence = index }
 			if result.range.start != editor.project_search.refresh_start { continue }
 			// Adjacent deletions can share an offset with the next match.
 			// Keep the first offset match if the old ordinal is gone.

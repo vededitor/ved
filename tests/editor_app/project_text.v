@@ -923,8 +923,8 @@ fn check_project_refresh_moved_match(root &string) ! {
 }
 
 fn check_project_refresh_existing_duplicates(root &string) ! {
-	for changed in [false, true] {
-		project := os.join_path(*root, 'refresh existing duplicates ${changed}')
+	for mode in ['unchanged', 'changed', 'indent', 'spacing'] {
+		project := os.join_path(*root, 'refresh existing duplicates ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		first := 'needle first\n'
@@ -939,12 +939,16 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 		// A heading shifts every offset. If the selected line changed,
 		// the remaining copy cannot identify the old selection by itself.
 		heading := 'π\n'
-		last := if changed { 'needle changed\n' } else { line.clone() }
-		os.write_file(path, heading + first + line + last)!
+		indent := if mode == 'indent' { '\t  ' } else { '' }
+		formatted := if mode == 'spacing' { 'needle \t repeated\n' } else { indent + line }
+		last := if mode == 'changed' { 'needle changed\n' } else { formatted.clone() }
+		os.write_file(path, heading + first + formatted + last)!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
-		expected := if changed { heading.len } else { heading.len + first.len + line.len }
+		expected := if mode == 'changed' { heading.len } else {
+			heading.len + first.len + formatted.len + indent.len
+		}
 		assert editor.document().anchor == expected, project
 	}
 }
