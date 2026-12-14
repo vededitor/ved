@@ -259,7 +259,7 @@ fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 }
 
 // An edit invalidates the old match for a search-only save. Keep the
-// path until the next scan batch so Save All still checks the whole group.
+// path until the refresh finishes so Save All still checks the whole group.
 fn (mut editor Editor) exclude_pending_search_draft(path &string) {
 	if editor.project_search.pending_save_paths.len == 0 { return }
 	if relative := editor.project_search_relative(path) {
@@ -1067,9 +1067,10 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		}
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
-		if relative in editor.project_search.pending_save_paths {
-			editor.project_search.pending_save_paths.delete(relative.clone())
-		}
+		// Keep the original Save All group until the full refresh finishes.
+		// Search-only saves now need a fresh match for this tab.
+		pending := relative in editor.project_search.pending_save_paths
+		if pending { editor.project_search.pending_save_paths[relative.clone()] = false }
 		if relative in editor.project_search.seen { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.project_search.seen[relative.clone()] = true
@@ -1077,6 +1078,9 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		before := editor.project_search.matches.len
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
+		if pending && editor.project_search.matches.len > before {
+			editor.project_search.pending_save_paths.delete(relative.clone())
+		}
 		if editor.project_search.matches.len > project_search_limit && before > 0 {
 			if !editor.cached_matches_displace_tab(index, before) { return true }
 			if editor.project_search.chosen && editor.project_search.selected < before {

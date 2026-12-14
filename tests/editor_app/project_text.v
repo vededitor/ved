@@ -1692,6 +1692,11 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'changed')
 		send(mut editor, platform.key_enter, cmd, '')
+		// The marker follows the open tabs and precedes the remaining disk batches.
+		os.write_file(os.join_path(project, 'marker.txt'), 'needle')!
+		for n in 0 .. 64 {
+			os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+		}
 		if refresh_first { send(mut editor, platform.key_f5, 0, '') }
 		send(mut editor, `2`, cmd, '')
 		assert editor.document().text() == 'changed'
@@ -1713,6 +1718,15 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
+		for _ in 0 .. 10 {
+			editor.handle_event(&platform.Event{ kind: .none })!
+			if editor.project_match_paths().len > 0 { break }
+		}
+		assert editor.project_match_paths() == ['marker.txt']
+		// Scanning the draft must not split the group while the refresh continues.
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(source)! == 'needle' && os.read_file(preview)! == 'external'
 		// Retrying from Search saves just the remaining replacement.
 		os.write_file(preview, 'needle')!
 		send(mut editor, `s`, cmd, '')
@@ -1721,6 +1735,16 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 		assert !editor.search_tab_unsaved()
 		send(mut editor, `2`, cmd, '')
 		assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
+		// A fresh match qualifies the draft for Search even before the last disk batch.
+		send(mut editor, 0, 0, ' needle')
+		send(mut editor, `3`, cmd, '')
+		for _ in 0 .. 10 {
+			editor.handle_event(&platform.Event{ kind: .none })!
+			if 'source.txt' in editor.project_match_paths() { break }
+		}
+		assert editor.project_match_paths() == ['marker.txt', 'source.txt']
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == 'unrelated draft needle'
 	}
 }
 
