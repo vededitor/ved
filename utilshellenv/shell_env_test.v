@@ -163,6 +163,7 @@ struct ReleasingProcessHost {
 	process_releases arc.Atomic[int]
 	reader_releases arc.Atomic[int]
 	writer_releases arc.Atomic[int]
+	fail_spawn bool
 	fail_read bool
 	fail_output bool
 mut:
@@ -175,6 +176,7 @@ fn (mut host ReleasingProcessHost) pipe() !(Descriptor, Descriptor) {
 }
 fn (mut host ReleasingProcessHost) spawn(command &Command) !Process {
 	assert command.fd_mappings.len == 1
+	if host.fail_spawn { return error('spawn failed') }
 	counter := host.process_releases.clone()
 	return Process{id: 12, release: fn [counter] (id u64) { assert id == 12; counter.add(1) }}
 }
@@ -191,7 +193,7 @@ fn (mut host ReleasingProcessHost) output(process &Process) !ProcessOutput {
 	return ProcessOutput{}
 }
 fn test_process_and_pipes_release_after_success_and_early_errors() {
-	for failure in 0 .. 3 {
+	for failure in 0 .. 4 {
 		process_releases := arc.new_atomic(0)
 		reader_releases := arc.new_atomic(0)
 		writer_releases := arc.new_atomic(0)
@@ -199,18 +201,19 @@ fn test_process_and_pipes_release_after_success_and_early_errors() {
 			process_releases: process_releases.clone()
 			reader_releases: reader_releases.clone()
 			writer_releases: writer_releases.clone()
+			fail_spawn: failure == 3
 			fail_read: failure == 1
 			fail_output: failure == 2
 		}
 		if result := spawn_and_read_fd(Command{program: 'shell'}, 0, mut host) {
 			assert failure == 0 && result.environment == r'{"A":"B"}'.bytes()
 		} else {
-			assert err.msg() == if failure == 1 { 'read failed' } else { 'wait failed' }
+			assert err.msg() == match failure { 1 { 'read failed' } 2 { 'wait failed' } else { 'spawn failed' } }
 		}
-		assert process_releases.load() == 1
+		assert process_releases.load() == if failure == 3 { 0 } else { 1 }
 		assert reader_releases.load() == 1
 		assert writer_releases.load() == 1
-		assert host.output_calls == if failure == 1 { 0 } else { 1 }
+		assert host.output_calls == if failure in [1, 3] { 0 } else { 1 }
 	}
 }
 fn test_process_drop_is_idempotent() {
@@ -233,4 +236,33 @@ fn check_exit(code int) { assert code == 1 }
 fn test_print_environment_and_serialization_failure() {
 	print_env_with_runtime(&PrintRuntime{environment: fake_environment, stdout: check_printed})
 	print_env_with_runtime(&PrintRuntime{environment: fake_environment, serialize: failed_serialization, stderr: check_error, exit: check_exit})
+}
+
+fn test_descriptor_closes_once_even_after_explicit_cleanup() {
+	counter := arc.new_atomic(0)
+	{
+		retained := counter.clone()
+		mut descriptor := Descriptor{id: 0, close: fn [retained] (id int) {
+			assert id == 0
+			retained.add(1)
+		}}
+		descriptor.drop()
+		descriptor.drop()
+	}
+	assert counter.load() == 1
+}
+
+fn test_directory_conversion_replaces_invalid_bytes_before_quoting() {
+	directory := [u8(45), 97, 0xe2, 0x82, 98].bytestr()
+	expected := './-a�b'
+	args := []string{}
+	bash := 'bash'
+	unix := runtime(false)
+	command, _ := build_unix_command(&bash, &args, &directory, &unix)!
+	assert shell_directory(&directory) == expected
+	assert command.args.last().contains(expected), command.args.last()
+	cmd := 'cmd.exe'
+	windows := runtime(true)
+	win_command := build_windows_command(&cmd, &args, &directory, &windows)!
+	assert win_command.args[3] == expected
 }

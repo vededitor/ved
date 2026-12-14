@@ -191,5 +191,22 @@
       "file": "utilshellenv/source_comments.v"
     }
   ],
-  "dependency_adapters": "docs/utilshellenv_adapters.md"
+  "dependency_adapters": "docs/utilshellenv_adapters.md",
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 47e35a2",
+    "compiler_revision": "47e35a24895b32c28579867081a6005b470ef777",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "utilshellenv/shell_env_test.v"
+    ],
+    "test_functions": 12,
+    "execution": "Shared library and imported borrow fixture passed. Behavior tests and examples/top1000_remaining20 passed normally and with ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "scripts/validate_top1000_remaining20.py verified the pinned blob, eight functions and 21 comments.",
+    "ownership_fixture": "utilshellenv/ownership_fixtures/use_after_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use a fixture process host. Native shell execution was not exercised."
+  }
 }

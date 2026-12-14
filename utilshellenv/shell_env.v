@@ -133,9 +133,15 @@ pub struct Descriptor implements Owned, Drop {
 pub:
 	id int = -1
 	close fn (int) = ignore_close
+mut:
+	closed bool
 }
 fn ignore_close(_ int) {}
-pub fn (mut descriptor Descriptor) drop() { if descriptor.id >= 0 { descriptor.close(descriptor.id) } }
+pub fn (mut descriptor Descriptor) drop() {
+	if descriptor.closed || descriptor.id < 0 { return }
+	descriptor.closed = true
+	descriptor.close(descriptor.id)
+}
 pub struct FdMapping { pub: parent_fd Descriptor child_fd int }
 pub struct Command {
 pub mut:
@@ -235,6 +241,15 @@ pub fn spawn_and_read_fd(command Command, child_fd int, mut host ProcessHost) !C
 	return CaptureOutput{environment: buffer, process: host.output(&process)!}
 }
 
+fn shell_directory(directory &string) string {
+	// Prefix with "./" if the path starts with "-" to prevent cd from interpreting it as a flag
+	path := if utf8.validate_str(*directory) { directory.clone() } else {
+		bytes := directory.bytes()
+		lossy_utf8(&bytes)
+	}
+	return if path.starts_with('-') { './${path}' } else { path }
+}
+
 pub fn build_unix_command(shell_path &string, args &[]string, directory &string, runtime &CaptureRuntime) !(Command, int) {
 	kind := shellutil.new_kind(shell_path, false, &runtime.shell)
 	quoted_zed := runtime.get_shell_safe_zed_path(kind)!
@@ -257,8 +272,7 @@ pub fn build_unix_command(shell_path &string, args &[]string, directory &string,
 	// Instead of doing "-l -i -c '<command>'"
 	// use "-l -e '<command>; exit'" instead
 	if kind == .nushell { command.args << '-e' } else { command.args << ['-i', '-c'] }
-	// Prefix with "./" if the path starts with "-" to prevent cd from interpreting it as a flag
-	dir := if directory.starts_with('-') { './${*directory}' } else { directory.clone() }
+	dir := shell_directory(directory)
 	quoted := kind.try_quote(&dir) or { return error('unexpected null in directory name') }
 	quoted_dir := shellutil.into_owned(quoted)
 	// cd into the directory, triggering directory specific side-effects (asdf, direnv, etc)
@@ -288,8 +302,7 @@ pub fn capture_unix(shell_path &string, args &[]string, directory &string, runti
 pub fn build_windows_command(shell_path &string, args &[]string, directory &string, runtime &CaptureRuntime) !Command {
 	zed_path := runtime.current_exe() or { return error('Failed to determine current zed executable path. ${err}') }
 	kind := shellutil.new_kind(shell_path, true, &runtime.shell)
-	// Prefix with "./" if the path starts with "-" to prevent cd from interpreting it as a flag
-	dir := if directory.starts_with('-') { './${*directory}' } else { directory.clone() }
+	dir := shell_directory(directory)
 	quoted_dir_value := kind.try_quote(&dir) or { return error('unexpected null in directory name') }
 	quoted_zed_value := kind.try_quote(&zed_path) or { return error('unexpected null in directory name') }
 	quoted_dir := shellutil.into_owned(quoted_dir_value)
