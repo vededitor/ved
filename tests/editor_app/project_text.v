@@ -1712,6 +1712,46 @@ fn check_project_save_conflict(root &string) ! {
 	}
 }
 
+fn check_project_save_all_after_save_as(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project save all after save as')
+		os.mkdir_all(project)!
+		open := os.join_path(project, 'open.txt')
+		preview := os.join_path(project, 'preview.txt')
+		scratch := os.join_path(project, 'scratch.txt')
+		os.write_file(open, 'cat')!
+		os.write_file(preview, 'cat')!
+		os.write_file(scratch, 'old')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		send(mut editor, 0, 0, 'draft')
+		editor.open_path(project.clone())!
+		editor.open_path(open.clone())!
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.prompt == .save_as
+		settle_project_search(mut editor)
+		submit_save_path(mut editor, &scratch)
+		assert editor.prompt == .confirm_overwrite
+		settle_project_search(mut editor)
+		os.write_file(preview, 'external')!
+		send(mut editor, `y`, 0, '')
+		assert os.read_file(scratch)! == 'draft'
+		assert os.read_file(open)! == 'cat', editor.status
+		assert os.read_file(preview)! == 'external'
+		assert editor.status.contains('Saved 1 file.') && editor.status.contains('preview.txt'), editor.status
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		os.write_file(preview, 'cat')!
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.status == 'Saved 2 files.' && !editor.search_tab_unsaved(), editor.status
+		assert os.read_file(open)! == 'dog' && os.read_file(preview)! == 'dog'
+	}
+}
+
 // Save All reaches the open file before the search tab. Check the entire
 // replacement batch before writing that file and count each file once.
 fn check_project_save_all(root &string) ! {
@@ -3892,6 +3932,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_close_decisions(root)!
 	check_partial_project_save(root)!
 	check_project_save_all(root)!
+	check_project_save_all_after_save_as(root)!
 	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
