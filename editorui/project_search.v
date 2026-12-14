@@ -234,6 +234,24 @@ fn (mut editor Editor) recheck_search_tab(index int) {
 	}
 }
 
+// A restored match can leave the pending set before the next undo or
+// redo. Keep valid rows immediately usable and revisit stale ones only.
+fn (mut editor Editor) recheck_search_history(index int) {
+	if editor.project_search.matches.len == 0 || editor.project_search_pending()
+		|| editor.project_search.only_open_files() { return }
+	document := &editor.tabs[index].document
+	relative := editor.project_search_relative(&document.path) or { return }
+	defer { drop_owned(relative) }
+	for result in editor.project_search.matches {
+		if result.path != relative || result.replacement != none { continue }
+		if !document.project_match_is_current(&result, &editor.project_search.searched,
+			editor.project_search_options) {
+			editor.refresh_search_link(&document.path, index)
+			return
+		}
+	}
+}
+
 fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 	// Open-file searches follow the current revision. The tab's transaction
 	// history keeps undo and redo connected even after replacement rows expire.

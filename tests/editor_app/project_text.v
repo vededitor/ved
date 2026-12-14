@@ -2298,6 +2298,17 @@ fn check_search_drafts_during_refresh(root &string) ! {
 					settle_project_search(mut editor)
 					assert editor.project_match_paths() == ['source.txt'], route
 					assert !editor.search_tab_unsaved() && os.read_file(source)! == saved
+					if route == 'settled undo' {
+						// Replay after the restored match has left the pending set.
+						send(mut editor, `z`, cmd | platform.mod_shift, '')
+						settle_project_search(mut editor)
+						assert editor.document().text() == draft && editor.document().is_dirty()
+						assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+						send(mut editor, `z`, cmd, '')
+						settle_project_search(mut editor)
+						assert editor.project_match_paths() == ['source.txt']
+						assert !editor.document().is_dirty() && os.read_file(source)! == saved
+					}
 					continue
 				}
 				find_project_text(mut editor, 'draft')
