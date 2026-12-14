@@ -34,6 +34,7 @@ mut:
 	edited_links map[string]bool
 	next_tab     int
 	pending_paths []string
+	edited_tabs []u64
 	// Save All checks every pending path during refresh. The value records
 	// whether saving from the search tab also included that path.
 	pending_save_paths map[string]bool
@@ -237,20 +238,27 @@ fn (mut editor Editor) recheck_search_tab(index int) {
 	}
 }
 
-// Undo or redo can add matches without invalidating any existing range.
-// Probe one extra row and keep unchanged results immediately usable.
 fn (mut editor Editor) recheck_search_history(index int) {
+	if editor.project_search_pending() || editor.project_search.only_open_files() { return }
+	if editor.search_matches_changed(index) {
+		editor.refresh_search_link(&editor.tabs[index].document.path, index)
+	}
+}
+
+// An edit can add matches without invalidating any existing range.
+// Probe one extra row and keep unchanged results immediately usable.
+fn (editor &Editor) search_matches_changed(index int) bool {
 	search := &editor.project_search
-	if search.searched.len == 0 || editor.project_search_pending() || search.only_open_files() { return }
+	if search.searched.len == 0 { return false }
 	document := &editor.tabs[index].document
-	relative := editor.project_search_relative(&document.path) or { return }
+	relative := editor.project_search_relative(&document.path) or { return false }
 	defer { drop_owned(relative) }
-	if relative !in search.seen || !search.included(&relative) { return }
+	if relative !in search.seen || !search.included(&relative) { return false }
 	mut count := 0
 	for result in search.matches {
 		if result.path != relative { continue }
 		// Replacement rows retain their own transaction history.
-		if result.replacement != none { return }
+		if result.replacement != none { return false }
 		count++
 	}
 	mut current := []editorapp.ProjectTextMatch{}
@@ -266,9 +274,9 @@ fn (mut editor Editor) recheck_search_history(index int) {
 			if current[matched] != result { break }
 			matched++
 		}
-		if matched == count { return }
+		if matched == count { return false }
 	}
-	editor.refresh_search_link(&document.path, index)
+	return true
 }
 
 fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
@@ -652,6 +660,7 @@ fn (mut editor Editor) reset_search_scan(refresh bool) {
 	search.expansions = []SearchExpansion{}
 	search.overflow_path = ''
 	search.seen = map[string]bool{}
+	search.edited_tabs.clear()
 	search.edited_links = map[string]bool{}
 	search.next_tab = 0
 	search.next_file = 0
@@ -959,6 +968,13 @@ fn (mut editor Editor) advance_project_search() {
 	if editor.pending == .save_all { return }
 	if editor.pending == .close_tab && editor.prompt == .confirm_discard
 		&& editor.tabs[editor.active_tab].project_search { return }
+	for id in editor.project_search.edited_tabs {
+		index := editor.navigation_tab_index(id) or { continue }
+		if editor.search_matches_changed(index) {
+			editor.refresh_search_link(&editor.tabs[index].document.path, index)
+		}
+	}
+	editor.project_search.edited_tabs.clear()
 	if !editor.project_search_pending() { return }
 	before := editor.project_search.matches.len
 	query := editor.project_search.searched.clone()

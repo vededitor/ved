@@ -684,6 +684,16 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 	query_error := editor.project_search_error()
 	defer { drop_owned(query_error) }
 	if query_error.len > 0 { return }
+	// Replace All may run before the next idle event revisits edited tabs.
+	if all {
+		for id in editor.project_search.edited_tabs {
+			index := editor.navigation_tab_index(id) or { continue }
+			if editor.search_matches_changed(index) {
+				editor.report(project_match_changed_message)
+				return
+			}
+		}
+	}
 	if all && editor.project_search.truncated() {
 		editor.report('More than ${project_search_limit} matches. Narrow the search to replace all.')
 		return

@@ -4941,6 +4941,49 @@ fn check_project_replace_limit_edits(root &string, separate bool, history bool) 
 	}
 }
 
+fn check_project_replace_limit_paste(root &string, separate bool) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'replace limit paste ${separate}')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		extra := os.join_path(project, 'extra.txt')
+		os.write_file(source, 'cat\n'.repeat(99))!
+		services := platform.HostServices{
+			set_title: fn (_ string) {}
+			set_clipboard: fn (_ string) bool { return true }
+			clipboard_text: fn () ?string { return 'cat cat'.to_owned() }
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.hosted(760, 429, services)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		if separate {
+			os.write_file(extra, '')!
+			editor.open_path(extra.clone())!
+		}
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths().len == 99
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, if separate { `3` } else { `2` }, cmd, '')
+		send(mut editor, platform.key_end, cmd, '')
+		send(mut editor, `v`, cmd, '')
+		reply := editor.window.poll(0)!
+		assert reply.kind == .clipboard
+		editor.handle_event(&reply)!
+		// The 99 previous ranges are all still valid, even before the next scan.
+		send(mut editor, `9`, cmd, '')
+		send(mut editor, platform.key_enter, cmd, '')
+		assert editor.status.contains('match changed'), editor.status
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 100
+		send(mut editor, platform.key_enter, cmd, '')
+		assert editor.status.contains('More than 100 matches'), editor.status
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().text().starts_with('cat\n')
+	}
+}
+
 fn check_project_replace_limit(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'replace limit')
@@ -4982,6 +5025,7 @@ fn check_project_replace_limit(root &string) ! {
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	for separate in [false, true] {
+		check_project_replace_limit_paste(root, separate)!
 		check_project_replace_limit_edits(root, separate, true)!
 		check_project_replace_limit_edits(root, separate, false)!
 	}

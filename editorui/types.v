@@ -493,6 +493,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			} else if dirty && editor.project_search.has_edited_link(&document.path) {
 				editor.refresh_search_link(&document.path, active)
 			}
+			// Coalesce edits between idle events. A single insertion can
+			// jump from below the result limit to above it.
+			if !editor.project_search_pending() && !editor.project_search.only_open_files()
+				&& tab_id !in editor.project_search.edited_tabs {
+				editor.project_search.edited_tabs << tab_id
+			}
 			// A hard-link rescan can queue the old match again. Exclude the
 			// draft after all rescans until the new text has been searched.
 			if dirty { editor.exclude_pending_search_draft(&document.path) }
