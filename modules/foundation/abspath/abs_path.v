@@ -68,7 +68,7 @@ pub fn (path &AbsPath['a]) ends_with['a, 'b](other &relpath.RelPath['b]) bool {
     for {
         right := b.next_back() or { return true }
         left := a.next_back() or { return false }
-        if left.kind != right.kind || left.text() != right.text() {
+        if !left.equal(&right) {
             return false
         }
     }
@@ -134,7 +134,7 @@ pub fn (path &AbsPath['a]) to_rc['a]() arc.Arc[AbsPathBuf] {
 }
 
 pub fn new_buffer(path string) !AbsPathBuf {
-    _ := new_path(&path)!
+    new_path(&path)!
     return AbsPathBuf{data: path}
 }
 
