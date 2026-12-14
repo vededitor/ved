@@ -34,7 +34,7 @@ mut:
 	edited_links map[string]bool
 	next_tab     int
 	pending_paths []string
-	// Save All must still preflight the search group while a refresh
+	// Saves must still check the entire search group while a refresh
 	// temporarily removes a matching tab's rows.
 	pending_save_paths map[string]bool
 	next_file    int
@@ -542,11 +542,10 @@ fn (editor &Editor) project_search_dirty() bool {
 fn (editor &Editor) search_saves_tab(index int) bool {
 	if editor.pending !in [.none, .save_all, .close_tab] { return false }
 	if editor.tabs[index].project_search { return false }
-	pending := editor.pending == .save_all && editor.project_search.pending_save_paths.len > 0
-	if editor.project_search.matches.len == 0 && !pending { return false }
+	if editor.project_search.matches.len == 0 && editor.project_search.pending_save_paths.len == 0 { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
-	if pending && relative in editor.project_search.pending_save_paths { return true }
+	if relative in editor.project_search.pending_save_paths { return true }
 	for index_match in 0 .. editor.project_search.matches.len {
 		if editor.project_search.matches[index_match].path == relative { return true }
 	}

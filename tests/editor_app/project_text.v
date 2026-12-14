@@ -1695,6 +1695,17 @@ fn check_project_save_conflict(root &string) ! {
 		}
 		os.rm(folder)!
 		os.rename(moved, folder)!
+		// During F5 the open tab has no visible rows. Its conflict must
+		// still prevent Cmd+S from writing the search-only replacement.
+		send(mut editor, platform.key_f5, 0, '')
+		assert editor.project_match_paths().len == 0
+		os.write_file(first, 'external edit')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('open.txt'), editor.status
+		assert editor.search_tab_unsaved()
+		assert os.read_file(first)! == 'external edit'
+		assert os.read_file(last)! == 'cat'
+		os.write_file(first, 'cat')!
 		send(mut editor, `s`, cmd, '')
 		assert !editor.search_tab_unsaved() && editor.status == 'Saved 2 files.'
 		assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'dog'
