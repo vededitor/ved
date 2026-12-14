@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorplatform
 
-$if linux || macos {
+$if linux || macos || windows {
 	struct C.zp_event {
 		kind            int
 		key             u64

@@ -1,8 +1,8 @@
 # Concrete desktop host
 
 `editorplatform` supplies raster rendering and native services for the desktop
-editor on macOS and Linux. The V controller consumes the same owned events and
-manages the same document on both hosts.
+editor on macOS, Linux, and Windows. The V controller consumes the same owned events and
+manages the same document on each host.
 
 ## V UI-hosted raster
 
@@ -16,7 +16,7 @@ of its own. V UI owns the window, input, clipboard and title:
   clipboard event, with the same 16 MiB and NUL checks as the native hosts.
 - `set_scale` rasterizes at the window's backing scale. Layout stays in points.
 - `present` marks a frame ready. `copy_rgba` copies premultiplied RGBA rows,
-  converting Cairo's native-endian ARGB on Linux.
+  converting Cairo's native-endian ARGB on Linux and Windows.
 - On macOS, `attach_native_window` lends V UI's `NSWindow` to the Open and Save
   panels, confirmation sheets, appearance and title-bar color. The raster never
   closes that window.
@@ -38,6 +38,13 @@ positioning of marked IME text are limited.
 Foreground overrides use Core Text attributes on the shaped line. The host
 converts each UTF-8 span to a UTF-16 range before applying its color.
 [Core Text attribute documentation](https://developer.apple.com/documentation/coretext/string-attribute-name-constants)
+
+## Windows native dependencies
+
+Windows uses the hosted and headless image surfaces in `native_linux.h`.
+The V UI host supplies all window services. The standalone `open` API requires
+Linux or macOS. The Windows archive bundles the UCRT64 Cairo, Pango, GLib,
+and GObject DLLs and their dependencies beside the executable.
 
 ## Linux native dependencies
 

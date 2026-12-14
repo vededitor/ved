@@ -14,6 +14,13 @@ printf 'V UI source revision: %s\n' "$(git -C build/ui-modules/ui rev-parse HEAD
 
 host_os="$(uname -s)"
 cc="${CC:-}"
+ui_modules="$PWD/build/ui-modules"
+case "$host_os" in
+    MINGW*|MSYS*)
+        cc="${cc:-gcc}"
+        ui_modules="$(cygpath -m "$ui_modules")"
+        ;;
+esac
 if [[ -z "$cc" ]]; then
     # Sokol's macOS backend and the AppKit bridge are Objective-C.
     cc=$([[ "$host_os" == Darwin ]] && printf clang || printf cc)
@@ -29,5 +36,5 @@ printf 'Editor C compiler: %s\n' "$cc"
 # V UI's v.mod declares value semantics, so the ownership-checked editor
 # imports it like the standard library.
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc "$cc" -no-retry-compilation \
-    -d ui_custom_rendering -path "$PWD/build/ui-modules|@vlib" -o build/zed-editor cmd/editor
+    -d ui_custom_rendering -path "$ui_modules|@vlib" -o build/zed-editor cmd/editor
 printf 'Built %s/build/zed-editor\n' "$PWD"

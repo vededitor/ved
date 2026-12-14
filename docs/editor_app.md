@@ -1,6 +1,6 @@
 # Runnable basic text editor
 
-`cmd/editor` is a macOS and Linux desktop application over the translated
+`cmd/editor` is a macOS, Linux, and Windows desktop application over the translated
 `textbuffer` engine. The repository's root `main.v` is the combined module
 demonstration. Both targets use the latest unmodified production build of V
 with `-ownership` enabled.
@@ -15,6 +15,21 @@ headers that V UI's window backend compiles against.
 make
 ./build/zed-editor .
 ```
+
+On Windows x86-64, use Git Bash with MSYS2's UCRT64 `bin` directory first
+on `PATH`. Install `mingw-w64-ucrt-x86_64-gcc` and
+`mingw-w64-ucrt-x86_64-pango` through MSYS2. Package the editor before
+launching it so the Cairo and Pango DLLs are beside the executable.
+
+```sh
+bash scripts/update_v.sh
+V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_editor.sh
+bash scripts/package_editor.sh windows-x86_64
+```
+
+Extract `build/dist/zed-editor-windows-x86_64.zip` and run `zed-editor.exe`.
+Windows uses V UI for the window and Pango for text. The standalone X11 and
+AppKit test windows are specific to Linux and macOS.
 
 Pass a directory to open the project sidebar. Pass file paths to open tabs.
 The last file tab opened becomes active, and the last directory becomes the

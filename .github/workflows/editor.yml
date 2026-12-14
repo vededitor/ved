@@ -1,52 +1,79 @@
 name: Desktop editor
 on:
   push:
-    branches: [main]
-    paths:
-      - 'modules/application/editorapp/**'
-      - 'modules/platform/native/editorplatform/**'
-      - 'modules/application/editorui/**'
-      - 'modules/application/editorhost/**'
-      - 'modules/text/textbuffer/**'
-      - 'assets/**'
-      - 'cmd/editor/**'
-      - 'tests/desktop/editor_app/**'
-      - 'tests/ownership/editor_app_ownership/**'
-      - 'examples/editor_platform_probe/**'
-      - 'scripts/*editor*.sh'
-      - 'scripts/x11_bind_keysyms.c'
-      - 'scripts/x11_wait_tab_scroll.c'
-      - 'scripts/install_ui.sh'
-      - 'scripts/select_v.sh'
-      - 'scripts/update_v.sh'
-      - 'v.mod'
-      - '.github/workflows/editor.yml'
+    branches: [master, main]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  linux-editor:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+  build:
+    if: github.event.deleted != true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: linux-x86_64
+          - runner: macos-15
+            target: macos-arm64
+          - runner: windows-2025
+            target: windows-x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     env:
-      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
-      TMPDIR: ${{ github.workspace }}/build/tmp
+      ZED_EDITOR_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install native runtime and virtual display
+        if: runner.os == 'Linux'
         run: >-
           sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool xclip libcairo2 libpango-1.0-0
           libpangocairo-1.0-0 fonts-dejavu-core libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
           libegl-dev libgl1-mesa-dri libegl-mesa0
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pango
+      - name: Select UCRT64 tools for Git Bash
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: cygpath -w /ucrt64/bin >> "$GITHUB_PATH"
       - name: Build current unmodified V
-        run: bash scripts/update_v.sh
+        run: |
+          bash scripts/update_v.sh
+          echo "V_COMPILER=$PWD/build/toolchain/v/v" >> "$GITHUB_ENV"
       - name: Check document and application native memory behavior
+        if: runner.os != 'Windows'
         run: bash scripts/test_editor_app_asan.sh
-      - name: Run document, rendering and live V UI/X11 integration checks
+      - name: Build and test the editor with live X11 integration
+        if: runner.os == 'Linux'
         run: xvfb-run -a bash scripts/test_editor_app.sh --x11
+      - name: Build and test the editor with native rendering and V UI
+        if: runner.os == 'macOS'
+        run: bash scripts/test_editor_app.sh
+      - name: Build the Windows editor
+        if: runner.os == 'Windows'
+        run: bash scripts/build_editor.sh
+      - name: Smoke test and package the editor
+        run: bash scripts/package_editor.sh ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zed-editor-${{ matrix.target }}
+          path: build/dist/*
+          if-no-files-found: error
       - name: Retain rendered integration image
-        if: always()
+        if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: editor-render
@@ -55,17 +82,24 @@ jobs:
             build/editor-platform/raster.png
             build/editor-ui/x11-failure.log
 
-  macos-editor:
-    runs-on: macos-15
-    timeout-minutes: 30
-    env:
-      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
-      TMPDIR: ${{ github.workspace }}/build/tmp
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Build current unmodified V
-        run: bash scripts/update_v.sh
-      - name: Run document, native rendering and V UI host checks
-        run: bash scripts/test_editor_app.sh
-      - name: Check document and application native memory behavior
-        run: bash scripts/test_editor_app_asan.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zed-editor-*
+          merge-multiple: true
+          path: dist
+      - name: Publish all three builds together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          files=(zed-editor-linux-x86_64.tar.gz zed-editor-macos-arm64.tar.gz zed-editor-windows-x86_64.zip)
+          sha256sum "${files[@]}" > SHA256SUMS
+          gh release create --verify-tag --generate-notes --title "$GITHUB_REF_NAME" -- "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS

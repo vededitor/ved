@@ -76,7 +76,9 @@ fn start() ! {
 			return
 		}
 		if argument == '--version' {
-			println('zed-editor 0.1.0 (V ownership mode)')
+			release := $env('ZED_EDITOR_VERSION')
+			version := if release == '' { '0.1.0' } else { release }
+			println('zed-editor ${version} (V ownership mode)')
 			return
 		}
 		if argument == '--render' {

@@ -1,26 +1,33 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Concrete Linux ABI attachment for the V editor host. All editor decisions stay
-// in V. Cairo/Pango own real fonts and pixels; Xlib owns real windowing and IME.
+// Shared Linux and Windows raster. V UI owns the interactive window on Windows.
+// Xlib is used only by the standalone Linux window.
 #ifndef ZP_NATIVE_LINUX_H
 #define ZP_NATIVE_LINUX_H
+#ifndef _WIN32
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #endif
 #include <dlfcn.h>
+#else
+#include <windows.h>
+#endif
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
 #include <locale.h>
+#ifndef _WIN32
 #include <poll.h>
 #include <errno.h>
 #include <time.h>
 #include <unistd.h>
+#endif
+#include "pango_abi.h"
 #include "native_event.h"
 #include "native_text.h"
+#ifndef _WIN32
 #include "x11_abi.h"
-#include "pango_abi.h"
 
 #define ZP_CHUNK 32768u
 #define ZP_NODELETE 0x1000
@@ -48,9 +55,14 @@ typedef struct zp_transfer {
  struct zp_transfer *next;
 } zp_transfer;
 
+#endif
 typedef struct zp_host {
  void *lc,*lpc,*lp,*lg,*lx;
+#ifndef _WIN32
  Display *display; Window window; void *im,*ic;
+#else
+ void *glib;
+#endif
  void *surface,*cr,*layout,*font;
  double tab_font_size;
  int width,height,headless,clip_depth;
@@ -59,6 +71,7 @@ typedef struct zp_host {
  int click_count,click_x,click_y;
  uint32_t click_time;
  char error[512];
+#ifndef _WIN32
  Atom wm_delete,wm_protocols,clipboard,utf8,targets,incr,property,net_name;
  char *clipboard_text; size_t clipboard_len;
  char *pending_text; size_t pending_len;
@@ -66,9 +79,12 @@ typedef struct zp_host {
  int receiving,requesting,fallback_string,error_handler_installed;
  uint64_t clipboard_deadline;
  zp_transfer *outgoing;
+#endif
  void *(*cairo_image_surface_create)(int,int,int);
+#ifndef _WIN32
  void *(*cairo_xlib_surface_create)(Display*,Drawable,void*,int,int);
  void (*cairo_xlib_surface_set_size)(void*,int,int);
+#endif
  void *(*cairo_create)(void*);
  void (*cairo_destroy)(void*);
  void (*cairo_surface_destroy)(void*);
@@ -119,8 +135,9 @@ typedef struct zp_host {
  int (*pango_layout_xy_to_index)(void*,int,int,int*,int*);
  void (*pango_layout_get_cursor_pos)(void*,int,PangoRectangle*,PangoRectangle*);
  const PangoLogAttr *(*pango_layout_get_log_attrs_readonly)(void*,int*);
- int (*g_utf8_validate)(const char*,long,const char**);
+ int (*g_utf8_validate)(const char*,ptrdiff_t,const char**);
  void (*g_object_unref)(void*);
+#ifndef _WIN32
  Display *(*XOpenDisplay)(const char*);
  int (*XCloseDisplay)(Display*);
  int (*XDefaultScreen)(Display*);
@@ -157,6 +174,7 @@ typedef struct zp_host {
  int (*XSendEvent)(Display*,Window,Bool,long,XEvent*);
  int (*XFree)(void*);
  zp_x_error_handler (*XSetErrorHandler)(zp_x_error_handler);
+#endif
 } zp_host;
 
 static char zp_open_error[512];
@@ -179,6 +197,7 @@ static void zp_close(void *ptr) {
  if(h->font && h->pango_font_description_free)h->pango_font_description_free(h->font);
  if(h->cr && h->cairo_destroy)h->cairo_destroy(h->cr);
  if(h->surface && h->cairo_surface_destroy)h->cairo_surface_destroy(h->surface);
+#ifndef _WIN32
  if(h->ic && h->XDestroyIC)h->XDestroyIC(h->ic);
  if(h->im && h->XCloseIM)h->XCloseIM(h->im);
  if(h->window && h->XDestroyWindow)h->XDestroyWindow(h->display,h->window);
@@ -193,14 +212,31 @@ static void zp_close(void *ptr) {
  if(h->lg)dlclose(h->lg);
  if(h->lc)dlclose(h->lc);
  if(h->lx)dlclose(h->lx);
+#else
+ if(h->lpc)FreeLibrary(h->lpc);
+ if(h->lp)FreeLibrary(h->lp);
+ if(h->lg)FreeLibrary(h->lg);
+ if(h->lc)FreeLibrary(h->lc);
+ if(h->glib)FreeLibrary(h->glib);
+#endif
  free(h);
 }
+#ifndef _WIN32
 static int zp_load(zp_host *h,void **lib,const char *name) {
  *lib=dlopen(name,RTLD_NOW|RTLD_LOCAL|ZP_NODELETE);
  if(!*lib){snprintf(h->error,sizeof(h->error),"Cannot load %s: %s",name,dlerror());return 0;}
  return 1;
 }
 #define ZP_BIND(lib,name) do { *(void**)(&h->name)=dlsym(h->lib,#name); if(!h->name){snprintf(h->error,sizeof(h->error),"Missing native symbol %s",#name);goto fail;} } while(0)
+#else
+static int zp_load(zp_host *h,void **lib,const char *name) {
+ // Only load the packaged runtime and system dependencies.
+ *lib=LoadLibraryExA(name,NULL,LOAD_LIBRARY_SEARCH_APPLICATION_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);
+ if(!*lib){snprintf(h->error,sizeof(h->error),"Cannot load %s (error %lu)",name,GetLastError());return 0;}
+ return 1;
+}
+#define ZP_BIND(lib,name) do { *(FARPROC*)(&h->name)=GetProcAddress(h->lib,#name); if(!h->name){snprintf(h->error,sizeof(h->error),"Missing native symbol %s",#name);goto fail;} } while(0)
+#endif
 static int zp_ok(zp_host*h) {
  if(!h)return zp_fail(NULL,"native window has been released");
  int status=h->cr?h->cairo_status(h->cr):1;
@@ -217,7 +253,13 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  if(!h){zp_fail(NULL,"Cannot allocate native window owner");return NULL;}
  if(!zp_dimensions(width,height)){zp_fail(h,"Window dimensions exceed native surface limits");goto fail;}
  h->width=width;h->height=height;h->headless=headless!=0;h->scale=1;
+#ifndef _WIN32
  if(!zp_load(h,&h->lc,"libcairo.so.2") || !zp_load(h,&h->lpc,"libpangocairo-1.0.so.0") || !zp_load(h,&h->lp,"libpango-1.0.so.0") || !zp_load(h,&h->lg,"libgobject-2.0.so.0"))goto fail;
+#else
+ if(!zp_load(h,&h->lc,"libcairo-2.dll") || !zp_load(h,&h->lpc,"libpangocairo-1.0-0.dll") ||
+    !zp_load(h,&h->lp,"libpango-1.0-0.dll") || !zp_load(h,&h->lg,"libgobject-2.0-0.dll") ||
+    !zp_load(h,&h->glib,"libglib-2.0-0.dll"))goto fail;
+#endif
  ZP_BIND(lc,cairo_image_surface_create);ZP_BIND(lc,cairo_create);ZP_BIND(lc,cairo_destroy);
  ZP_BIND(lc,cairo_surface_destroy);ZP_BIND(lc,cairo_status);ZP_BIND(lc,cairo_surface_status);ZP_BIND(lc,cairo_status_to_string);
  ZP_BIND(lc,cairo_set_source_rgba);ZP_BIND(lc,cairo_paint);ZP_BIND(lc,cairo_rectangle);ZP_BIND(lc,cairo_fill);ZP_BIND(lc,cairo_move_to);
@@ -234,8 +276,14 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lp,pango_attr_weight_new);ZP_BIND(lp,pango_attr_style_new);
  ZP_BIND(lp,pango_layout_get_pixel_size);ZP_BIND(lp,pango_layout_get_baseline);ZP_BIND(lp,pango_layout_xy_to_index);ZP_BIND(lp,pango_layout_get_cursor_pos);
  ZP_BIND(lp,pango_layout_get_size);
- ZP_BIND(lp,pango_layout_get_log_attrs_readonly);ZP_BIND(lp,g_utf8_validate);ZP_BIND(lg,g_object_unref);
+ ZP_BIND(lp,pango_layout_get_log_attrs_readonly);ZP_BIND(lg,g_object_unref);
+#ifdef _WIN32
+ ZP_BIND(glib,g_utf8_validate);
+#else
+ ZP_BIND(lp,g_utf8_validate);
+#endif
  if(headless){h->surface=h->cairo_image_surface_create(0,width,height);}else{
+#ifndef _WIN32
   if(!zp_load(h,&h->lx,"libX11.so.6"))goto fail;
   ZP_BIND(lc,cairo_xlib_surface_create);ZP_BIND(lc,cairo_xlib_surface_set_size);
   ZP_BIND(lx,XOpenDisplay);ZP_BIND(lx,XCloseDisplay);ZP_BIND(lx,XDefaultScreen);ZP_BIND(lx,XRootWindow);ZP_BIND(lx,XDefaultVisual);
@@ -269,6 +317,9 @@ static void *zp_open(const char*title,int width,int height,int headless) {
   if(h->im)h->ic=h->XCreateIC(h->im,"inputStyle",0x408L,"clientWindow",h->window,"focusWindow",h->window,NULL);
   h->surface=h->cairo_xlib_surface_create(h->display,h->window,h->XDefaultVisual(h->display,screen),width,height);
   h->XMapWindow(h->display,h->window);h->XFlush(h->display);
+#else
+  zp_fail(h,"Windows requires a V UI hosted window");goto fail;
+#endif
  }
  if(!h->surface || h->cairo_surface_status(h->surface)){zp_fail(h,"Cannot create Cairo drawing surface");goto fail;}
  h->cr=h->cairo_create(h->surface);
@@ -286,9 +337,13 @@ static int zp_title(void *ptr,const char *title) {
  zp_host*h=(zp_host*)ptr;
  if(!h)return zp_fail(NULL,"native window has been released");
  if(h->headless)return zp_fail(h,"headless surfaces have no OS window title");
+#ifndef _WIN32
  h->XStoreName(h->display,h->window,title);
  h->XChangeProperty(h->display,h->window,h->net_name,h->utf8,8,0,(const unsigned char*)title,(int)strlen(title));
  return 1;
+#else
+ return zp_fail(h,"Windows titles require the V UI host");
+#endif
 }
 static int zp_resize(void *ptr,int width,int height) {
  zp_host*h=(zp_host*)ptr;
@@ -308,10 +363,14 @@ static int zp_resize(void *ptr,int width,int height) {
   h->g_object_unref(h->layout);h->cairo_destroy(h->cr);h->cairo_surface_destroy(h->surface);
   h->surface=surface;h->cr=cr;h->layout=layout;h->clip_depth=0;
   h->pango_layout_set_single_paragraph_mode(h->layout,1);
- }else h->cairo_xlib_surface_set_size(h->surface,width,height);
+ }
+#ifndef _WIN32
+ else h->cairo_xlib_surface_set_size(h->surface,width,height);
+#endif
  h->tab_font_size=0;
  h->width=width;h->height=height;return zp_ok(h);
 }
+#ifndef _WIN32
 // UI2's X11 window aborts when no display can be opened. Probe it first.
 static int zp_x11_display_available(void) {
  void *lib=dlopen("libX11.so.6",RTLD_NOW|RTLD_LOCAL);
@@ -323,6 +382,7 @@ static int zp_x11_display_available(void) {
  dlclose(lib);
  return display!=NULL;
 }
+#endif
 static int zp_resize_scaled(void *ptr,int width,int height,double scale) {
  zp_host*h=(zp_host*)ptr;
  if(!h)return zp_fail(NULL,"native window has been released");
@@ -539,7 +599,9 @@ static int zp_present(void *ptr) {
  zp_host*h=(zp_host*)ptr;
  if(!h)return zp_fail(NULL,"native window has been released");
  h->cairo_surface_flush(h->surface);
+#ifndef _WIN32
  if(h->display)h->XFlush(h->display);
+#endif
  return zp_ok(h);
 }
 static int zp_write_png(void*ptr,const char*path) {
@@ -567,6 +629,7 @@ static uint64_t zp_pixel_checksum(void*ptr) {
  return hash;
 }
 
+#ifndef _WIN32
 static char *zp_copy(const char*bytes,size_t len) {
  char*result=(char*)malloc(len+1);
  if(result){if(len)memcpy(result,bytes,len);result[len]=0;}return result;
@@ -809,4 +872,16 @@ static int zp_poll(void*ptr,int wait_ms,zp_event*out) {
  }
  return 0;
 }
+#else
+// Only the hosted path can receive events or access the clipboard on Windows.
+static int zp_poll(void *ptr,int wait_ms,zp_event *out) {
+ zp_fail(ptr,"Polling requires the V UI host");return -1;
+}
+static int zp_clipboard_set(void *ptr,const char *text,int len) {
+ return zp_fail(ptr,"Clipboard requires the V UI host");
+}
+static int zp_clipboard_request(void *ptr) {
+ return zp_fail(ptr,"Clipboard requires the V UI host");
+}
+#endif
 #endif

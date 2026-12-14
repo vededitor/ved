@@ -4,7 +4,13 @@ cd "$(dirname "$0")/.."
 
 has_unicode() {
     local v_root
-    v_root="$("$1" env VROOT 2>/dev/null)" && [[ -n "$v_root" && -d "$v_root/vlib/unicode" ]]
+    v_root="$("$1" env VROOT 2>/dev/null)" || return 1
+    v_root="${v_root%$'\r'}"
+    [[ -n "$v_root" ]] || return 1
+    case "$v_root" in
+        [A-Za-z]:*) v_root="$(cygpath -u "$v_root")" || return 1 ;;
+    esac
+    [[ -d "$v_root/vlib/unicode" ]]
 }
 
 if [[ -n "${V_COMPILER:-}" ]]; then

@@ -42,15 +42,26 @@ fi
 
 revision="$(git -C "$v_dir" rev-parse HEAD)"
 build_flags='-prod -d ownership -prealloc -parallel-cc'
+compiler=v
+case "$(uname -s)" in
+    MINGW*|MSYS*) compiler=v.exe; build_flags='-prod -d ownership -cc gcc' ;;
+esac
 receipt="$v_dir/.git/zed-production-build"
 build_identity() {
     printf '%s\n' "$revision" "$build_flags"
-    git -C "$v_dir" hash-object -- v
+    git -C "$v_dir" hash-object -- "$compiler"
 }
 
-if [[ "${1:-}" == --reuse && -x "$v_dir/v" && -r "$receipt" ]] &&
+if [[ "${1:-}" == --reuse && -x "$v_dir/$compiler" && -r "$receipt" ]] &&
     [[ "$(cat "$receipt")" == "$(build_identity)" ]]; then
     printf 'Reusing the production V compiler for %s\n' "$revision"
+elif [[ "$compiler" == v.exe ]]; then
+    (
+        cd "$v_dir"
+        MSYS2_ARG_CONV_EXCL='*' cmd.exe /c makev.bat -gcc
+        ./v.exe -prod -d ownership -cc gcc self
+    )
+    build_identity > "$receipt"
 else
     # The upstream two-stage bootstrap skips a redundant optimized self-build.
     make -C "$v_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS="$build_flags"
@@ -58,4 +69,4 @@ else
 fi
 
 printf 'V source revision: %s\n' "$revision"
-"$v_dir/v" -version
+"$v_dir/$compiler" -version

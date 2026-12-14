@@ -5,7 +5,7 @@ test organization and translation provenance.
 
 ## Run the basic desktop editor
 
-The desktop editor runs on macOS and Linux X11/XWayland. It connects the
+The desktop editor targets macOS, Linux X11/XWayland, and Windows. It connects the
 translated `textbuffer` engine to native text rendering and local files. Its
 window, event loop, input, clipboard and title belong to V UI, and the editor's
 Core Text or Pango raster is presented in that window unchanged.
@@ -49,6 +49,28 @@ ownership-checked editor imports latest upstream V UI directly. Use
 These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
+
+## Desktop builds and releases
+
+The [Desktop editor workflow](.github/workflows/editor.yml) builds Linux x86-64,
+macOS ARM64, and Windows x86-64 archives for pull requests, pushes to `master` or `main`,
+tag pushes, and manual runs. Each job renders a PNG with the packaged editor.
+Download test builds from the workflow run.
+
+**Every pushed tag triggers a GitHub Release** once all three builds pass.
+Use a fresh version tag for each release. For example, to release the current
+commit as `v1.2.3`, run the following commands.
+
+```sh
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+The release includes generated notes, two tarballs, a Windows ZIP, and
+`SHA256SUMS`. The tag supplies the editor version. Only the release job has
+write access through the built-in GitHub token. Manual runs never publish.
+Extract the entire Windows ZIP so the runtime DLLs stay beside `zed-editor.exe`.
+See the [build guide](docs/editor_app.md#build-and-run) for platform dependencies.
 
 ## Twenty-source ownership batch: selected ranks 821–980
 
