@@ -47,6 +47,7 @@ mut:
 	refresh_start int
 	refresh_ordinal int
 	refresh_excerpt string
+	refresh_line_hash u64
 	refresh_partial bool
 	refresh_column u32
 	refresh_indent ?editorapp.ProjectMatchIndent
@@ -633,6 +634,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_start = result.range.start
 	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
+	search.refresh_line_hash = result.line_hash
 	// Replacements update ranges and columns but leave the original excerpt
 	// on every match sharing the edited line. Use the updated offset there.
 	edited_line := search.matches.any(it.path == result.path && it.replacement != none
@@ -1100,6 +1102,8 @@ fn (mut editor Editor) retain_dirty_search_paths() {
 
 fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32, indent ?editorapp.ProjectMatchIndent) int {
 	mut found := -1
+	mut candidates := 0
+	mut same_line := -1
 	for index, result in search.matches {
 		if result.path != *path { continue }
 		if original := indent {
@@ -1108,10 +1112,15 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 				|| result.location.column - other.columns != column - original.columns
 				|| result.excerpt[other.excerpt_bytes..] != (*excerpt)[original.excerpt_bytes..] { continue }
 		} else if result.location.column != column || result.excerpt != *excerpt { continue }
-		if found >= 0 { return -1 }
 		found = index
+		candidates++
+		if result.line_hash == search.refresh_line_hash {
+			if same_line >= 0 { return -1 }
+			same_line = index
+		}
 	}
-	return found
+	// Only break ties. An edit outside a unique preview can change its hash.
+	return if candidates > 1 { same_line } else { found }
 }
 
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {

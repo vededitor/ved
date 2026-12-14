@@ -855,6 +855,7 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 			line_breaks: line_breaks
 			path: editor.project_search.matches[index].path.clone()
 			excerpt: editor.project_search.matches[index].excerpt.clone()
+			line_hash: editor.project_search.matches[index].line_hash
 			indent: editor.project_search.matches[index].indent
 			range: editorapp.SelectionRange{ start: start, end: end }
 			location: editorapp.FileLocation{ line: u32(position.row + 1), column: u32(position.column + 1) }

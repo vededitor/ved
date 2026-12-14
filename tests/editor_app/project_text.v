@@ -922,6 +922,31 @@ fn check_project_refresh_moved_match(root &string) ! {
 	assert editor.document().selected_text() == 'needle'
 }
 
+fn check_project_refresh_clipped_lines(root &string) ! {
+	for left in [false, true] {
+		project := os.join_path(*root, 'clipped search lines ${left}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		// The match columns and visible excerpts are identical. Only
+		// the text outside the preview distinguishes these lines.
+		common := if left { 'π'.repeat(40) + 'needle' } else { 'needle' + 'π'.repeat(90) }
+		first := if left { 'A' + common + '\n' } else { common + 'A\n' }
+		second := first.replace('A', 'B')
+		os.write_file(path, first + second)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		os.write_file(path, second + first)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().selected_text() == 'needle'
+		assert editor.document().position(editor.document().anchor).row == 0
+	}
+}
+
 fn check_capped_refresh_excerpt(root &string) ! {
 	$if macos {
 		for route in ['partial', 'complete', 'rename', 'undo'] {
@@ -1211,6 +1236,7 @@ fn check_project_text_search(root &string) ! {
 		check_project_refresh_indentation(root, true, width)!
 	}
 	check_project_refresh_moved_match(root)!
+	check_project_refresh_clipped_lines(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!

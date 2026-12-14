@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import hash
 import os
 import textbuffer as tb
 
@@ -26,6 +27,7 @@ pub:
 	// Zero-based occurrence within the file, stable across replacements.
 	ordinal  int
 	excerpt  string
+	line_hash u64
 	indent   ProjectMatchIndent
 	location FileLocation
 	range    SelectionRange
@@ -128,7 +130,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	mut line_start := 0
-	mut content_start := 0
+	mut content_start := -1
+	mut line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
 	mut column := u32(1)
@@ -138,7 +141,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 		// A match beginning on the newline belongs to the preceding line.
 		for found.start > line_end {
 			line_start = line_end + 1
-			content_start = line_start
+			content_start = -1
 			line_end = text.index_after('\n', line_start) or { text.len }
 			line++
 			column = 1
@@ -148,12 +151,19 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			column_at = next_scalar(text, column_at)
 			column++
 		}
-		for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
+		if content_start < 0 {
+			content_start = line_start
+			for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
+			// Hash once per matched line, excluding indentation. A clipped
+			// excerpt can look identical to one from a different line.
+			line_hash = hash.sum64_string((*text)[content_start..line_end], 0)
+		}
 		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
 			excerpt: excerpt
+			line_hash: line_hash
 			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found
