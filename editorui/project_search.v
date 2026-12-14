@@ -142,10 +142,27 @@ fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 	}
 }
 
-fn (mut editor Editor) refresh_search_after_save_as(source &string, destination &string) {
-	if editor.project_search.searched.len == 0 || *source == *destination { return }
-	// Follow a chosen match in the saved tab, or a pending F5 selection.
-	// Keep an unrelated selection in place while the two paths are rescanned.
+fn (mut editor Editor) refresh_discarded_search_link(path &string) {
+	if !editor.project_search.has_edited_link(path) { return }
+	// Replacement rows keep the search tab connected to undo and redo.
+	// Revisit suppressed aliases without dropping those rows.
+	if relative := editor.project_search_relative(path) {
+		defer { drop_owned(relative) }
+		for result in editor.project_search.matches {
+			if result.path == relative && result.replacement != none {
+				editor.rescan_project_paths(editor.project_search.files.root.clone())
+				return
+			}
+		}
+	}
+	editor.refresh_search_after_document_change(path, path)
+}
+
+// Discard and reload revisit one path. Save As also revisits the new path.
+fn (mut editor Editor) refresh_search_after_document_change(source &string, destination &string) {
+	if editor.project_search.searched.len == 0 { return }
+	// Follow a chosen match or a pending F5 selection without moving an
+	// unrelated selection during the rescan.
 	old_path := editor.project_search_relative(source) or { ''.to_owned() }
 	new_path := editor.project_search_relative(destination) or { ''.to_owned() }
 	defer {
@@ -162,10 +179,8 @@ fn (mut editor Editor) refresh_search_after_save_as(source &string, destination 
 	}
 	restore := editor.project_search.refresh_path.len > 0
 		&& (editor.project_search.refresh_path == old_path || editor.project_search.refresh_path == new_path)
-	// The old path now reads from disk. The new path uses the saved tab.
-	// Either can be outside a folder search.
 	old_in_search := editor.invalidate_search_path(source, false)
-	new_in_search := editor.invalidate_search_path(destination, false)
+	new_in_search := *source != *destination && editor.invalidate_search_path(destination, false)
 	if restore {
 		editor.project_search.refresh_path = if new_path.len > 0 && editor.project_search.included(&new_path)
 			&& !editor.project_search_skips_ignored(destination) {

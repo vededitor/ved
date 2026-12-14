@@ -156,6 +156,7 @@ fn (mut editor Editor) reload_document() {
 		return
 	}
 	editor.tabs[active].restore_reloaded_view(adjusted)
+	editor.refresh_discarded_search_link(&editor.tabs[active].document.path)
 	editor.redraw_with_caret()
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }
@@ -886,7 +887,9 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 		editor.report(err.msg())
 		return false
 	}
-	editor.refresh_search_after_save_as(&source, &editor.tabs[active].document.path)
+	if source != editor.tabs[active].document.path {
+		editor.refresh_search_after_document_change(&source, &editor.tabs[active].document.path)
+	}
 	editor.remember_recent_file(active)
 	editor.reveal_activated_project_file()
 	editor.prompt = .none
