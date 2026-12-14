@@ -26,6 +26,7 @@ mut:
 	headers [][]Header
 	mapped_owners []string
 	operation_error bool
+	empty_result bool
 }
 fn fixture(models []AvailableModel, api_key ?string) Fixture {
 	return Fixture{ snapshot: arc.new(StateSnapshot{ settings: Settings{ api_url_value: 'https://initial', available_models: models, custom_headers: [Header{ name: 'X-Test', value: 'one' }] }, api_key: api_key, authenticated: api_key != none }) }
@@ -71,6 +72,7 @@ fn (mut host Fixture) start_response(_ &Resource, provider &string, url &string,
 }
 fn (mut host Fixture) poll_operation(_ &Resource) !OperationPoll {
 	host.calls << 'poll'
+	if host.empty_result { return OperationPoll{ state: .ready } }
 	if host.operation_error { return error('HTTP failed') }
 	if host.operation_pending > 0 { host.operation_pending--; return OperationPoll{} }
 	return OperationPoll{ state: .ready, streams: [native_owner()] }
@@ -282,4 +284,43 @@ fn (mut host Fixture) drop() {
  for host.headers.len > 0 { drop_owned(host.headers.pop()) }
  for host.mapped_owners.len > 0 { drop_owned(host.mapped_owners.pop()) }
  unsafe { host.limiters.free(); host.permit_weaks.free(); host.requests.free(); host.calls.free(); host.urls.free(); host.keys.free(); host.provider_names.free(); host.headers.free(); host.mapped_owners.free() }
+}
+
+fn exercise_failed_response() {
+	mut host := fixture([sample_model(false, .low)], 'key')
+	host.operation_error = true
+	provider := new_provider(arc.new('failed'.to_owned()), native_owner(), native_owner(), mut host)
+	model := provider.default_model(mut host) or { panic('model') }
+	refs := provider.provider_id.strong_count()
+	mut future := provider.stream_completion(&model, sample_request(), mut host)
+	executor := future.executors[0].downgrade()
+	if _ := future.poll(mut host) { assert false } else { assert err.msg() == 'HTTP failed' }
+	assert !permit_alive(&host.permit_weaks[0])
+	assert !permit_alive(&executor)
+	assert provider.provider_id.strong_count() == refs
+	if _ := future.poll(mut host) { assert false } else { assert err.msg().contains('already finished') }
+}
+
+fn test_failed_response_releases_executor_and_compaction_owner_before_drop() {
+	exercise_failed_response()
+	assert C.zed_openai_compatible_live() == 0
+}
+
+fn exercise_empty_result() {
+	mut host := fixture([sample_model(true, none)], 'key')
+	host.empty_result = true
+	provider := new_provider(arc.new('empty'.to_owned()), native_owner(), native_owner(), mut host)
+	model := provider.default_model(mut host) or { panic('model') }
+	mut future := provider.stream_completion(&model, sample_request(), mut host)
+	if _ := future.tasks[0].poll(mut host) { assert false } else {
+		assert err.msg() == 'HTTP adapter did not return one response stream'
+	}
+	assert !permit_alive(&host.permit_weaks[0])
+	assert future.tasks[0].operations.len == 0
+	if _ := future.tasks[0].poll(mut host) { assert false } else { assert err.msg().contains('already finished') }
+}
+
+fn test_invalid_ready_result_ends_stream_and_releases_operation() {
+	exercise_empty_result()
+	assert C.zed_openai_compatible_live() == 0
 }

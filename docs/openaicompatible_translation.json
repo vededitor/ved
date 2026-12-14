@@ -4,7 +4,7 @@
   "source_bytes": 23892,
   "source_lines": 703,
   "source_blob": "449a5db64350cc0d9995b290de46c16aef8acc93",
-  "status": "reserved",
+  "status": "completed",
   "production_lines": 440,
   "module": "openaicompatible",
   "translation_map": "docs/openaicompatible_translation.json",
@@ -277,5 +277,21 @@
     }
   ],
   "ownership": "Actual Arc provider identifiers, state/native HTTP/credential/limiter/executor owners; named catalog/settings borrows; consumed requests and lazy polling futures retain permits until stream destruction. Native allocation probes and Weak observations cover cleanup.",
-  "adapters": "docs/openaicompatible.md"
+  "adapters": "docs/openaicompatible.md",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "openaicompatible/provider_test.v"
+    ],
+    "test_functions": 8,
+    "execution": "Behavior tests, positive settings fixture and examples/top800_after400_batch10 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "scripts/audit_top800_after400_batch10.py verified the pinned blob, 26 production functions and four comments.",
+    "ownership_fixture": "openaicompatible/ownership_fixtures/request_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use a fixture host. Live HTTP requests and credential storage were not exercised."
+  }
 }

@@ -42,32 +42,37 @@ fn (provider &OpenAiCompatibleLanguageModelProvider) stream_task(request_limiter
 fn release_resources(mut values []arc.Arc[Resource]) {
 	for values.len > 0 { mut native := values.pop(); native.drop() }
 }
+fn (mut task StreamTask) fail_stream() {
+	task.finished = true
+	release_resources(mut task.operations)
+	release_resources(mut task.permits)
+}
 pub fn (mut task StreamTask) poll(mut host Host) !StreamPoll {
 	if task.finished { return error('completion future has already finished') }
 	if task.permits.len == 0 {
-		mut grant := host.acquire_stream_permit(task.limiter.get()) or { task.finished = true; return err }
+		mut grant := host.acquire_stream_permit(task.limiter.get()) or { task.fail_stream(); return err }
 		if grant.state == .pending { return StreamPoll{} }
-		if grant.owners.len != 1 { task.finished = true; return error('limiter adapter did not return one permit') }
+		if grant.owners.len != 1 { task.fail_stream(); return error('limiter adapter did not return one permit') }
 		task.permits << grant.owners.pop()
 	}
 	if task.operations.len == 0 {
 		api_key := task.context.api_key or {
-			task.finished = true
-			release_resources(mut task.permits)
+			task.fail_stream()
 			return CompletionError{ kind: .no_api_key, provider: task.context.provider.get().clone() }
 		}
 		request := task.requests.pop()
-		operation := start_wire_request(&task.context, &api_key, request, mut host) or { task.finished = true; release_resources(mut task.permits); return err }
+		operation := start_wire_request(&task.context, &api_key, request, mut host) or { task.fail_stream(); return err }
 		task.operations << operation
 	}
 	mut result := host.poll_operation(task.operations[0].get()) or {
-		task.finished = true
-		release_resources(mut task.permits)
-		release_resources(mut task.operations)
+		task.fail_stream()
 		return err
 	}
 	if result.state == .pending { return StreamPoll{} }
-	if result.streams.len != 1 { return error('HTTP adapter did not return one response stream') }
+	if result.streams.len != 1 {
+		task.fail_stream()
+		return error('HTTP adapter did not return one response stream')
+	}
 	task.finished = true
 	release_resources(mut task.operations)
 	return StreamPoll{ ready: true, streams: [LimitedStream{ owners: [result.streams.pop(), task.permits.pop()] }] }
@@ -92,7 +97,13 @@ fn release_tasks(mut tasks []StreamTask) { for tasks.len > 0 { drop_owned(tasks.
 pub fn (mut task CompletionTask) poll(mut host Host) !CompletionPoll {
 	if task.finished { return error('completion future has already finished') }
 	if failure := task.failure { task.finished = true; return failure }
-	mut result := task.tasks[0].poll(mut host) or { task.finished = true; release_tasks(mut task.tasks); return err }
+	mut result := task.tasks[0].poll(mut host) or {
+		task.finished = true
+		release_tasks(mut task.tasks)
+		release_resources(mut task.executors)
+		for task.compaction_owners.len > 0 { drop_owned(task.compaction_owners.pop()) }
+		return err
+	}
 	if !result.ready { return CompletionPoll{} }
 	mut raw := take_limited(mut result)
 	permit := raw.owners.pop()

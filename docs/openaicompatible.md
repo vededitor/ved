@@ -12,6 +12,8 @@ The completion entry point clears inherited speed before converting either API r
 
 `StreamTask.poll` implements the captured HTTP closure and limiter/await sequence. It captures the API URL, key, custom headers, shared client, and provider name when the future is created. It waits for its limiter permit, rejects absent keys without a network operation, starts its request once, waits for completion, and moves the raw stream and permit to the result. `CompletionTask.poll` applies the corresponding external event mapper and the background executor in source order. The Responses mapper receives the shared compaction owner. Permits remain owned by the returned completion stream; cancellation or an error releases pending operations and permits.
 
+A ready HTTP operation must return exactly one stream. An invalid count ends the task and releases the operation and permit immediately. A failed completion also releases the background executor and compaction owner before returning the error. The tests retain the failed future to check these releases and verify that a second poll cannot restart the operation.
+
 ## Typed dependency boundaries
 
 `Host` represents methods implemented in missing GPUI, API-compatible state, credential, limiter, HTTP, mapper, and background-executor modules. The state factory performs the source closure's settings lookup by provider id. `state_snapshot` returns an immutable shared snapshot; its optional key must be the result of `ApiKeyState.key` for that snapshot's URL, read consistently with settings. `ModelCatalog` retains this Arc and exposes a named-lifetime slice borrow. Replacing application settings can publish a new snapshot while an existing catalog remains valid.
