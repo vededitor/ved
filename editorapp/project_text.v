@@ -36,6 +36,7 @@ pub:
 	// Zero-based occurrence within the file, stable across replacements.
 	ordinal  int
 	excerpt  string
+	excerpt_clipped bool
 	line_hash u64
 	trimmed_hash u64
 	spacing  ProjectMatchSpacing
@@ -114,8 +115,7 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 // Mark the selected occurrence before folding. Unicode case folding can
 // expand a character before the match and change its source column.
 pub fn (result &ProjectTextMatch) folded_excerpt() string {
-	if result.line_breaks != 0 || result.replacement != none
-		|| result.excerpt.starts_with('…') || result.excerpt.ends_with('…') { return '' }
+	if result.line_breaks != 0 || result.replacement != none || result.excerpt_clipped { return '' }
 	mut text := result.excerpt.runes()
 	mut at := int(result.location.column) - 1
 	if at < 0 || at >= text.len { return '' }
@@ -222,11 +222,12 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			spaced_context = project_context_hash(&continuation, spacing_hash, true)
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
-		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
+		excerpt, indent, clipped := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
 			excerpt: excerpt
+			excerpt_clipped: clipped
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
 			spacing: if (*text)[found.start..found.end].trim_left(' \t').len > 0 {
@@ -270,7 +271,7 @@ fn project_context_hash(text &string, seed u64, collapse bool) u64 {
 	return hash.sum64(content, seed)
 }
 
-fn project_match_excerpt(text &string, start int, content_start int, end int, offset int, indent_hash u64) (string, ProjectMatchIndent) {
+fn project_match_excerpt(text &string, start int, content_start int, end int, offset int, indent_hash u64) (string, ProjectMatchIndent, bool) {
 	left := floor_boundary(text, imax(start, offset - 64))
 	right := floor_boundary(text, imin(end, offset + 160))
 	prefix := if left > start { '…' } else { '' }
@@ -281,5 +282,5 @@ fn project_match_excerpt(text &string, start int, content_start int, end int, of
 		source_hash: indent_hash
 		excerpt_bytes: if left <= content_start { prefix.len + imin(content_start, right) - left } else { 0 }
 	}
-	return prefix + (*text)[left..right].replace('\t', ' ') + suffix, indent
+	return prefix + (*text)[left..right].replace('\t', ' ') + suffix, indent, left > start || right < end
 }

@@ -1063,6 +1063,34 @@ fn check_project_refresh_case_change(root &string) ! {
 	}
 }
 
+fn check_project_refresh_case_ellipsis(root &string) ! {
+	for mode in ['leading', 'trailing', 'clipped'] {
+		project := os.join_path(*root, 'refresh ellipsis ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		first := 'needle first\n'
+		prefix := if mode == 'leading' { '…' } else { '' }
+		// The clipped previews hide different suffixes. Case folding alone
+		// must not identify them as the same complete line.
+		suffix := if mode == 'clipped' { 'π'.repeat(90) + 'A' } else if mode == 'trailing' {
+			'…'
+		} else { '' }
+		os.write_file(path, first + prefix + 'needle' + suffix)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		inserted := prefix + 'needle other\n'
+		os.write_file(path, first + inserted + prefix + 'NEEDLE' + suffix.replace('A', 'B'))!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		expected := if mode == 'clipped' { first.len } else { first.len + inserted.len + prefix.len }
+		assert editor.document().anchor == expected, project
+	}
+}
+
 fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 	for left in [false, true] {
 		project := os.join_path(*root, 'clipped search lines ${left} ${reindent}')
@@ -1687,6 +1715,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_duplicate_order(root)!
 	check_project_refresh_duplicate_variants(root)!
 	check_project_refresh_case_change(root)!
+	check_project_refresh_case_ellipsis(root)!
 	for reindent in [false, true] {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!

@@ -855,6 +855,7 @@ fn (mut editor Editor) shift_project_matches(first int, texts &[]string, tab int
 			line_breaks: line_breaks
 			path: editor.project_search.matches[index].path.clone()
 			excerpt: editor.project_search.matches[index].excerpt.clone()
+			excerpt_clipped: editor.project_search.matches[index].excerpt_clipped
 			line_hash: editor.project_search.matches[index].line_hash
 			trimmed_hash: editor.project_search.matches[index].trimmed_hash
 			spacing: editor.project_search.matches[index].spacing
