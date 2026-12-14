@@ -896,7 +896,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 
 fn (mut editor Editor) save_as_target(active int, target string) ! {
 	if target == editor.tabs[active].document.path && editor.tabs[active].document.has_saved_file() {
-		editor.project.save_tracked_document(mut editor.tabs[active].document)!
+		editor.save_tab(active)!
 		return
 	}
 	$if macos {

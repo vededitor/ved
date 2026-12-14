@@ -38,7 +38,10 @@ fn (mut editor Editor) save_tab(index int) ! {
 		return
 	}
 	first_save := !editor.tabs[index].document.has_saved_file()
+	// Check before atomic replacement gives the tab a new file identity.
+	refresh_links := editor.project_search.has_edited_link(&editor.tabs[index].document.path)
 	editor.project.save_tracked_document(mut editor.tabs[index].document)!
+	if refresh_links { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 	if first_save {
 		editor.remember_recent_file(index)
 		if index == editor.active_tab { editor.reveal_activated_project_file() }

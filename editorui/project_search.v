@@ -520,10 +520,12 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 		progress.saved++
 	}
 	for index in buffers {
+		refresh_links := editor.project_search.has_edited_link(&editor.project_search.buffers[index].document.path)
 		editor.project.save_tracked_document(mut editor.project_search.buffers[index].document) or {
 			return error('Cannot save ${editor.project_search.buffers[index].document.path}. ${err.msg()}')
 		}
 		editor.project_search.buffers[index].saved_replacement = true
+		if refresh_links { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 		progress.saved++
 	}
 }
@@ -799,6 +801,13 @@ fn (mut search ProjectTextSearch) remember_edited_link(path &string) {
 	search.edited_links[key] = true
 }
 
+fn (search &ProjectTextSearch) has_edited_link(path &string) bool {
+	if search.edited_links.len == 0 { return false }
+	key := project_hard_link_key(path) or { return false }
+	defer { drop_owned(key) }
+	return key in search.edited_links
+}
+
 fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	// Search open buffers first so modified and newly named files participate.
 	// The canonical project-relative identity prevents duplicate disk results.
@@ -841,15 +850,10 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	}
 	// All edited buffers run before disk candidates. Keep independent edits
 	// under both names, but don't offer stale disk matches through an alias.
-	if editor.project_search.edited_links.len > 0 {
-		if key := project_hard_link_key(&target) {
-			defer { drop_owned(key) }
-			if key in editor.project_search.edited_links {
-				// A later rescan can search this alias once the edit moves away.
-				editor.project_search.seen.delete(relative.clone())
-				return true
-			}
-		}
+	if editor.project_search.has_edited_link(&target) {
+		// A later rescan can search this alias once the edit moves away.
+		editor.project_search.seen.delete(relative.clone())
+		return true
 	}
 	editorapp.search_project_file(&target, &relative, query, project_search_probe_limit,
 		mut editor.project_search.matches, editor.project_search_options)

@@ -1639,6 +1639,14 @@ fn check_folder_search_after_external_save_as(root &string) ! {
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(alias)
 		assert editor.document().anchor == 'first '.len
+		// A regular atomic save also separates the tab from its old alias.
+		send(mut editor, `3`, platform.mod_super, '')
+		assert editor.document().path == os.real_path(other)
+		send(mut editor, `s`, platform.mod_super, '')
+		settle_project_search(mut editor)
+		assert os.read_file(other)! == 'unsaved other cat'
+		assert os.read_file(os.join_path(folder, 'other-alias.txt'))! == 'other cat'
+		assert editor.project_match_paths() == ['alias.txt', 'other-alias.txt']
 	}
 }
 
@@ -1869,6 +1877,30 @@ fn check_project_replace_scope(root &string) ! {
 		assert os.read_file(outer)! == 'cat outside' && os.read_file(inner)! == 'cat inside'
 		send(mut editor, `s`, cmd | platform.mod_alt, '')
 		assert os.read_file(outer)! == 'dog outside' && os.read_file(inner)! == 'fox inside'
+	}
+}
+
+fn check_saved_search_replacement_alias(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'saved search replacement alias')
+		os.mkdir_all(project.clone())!
+		path := os.join_path(project, 'a.txt')
+		alias := os.join_path(project, 'b.txt')
+		os.write_file(path, 'cat')!
+		os.link(path, alias)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.search_tab_unsaved() && editor.project_match_paths().len == 0
+		send(mut editor, `s`, platform.mod_super, '')
+		settle_project_search(mut editor)
+		assert os.read_file(path)! == 'dog' && os.read_file(alias)! == 'cat'
+		assert editor.project_match_paths() == ['b.txt']
 	}
 }
 
@@ -3442,6 +3474,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	check_refresh_replacements(root)!
 	check_project_replacement_alias(root)!
+	check_saved_search_replacement_alias(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
