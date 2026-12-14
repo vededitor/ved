@@ -1,0 +1,125 @@
+{
+  "module": "collabservers",
+  "rank": 1027,
+  "source_path": "crates/collab/src/db/queries/servers.rs",
+  "source_blob": "da6ff77cf0c5405834939e346ba1ea613199d430",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      230
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Database",
+      "rust": "create_server",
+      "source_line": 4,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "create_server"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "stale_server_resource_ids",
+      "source_line": 18,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "stale_server_resource_ids"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "delete_stale_channel_chat_participants",
+      "source_line": 69,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "delete_stale_channel_chat_participants"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "clear_old_worktree_entries",
+      "source_line": 93,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "clear_old_worktree_entries"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "delete_stale_servers",
+      "source_line": 194,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "delete_stale_servers"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "stale_server_ids",
+      "source_line": 214,
+      "file": "collabservers/collabservers.v",
+      "symbols": [
+        "stale_server_ids"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// Creates a new server in the given environment.",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Returns the IDs of resources associated with stale servers.",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "///",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// A server is stale if it is in the specified `environment` and does not",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// match the provided `new_server_id`.",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// Delete all channel chat participants from previous servers",
+      "file": "collabservers/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "/// Deletes any stale servers in the environment that don't match the `new_server_id`.",
+      "file": "collabservers/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The backend runs numbered parameterized statements on a single connection. Compile with -d libpq and libpq on the pkg-config path for connect_postgres. The synchronous driver leaves scheduling and connection pooling to the host.",
+    "Tests use temporary tables on in-memory SQLite by default. With -d libpq, ZED_TEST_PG selects an isolated PostgreSQL connection. The live collaboration RPC service was not exercised."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "collabservers/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "SQLite normal, Clang -O3 and ASan/UBSan runs on macOS. PostgreSQL 18.6 normal and ASan/UBSan runs with -d libpq on temporary local clusters. Sanitizer leak detection disabled.",
+    "ownership_positive": "collabservers/ownership_fixtures/positive_ids.v.txt",
+    "ownership_rejection": "collabservers/ownership_fixtures/reject_move.v.txt"
+  }
+}
