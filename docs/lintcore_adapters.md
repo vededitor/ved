@@ -16,7 +16,12 @@ state. Five passes are external sibling implementations, explicitly marked by
 `LintRegistration.external`; this module implements the two local passes. A host
 must connect the registration model to dylint's native ABI and configuration API.
 
-The raw token scanner follows Rust byte offsets, including raw hash delimiters,
-byte-string prefixes and escaped quotes. A Rust-compatible string escaper supplies the
-fallback for source-less string literals, including braces around Unicode escape
-code points and the Rust null escape and the scanner preserves exact original syntax when present.
+The await visitor uses the ordered `children` list when populated. Otherwise it
+follows the named call, receiver, argument and closure body fields. Blocks and
+other expressions without dedicated operand fields need explicit children.
+
+The raw token scanner preserves the original literal syntax, including raw hash
+delimiters, byte-string prefixes and escaped quotes. If no token is available,
+the suggestion formats the decoded text using Rust debug escapes. The local
+Unicode 18 escape table comes from the repository's generated Rust 1.100 table
+in `gpuiprofiler/debug_unicode.v`.

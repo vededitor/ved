@@ -6,7 +6,7 @@
   "source_lines": 569,
   "source_blob": "851ffb739b7b8397766b10d211a7dc706b7a2a6b",
   "production_lines": 527,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/lintcore_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -47,7 +47,7 @@
     {
       "rust": "str_literal_contents",
       "rust_owner": "free",
-      "source_line": 195,
+      "source_line": 197,
       "file": "lintcore/lints.v",
       "symbols": [
         "str_literal_contents"
@@ -56,7 +56,7 @@
     {
       "rust": "call_def_id",
       "rust_owner": "free",
-      "source_line": 211,
+      "source_line": 215,
       "file": "lintcore/lints.v",
       "symbols": [
         "call_def_id"
@@ -65,7 +65,7 @@
     {
       "rust": "is_interesting_shared_string_constructor",
       "rust_owner": "free",
-      "source_line": 225,
+      "source_line": 241,
       "file": "lintcore/lints.v",
       "symbols": [
         "is_interesting_shared_string_constructor"
@@ -74,7 +74,7 @@
     {
       "rust": "is_shared_string",
       "rust_owner": "free",
-      "source_line": 264,
+      "source_line": 266,
       "file": "lintcore/lints.v",
       "symbols": [
         "is_shared_string"
@@ -92,7 +92,7 @@
     {
       "rust": "extract_embedded_string_literal",
       "rust_owner": "free",
-      "source_line": 327,
+      "source_line": 331,
       "file": "lintcore/lints.v",
       "symbols": [
         "extract_embedded_string_literal"
@@ -675,5 +675,21 @@
       "source_line": 526,
       "text": "// ==========================================================================="
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "lintcore/behavior_test.v"
+    ],
+    "test_functions": 8,
+    "execution": "Direct behavior tests and positive ownership fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, 12 production Rust function declarations, V targets and 137 original comments.",
+    "ownership_fixture": "lintcore/ownership_fixtures/moved_context.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use normalized Context snapshots. Native rustc/dylint integration and Rust UI tests were not exercised. See docs/lintcore_adapters.md."
+  }
 }

@@ -68,3 +68,43 @@ fn test_registration_exposes_local_and_external_passes() {
 	assert !store.lints[0].external
 	assert store.lints[2].external
 }
+
+fn test_await_visitor_follows_named_operands_and_closure_bodies() {
+	cx := Context{
+		expressions: [
+			Expr{ kind: .yield_await },
+			Expr{ kind: .address_of, receiver: 0 },
+			Expr{ kind: .method_call, receiver: 1 },
+			Expr{ kind: .closure, closure_kind: .ordinary, body: 2 },
+			Expr{ kind: .call, callee: 5, arguments: [3] },
+			Expr{ kind: .path },
+			Expr{ kind: .closure, closure_kind: .async_block, body: 4 },
+			Expr{ kind: .closure, closure_kind: .async_closure, body: 2 },
+			Expr{ kind: .call, callee: 5, arguments: [7] },
+			Expr{ kind: .closure, closure_kind: .async_block, body: 8 },
+			Expr{ kind: .call, callee: 2 },
+			Expr{ kind: .closure, closure_kind: .async_block, body: 10 },
+		]
+	}
+	assert AsyncBlockWithoutAwait{}.check_expr(&cx, 6) == none
+	assert AsyncBlockWithoutAwait{}.check_expr(&cx, 9) != none
+	assert AsyncBlockWithoutAwait{}.check_expr(&cx, 11) == none
+}
+
+fn test_suggestion_escapes_invisible_unicode_only_without_original_token() {
+	text := 'e\u0301\u200b\u0085λ'.to_owned()
+	fallback := emit_shared_string(&Context{}, Span{}, LiteralSource{ contents: text.clone() })
+	assert fallback.suggestion? == 'SharedString::new_static("e\\u{301}\\u{200b}\\u{85}λ")'
+	source := 'r#"${text}"#.into()'
+	span := Span{ end: source.len }
+	original := emit_shared_string(&Context{ source: source.clone() }, span, LiteralSource{
+		contents: text.clone()
+		replace_span: span
+	})
+	assert original.suggestion? == 'SharedString::new_static(r#"${text}"#)'
+}
+
+fn test_debug_fallback_uses_rust_short_escapes_and_unpadded_hex() {
+	text := '\0\n\r\t"\\\u0001\u007f😀'
+	assert rust_debug_string(&text) == '"\\0\\n\\r\\t\\"\\\\\\u{1}\\u{7f}😀"'
+}

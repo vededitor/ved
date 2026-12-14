@@ -2,6 +2,8 @@
 // Translation of tooling/lints/src/lib.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module lintcore
 
+import strings
+
 pub const smol_str_inline_cap = 23
 
 // The rustc adapter supplies resolved type and definition identities. Expression
@@ -180,13 +182,8 @@ pub fn emit_shared_string(cx &Context, call_span Span, literal LiteralSource) Di
 	byte_len := literal.contents.len
 	over_inline := byte_len > smol_str_inline_cap
 	// Preserve original raw-string syntax and escapes when the source is available.
-	mut replacement_lit := rust_debug_string(&literal.contents)
 	span := literal.replace_span
-	if span.start >= 0 && span.end >= span.start && span.end <= cx.source.len {
-		if token := extract_embedded_string_literal(cx.source[span.start..span.end]) {
-			replacement_lit = token
-		}
-	}
+	replacement_lit := source_token(cx, span) or { rust_debug_string(&literal.contents) }
 	mut notes := []string{}
 	if over_inline {
 		notes << "the literal is ${byte_len} bytes, which exceeds `SmolStr`'s ${smol_str_inline_cap}-byte inline capacity, so `SmolStr::from` allocates an `Arc<str>` here"
@@ -208,6 +205,11 @@ pub fn emit_shared_string(cx &Context, call_span Span, literal LiteralSource) Di
 		replace_span:       span
 		machine_applicable: true
 	}
+}
+
+fn source_token(cx &Context, span Span) ?string {
+	if span.start < 0 || span.end <= span.start || span.end > cx.source.len { return none }
+	return extract_embedded_string_literal(cx.source[span.start..span.end])
 }
 
 pub fn extract_embedded_string_literal(snippet string) ?string {
@@ -268,7 +270,7 @@ pub fn (_ AsyncBlockWithoutAwait) check_expr(cx &Context, id int) ?Diagnostic {
 	}
 	mut visitor := AwaitVisitor{}
 	// Rust starts with walk_expr rather than visit_expr at the body's root.
-	for child in cx.expressions[expr.body].children { visitor.visit_expr(cx, child) }
+	visitor.walk_expr(cx, expr.body)
 	if !visitor.found_await {
 		return Diagnostic{
 			lint:    'ASYNC_BLOCK_WITHOUT_AWAIT'.to_owned()
@@ -297,24 +299,50 @@ pub fn (mut visitor AwaitVisitor) visit_expr(cx &Context, id int) {
 	}
 	is_nested_async := expr.kind == .closure && expr.closure_kind != .ordinary
 	if is_nested_async { visitor.async_depth++ }
-	for child in expr.children { visitor.visit_expr(cx, child) }
+	visitor.walk_expr(cx, id)
 	if is_nested_async { visitor.async_depth-- }
 }
 
+// A complete child list takes precedence over the named HIR operands.
+fn (mut visitor AwaitVisitor) walk_expr(cx &Context, id int) {
+	expr := &cx.expressions[id]
+	if expr.children.len > 0 {
+		for child in expr.children { visitor.visit_expr(cx, child) }
+		return
+	}
+	match expr.kind {
+		.closure {
+			if expr.body >= 0 { visitor.visit_expr(cx, expr.body) }
+		}
+		.call, .method_call, .address_of {
+			if expr.callee >= 0 { visitor.visit_expr(cx, expr.callee) }
+			if expr.receiver >= 0 { visitor.visit_expr(cx, expr.receiver) }
+			for argument in expr.arguments { visitor.visit_expr(cx, argument) }
+		}
+		else {}
+	}
+}
+
 fn rust_debug_string(text &string) string {
-	mut result := '\"'.to_owned()
-	for ch in text.runes() {
-		result += match ch {
-			`\\` { '\\\\' }
-			`\"` { '\\\"' }
-			`\n` { '\\n' }
-			`\r` { '\\r' }
-			`\t` { '\\t' }
-			0 { '\\0' }
+	mut result := strings.new_builder(text.len + 2)
+	result.write_u8(`"`)
+	for ch in text.runes_iterator() {
+		match ch {
+			`\\` { result.write_string('\\\\') }
+			`"` { result.write_string('\\"') }
+			`\n` { result.write_string('\\n') }
+			`\r` { result.write_string('\\r') }
+			`\t` { result.write_string('\\t') }
+			0 { result.write_string('\\0') }
 			else {
-				if ch < 32 || ch == 127 { '\\u{${u32(ch).hex()}}' } else { ch.str() }
+				if rust_debug_needs_escape(u32(ch)) {
+					result.write_string('\\u{${u32(ch).hex()}}')
+				} else {
+					result.write_rune(ch)
+				}
 			}
 		}
 	}
-	return result + '\"'
+	result.write_u8(`"`)
+	return result.str()
 }
