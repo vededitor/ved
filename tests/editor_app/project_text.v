@@ -1630,6 +1630,50 @@ fn enable_open_file_filter(mut editor editorui.Editor) ! {
 	}
 }
 
+fn check_open_file_edit_after_replace(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'open file edit after replace')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'source.txt')
+		os.write_file(source, 'needle')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		find_project_text(mut editor, 'needle')
+		enable_open_file_filter(mut editor)!
+		settle_project_search(mut editor)
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'changed')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().text() == 'changed'
+		send(mut editor, `a`, cmd, '')
+		send(mut editor, 0, 0, 'unrelated draft')
+		// Saving the search before the next batch must leave this draft alone.
+		send(mut editor, `3`, cmd, '')
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == 'needle'
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, `z`, cmd, '')
+		settle_project_search(mut editor)
+		assert editor.document().text() == 'changed' && editor.search_tab_unsaved()
+		send(mut editor, `z`, cmd, '')
+		settle_project_search(mut editor)
+		assert editor.document().text() == 'needle' && !editor.search_tab_unsaved()
+		assert editor.project_match_paths() == ['source.txt']
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		assert editor.document().text() == 'changed' && editor.search_tab_unsaved()
+		send(mut editor, `3`, cmd, '')
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == 'changed'
+	}
+}
+
 fn check_capped_open_file_close(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4608,6 +4652,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_discard_during_scan(root)!
 	check_open_files_tab_changes(root)!
 	check_capped_open_file_close(root)!
+	check_open_file_edit_after_replace(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

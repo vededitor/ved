@@ -227,8 +227,9 @@ fn (mut editor Editor) recheck_search_tab(index int) {
 }
 
 fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
-	// Replacement rows keep the search tab connected to undo and redo.
-	// Revisit suppressed aliases without dropping those rows.
+	// Open-file searches follow the current revision. The tab's transaction
+	// history keeps undo and redo connected even after replacement rows expire.
+	refresh_buffer := changed_tab != none && editor.project_search.only_open_files()
 	if relative := editor.project_search_relative(path) {
 		defer { drop_owned(relative) }
 		if changed_tab != none && relative !in editor.project_search.seen { return }
@@ -236,7 +237,7 @@ fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 		for result in editor.project_search.matches {
 			if result.path != relative { continue }
 			matched = true
-			if result.replacement != none {
+			if result.replacement != none && !refresh_buffer {
 				if changed_tab == none { editor.rescan_project_paths(editor.project_search.files.root.clone()) }
 				return
 			}
