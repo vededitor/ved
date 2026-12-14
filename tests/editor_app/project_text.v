@@ -2060,7 +2060,8 @@ fn check_project_replacement_history(root &string) ! {
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
-			'same size before retry'] {
+			'same size before retry', 'restored before open', 'restored before refresh',
+			'recreated after disappearance'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2076,6 +2077,21 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route.starts_with('restored ') || route == 'recreated after disappearance' {
+					moved := os.join_path(project, 'moved.txt')
+					os.rename(path, moved)!
+					send(mut editor, platform.key_enter, cmd, '')
+					assert editor.status.contains('missing on disk'), editor.status
+					assert !editor.search_tab_unsaved() && !os.exists(path)
+					if route == 'recreated after disappearance' {
+						os.write_file(path, 'dog dog')!
+						editor.open_path(path.clone())!
+						send(mut editor, `z`, cmd, '')
+						assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+						continue
+					}
+					os.rename(moved, path)!
+				}
 				if route.starts_with('same size ') {
 					check_same_size_search_edit(mut editor, &path, route)!
 					continue
@@ -2093,8 +2109,9 @@ fn check_project_replacement_history(root &string) ! {
 					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
-				} else if route in ['saved result', 'refreshed result', 'permissions before open', 'permissions before refresh'] {
-					if route in ['refreshed result', 'permissions before refresh'] {
+				} else if route in ['saved result', 'refreshed result', 'permissions before open',
+					'permissions before refresh', 'restored before open', 'restored before refresh'] {
+					if route in ['refreshed result', 'permissions before refresh', 'restored before refresh'] {
 						send(mut editor, platform.key_f5, 0, '')
 						settle_project_search(mut editor)
 						assert editor.project_match_paths().len == 0
@@ -2103,6 +2120,7 @@ fn check_project_replacement_history(root &string) ! {
 					}
 					open_project_match(mut editor)
 					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+					assert editor.document().disk_status() == .current
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
 					send(mut editor, `z`, cmd, '')

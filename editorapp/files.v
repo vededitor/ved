@@ -207,7 +207,9 @@ fn (d &Document) has_canonical_parent() bool {
 // Never carry history across a replacement, even with identical bytes.
 fn (d &Document) cached_file_stamp() ?DiskStamp {
 	previous := d.observed_disk or { return none }
-	if !d.has_disk_snapshot || d.disk_status_value != .current || previous.status != .current {
+	// A failed preview check records a missing path but retains the last
+	// saved identity. Revalidate that identity if the file has returned.
+	if !d.has_disk_snapshot || d.disk_status_value !in [.current, .missing] || previous.status != .current {
 		return none
 	}
 	stamp := disk_stamp(&d.path)
@@ -221,22 +223,26 @@ fn (d &Document) cached_file_stamp() ?DiskStamp {
 pub fn (mut d Document) refresh_cached_stamp() bool {
 	stamp := d.cached_file_stamp() or { return false }
 	if previous := d.observed_disk {
-		if previous == stamp { return true }
+		if d.disk_status_value == .current && previous == stamp { return true }
 	}
 	if stamp.size > auto_reload_max_bytes { return false }
 	bytes := read_monitored_file(&d.path, stamp) or { return false }
 	defer { drop_owned(bytes) }
 	if bytes != d.disk_bytes { return false }
 	d.observed_disk = stamp
+	d.disk_status_value = .current
 	return true
 }
 
 // Opening a cached document always verifies the contents.
-pub fn (d &Document) disk_snapshot_is_current() bool {
+pub fn (mut d Document) verify_cached_snapshot() bool {
 	stamp := d.cached_file_stamp() or { return false }
 	bytes := read_document_file(&d.path) or { return false }
 	defer { drop_owned(bytes) }
-	return bytes == d.disk_bytes && disk_stamp(&d.path) == stamp
+	if bytes != d.disk_bytes || disk_stamp(&d.path) != stamp { return false }
+	d.observed_disk = stamp
+	d.disk_status_value = .current
+	return true
 }
 
 fn (d &Document) check_save_path() ! {

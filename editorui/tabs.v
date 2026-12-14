@@ -121,8 +121,8 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 	mut source := buffer
 	if source < 0 {
 		if index := editor.search_buffer_index(&path) {
-			cached := &editor.project_search.buffers[index].document
-			if !cached.is_dirty() && cached.disk_snapshot_is_current() { source = index }
+			mut cached := &editor.project_search.buffers[index].document
+			if !cached.is_dirty() && cached.verify_cached_snapshot() { source = index }
 		}
 	}
 	document := if source >= 0 {
