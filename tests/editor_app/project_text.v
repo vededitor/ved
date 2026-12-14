@@ -2080,6 +2080,13 @@ fn mark_read_only_search_result(mut editor editorui.Editor) {
 	assert editor.document().read_only && editor.document().bookmark_rows() == [0]
 }
 
+fn check_latest_replacement_location(mut editor editorui.Editor) {
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+	open_command_palette(mut editor, 'Go to Previous Change')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 4
+}
+
 fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	cmd := platform.mod_super
 	assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
@@ -2242,10 +2249,12 @@ fn check_project_replacement_history(root &string) ! {
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
 				if route == 'clear closed history' {
 					open_project_match(mut editor)
+					check_latest_replacement_location(mut editor)
 					mark_read_only_search_result(mut editor)
 					send(mut editor, `w`, cmd, '')
 					editor.open_path(path.clone())!
 					assert editor.document().read_only && editor.document().bookmark_rows() == [0]
+					check_latest_replacement_location(mut editor)
 					send(mut editor, `w`, cmd, '')
 					send(mut editor, `1`, cmd, '')
 					open_command_palette(mut editor, 'Clear Navigation History')
@@ -2425,6 +2434,7 @@ fn check_project_replacement_history(root &string) ! {
 						send(mut editor, platform.key_enter, platform.mod_alt, '')
 						assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 						if route in ['saved preview', 'closed preview'] {
+							check_latest_replacement_location(mut editor)
 							mark_read_only_search_result(mut editor)
 						}
 						if route.starts_with('closed ') {
@@ -2447,6 +2457,7 @@ fn check_project_replacement_history(root &string) ! {
 						editor.open_path(path.clone())!
 						assert !editor.document().read_only, route
 						assert editor.document().bookmark_rows().len == 0, route
+						check_latest_replacement_location(mut editor)
 					} else {
 						open_project_match(mut editor)
 					}

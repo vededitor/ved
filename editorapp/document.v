@@ -104,6 +104,7 @@ pub fn (mut d Document) clear_closed_tab_state() {
 	d.read_only = false
 	d.bookmarks.clear()
 	d.unfold_all()
+	d.change_navigation_index = none
 	d.update_selection(0, 0, false)
 	d.select_next = SelectNextState{}
 	d.selection_undo.clear()
