@@ -994,30 +994,35 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 }
 
 fn check_project_refresh_duplicate_variants(root &string) ! {
-	for mode in ['before', 'after', 'removed'] {
+	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'distinct removed'] {
 		project := os.join_path(*root, 'refresh duplicate variants ${mode}')
 		os.mkdir_all(project)!
 		path := os.join_path(project, 'notes.txt')
 		line := 'needle repeated\n'
 		variant := 'needle\trepeated\n'
-		before := if mode == 'before' { variant + line + line } else { line + line + variant }
+		before := match mode {
+			'before' { variant + line + line }
+			'distinct', 'distinct removed' { variant + line + 'needle   repeated\n' }
+			'indent' { line + '\t' + line + '    ' + line }
+			else { line + line + variant }
+		}
 		os.write_file(path, before)!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'needle')
 		$if macos { send(mut editor, platform.key_enter, 0, '') }
-		// Select the second space-separated copy, skipping the tab variant.
+		// Select the last copy when the tab variant precedes two exact copies.
 		selected := if mode == 'before' { 2 } else { 1 }
 		for _ in 0 .. selected { send(mut editor, platform.key_down, 0, '') }
 		prefix := 'needle added\n'
 		formatted := 'needle  repeated\n'
-		count := if mode == 'removed' { 2 } else { 3 }
+		count := if mode.ends_with('removed') { 2 } else { 3 }
 		os.write_file(path, prefix + formatted.repeat(count))!
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
 		open_project_match(mut editor)
 		// If a copy disappeared, retain the file ordinal as the fallback.
-		index := if mode == 'removed' { 0 } else { selected }
+		index := if count == 2 { 0 } else { selected }
 		assert editor.document().anchor == prefix.len + index * formatted.len, project
 	}
 }

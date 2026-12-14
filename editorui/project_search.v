@@ -53,7 +53,6 @@ mut:
 	refresh_variant_count int
 	refresh_variant_index int
 	refresh_spacing editorapp.ProjectMatchSpacing
-	refresh_spacing_unique bool
 	refresh_indent_hash u64
 	refresh_line_hash u64
 	refresh_trimmed_hash u64
@@ -667,20 +666,17 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		copies := search.refresh_copies(false)
 		search.refresh_copy_count = copies.len
 		search.refresh_copy_index = copies.index(selected)
-		// A tab or space variant before the selection changes its position
-		// when formatting makes all copies identical.
-		if result.spacing.column > 0 {
-			variants := search.refresh_copies(true)
-			search.refresh_variant_count = variants.len
-			search.refresh_variant_index = variants.index(selected)
-		}
 	}
 	search.refresh_indent = if search.refresh_excerpt_unique
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
 	} else { ?editorapp.ProjectMatchIndent(none) }
-	search.refresh_spacing_unique = search.refresh_indent != none && result.spacing.column > 0
-		&& search.unique_spacing(result.spacing) == selected
+	// Formatting can merge distinct lines as well as existing duplicates.
+	if search.refresh_excerpt.len > 0 && result.spacing.column > 0 {
+		variants := search.refresh_copies(true)
+		search.refresh_variant_count = variants.len
+		search.refresh_variant_index = variants.index(selected)
+	}
 }
 
 // Rerun the stored query without changing the field being edited. F5 also
@@ -1175,16 +1171,6 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 	return if candidates > 1 { same_line } else { found }
 }
 
-fn (search &ProjectTextSearch) unique_spacing(key editorapp.ProjectMatchSpacing) int {
-	mut found := -1
-	for index, result in search.matches {
-		if result.path != search.refresh_path || result.spacing != key { continue }
-		if found >= 0 { return -1 }
-		found = index
-	}
-	return found
-}
-
 fn (search &ProjectTextSearch) refresh_copies(ignore_spacing bool) []int {
 	mut copies := []int{}
 	for index, result in search.matches {
@@ -1197,7 +1183,7 @@ fn (search &ProjectTextSearch) refresh_copies(ignore_spacing bool) []int {
 	return copies
 }
 
-fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
+fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	// Unrelated matches can change the file ordinal without changing
 	// the selected line's position among identical copies.
 	if !search.refresh_excerpt_unique {
@@ -1205,12 +1191,6 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 			&& search.file_scan_complete(&search.refresh_path) {
 			copies := search.refresh_copies(false)
 			if copies.len == search.refresh_copy_count { return copies[search.refresh_copy_index] }
-			if search.refresh_variant_count > 1 && search.refresh_variant_index >= 0 {
-				variants := search.refresh_copies(true)
-				if variants.len == search.refresh_variant_count {
-					return variants[search.refresh_variant_index]
-				}
-			}
 		}
 		return -1
 	}
@@ -1224,17 +1204,25 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 			index = candidate
 		}
 	}
-	// A clipped preview at the old column can belong to a different line.
-	// Prefer a unique full-line match over a preview-only match.
-	if search.refresh_spacing_unique
+	return index
+}
+
+fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
+	mut index := search.matching_excerpt_index()
+	partial := search.refresh_partial || !search.file_scan_complete(&search.refresh_path)
+	// Prefer full context over a clipped preview. Only complete scans
+	// can establish the order of multiple whitespace variants.
+	if search.refresh_variant_count > 0 && search.refresh_variant_index >= 0
+		&& (search.refresh_variant_count == 1 || !partial)
 		&& (index < 0 || search.matches[index].trimmed_hash != search.refresh_trimmed_hash) {
-		candidate := search.unique_spacing(search.refresh_spacing)
-		if candidate >= 0 { index = candidate }
+		variants := search.refresh_copies(true)
+		if variants.len == search.refresh_variant_count {
+			index = variants[search.refresh_variant_index]
+		}
 	}
 	// Either scan can hide a duplicate past the result limit. Follow a
 	// reordered match only when both scans finished this file.
-	if index >= 0 && search.matches[index].ordinal != search.refresh_ordinal
-		&& (search.refresh_partial || !search.file_scan_complete(&search.refresh_path)) {
+	if index >= 0 && partial && search.matches[index].ordinal != search.refresh_ordinal {
 		return -1
 	}
 	return index
@@ -1263,7 +1251,7 @@ fn (mut editor Editor) restore_project_match() {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
 			editor.project_search.refresh_excerpt_unique = false
-			editor.project_search.refresh_spacing_unique = false
+			editor.project_search.refresh_variant_count = 0
 		}
 	}
 	// Navigation during the scan takes precedence over the old selection.
