@@ -1500,13 +1500,17 @@ fn check_save_as_over_project_replacement(root &string) ! {
 
 fn check_search_after_save_as(root &string) ! {
 	$if macos {
-		for overwrite in [false, true] {
-			project := os.join_path(*root, 'search after save as ${overwrite}')
+		for scenario in ['new', 'overwrite', 'refresh', 'unrelated'] {
+			overwrite := scenario == 'overwrite'
+			project := os.join_path(*root, 'search after save as ${scenario}')
 			os.mkdir_all(project.clone())!
 			source := os.join_path(project, 'source.txt')
 			target := os.join_path(project, 'target.txt')
 			os.write_file(source, 'original')!
 			os.write_file(os.join_path(project, 'earlier.txt'), 'cat')!
+			// This match changes index when source.txt becomes target.txt.
+			stable := os.join_path(project, 'stable.txt')
+			os.write_file(stable, 'a cat')!
 			if overwrite { os.write_file(target, 'cat')! }
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
@@ -1515,7 +1519,15 @@ fn check_search_after_save_as(root &string) ! {
 			find_project_text(mut editor, 'cat')
 			before := editor.project_match_paths()
 			assert before.filter(it == 'source.txt').len == 2
-			select_project_match_in(mut editor, 'source.txt', 1)
+			if scenario == 'unrelated' {
+				select_project_match_in(mut editor, 'stable.txt', 0)
+			} else {
+				select_project_match_in(mut editor, 'source.txt', 1)
+			}
+			if scenario == 'refresh' {
+				send(mut editor, platform.key_f5, 0, '')
+				assert editor.project_match_paths().len == 0
+			}
 			send(mut editor, `2`, platform.mod_super, '')
 			assert editor.document().path == os.real_path(source)
 			send(mut editor, `s`, platform.mod_super | platform.mod_shift, '')
@@ -1530,11 +1542,16 @@ fn check_search_after_save_as(root &string) ! {
 			settle_project_search(mut editor)
 			assert os.read_file(source)! == 'original'
 			assert os.read_file(target)! == 'cat cat original'
-			assert editor.project_match_paths() == ['earlier.txt', 'target.txt', 'target.txt']
+			assert editor.project_match_paths() == ['earlier.txt', 'stable.txt', 'target.txt', 'target.txt']
 			send(mut editor, `3`, platform.mod_super, '')
 			open_project_match(mut editor)
-			assert editor.document().path == os.real_path(target)
-			assert editor.document().anchor == 'cat '.len
+			if scenario == 'unrelated' {
+				assert editor.document().path == os.real_path(stable)
+				assert editor.document().anchor == 'a '.len
+			} else {
+				assert editor.document().path == os.real_path(target)
+				assert editor.document().anchor == 'cat '.len
+			}
 		}
 	}
 }
