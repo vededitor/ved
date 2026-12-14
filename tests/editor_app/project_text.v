@@ -1602,6 +1602,46 @@ fn check_search_after_excluded_save_as(root &string) ! {
 	}
 }
 
+// Neither Save As path is in the folder. Only the alias of the tab that
+// stopped being dirty should become searchable again.
+fn check_folder_search_after_external_save_as(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'folder search external save as')
+		folder := os.join_path(project, 'lib')
+		os.mkdir_all(folder.clone())!
+		source := os.join_path(project, 'source.txt')
+		other := os.join_path(project, 'other.txt')
+		target := os.join_path(project, 'saved.txt')
+		alias := os.join_path(folder, 'alias.txt')
+		os.write_file(source, 'first cat')!
+		os.write_file(other, 'other cat')!
+		os.link(source, alias)!
+		os.link(other, os.join_path(folder, 'other-alias.txt'))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		send(mut editor, 0, 0, 'saved ')
+		editor.open_path(other.clone())!
+		send(mut editor, 0, 0, 'unsaved ')
+		search_first_project_folder(mut editor)!
+		send(mut editor, 0, 0, 'cat')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
+		send(mut editor, `2`, platform.mod_super, '')
+		assert editor.document().path == os.real_path(source)
+		send(mut editor, `s`, platform.mod_super | platform.mod_shift, '')
+		submit_save_path(mut editor, &target)
+		assert editor.prompt == .none, editor.status
+		settle_project_search(mut editor)
+		assert os.read_file(target)! == 'saved first cat'
+		assert editor.project_match_paths() == ['alias.txt']
+		send(mut editor, `4`, platform.mod_super, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(alias)
+		assert editor.document().anchor == 'first '.len
+	}
+}
+
 // A conflict in a search-only buffer must not save the open tab first.
 fn check_project_save_conflict(root &string) ! {
 	$if macos {
@@ -3406,6 +3446,7 @@ fn check_project_search_replace(root &string) ! {
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
 	check_search_after_excluded_save_as(root)!
+	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
