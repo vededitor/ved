@@ -1832,6 +1832,49 @@ fn check_project_save_all(root &string) ! {
 	}
 }
 
+// Moving a replacement to a file tab must preserve its original disk
+// baseline and its place in the batch even after the result rows disappear.
+fn check_transferred_search_save(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'transferred search save')
+		os.mkdir_all(project)!
+		preview := os.join_path(project, 'preview.txt')
+		moved := os.join_path(project, 'transferred.txt')
+		os.write_file(preview, 'cat')!
+		os.write_file(moved, 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, cmd, '')
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
+		os.rm(moved)!
+		editor.open_path(moved.clone())!
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'cat' && !editor.document().is_dirty()
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().text() == 'dog' && editor.document().is_dirty()
+		settle_project_search(mut editor)
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert editor.prompt == .project_search && editor.search_tab_unsaved()
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('transferred.txt'), editor.status
+		assert !os.exists(moved) && os.read_file(preview)! == 'cat'
+		os.write_file(moved, 'external')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('changed on disk') && editor.status.contains('Saved 0 files.'), editor.status
+		assert os.read_file(moved)! == 'external' && os.read_file(preview)! == 'cat'
+		os.write_file(moved, 'cat')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status == 'Saved 2 files.' && !editor.search_tab_unsaved(), editor.status
+		assert os.read_file(moved)! == 'dog' && os.read_file(preview)! == 'dog'
+	}
+}
+
 // Both files pass the content checks. Only the second directory refuses
 // creation of the temporary file used for atomic replacement.
 fn check_partial_project_save(root &string) ! {
@@ -3966,6 +4009,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_close_decisions(root)!
 	check_partial_project_save(root)!
 	check_project_save_all(root)!
+	check_transferred_search_save(root)!
 	check_project_save_all_after_save_as(root)!
 	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!
