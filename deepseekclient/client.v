@@ -113,3 +113,9 @@ fn missing_line(_ &NativeLease) !LineRead { return error('async line reader adap
 fn missing_body(_ &NativeLease) ![]u8 { return error('async body reader adapter is not installed') }
 fn missing_build(_ &NativeLease, _ HttpRequest) !HttpRequest { return error('HTTP request builder adapter is not installed') }
 fn missing_send(_ &NativeLease, _ HttpRequest) !HttpResponse { return error('HTTP transport adapter is not installed') }
+
+// The transport transfers a handle to the client or response body. Its
+// release callback runs when the last owner drops the handle.
+pub fn native_lease(id u64, release fn (u64)) arc.Arc[NativeLease] {
+	return arc.new(NativeLease{ id: id, release: release })
+}

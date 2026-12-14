@@ -3,75 +3,166 @@
   "source": "crates/deepseek/src/deepseek.rs",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "source_blob": "a12440f49f8a8e405f359d1643dc71c7fd0ef2f9",
-  "status": "pending_ownership_validation",
+  "status": "completed",
   "module": "deepseekclient",
   "files": [
     "deepseekclient/models.v",
     "deepseekclient/protocol.v",
     "deepseekclient/client.v",
-    "deepseekclient/behavior_test.v"
+    "deepseekclient/behavior_test.v",
+    "deepseekclient/wire.v",
+    "deepseekclient/stream_test.v"
   ],
   "functions": [
-    [
-      "Role::try_from",
-      "role_from_string"
-    ],
-    [
-      "String::from(Role)",
-      "Role.wire_name"
-    ],
-    [
-      "Model::default_fast",
-      "default_fast"
-    ],
-    [
-      "Model::from_id",
-      "model_from_id"
-    ],
-    [
-      "Model::id",
-      "Model.id"
-    ],
-    [
-      "Model::display_name",
-      "Model.display_name"
-    ],
-    [
-      "Model::supports_images",
-      "Model.supports_images"
-    ],
-    [
-      "Model::max_token_count",
-      "Model.max_token_count"
-    ],
-    [
-      "Model::max_output_tokens",
-      "Model.max_output_tokens"
-    ],
-    [
-      "MessageContent::push_part",
-      "MessageContent.push_part"
-    ],
-    [
-      "MessageContent::from",
-      "content_from_parts"
-    ],
-    [
-      "stream_completion",
-      "stream_completion / EventStream.next"
-    ]
+    {
+      "source_line": 28,
+      "rust_owner": "Role",
+      "rust": "try_from",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "role_from_string"
+      ]
+    },
+    {
+      "source_line": 40,
+      "rust_owner": "String",
+      "rust": "from",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Role.wire_name"
+      ]
+    },
+    {
+      "source_line": 69,
+      "rust_owner": "Model",
+      "rust": "default_fast",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "default_fast"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust_owner": "Model",
+      "rust": "from_id",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "model_from_id"
+      ]
+    },
+    {
+      "source_line": 81,
+      "rust_owner": "Model",
+      "rust": "id",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Model.id"
+      ]
+    },
+    {
+      "source_line": 89,
+      "rust_owner": "Model",
+      "rust": "display_name",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Model.display_name"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust_owner": "Model",
+      "rust": "supports_images",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Model.supports_images"
+      ]
+    },
+    {
+      "source_line": 103,
+      "rust_owner": "Model",
+      "rust": "max_token_count",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Model.max_token_count"
+      ]
+    },
+    {
+      "source_line": 110,
+      "rust_owner": "Model",
+      "rust": "max_output_tokens",
+      "file": "deepseekclient/models.v",
+      "symbols": [
+        "Model.max_output_tokens"
+      ]
+    },
+    {
+      "source_line": 221,
+      "rust_owner": "MessageContent",
+      "rust": "push_part",
+      "file": "deepseekclient/protocol.v",
+      "symbols": [
+        "MessageContent.push_part"
+      ]
+    },
+    {
+      "source_line": 233,
+      "rust_owner": "MessageContent",
+      "rust": "from",
+      "file": "deepseekclient/protocol.v",
+      "symbols": [
+        "content_from_parts"
+      ]
+    },
+    {
+      "source_line": 347,
+      "rust_owner": "free",
+      "rust": "stream_completion",
+      "file": "deepseekclient/client.v",
+      "symbols": [
+        "stream_completion",
+        "EventStream.next"
+      ]
+    }
   ],
   "comments": [
     {
       "line": 61,
-      "text": "        /// The name displayed in the UI, such as in the agent panel model dropdown menu."
+      "text": "        /// The name displayed in the UI, such as in the agent panel model dropdown menu.",
+      "file": "deepseekclient/models.v"
     }
   ],
   "limitations": [
     "Separate low-level wire client, not yet connected to existing deepseekprovider Host.start_stream.",
     "HTTP builder and asynchronous body IO use explicit typed host callbacks; synchronous host adapter boundary.",
-    "Request encoding, response decoding, and streaming logic implemented; generic serde round-trip support for every model/request type and schema generation remain pending.",
-    "Owned model name copies replace borrowed return strings; native response-body owner is Arc-backed.",
-    "Compiler and tests not run."
-  ]
+    "JSON conversions cover model, request, response and stream payloads. Optional schemars schema generation is outside the V runtime port.",
+    "Owned model name copies replace borrowed return strings; native response-body owner is Arc-backed."
+  ],
+  "production_ranges": [
+    [
+      1,
+      391
+    ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "deepseekclient/behavior_test.v",
+      "deepseekclient/stream_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Ran each test file directly. Stream tests use -enable-globals and a mock HTTP transport with release counters. No live service calls.",
+    "source_check": "Verified pinned Git blob, twelve Rust declarations, V targets and the original comment.",
+    "ownership_fixture": "deepseekclient/ownership_fixtures/body_move.v.txt",
+    "expected_move_rejections": 1,
+    "sanitizers": {
+      "status": "passed",
+      "flags": "-enable-globals -cc clang -cflags \"-fsanitize=address,undefined -fno-omit-frame-pointer\" -ldflags \"-fsanitize=address,undefined\"",
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    }
+  }
 }
