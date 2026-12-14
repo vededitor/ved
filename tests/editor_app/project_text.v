@@ -2069,6 +2069,7 @@ fn check_project_replacement_history(root &string) ! {
 		for route in ['path', 'result', 'preview', 'saved preview', 'closed preview',
 			'closed middle preview', 'missing during preview', 'kept preview', 'reopened result',
 			'saved result', 'refreshed result', 'edited result', 'save in tab', 'save in tab via alias',
+			'open tab', 'open tab replace all',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
@@ -2094,26 +2095,43 @@ fn check_project_replacement_history(root &string) ! {
 			os.write_file(os.join_path(project, 'other.txt'), 'other')!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
+			if route.starts_with('open tab') { editor.open_path(path.clone())! }
 			find_project_text(mut editor, 'cat')
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
-			send(mut editor, platform.key_enter, 0, '')
-			send(mut editor, platform.key_enter, 0, '')
-			if route in ['save in tab', 'save in tab via alias'] {
-				if route == 'save in tab via alias' {
-					alias := os.join_path(project, 'alias.txt')
-					os.link(path, alias)!
-					editor.open_path(alias.clone())!
+			if route == 'open tab replace all' {
+				send(mut editor, platform.key_enter, cmd, '')
+			} else {
+				send(mut editor, platform.key_enter, 0, '')
+				send(mut editor, platform.key_enter, 0, '')
+			}
+			if route in ['open tab', 'open tab replace all', 'save in tab', 'save in tab via alias'] {
+				if route.starts_with('open tab') {
+					send(mut editor, `s`, cmd, '')
+					editor.open_path(path.clone())!
 				} else {
-					open_project_match(mut editor)
+					if route == 'save in tab via alias' {
+						alias := os.join_path(project, 'alias.txt')
+						os.link(path, alias)!
+						editor.open_path(alias.clone())!
+					} else {
+						open_project_match(mut editor)
+					}
+					assert editor.document().is_dirty() && editor.document().text() == 'dog dog'
+					send(mut editor, `s`, cmd, '')
 				}
-				assert editor.document().is_dirty() && editor.document().text() == 'dog dog'
-				send(mut editor, `s`, cmd, '')
 				assert !editor.document().is_dirty() && os.read_file(path)! == 'dog dog'
 				send(mut editor, `w`, cmd, '')
 				assert editor.document().text() != 'dog dog'
 				send(mut editor, `t`, cmd | platform.mod_shift, '')
-				check_saved_replacement_undo(mut editor, &path)!
+				if route == 'open tab replace all' {
+					assert editor.document().text() == 'dog dog'
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'cat cat' && editor.document().is_dirty()
+					assert os.read_file(path)! == 'dog dog'
+				} else {
+					check_saved_replacement_undo(mut editor, &path)!
+				}
 				continue
 			}
 			if route !in ['path', 'result', 'preview'] {

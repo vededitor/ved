@@ -131,14 +131,7 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 		// original document path even when opened through a hard link.
 		if source >= 0 && (editor.project_search.buffers[source].saved_replacement
 			|| editor.project_search.buffers[source].document.is_dirty()) {
-			if search := editor.search_view_tab() {
-				original := &editor.project_search.buffers[source].document
-				saved_search = SavedSearchOrigin{
-					tab_id: editor.tabs[search].navigation_id
-					path: original.path.clone()
-					revision: original.revision()
-				}
-			}
+			saved_search = editor.saved_search_origin(&editor.project_search.buffers[source].document)
 		}
 	}
 	document := if source >= 0 {

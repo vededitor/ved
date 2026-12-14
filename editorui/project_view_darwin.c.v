@@ -86,6 +86,15 @@ fn (editor &Editor) search_view_tab() ?int {
 	return none
 }
 
+fn (editor &Editor) saved_search_origin(document &editorapp.Document) SavedSearchOrigin {
+	search := editor.search_view_tab() or { return SavedSearchOrigin{} }
+	return SavedSearchOrigin{
+		tab_id: editor.tabs[search].navigation_id
+		path: document.path.clone()
+		revision: document.revision()
+	}
+}
+
 fn (editor &Editor) search_view_active() bool {
 	return editor.tabs[editor.active_tab].project_search
 }
@@ -714,9 +723,14 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 			}
 		}
 		if tab >= 0 {
+			before := editor.tabs[tab].document.revision()
 			editor.tabs[tab].document.replace_ranges(&ranges, &texts) or {
 				editor.report(err.msg())
 				return
+			}
+			// An open file owns its edits until it is saved and closed.
+			if editor.tabs[tab].document.revision() != before {
+				editor.tabs[tab].saved_search = editor.saved_search_origin(&editor.tabs[tab].document)
 			}
 		} else {
 			editor.project_search.buffers[buffer].document.replace_ranges(&ranges, &texts) or {
