@@ -1,0 +1,12 @@
+module main
+import settingsui
+
+fn consume(row settingsui.ModelMatch) int {
+	return row.text.len
+}
+
+fn main() {
+	row := settingsui.ModelMatch{text: 'qwen'.to_owned()}
+	assert consume(row) == 4
+	println(row.text)
+}

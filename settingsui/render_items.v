@@ -118,7 +118,8 @@ fn render_control(window &SettingsWindow, item &settingspage.SettingItem, file &
 		.font { render_font_picker(window, item, file, mut cx) }
 		.theme { render_theme_picker(window, item, file, mut cx) }
 		.icon_theme { render_icon_theme_picker(window, item, file, mut cx) }
-		.ollama, .audio_input, .audio_output, .custom {
+		.ollama { render_ollama_model_picker(window, item, file, mut cx) }
+		.audio_input, .audio_output, .custom {
 			mut control := element('native_control', item.field.json_path or { item.title }, '')
 			control.label = item.title
 			control.description = item.description

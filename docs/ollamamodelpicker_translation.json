@@ -1,0 +1,152 @@
+{
+  "module": "settingsui",
+  "rank": 1011,
+  "source_path": "crates/settings_ui/src/components/ollama_model_picker.rs",
+  "source_blob": "6acb4a5ef914165c4b8fcbef3f823588e3008b8f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      284
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "matches_for_query",
+      "source_line": 19,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "matches_for_query"
+      ]
+    },
+    {
+      "rust_owner": "impl OllamaModelPickerDelegate",
+      "rust": "new",
+      "source_line": 44,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "new_ollama_picker"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "name",
+      "source_line": 108,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "match_count",
+      "source_line": 112,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "selected_index",
+      "source_line": 116,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "set_selected_index",
+      "source_line": 120,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "placeholder_text",
+      "source_line": 130,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "no_matches_text",
+      "source_line": 134,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "no_matches_text"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "update_matches",
+      "source_line": 142,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "confirm",
+      "source_line": 155,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "dismissed",
+      "source_line": 169,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for OllamaModelPickerDelegate",
+      "rust": "render_match",
+      "source_line": 176,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "render_ollama_model_picker",
+      "source_line": 196,
+      "file": "settingsui/ollama_model_picker.v",
+      "symbols": [
+        "render_ollama_model_picker"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The settings window owns an active delegate. Dismissal cancels work and discards the delegate so the next opening starts with an empty query.",
+    "The host runs fetch_ollama_models with an ollamaclient.HttpClient and delivers NativeReply to complete_ollama_models. predictionfim filters supported models. Confirm uses the selected file and field through update_settings_file."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "settingsui/ollama_model_picker_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal, production and ASan/UBSan with leak detection disabled on macOS. Tested with an in-memory HTTP client and settings host. No live Ollama service or native window was used.",
+    "ownership_positive": "settingsui/ownership_fixtures/positive_ollama.v.txt",
+    "ownership_rejection": "settingsui/ownership_fixtures/reject_moved_ollama.v.txt"
+  }
+}

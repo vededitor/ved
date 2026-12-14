@@ -232,6 +232,9 @@ pub fn (mut window SettingsWindow) dispatch_binding(binding UiBinding, event UiE
 			}
 			update_settings_file(binding.file, binding.field.json_path, SettingUpdate{ field: binding.field.clone(), value: holder.clone().value }, window.id, mut cx) or { cx.log_error(err.msg()) }
 		}
+		.open_ollama, .query_ollama, .confirm_ollama, .dismiss_ollama {
+			window.dispatch_ollama(&binding, &event, mut cx)
+		}
 		.show_picker {
 			cx.request(NativeRequest{
 				operation: .render_external

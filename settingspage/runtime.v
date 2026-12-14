@@ -38,7 +38,7 @@ fn write_value_path(mut current Value, path []string, index int, value ?Value) {
 	}
 	// Keep the old map entry owned until replacement; the recursive edit owns
 	// its independent copy instead of aliasing storage released on reinsertion.
-	mut child := if stored := current.fields[key] { stored.clone() } else { Value{ kind: .object } }
+	mut child := if key in current.fields { current.fields[key].clone() } else { Value{ kind: .object } }
 	write_value_path(mut child, path, index + 1, value)
 	current.fields[key] = child
 }

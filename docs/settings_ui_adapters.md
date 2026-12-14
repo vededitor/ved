@@ -169,7 +169,15 @@ preserve the source virtual-list index arithmetic; native measurement calls
 so the source's sub-page Tab wrapping and outer search-to-navbar actions remain
 distinct.
 
-External controls (Ollama/audio devices), provider/MCP/custom-agent forms and
+The Ollama model picker queues `fetch_ollama_models` only when opened. Run
+`settingsui.fetch_ollama_models` on the HTTP worker with the host's Ollama
+client. On the UI thread, deliver the reply with `Host.deliver` and call
+`SettingsWindow.complete_ollama_models` on the requesting window. The picker
+uses the current query when results arrive. Closing it cancels pending work
+and reopening creates a new delegate with an empty query. Selection uses the
+same settings update queue as the other controls.
+
+Audio device controls, provider/MCP/custom-agent forms and
 sibling page renderers remain explicit native component requests. Source-local
 row decisions, copy links, reset callbacks, file/scope menus, organization and
 migration warnings, trust action, picker accessibility expand/collapse, and

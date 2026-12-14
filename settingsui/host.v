@@ -67,6 +67,7 @@ pub enum NativeOperation {
 	activate_window
 	remove_window
 	minimize_window
+	fetch_ollama_models
 	prefetch_fonts
 	fuzzy_search
 	timer

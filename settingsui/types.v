@@ -223,6 +223,7 @@ pub mut:
 
 pub struct SettingsWindow implements IClone {
 pub mut:
+	ollama_picker []OllamaModelPickerDelegate
 	id                               u64
 	title_bar                        ?u64
 	original_window                  ?u64
@@ -364,6 +365,10 @@ pub enum CallbackKind {
 	write_number
 	write_dropdown
 	write_picker
+	open_ollama
+	query_ollama
+	confirm_ollama
+	dismiss_ollama
 	show_picker
 	hide_picker
 	measure_list
