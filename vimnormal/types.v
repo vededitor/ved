@@ -309,6 +309,10 @@ pub enum CommandKind {
 	paste
 	register_actions
 	register_module
+	helix_enabled
+	indent_selection
+	expand_indent_motion
+	expand_indent_object
 }
 
 pub enum IndentDirection {

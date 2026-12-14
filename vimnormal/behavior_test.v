@@ -13,6 +13,8 @@ mut:
 	operators    []Operator
 	count        ?u64
 	forced       bool
+	helix        bool
+	fail_indent  bool
 	location     BufferLocation
 	texts        [][]string
 	undo_index   int
@@ -117,6 +119,11 @@ fn fixture_command(resource &NativeResource, mut vim VimState, command &Command)
 			old := state.snapshots[state.current].clone()
 			state.snapshots[state.current] = fixture_updated_snapshot(&old, command.selections.clone(), old.clip_at_line_ends)
 		}
+		.helix_enabled { return Reply{ flag: state.helix } }
+		.indent_selection {
+			if state.fail_indent { return error('indent failed') }
+			if state.current + 1 < state.snapshots.len { state.current++ }
+		}
 		.edit {
 			if state.current + 1 < state.snapshots.len { state.current++ }
 		}
@@ -174,10 +181,11 @@ fn (harness &Harness) commands(kind CommandKind) []Command {
 }
 
 fn test_registration_and_operator_dispatch() {
-	mut h := harness(FixtureState{})
+	mut h := harness(FixtureState{ snapshots: [SnapshotData{}] })
 	register(mut h.vim) or { panic(err) }
 	registered := h.commands(.register_actions)
 	assert registered[0].actions.len == 33
+	assert registered[1].actions == [Action.indent, .outdent, .auto_indent]
 	assert Action.go_to_tab !in registered[0].actions
 	modules := h.commands(.register_module)
 	assert modules.map(it.text) == ['repeat', 'scroll', 'search', 'substitute', 'increment']
@@ -187,10 +195,10 @@ fn test_registration_and_operator_dispatch() {
 		h.vim.normal_motion(Motion{ kind: .right }, Operator{ kind: kind }, u64(3), true) or { panic(err) }
 	}
 	commands := h.commands(.motion_operator)
-	assert commands.len == 17
-	assert commands[4].indent == .outward
-	assert commands[5].indent == .auto
-	assert commands[11].convert == .rot13
+	assert commands.len == 14
+	assert h.commands(.indent_selection).map(it.indent) == [IndentDirection.inward, .outward, .auto]
+	assert h.commands(.expand_indent_motion).all(it.count == ?u64(3) && it.forced_motion && it.effects.no_scroll)
+	assert commands[8].convert == .rot13
 	assert commands.all(it.count == ?u64(3) && it.forced_motion)
 }
 
@@ -336,6 +344,71 @@ fn test_snapshot_and_native_owners_survive_clones_and_missing_host_errors() {
 	mut vim := new_vim(placeholder_editor())
 	vim.insert_after() or {
 		assert err.msg().contains('connect')
+		return
+	}
+	assert false
+}
+
+fn test_indent_visual_count_and_marks() {
+	selection := Selection{ id: 7, start: Point{ column: 2 }, end: Point{ row: 1 } }
+	mut h := harness(FixtureState{
+		snapshots: [fixture_data([selection], [])]
+		count: u64(3)
+		forced: true
+	})
+	h.vim.state.mode = .visual_line
+	h.vim.dispatch_action(.indent)!
+	assert h.fixture().commands.map(it.kind) == [CommandKind.record_current_action, .take_count,
+		.take_forced_motion, .store_visual_marks, .begin_transaction, .indent_selection,
+		.indent_selection, .indent_selection, .helix_enabled, .select_display, .end_transaction, .switch_mode]
+	assert h.commands(.indent_selection).all(it.indent == .inward)
+	assert h.commands(.end_transaction)[0].transaction == ?u64(10)
+	assert h.commands(.select_display)[0].selections[0].head() == selection.start
+	assert h.vim.state.mode == .normal
+	assert h.fixture().count == none && !h.fixture().forced
+}
+
+fn test_helix_preserves_range_except_autoindent() {
+	selection := Selection{ id: 7, end: Point{ row: 1, column: 5 } }
+	mut h := harness(FixtureState{ snapshots: [fixture_data([selection], [])], helix: true })
+	h.vim.state.mode = .helix_normal
+	h.vim.dispatch_action(.indent)!
+	h.vim.dispatch_action(.outdent)!
+	assert h.commands(.select_display).len == 0
+	h.vim.dispatch_action(.auto_indent)!
+	assert h.commands(.indent_selection).map(it.indent) == [IndentDirection.inward, .outward, .auto]
+	assert h.commands(.select_display).len == 1
+	assert h.commands(.select_display)[0].selections[0].is_empty()
+	assert h.vim.state.mode == .helix_normal
+}
+
+fn test_indent_object_restores_heads_by_id_after_reordering() {
+	a := Selection{ id: 3, start: Point{ row: 1 }, end: Point{ row: 2, column: 4 } }
+	b := Selection{ id: 5, start: Point{ row: 4 }, end: Point{ row: 6 }, reversed: true }
+	mut h := harness(FixtureState{
+		snapshots: [fixture_data([a, b], []), fixture_data([b, a], [])]
+		operators: [Operator{ kind: .auto_indent }, Operator{ kind: .object, around: true }]
+	})
+	h.vim.normal_object(Object{ id: 11 }, u64(2), false)!
+	assert h.fixture().commands.map(it.kind) == [CommandKind.maybe_pop_operator, .maybe_pop_operator,
+		.stop_recording, .begin_transaction, .expand_indent_object, .indent_selection,
+		.select_display, .end_transaction, .clear_operator]
+	expansions := h.commands(.expand_indent_object)
+	assert expansions[0].object.id == 11 && expansions[0].around
+	assert expansions[0].count == ?u64(2) && expansions[0].effects.no_scroll
+	assert h.commands(.indent_selection)[0].indent == .auto
+	restored := h.commands(.select_display)
+	assert restored[0].effects.no_scroll
+	assert restored[0].selections == [Selection{ id: 5, start: b.start, end: b.start },
+		Selection{ id: 3, start: a.end, end: a.end }]
+}
+
+fn test_indent_failure_closes_transaction() {
+	mut h := harness(FixtureState{ snapshots: [SnapshotData{}], fail_indent: true })
+	h.vim.indent_motion(Motion{ kind: .current_line }, none, false, .outward) or {
+		assert err.msg() == 'indent failed'
+		assert h.commands(.end_transaction).len == 1
+		assert h.commands(.select_display).len == 0
 		return
 	}
 	assert false

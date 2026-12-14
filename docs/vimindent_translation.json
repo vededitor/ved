@@ -1,0 +1,80 @@
+{
+  "module": "vimnormal",
+  "rank": 1040,
+  "source_path": "crates/vim/src/indent.rs",
+  "source_blob": "c450d6205d7abbdf8db61bd4f07a31462da56158",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      171
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "register",
+      "source_line": 30,
+      "file": "vimnormal/indent.v",
+      "symbols": [
+        "register_indent",
+        "indent_action"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "indent_motion",
+      "source_line": 94,
+      "file": "vimnormal/indent.v",
+      "symbols": [
+        "indent_motion"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "indent_object",
+      "source_line": 136,
+      "file": "vimnormal/indent.v",
+      "symbols": [
+        "indent_object"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Increases indentation of selected lines.",
+      "file": "vimnormal/indent.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Decreases indentation of selected lines.",
+      "file": "vimnormal/indent.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Automatically adjusts indentation based on syntax.",
+      "file": "vimnormal/indent.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The vimnormal editor adapter supplies selection expansion, indentation edits, Helix settings and anchor resolution. See docs/vimnormal_adapters.md."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "vimnormal/behavior_test.v"
+    ],
+    "test_functions": 12,
+    "execution": "Normal, Clang -O3 and ASan/UBSan fixture builds on macOS. Sanitizer leak detection disabled. Native GPUI and Neovim were not exercised.",
+    "ownership_positive": "vimnormal/ownership_fixtures/clone_snapshot.v.txt",
+    "ownership_rejections": [
+      "vimnormal/ownership_fixtures/move_snapshot.v.txt"
+    ]
+  }
+}

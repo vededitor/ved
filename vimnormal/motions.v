@@ -29,7 +29,10 @@ pub fn (mut vim Vim) normal_motion(motion Motion, operator Operator, times ?u64,
 				log.error('Unexpected normal mode motion operator: ${operator.kind}')
 			}
 		}
-		.change, .delete, .yank, .indent, .rewrap, .outdent, .auto_indent, .shell_command,
+		.indent, .outdent, .auto_indent {
+			vim.indent_motion(motion, times, forced_motion, indent_for_operator(operator.kind))!
+		}
+		.change, .delete, .yank, .rewrap, .shell_command,
 		.lowercase, .uppercase,
 		.opposite_case, .rot13, .rot47, .toggle_comments, .toggle_block_comments,
 		.replace_with_register, .exchange {
@@ -39,7 +42,6 @@ pub fn (mut vim Vim) normal_motion(motion Motion, operator Operator, times ?u64,
 				operator:      operator.clone()
 				count:         times
 				forced_motion: forced_motion
-				indent:        indent_for_operator(operator.kind)
 				convert:       convert_for_operator(operator.kind)
 			})!
 		}
@@ -57,7 +59,10 @@ pub fn (mut vim Vim) normal_object(object Object, times ?u64, opening bool) ! {
 			second := vim.call(Command{ kind: .maybe_pop_operator })!
 			inner := second.operator.clone()
 			match inner.kind {
-				.change, .delete, .yank, .indent, .outdent, .auto_indent, .shell_command, .rewrap,
+				.indent, .outdent, .auto_indent {
+					vim.indent_object(object, operator.around, indent_for_operator(inner.kind), times)!
+				}
+				.change, .delete, .yank, .shell_command, .rewrap,
 				.lowercase, .uppercase,
 				.opposite_case, .rot13, .rot47, .toggle_comments, .toggle_block_comments,
 				.replace_with_register, .exchange {
@@ -73,7 +78,6 @@ pub fn (mut vim Vim) normal_object(object Object, times ?u64, opening bool) ! {
 						object:   object
 						around:   operator.around
 						count:    count
-						indent:   indent_for_operator(inner.kind)
 						convert:  convert_for_operator(inner.kind)
 					})!
 				}

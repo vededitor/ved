@@ -40,6 +40,9 @@ pub enum Action {
 	go_to_previous_reference
 	go_to_next_reference
 	paste
+	indent
+	outdent
+	auto_indent
 }
 
 // The external registry binds these typed actions to dispatch_action. The
@@ -56,6 +59,7 @@ pub fn register(mut vim Vim) ! {
 			.change_to_end_of_line, .delete_to_end_of_line, .join_lines, .join_lines_no_whitespace,
 			.go_to_previous_reference, .go_to_next_reference, .undo, .redo, .undo_last_line]
 	})!
+	register_indent(mut vim)!
 	for name in ['repeat', 'scroll', 'search', 'substitute', 'increment'] {
 		vim.call(Command{ kind: .register_module, text: name.clone() })!
 	}
@@ -63,6 +67,9 @@ pub fn register(mut vim Vim) ! {
 
 pub fn (mut vim Vim) dispatch_action(action Action) ! {
 	match action {
+		.indent { vim.indent_action(.inward)! }
+		.outdent { vim.indent_action(.outward)! }
+		.auto_indent { vim.indent_action(.auto)! }
 		.insert_after { vim.insert_after()! }
 		.insert_before { vim.insert_before()! }
 		.insert_first_non_whitespace { vim.insert_first_non_whitespace()! }

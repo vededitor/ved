@@ -50,16 +50,25 @@ pub fn (mut vim Vim) show_location() ! {
 }
 
 pub fn (vim &Vim) save_selection_starts() !map[u64]Anchor {
+	return vim.selection_anchors(false)
+}
+
+fn (vim &Vim) selection_anchors(use_head bool) !map[u64]Anchor {
 	snapshot := vim.snapshot()!
 	mut positions := map[u64]Anchor{}
 	for selection in snapshot.data.get().display_selections {
-		anchor := vim.point(&snapshot, PointQuery{ operation: .display_point_to_anchor, point: selection.start, bias: .right })!
+		point := if use_head { selection.head() } else { selection.start }
+		anchor := vim.point(&snapshot, PointQuery{ operation: .display_point_to_anchor, point: point, bias: .right })!
 		positions[selection.id] = anchor.anchor
 	}
 	return positions
 }
 
 pub fn (mut vim Vim) restore_selection_cursors(original_positions map[u64]Anchor) ! {
+	vim.restore_cursors(original_positions, SelectionEffects{})!
+}
+
+fn (mut vim Vim) restore_cursors(original_positions map[u64]Anchor, effects SelectionEffects) ! {
 	mut positions := original_positions.clone()
 	snapshot := vim.snapshot()!
 	mut selections := snapshot.data.get().display_selections.clone()
@@ -70,7 +79,7 @@ pub fn (mut vim Vim) restore_selection_cursors(original_positions map[u64]Anchor
 			selections[index].collapse(point.point, SelectionGoal{})
 		}
 	}
-	vim.select_display(selections, SelectionEffects{})!
+	vim.select_display(selections, effects)!
 }
 
 pub fn (mut vim Vim) toggle_comments() ! {
