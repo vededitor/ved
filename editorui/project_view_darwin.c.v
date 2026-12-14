@@ -671,6 +671,42 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 	if status != .current { return error(disk_status_message(status)) }
 }
 
+// Replace Next shifts the remaining ranges after editing. Refresh their
+// starting positions before the first edit creates replacement history.
+fn (mut editor Editor) refresh_replace_next_ranges(selected int, tab int, buffer int) bool {
+	path := editor.project_search.matches[selected].path.clone()
+	defer { drop_owned(path) }
+	mut first := selected
+	mut end := selected + 1
+	for first > 0 && editor.project_search.matches[first - 1].path == path { first-- }
+	for end < editor.project_search.matches.len && editor.project_search.matches[end].path == path { end++ }
+	for i in first .. end {
+		if editor.project_search.matches[i].replacement != none { return true }
+	}
+	document := if tab >= 0 {
+		&editor.tabs[tab].document
+	} else {
+		&editor.project_search.buffers[buffer].document
+	}
+	count := end - first
+	mut current := []editorapp.ProjectTextMatch{}
+	defer { drop_owned(current) }
+	document.search_project_buffer(&path, &editor.project_search.searched, count + 1, mut current,
+		editor.project_search_options)
+	// A different count or ordinal requires a normal refresh. Never
+	// silently redirect the command to another occurrence.
+	expected := if path == editor.project_search.overflow_path { count + 1 } else { count }
+	if current.len != expected || current[selected - first].range != editor.project_search.matches[selected].range {
+		return false
+	}
+	for i in first .. end {
+		if current[i - first] != editor.project_search.matches[i] {
+			editor.project_search.matches[i] = current[i - first].clone()
+		}
+	}
+	return true
+}
+
 // replace_project_matches replaces the selected match and selects the
 // next, or every match, as Zed's Replace Next and Replace All do. Files
 // with a tab change there; the others change in the search tab, which
@@ -734,7 +770,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 		} else {
 			editor.project_search.buffers[buffer].document.project_match_is_current(result, &query, editor.project_search_options)
 		}
-		if !current {
+		if !current || (!all && !editor.refresh_replace_next_ranges(item, tab, buffer)) {
 			editor.queue_stale_search_match(&result.path)
 			return
 		}

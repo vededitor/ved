@@ -1444,6 +1444,44 @@ fn check_stale_project_replacements(root &string) ! {
 	}
 }
 
+fn check_project_replace_next_moved_match(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for route in ['preview', 'tab', 'ordinal', 'count'] {
+			project := os.join_path(*root, 'replace next moved match ${route}')
+			os.mkdir_all(project)!
+			source := os.join_path(project, 'source.txt')
+			os.write_file(source, if route == 'ordinal' { 'xxx cat cat' } else { 'cat cat' })!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if route == 'tab' { editor.open_path(source.clone())! }
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'kitten')
+			editor.frame()!
+			if route in ['ordinal', 'count'] {
+				// The selected range remains valid but the surrounding
+				// occurrences no longer correspond to the recorded rows.
+				os.write_file(source, if route == 'ordinal' { 'cat cat xxx' } else { 'cat cat cat' })!
+				send(mut editor, platform.key_enter, 0, '')
+				assert !editor.search_tab_unsaved()
+				assert editor.status.contains('match changed'), editor.status
+				settle_project_search(mut editor)
+				assert editor.project_match_paths().len == if route == 'ordinal' { 2 } else { 3 }
+				continue
+			}
+			// The first range still matches. Shift the second from its new
+			// position when the longer replacement changes the first line.
+			os.write_file(source, 'cat\n🐾 cat')!
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.search_tab_unsaved(), editor.status
+			send(mut editor, platform.key_enter, 0, '')
+			send(mut editor, `s`, cmd, '')
+			assert os.read_file(source)! == 'kitten\n🐾 kitten'
+		}
+	}
+}
+
 fn check_project_replace_moved_match(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -5295,6 +5333,7 @@ fn check_project_search_replace(root &string) ! {
 	check_partial_search_undo(root)!
 	check_project_save_all_after_save_as(root)!
 	check_project_save_conflict(root)!
+	check_project_replace_next_moved_match(root)!
 	check_project_replace_moved_match(root)!
 	check_project_replace_disk_changes(root)!
 	check_stale_project_replacements(root)!
