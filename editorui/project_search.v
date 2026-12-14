@@ -188,7 +188,6 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 		// A closed file no longer qualifies, including its replacement rows.
 		// The document keeps its saved undo history independently of those rows.
 		path := &tab.document.path
-		editor.forget_pending_search_save(path)
 		if editor.invalidate_search_path(path, false) && editor.project_search.truncated() {
 			// Fill the released slots from the first omitted match.
 			editor.project_search.retry_overflow()
@@ -197,6 +196,7 @@ fn (mut editor Editor) recheck_closing_search_tab(index int) {
 	} else if tab.document.is_dirty() {
 		editor.refresh_discarded_search_tab(&tab.document.path)
 	}
+	editor.forget_pending_search_save(&tab.document.path)
 }
 
 fn (mut editor Editor) refresh_discarded_search_tab(path &string) {
@@ -206,7 +206,6 @@ fn (mut editor Editor) refresh_discarded_search_tab(path &string) {
 		if relative := editor.project_search_relative(path) {
 			drop_owned(relative)
 			editor.refresh_search_link(path, none)
-			editor.forget_pending_search_save(path)
 			return
 		}
 	}
@@ -259,7 +258,7 @@ fn (mut editor Editor) refresh_search_link(path &string, changed_tab ?int) {
 }
 
 // An edit invalidates the old match for a search-only save. Keep the
-// path until the refresh finishes so Save All still checks the whole group.
+// path while the draft is dirty so Save All still checks the whole group.
 fn (mut editor Editor) exclude_pending_search_draft(path &string) {
 	if editor.project_search.pending_save_paths.len == 0 { return }
 	if relative := editor.project_search_relative(path) {
@@ -939,7 +938,7 @@ fn (mut editor Editor) advance_project_search() {
 		}
 	}
 	if editor.project_search_pending() { return }
-	editor.project_search.pending_save_paths = map[string]bool{}
+	editor.retain_dirty_search_paths()
 	editor.project_search.fold_pending = false
 	// A folded file can appear in a later batch. Prune its fold only
 	// after the last candidate has been searched.
@@ -953,6 +952,21 @@ fn (mut editor Editor) advance_project_search() {
 		}
 	}
 	if editor.project_search.refresh_path.len > 0 { editor.restore_project_match() }
+}
+
+// A rescan can remove the last match while a Save All conflict is still
+// unresolved. Keep dirty members for conflict checks only. Fresh matches
+// already left the pending set when their tabs were searched.
+fn (mut editor Editor) retain_dirty_search_paths() {
+	if editor.project_search.pending_save_paths.len == 0 { return }
+	mut pending := map[string]bool{}
+	for relative, _ in editor.project_search.pending_save_paths {
+		path := os.join_path(editor.project_search.files.root, relative)
+		defer { drop_owned(path) }
+		index := editor.tab_for_exact_path(&path) or { continue }
+		if editor.tabs[index].document.is_dirty() { pending[relative.clone()] = false }
+	}
+	editor.project_search.pending_save_paths = pending
 }
 
 // Excerpts render each tab as one space. Count only leading indentation,
@@ -1068,7 +1082,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		}
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
-		// Keep the original Save All group until the full refresh finishes.
+		// Keep the original Save All group while rescanning this tab.
 		// Search-only saves now need a fresh match for this tab.
 		pending := relative in editor.project_search.pending_save_paths
 		if pending { editor.project_search.pending_save_paths[relative.clone()] = false }

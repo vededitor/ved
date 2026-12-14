@@ -2247,13 +2247,19 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				send(mut editor, `s`, cmd | platform.mod_alt, '')
 				assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 				assert os.read_file(source)! == saved && os.read_file(preview)! == 'external'
+				// Retrying after the automatic rescan must check both files even
+				// when the draft no longer contains a match.
+				settle_project_search(mut editor)
+				expected_paths := if route == 'linked matching' {
+					['preview.txt', 'source.txt']
+				} else {
+					['preview.txt']
+				}
+				assert editor.project_match_paths() == expected_paths
+				send(mut editor, `s`, cmd | platform.mod_alt, '')
+				assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+				assert os.read_file(source)! == saved && os.read_file(preview)! == 'external'
 				if route == 'linked matching' {
-					// Let the automatic rescan find the shifted match before retrying.
-					settle_project_search(mut editor)
-					assert editor.project_match_paths() == ['preview.txt', 'source.txt']
-					send(mut editor, `s`, cmd | platform.mod_alt, '')
-					assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
-					assert os.read_file(source)! == saved && os.read_file(preview)! == 'external'
 					send(mut editor, `2`, cmd, '')
 					send(mut editor, `a`, cmd, '')
 					send(mut editor, 0, 0, draft.clone())
