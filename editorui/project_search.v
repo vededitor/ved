@@ -1203,9 +1203,9 @@ fn (mut editor Editor) restore_project_match() {
 	}
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }
-	// A partial scan may hide duplicates. Prefer the original offset
-	// there and require the same occurrence for any excerpt fallback.
-	mut selected := if editor.project_search.refresh_partial { -1 } else { editor.project_search.refreshed_excerpt_index() }
+	// Another occurrence can move onto the old offset. For a partial
+	// original scan, refreshed_excerpt_index also checks the ordinal.
+	mut selected := editor.project_search.refreshed_excerpt_index()
 	if selected < 0 {
 		for index, result in editor.project_search.matches {
 			if result.path != editor.project_search.refresh_path
@@ -1218,9 +1218,6 @@ fn (mut editor Editor) restore_project_match() {
 				break
 			}
 		}
-	}
-	if selected < 0 && editor.project_search.refresh_partial {
-		selected = editor.project_search.refreshed_excerpt_index()
 	}
 	if selected < 0 { return }
 	editor.project_search.selected = selected

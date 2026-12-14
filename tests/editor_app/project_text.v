@@ -1120,6 +1120,34 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_capped_refresh_offset_collision(root &string) ! {
+	$if macos {
+		for capped in [false, true] {
+			project := os.join_path(*root, 'capped offset collision ${capped}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			first := 'needle first\n'
+			tail := 'needle filler\n'.repeat(100)
+			compact := 'π needle selected\n'
+			// Compacting the gap moves the next line's match onto the old
+			// byte offset without changing the order of any occurrences.
+			wide := 'π' + ' '.repeat(compact.len - 'π'.len) + 'needle selected\n'
+			os.write_file(path, first + wide + tail)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'needle')
+			assert editor.project_match_paths().len == 100
+			editor.select_project_match(1)
+			os.write_file(path, first + compact + if capped { tail } else { 'needle filler\n' })!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == if capped { 100 } else { 3 }
+			open_project_match(mut editor)
+			assert editor.document().anchor == first.len + 'π '.len
+		}
+	}
+}
+
 fn check_capped_refresh_spacing(root &string) ! {
 	$if macos {
 		for mode in ['both', 'before', 'after', 'inserted'] {
@@ -1494,6 +1522,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_capped_refresh_offset_collision(root)!
 	check_capped_refresh_spacing(root)!
 	check_project_refresh_clipped_spacing(root)!
 	check_project_refresh_spacing(root)!
