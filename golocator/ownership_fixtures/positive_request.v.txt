@@ -1,0 +1,12 @@
+module main
+
+import golocator
+
+fn consume(request golocator.DelveLaunchRequest) {
+	assert request.program == './cmd'
+}
+
+fn main() {
+	request := golocator.DelveLaunchRequest{program: './cmd'.to_owned()}
+	consume(request)
+}

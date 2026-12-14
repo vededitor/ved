@@ -1,0 +1,97 @@
+{
+  "module": "golocator",
+  "rank": 1029,
+  "source_path": "crates/project/src/debugger/locators/go.rs",
+  "source_blob": "62335f9c31f22251e6e26c59863d05ad1d2abe1b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      243
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "is_debug_flag",
+      "source_line": 24,
+      "file": "golocator/golocator.v",
+      "symbols": [
+        "is_debug_flag"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_build_flag",
+      "source_line": 65,
+      "file": "golocator/golocator.v",
+      "symbols": [
+        "is_build_flag"
+      ]
+    },
+    {
+      "rust_owner": "impl DapLocator for GoLocator",
+      "rust": "name",
+      "source_line": 84,
+      "file": "golocator/golocator.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl DapLocator for GoLocator",
+      "rust": "create_scenario",
+      "source_line": 88,
+      "file": "golocator/golocator.v",
+      "symbols": [
+        "create_scenario"
+      ]
+    },
+    {
+      "rust_owner": "impl DapLocator for GoLocator",
+      "rust": "run",
+      "source_line": 236,
+      "file": "golocator/golocator.v",
+      "symbols": [
+        "run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 113,
+      "text": "// HACK: tasks assume that they are run in a shell context,",
+      "file": "golocator/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// so the -run regex has escaped specials. Delve correctly",
+      "file": "golocator/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// handles escaping, so we undo that here.",
+      "file": "golocator/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "GoLocator converts taskcore.TaskTemplate directly to taskdebugformat.DebugScenario. Delve receives a launch configuration with no separate build task or TCP override.",
+    "Scenario construction is synchronous because the source performs no awaits. The unreachable run method omits the unused background executor."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "golocator/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. Sanitizer leak detection disabled.",
+    "comparison": "Compared program, args and buildFlags against the extracted Rust parser for 1296 deterministic inputs. The Rust harness used strip_prefix with unwrap_or in place of unstable trim_prefix.",
+    "ownership_positive": "golocator/ownership_fixtures/positive_request.v.txt",
+    "ownership_rejection": "golocator/ownership_fixtures/reject_move.v.txt"
+  }
+}
