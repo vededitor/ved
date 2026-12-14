@@ -772,10 +772,13 @@ fn check_project_refresh_rename(root &string) ! {
 		project := os.join_path(*root, 'rename during refresh')
 		os.mkdir_all(os.join_path(project, 'src'))!
 		os.write_file(os.join_path(project, 'src', 'notes.txt'), 'needle then needle')!
+		os.write_file(os.join_path(project, 'src', 'other.txt'), 'needle')!
 		os.write_file(os.join_path(project, 'a.txt'), 'needle')!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 		editor.open_path(project.clone())!
 		find_project_text(mut editor, 'needle')
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		assert editor.folded_search_files() == ['a.txt', 'src/notes.txt', 'src/other.txt']
 		select_project_match_in(mut editor, 'src/notes.txt', 1)
 		send(mut editor, platform.key_f5, 0, '')
 		// Rename the parent before the first idle event repopulates results.
@@ -788,9 +791,11 @@ fn check_project_refresh_rename(root &string) ! {
 		send(mut editor, 0, 0, 'dst')
 		send(mut editor, platform.key_enter, 0, '')
 		settle_project_search(mut editor)
-		assert editor.project_match_paths() == ['a.txt', 'dst/notes.txt', 'dst/notes.txt']
+		assert editor.project_match_paths() == ['a.txt', 'dst/notes.txt', 'dst/notes.txt', 'dst/other.txt']
+		assert editor.folded_search_files() == ['a.txt', 'dst/notes.txt', 'dst/other.txt']
 		editor.focus_document()
 		send(mut editor, `2`, platform.mod_super, '')
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(os.join_path(project, 'dst', 'notes.txt'))
 		assert editor.document().anchor == 'needle then '.len

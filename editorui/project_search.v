@@ -141,17 +141,24 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 	mut renamed := map[string]string{}
 	mut stale := map[string]bool{}
 	moved_root := move.retarget(&editor.project_search.files.root, destination)
-	for i in 0 .. editor.project_search.matches.len {
-		old := &editor.project_search.matches[i].path
-		if *old in renamed || *old in stale { continue }
-		absolute := os.join_path(editor.project_search.files.root, *old)
+	// F5 retains folds and selection before their files have been scanned.
+	// Only paths with live matches can skip the scan at their new location.
+	mut has_matches := map[string]bool{}
+	defer { drop_owned(has_matches) }
+	if editor.project_search.refresh_path.len > 0 {
+		has_matches[editor.project_search.refresh_path.clone()] = false
+	}
+	for path in editor.project_search.folded { has_matches[path.clone()] = false }
+	for result in editor.project_search.matches { has_matches[result.path.clone()] = true }
+	for old, matched in has_matches {
+		absolute := os.join_path(editor.project_search.files.root, old)
 		defer { drop_owned(absolute) }
 		if move.destination_contains(&absolute, destination) {
 			stale[old.clone()] = true
 			continue
 		}
 		if root := moved_root {
-			moved := os.join_path(root, *old)
+			moved := os.join_path(root, old)
 			defer { drop_owned(moved) }
 			if editor.project_search_skips_ignored(&moved) { stale[old.clone()] = true }
 			continue
@@ -160,7 +167,7 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		defer { drop_owned(path) }
 		if relative := editor.project_search_relative(&path) {
 			if editor.project_search.included(&relative) && !editor.project_search_skips_ignored(&path) {
-				editor.project_search.seen[relative.clone()] = true
+				if matched { editor.project_search.seen[relative.clone()] = true }
 				renamed[old.clone()] = relative.clone()
 				continue
 			}
@@ -168,17 +175,8 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		stale[old.clone()] = true
 	}
 	editor.project_search.remove_search_results(&stale)
-	// F5 can still be waiting for the selected file's first result. Follow
-	// its move without marking it seen. Moving the root keeps paths relative.
-	if moved_root == none && editor.project_search.refresh_path.len > 0 {
-		absolute := os.join_path(editor.project_search.files.root, editor.project_search.refresh_path)
-		defer { drop_owned(absolute) }
-		if path := move.retarget(&absolute, destination) {
-			defer { drop_owned(path) }
-			editor.project_search.refresh_path = editor.project_search_relative(&path) or { ''.to_owned() }
-		} else if move.destination_contains(&absolute, destination) {
-			editor.project_search.refresh_path = ''
-		}
+	if editor.project_search.refresh_path in renamed {
+		editor.project_search.refresh_path = renamed[editor.project_search.refresh_path].clone()
 	}
 	if editor.project_search.overflow_path in renamed {
 		editor.project_search.overflow_path = renamed[editor.project_search.overflow_path].clone()
