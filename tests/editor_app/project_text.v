@@ -1007,6 +1007,34 @@ fn check_project_refresh_duplicate_order(root &string) ! {
 	}
 }
 
+fn check_project_refresh_case_copy_order(root &string) ! {
+	for mode in ['removed', 'added', 'unchanged'] {
+		project := os.join_path(*root, 'refresh case copy order ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		line := 'needle repeated\n'
+		variant := 'needle\trepeated\n'
+		before := if mode == 'added' { '' } else { variant.clone() }
+		os.write_file(path, line + line + before)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		// The first copy now has the old file ordinal. Both copies keep
+		// their spacing, regardless of changes to the tab-separated line.
+		prefix := 'needle added\n'
+		upper := 'NEEDLE REPEATED\n'
+		after := if mode == 'removed' { '' } else { variant.clone() }
+		os.write_file(path, prefix + upper + upper + after)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		assert editor.document().anchor == prefix.len + upper.len, project
+		assert editor.document().selected_text() == 'NEEDLE'
+	}
+}
+
 fn check_project_refresh_duplicate_variants(root &string) ! {
 	for mode in ['before', 'after', 'removed', 'distinct', 'indent', 'merge', 'distinct removed',
 		'case before', 'case distinct', 'case removed'] {
@@ -1837,6 +1865,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_refresh_existing_duplicates(root)!
 	check_project_refresh_duplicate_order(root)!
 	check_project_refresh_repeated_multiline_case(root)!
+	check_project_refresh_case_copy_order(root)!
 	check_project_refresh_duplicate_variants(root)!
 	check_project_refresh_case_variants(root)!
 	check_project_refresh_case_change(root)!

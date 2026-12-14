@@ -31,9 +31,9 @@ fn project_match_order(copies []int, selected int) ProjectMatchOrder {
 	return ProjectMatchOrder{ count: copies.len, index: copies.index(selected) }
 }
 
-fn (order &ProjectMatchOrder) restored_index(copies []int) int {
+fn (order &ProjectMatchOrder) restored_index(copies &[]int) int {
 	if order.index < 0 || order.count != copies.len || copies.len == 0 { return -1 }
-	return copies[order.index]
+	return (*copies)[order.index]
 }
 
 struct ProjectTextSearch implements Owned {
@@ -1309,17 +1309,19 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if !partial && search.refresh_case_context.byte_column > 0
 		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
 		&& search.matches[index].spacing != search.refresh_spacing)) {
-		mut candidate := search.refresh_case_order.restored_index(search.case_context_copies(false))
+		copies := search.case_context_copies(false)
+		mut candidate := search.refresh_case_order.restored_index(&copies)
 		if search.refresh_case_context.spacing.column > 0
 			&& (candidate < 0 || search.refresh_case_order.count > 1) {
 			variants := search.case_context_copies(true)
 			if search.refresh_case_spacing_order.count == variants.len {
-				if candidate < 0 { candidate = search.refresh_case_spacing_order.restored_index(variants) }
+				if candidate < 0 { candidate = search.refresh_case_spacing_order.restored_index(&variants) }
 			} else if search.refresh_case_spacing_order.count > 1 {
-				// A new copy can take a reformatted copy's place among lines
-				// with the old spacing. Prefer a matching file ordinal then.
+				// The old ordinal can identify a reformatted copy, but it
+				// cannot distinguish two copies that kept their spacing.
 				for variant in variants {
-					if search.matches[variant].ordinal == search.refresh_ordinal {
+					if search.matches[variant].ordinal == search.refresh_ordinal
+						&& (candidate < 0 || variant !in copies) {
 						candidate = variant
 						break
 					}
