@@ -1864,6 +1864,21 @@ fn check_partial_search_undo(root &string) ! {
 			send(mut editor, `s`, cmd, '')
 			assert editor.status == 'Saved 2 files.' && !editor.search_tab_unsaved(), editor.status
 			assert os.read_file(first)! == 'dog cat' && os.read_file(last)! == 'dog'
+			// Closing at the saved midpoint must preserve both directions.
+			for _ in 0 .. 2 {
+				editor.open_path(first.clone())!
+				send(mut editor, `w`, cmd, '')
+				editor.open_path(first.clone())!
+				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'cat cat' && editor.document().is_dirty()
+				send(mut editor, `z`, cmd | platform.mod_shift, '')
+				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
+			}
 		}
 	}
 }

@@ -127,6 +127,7 @@ pub struct HistoryCheckpoint implements Owned {
 	transaction tb.Lamport
 	depth       int
 	text_len    int
+	saved_redo  []tb.HistoryEntry
 mut:
 	undone []tb.HistoryEntry
 }
@@ -138,6 +139,35 @@ pub fn (d &Document) history_checkpoint() ?HistoryCheckpoint {
 		transaction: d.last_applied_transaction_id()?
 		depth: d.undo_depth()
 		text_len: d.len()
+	}
+}
+
+// A file saved between two replacements owns both sides of that history.
+// Keep only consecutive redo steps from this search, excluding later typing.
+pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoint {
+	if search_id == 0 { return none }
+	transaction := d.last_applied_transaction_id()?
+	key := transaction.key()
+	defer { drop_owned(key) }
+	current := d.transaction_history[key] or { return none }
+	if current.project_search_id != search_id { return none }
+	redo := &d.buffer.history.redo_stack
+	mut start := redo.len
+	for start > 0 {
+		next := (*redo)[start - 1].transaction_id().key()
+		defer { drop_owned(next) }
+		entry := d.transaction_history[next] or { break }
+		if entry.project_search_id != search_id { break }
+		start--
+	}
+	mut saved_redo := []tb.HistoryEntry{}
+	for i in start .. redo.len { saved_redo << (*redo)[i].clone() }
+	return HistoryCheckpoint{
+		baseline_generation: d.baseline_generation
+		transaction: transaction
+		depth: d.undo_depth()
+		text_len: d.len()
+		saved_redo: saved_redo
 	}
 }
 
@@ -189,7 +219,9 @@ pub fn (mut d Document) restore_saved_checkpoint(checkpoint &HistoryCheckpoint) 
 		if !d.redo_transaction() { return false }
 	}
 	transaction := d.last_applied_transaction_id() or { return false }
-	return transaction == checkpoint.transaction && !d.is_dirty()
+	if transaction != checkpoint.transaction || d.is_dirty() { return false }
+	for entry in checkpoint.saved_redo { d.buffer.history.redo_stack << entry.clone() }
+	return true
 }
 
 // Reloads and line-ending changes have no edit location to reveal.

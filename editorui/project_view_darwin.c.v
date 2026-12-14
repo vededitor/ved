@@ -88,7 +88,9 @@ fn (editor &Editor) search_view_tab() ?int {
 
 fn (editor &Editor) saved_search_origin(document &editorapp.Document) SavedSearchOrigin {
 	search := editor.search_view_tab() or { return SavedSearchOrigin{} }
-	checkpoint := document.history_checkpoint() or { return SavedSearchOrigin{} }
+	checkpoint := document.project_history_checkpoint(editor.tabs[search].navigation_id) or {
+		return SavedSearchOrigin{}
+	}
 	return SavedSearchOrigin{
 		tab_id: editor.tabs[search].navigation_id
 		path: document.path.clone()
