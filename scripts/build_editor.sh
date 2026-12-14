@@ -15,7 +15,13 @@ printf 'V UI source revision: %s\n' "$(git -C build/ui-modules/ui rev-parse HEAD
 host_os="$(uname -s)"
 cc="${CC:-}"
 ui_modules="$PWD/build/ui-modules"
+flags=(-ownership -enable-globals -nocache -no-parallel)
 case "$host_os" in
+    Darwin)
+        # Development builds resolve $embed_file against the source tree.
+        # The macOS host needs its fonts and icons after the checkout is gone.
+        flags+=(-prod)
+        ;;
     MINGW*|MSYS*)
         cc="${cc:-gcc}"
         ui_modules="$(cygpath -m "$ui_modules")"
@@ -35,6 +41,6 @@ printf 'Editor C compiler: %s\n' "$cc"
 
 # V UI's v.mod declares value semantics, so the ownership-checked editor
 # imports it like the standard library.
-"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc "$cc" -no-retry-compilation \
+"$V_COMPILER" "${flags[@]}" -cc "$cc" -no-retry-compilation \
     -d ui_custom_rendering -path "$ui_modules|@vlib" -o build/zed-editor cmd/editor
 printf 'Built %s/build/zed-editor\n' "$PWD"

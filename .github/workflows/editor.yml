@@ -85,6 +85,14 @@ jobs:
         run: bash scripts/build_editor.sh
       - name: Smoke test and package the editor
         run: bash scripts/package_editor.sh ${{ matrix.target }}
+      - name: Verify the macOS archive without checkout assets
+        if: runner.os == 'macOS'
+        run: |
+          check=$(mktemp -d)
+          tar -xzf build/dist/zed-editor-macos-arm64.tar.gz -C "$check"
+          mv assets "$check/source-assets"
+          trap 'mv "$check/source-assets" assets' EXIT
+          (cd "$check" && ./zed-editor-macos-arm64/zed-editor --render check.png && test -s check.png)
       - uses: actions/upload-artifact@v4
         with:
           name: zed-editor-${{ matrix.target }}

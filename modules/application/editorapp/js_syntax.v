@@ -478,7 +478,6 @@ fn js_identifier_end(line &string, from int, end int) int {
 // js_open opens a bracket frame and returns the new previous token.
 fn js_open(line &string, at int, end int, typescript bool, previous JsPrevious, mut state LineSyntaxState) JsPrevious {
 	ch := (*line)[at]
-	frame := state.js_frame()
 	if ch == `(` {
 		params := previous in [.function_name, .function_keyword, .member_name, .catch_keyword]
 			|| (previous != .value && js_function_follows(line, at, end))

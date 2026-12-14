@@ -11,6 +11,10 @@ package="$stage/$name"
 mkdir "$package"
 cp -R LICENSE LICENSES modules/platform/native/editorplatform/PANGO_COPYING "$package/"
 binary=zed-editor
+if [[ "$target" == macos-arm64 ]]; then
+    cp assets/fonts/lilex/OFL.txt "$package/LICENSES/Lilex-OFL.txt"
+    cp assets/fonts/ibm-plex-sans/license.txt "$package/LICENSES/IBM-Plex-Sans-OFL.txt"
+fi
 
 if [[ "$target" == windows-x86_64 ]]; then
     binary=zed-editor.exe
