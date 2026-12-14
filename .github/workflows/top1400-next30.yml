@@ -1,0 +1,69 @@
+name: Top1400 next 30 ownership
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'basekeymapsetting/**'
+      - 'fontfeatures/**'
+      - 'titlebarsettings/**'
+      - 'uielevation/**'
+      - 'waylandserial/**'
+      - 'gpuisharedstring/**'
+      - 'themeplayers/**'
+      - 'iosevents/**'
+      - 'uidisclosure/**'
+      - 'mermaidaccentcolors/**'
+      - 'mermaidutil/**'
+      - 'uilistsubheader/**'
+      - 'editorscrollactions/**'
+      - 'languagemodelutil/**'
+      - 'uiicondecoration/**'
+      - 'hangmonitor/**'
+      - 'webglyphcache/**'
+      - 'uiprogressbar/**'
+      - 'migrator/**'
+      - 'uilist/**'
+      - 'windowsvsync/**'
+      - 'patchmetrics/**'
+      - 'githostingproviders/**'
+      - 'uifacepile/**'
+      - 'grammars/**'
+      - 'evalutils/**'
+      - 'anthropictelemetry/**'
+      - 'htmlextension/**'
+      - 'scripts/check_top1400_next30.sh'
+      - 'scripts/update_v.sh'
+      - 'scripts/install_ui.sh'
+      - '.github/workflows/top1400-next30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top1400-next30-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V UI native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libcairo2-dev libpango1.0-dev
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Install upstream V UI
+        run: bash scripts/install_ui.sh
+      - name: Check 28 modules covering the 30 selected ranks
+        run: bash scripts/check_top1400_next30.sh
+      - name: Retain actual compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top1400-next30-ownership
+          path: build/top1400_next30/
