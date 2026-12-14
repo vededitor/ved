@@ -210,8 +210,8 @@ fn (mut editor Editor) refresh_search_link(path &string, continued_edit bool) {
 	}
 }
 
-// A newly opened or reloaded file must match again before Project Search
-// can save edits made to its new contents during a refresh.
+// After opening, reloading or saving a file during a refresh, Project Search
+// needs a fresh match before it can save subsequent edits.
 fn (mut editor Editor) forget_pending_search_save(path &string) {
 	if editor.project_search.pending_save_paths.len == 0 { return }
 	if relative := editor.project_search_relative(path) {
