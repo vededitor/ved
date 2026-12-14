@@ -1,0 +1,150 @@
+{
+  "module": "imageloadingexample",
+  "rank": 1042,
+  "source_path": "crates/gpui/examples/image_loading.rs",
+  "source_blob": "b6828915bdd0f325e6636621e6cd50a42c7d56a7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      232
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl AssetSource for Assets",
+      "rust": "load",
+      "source_line": 19,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "Assets.load"
+      ]
+    },
+    {
+      "rust_owner": "impl AssetSource for Assets",
+      "rust": "list",
+      "source_line": 26,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "list"
+      ]
+    },
+    {
+      "rust_owner": "impl Asset for LoadImageWithParameters",
+      "rust": "load",
+      "source_line": 52,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "LoadImageWithParameters.load"
+      ]
+    },
+    {
+      "rust_owner": "impl ImageLoadingExample",
+      "rust": "loading_element",
+      "source_line": 76,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "loading_element"
+      ]
+    },
+    {
+      "rust_owner": "impl ImageLoadingExample",
+      "rust": "fallback_element",
+      "source_line": 88,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "fallback_element"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ImageLoadingExample",
+      "rust": "render",
+      "source_line": 108,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run_example",
+      "source_line": 200,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "run_example"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "main",
+      "source_line": 222,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "main_example"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "start",
+      "source_line": 229,
+      "file": "imageloadingexample/image_loading.v",
+      "symbols": [
+        "start"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 123,
+      "text": "// Load within the 'loading delay', should not show loading fallback",
+      "file": "imageloadingexample/image_loading.v"
+    },
+    {
+      "source_line": 138,
+      "text": "// Load after a long delay",
+      "file": "imageloadingexample/image_loading.v"
+    },
+    {
+      "source_line": 158,
+      "text": "// Fail to load image after a long delay",
+      "file": "imageloadingexample/image_loading.v"
+    },
+    {
+      "source_line": 164,
+      "text": "// Fail to load after a long delay",
+      "file": "imageloadingexample/image_loading.v"
+    },
+    {
+      "source_line": 179,
+      "text": "// Ensure that the normal image loader doesn't spam logs",
+      "file": "imageloadingexample/image_loading.v"
+    }
+  ],
+  "status": "completed",
+  "assets": [
+    {
+      "source_path": "crates/gpui/examples/image/app-icon.png",
+      "source_blob": "08b6d8afa0d1088e50f1e9697e01407c9c623f6d",
+      "file": "imageloadingexample/image/app-icon.png"
+    }
+  ],
+  "adapters": [
+    "ImageHost supplies asynchronous image decoding, request handles, resource eviction, logging and timer notifications. The view retains results per tile and exposes click for invalidation. ExampleHost provides desktop and web startup, font loading, window creation and activation."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "imageloadingexample/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. Tests use a deterministic clock and host fixture. Native drawing, decoding and browser execution were not exercised.",
+    "ownership_positive": "imageloadingexample/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "imageloadingexample/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
