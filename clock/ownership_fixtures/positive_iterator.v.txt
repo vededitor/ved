@@ -1,0 +1,12 @@
+module main
+
+import clock
+
+fn main() {
+	mut version := clock.new_global()
+	version.observe(clock.new_lamport(clock.local))
+	mut it := version.iter()
+	drop_owned(version)
+	first := it.next() or { panic('missing local timestamp') }
+	assert first.value == 1
+}

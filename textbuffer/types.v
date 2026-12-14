@@ -2,6 +2,7 @@
 // Rust source: crates/text/src/text.rs, 1ee5d079e0c70319134f3579db345be210b808bb.
 module textbuffer
 
+import clock
 import sync.arc
 
 pub const max_insertion_len = u64(0xffffffff)
@@ -110,26 +111,36 @@ pub mut:
 	replica_id u16
 }
 
-pub fn Lamport.new(replica_id u16) Lamport { return Lamport{1, replica_id} }
+// Preserve the buffer's public scalar fields at the clock boundary.
+fn (a Lamport) timestamp() clock.Lamport {
+	return clock.Lamport{clock.Seq(a.value), clock.ReplicaId(a.replica_id)}
+}
+
+pub fn Lamport.new(replica_id u16) Lamport {
+	t := clock.new_lamport(clock.ReplicaId(replica_id))
+	return Lamport{u32(t.value), replica_id}
+}
 
 pub fn (a Lamport) cmp(b Lamport) int {
-	if a.value < b.value { return -1 }
-	if a.value > b.value { return 1 }
-	return compare(int(a.replica_id), int(b.replica_id))
+	return a.timestamp().cmp(b.timestamp())
 }
 
 pub fn (mut a Lamport) tick() Lamport {
-	old := a
-	assert a.value < ~u32(0)
-	a.value++
-	return old
+	mut t := a.timestamp()
+	old := t.tick()
+	a.value = u32(t.value)
+	return Lamport{u32(old.value), old.replica_id.as_u16()}
 }
 
-pub fn (mut a Lamport) observe(b Lamport) { a.value = max(a.value, b.value) + 1 }
+pub fn (mut a Lamport) observe(b Lamport) {
+	mut t := a.timestamp()
+	t.observe(b.timestamp())
+	a.value = u32(t.value)
+}
 
 pub fn (a Lamport) key() string { return '${a.value}:${a.replica_id}' }
 
-// The clock, rope, locator and sum-tree crates are dependency adapters. The
+// The version vector, rope, locator and sum-tree are dependency adapters. The
 // storage below implements their contracts with ordered arrays and UTF-8 text.
 @[heap]
 pub struct Global implements IClone {

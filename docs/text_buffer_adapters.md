@@ -71,7 +71,7 @@ not claim complete allocator-level reclamation under `-gc none`.
 | --- | --- |
 | `rope::Rope`, cursors and chunks | Owned UTF-8 text with exact byte/UTF-16 conversion helpers and a mutable `Chunks` cursor. |
 | `sum_tree::SumTree`, `TreeMap`, `TreeSet` | Ordered arrays with explicit summary, locator and insertion-key operations. Snapshot isolation is preserved; tree sharing and logarithmic complexity are not provided by the placeholder storage. |
-| `clock::{Lamport,Global}` | Scalar Lamport IDs and an owning version vector. |
+| `clock::{Lamport,Global}` | Scalar Lamport IDs delegate ordering, ticks and observations to `clock`. The buffer retains its map-backed version vector. |
 | `undo_map::UndoMap` | Versioned undo entries with the maximum-count/parity contract. |
 | `Arc<str>` | `SharedText`, backed by `sync.arc`. |
 | `postage::oneshot` and executor | Owned `WaitTask.poll() !bool`: false means pending, true means complete, and an error means cancellation. The host executor supplies wakeup/scheduling. |
