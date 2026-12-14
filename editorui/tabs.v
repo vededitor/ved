@@ -101,7 +101,7 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 		editor.focus_document()
 	} else {
 		tab := editor.read_file_tab(target, allow_new)!
-		editor.insert_tab(tab, editor.tabs.len)
+		editor.insert_file_tab(tab, editor.tabs.len)
 		if location == none { editor.clamp_reopened_viewport() or {} }
 	}
 	if point := location { editor.go_to_location(point) }
@@ -185,6 +185,19 @@ fn (editor &Editor) tab_for_path(path &string) ?int {
 
 fn (mut editor Editor) add_tab(document editorapp.Document) {
 	editor.insert_tab(Tab{ document: document }, editor.tabs.len)
+}
+
+fn (mut editor Editor) insert_file_tab(tab Tab, index int) {
+	editor.insert_tab(tab, index)
+	editor.recheck_opened_file(index)
+}
+
+fn (mut editor Editor) recheck_opened_file(index int) {
+	// The disk scan may have read an older version before this tab opened.
+	// Transferred drafts already belong to the search and retain their history.
+	if !editor.project_search.has_pending_files() || editor.tabs[index].document.is_dirty() { return }
+	editor.recheck_search_tab(index)
+	editor.forget_pending_search_save(&editor.tabs[index].document.path)
 }
 
 fn (mut editor Editor) insert_tab(tab Tab, index int) {

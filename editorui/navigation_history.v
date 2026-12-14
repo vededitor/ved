@@ -233,7 +233,7 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation, mut orig
 		if location.preview {
 			editor.insert_preview_tab(tab, mut origin)
 		} else {
-			editor.insert_tab(tab, editor.tabs.len)
+			editor.insert_file_tab(tab, editor.tabs.len)
 		}
 		editor.remember_recent_file(editor.active_tab)
 		editor.active_tab

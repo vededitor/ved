@@ -36,7 +36,7 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 	mut preview := tab
 	preview.preview = !preview.document.is_dirty()
 	index := editor.replaceable_preview_tab() or {
-		editor.insert_tab(preview, editor.tabs.len)
+		editor.insert_file_tab(preview, editor.tabs.len)
 		return
 	}
 	// History may still need the active preview after its buffer is replaced.
@@ -55,6 +55,7 @@ fn (mut editor Editor) insert_preview_tab(tab Tab, mut origin NavigationLocation
 		editor.tabs[index] = preview
 	}
 	editor.attach_navigation_for_tab(index)
+	editor.recheck_opened_file(index)
 	if index == editor.active_tab {
 		editor.note_tab_activation()
 		editor.tab_changed()

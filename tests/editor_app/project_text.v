@@ -1625,7 +1625,8 @@ fn check_search_drafts_during_refresh(root &string) ! {
 		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
 			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching',
 			'partial disk', 'partial disk matching', 'partial auto reload', 'partial reload',
-			'partial matching auto reload'] {
+			'partial matching auto reload', 'partial disk changed', 'partial disk added match',
+			'partial disk preview'] {
 			open_later := route == 'open' || route.starts_with('partial disk')
 			new_tab := open_later || route == 'reopen'
 			save := route.starts_with('save')
@@ -1636,6 +1637,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			source := os.join_path(project, 'source.txt')
 			os.write_file(preview, 'cat')!
 			os.write_file(source, 'cat')!
+			if route == 'partial disk preview' { os.write_file(os.join_path(project, 'z.txt'), 'other')! }
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if !open_later { editor.open_path(source.clone())! }
@@ -1668,7 +1670,26 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				send(mut editor, `2`, cmd, '')
 				send(mut editor, `w`, cmd, '')
 			}
-			editor.open_path(source.clone())!
+			if route == 'partial disk changed' { os.write_file(source, 'new contents')! }
+			added_match := route in ['partial disk added match', 'partial disk preview']
+			if added_match { os.write_file(source, 'cat and cat')! }
+			if route == 'partial disk preview' {
+				send(mut editor, `1`, cmd, '')
+				click_project_file(mut editor, 2, 1)!
+				assert editor.document().text() == 'other'
+				click_project_file(mut editor, 1, 1)!
+				assert editor.document().text() == 'cat and cat'
+			} else {
+				editor.open_path(source.clone())!
+			}
+			if route == 'partial disk changed' || added_match {
+				settle_project_search(mut editor)
+				if added_match {
+					assert editor.project_match_paths() == ['source.txt', 'source.txt']
+					continue
+				}
+				assert editor.project_match_paths().len == 0, route
+			}
 			if save {
 				if route == 'save search' { send(mut editor, `3`, cmd, '') }
 				send(mut editor, `s`, if route == 'save all' { cmd | platform.mod_alt } else { cmd }, '')
