@@ -57,3 +57,17 @@ The hello-world and image status item render through upstream V UI (`import ui`)
 | 1376 | httpasyncbody | a59a7339db1e4449b875e2c539e98c86b4279365 |
 
 These are unverified ports. Collection merging uses explicit copy/merge callbacks and an owned JSON tree; ordered map sorting is a caller contract. RPC needs real protobuf/Zstd and socket adapters; the HTTP reader needs its transport implementation. The crates.io sibling DTOs are temporary opaque JSON representations; its client interface is not an HTTP implementation. Telemetry still needs the request-level serialization bridge for optional field omission and event flattening. Windows resource compilation needs the native compiler adapter. Color extraction uses the existing gpuicolor types and a V scanner rather than Rust regex. The original CI failure predates this batch (baseline run 49087961815 and first-port run 49238249270).
+
+### Batch 5 — seven draft ports
+
+| Rank | V module | Zed source blob |
+|---|---|---|
+| 1317 | clientllmtoken | b6a07f21f6a58da97b5b3d22d12a7d1652d9a8d2 |
+| 1332 | workspacehistorymanager | 09f47d19ab2e6911dff1a3ab158e06818f95ae51 |
+| 1333 | editorclangdext | b0919d5c23453d440430bcc643c8a566a646b6f0 |
+| 1343 | jsonlanguageserverext | 1f2fa0330b75deeb41342ae2401ddc8dbe05159c |
+| 1346 | glslextension | 77865564cc1efead12327715aa77c5a0df2965af |
+| 1361 | projecttelemetrysnapshot | 1cd7bd75614a08e23a007a00653cca446465bdc2 |
+| 1378 | projectclangdext | 7e6ebc30d06024241e10fe5428a218dee316583f |
+
+V UI/application ownership, weak-handle dispatch, native jump-list updates, transport, LSP, extension download and project/Git access use typed host interfaces pending sibling integration. The callback entrypoints are translated, but hosts still need to supply registration, task scheduling, cleanup and execution. Telemetry snapshots run sequentially in this draft; the Rust implementation joins async tasks. No telemetry is sent by the port. Independent agent execution and local V compiler access were unavailable. All 30 selected sources now have draft implementation files; none is claimed as ownership-compiler verified or fully audited. Inline Rust test modules are not included in the production-port count.
