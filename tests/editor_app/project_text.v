@@ -5533,7 +5533,8 @@ fn check_capped_refresh_state(root &string) ! {
 
 fn check_partial_refresh_selection(root &string) ! {
 	$if macos {
-		for action in ['resume', 'select', 'open', 'stale open', 'stale replace'] {
+		for action in ['resume', 'select', 'open', 'stale open', 'stale replace',
+			'selected stale open', 'selected stale replace'] {
 			project := os.join_path(*root, 'partial refresh selection ${action}')
 			os.mkdir_all(project.clone())!
 			if !init_project_test_repository(&project)! { return }
@@ -5553,12 +5554,15 @@ fn check_partial_refresh_selection(root &string) ! {
 			assert editor.project_match_paths().len == 100
 			assert editor.project_match_paths().last() == 'b.txt'
 			mut expected := if action == 'resume' { inserted.len } else { 0 }
-			if action in ['stale open', 'stale replace'] {
-				// A rejected command on the temporary match must leave F5
-				// looking for the original excerpt beyond the result limit.
-				os.write_file(selected, 'new ' + inserted + 'cat original')!
-				expected = 'new '.len + inserted.len
-				if action == 'stale open' {
+			if action.contains('stale') {
+				// Explicitly choosing the temporary match supersedes the
+				// pending selection, even when that match then moves.
+				explicit := action.starts_with('selected')
+				if explicit { editor.select_project_match(99) }
+				prefix := if explicit { 'new\n' } else { 'new ' }
+				os.write_file(selected, prefix + inserted + 'cat original')!
+				expected = prefix.len + inserted.len
+				if action.ends_with('open') {
 					open_project_match(mut editor)
 				} else {
 					send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
@@ -5568,6 +5572,12 @@ fn check_partial_refresh_selection(root &string) ! {
 				assert editor.prompt == .project_search && editor.status.contains('match changed'), editor.status
 				assert !editor.search_tab_unsaved()
 				settle_project_search(mut editor)
+				if explicit {
+					open_project_match(mut editor)
+					assert editor.document().path == os.real_path(selected), action
+					assert editor.document().anchor == prefix.len, action
+					continue
+				}
 			} else if action == 'select' {
 				editor.select_project_match(99)
 			} else if action == 'open' {

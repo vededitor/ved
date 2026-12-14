@@ -47,6 +47,7 @@ mut:
 	refresh_start int
 	refresh_ordinal int
 	refresh_excerpt string
+	refresh_partial bool
 	refresh_column u32
 	refresh_ignore_indent bool
 	// macOS's search tab: its scroll offset in points, whether the results
@@ -637,12 +638,12 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	edited_line := search.matches.any(it.path == result.path && it.replacement != none
 		&& it.location.line <= result.location.line
 		&& result.location.line - it.location.line <= u32(it.line_breaks))
+	search.refresh_partial = !search.file_scan_complete(&result.path)
 	search.refresh_excerpt = if !edited_line
-		&& search.file_scan_complete(&result.path)
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
 		result.excerpt.clone()
 	} else { ''.to_owned() }
-	search.refresh_ignore_indent = search.refresh_excerpt.len > 0
+	search.refresh_ignore_indent = !search.refresh_partial && search.refresh_excerpt.len > 0
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
 }
 
@@ -1131,7 +1132,7 @@ fn (mut editor Editor) restore_project_match() {
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }
 	mut selected := -1
-	if editor.project_search.refresh_excerpt.len > 0 {
+	if !editor.project_search.refresh_partial && editor.project_search.refresh_excerpt.len > 0 {
 		selected = editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
 			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, false)
 		if selected < 0 && editor.project_search.refresh_ignore_indent {
@@ -1150,6 +1151,15 @@ fn (mut editor Editor) restore_project_match() {
 				selected = index
 				break
 			}
+		}
+	}
+	// An incomplete scan can hide duplicate excerpts. Prefer the old
+	// offset, then accept a moved line only at the same occurrence.
+	if selected < 0 && editor.project_search.refresh_partial && editor.project_search.refresh_excerpt.len > 0 {
+		candidate := editor.project_search.unique_excerpt(&editor.project_search.refresh_path,
+			&editor.project_search.refresh_excerpt, editor.project_search.refresh_column, false)
+		if candidate >= 0 && editor.project_search.matches[candidate].ordinal == editor.project_search.refresh_ordinal {
+			selected = candidate
 		}
 	}
 	if selected < 0 { return }
