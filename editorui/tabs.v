@@ -405,8 +405,9 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 
 fn (mut editor Editor) return_last_tab_to_search() {
 	mut previous := editor.tabs.pop()
-	// Only permanent tabs have a separate ClosedFileTab record.
-	if !previous.preview { previous.document.clear_closed_tab_state() }
+	// Permanent tabs restore their settings from ClosedFileTab. Preview
+	// settings expire when the preview is closed or replaced.
+	previous.document.clear_closed_tab_state()
 	editor.project_search.buffers << SearchViewBuffer{
 		absolute_path: previous.document.path.clone()
 		document: previous.document

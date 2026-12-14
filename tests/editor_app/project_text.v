@@ -2072,6 +2072,14 @@ fn check_reopened_save_failure(mut editor editorui.Editor, alias &string, filena
 	}
 }
 
+fn mark_read_only_search_result(mut editor editorui.Editor) {
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().read_only && editor.document().bookmark_rows() == [0]
+}
+
 fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	cmd := platform.mod_super
 	assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
@@ -2189,11 +2197,7 @@ fn check_project_replacement_history(root &string) ! {
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
 				if route == 'clear closed history' {
 					open_project_match(mut editor)
-					open_command_palette(mut editor, 'Toggle Bookmark')
-					send(mut editor, platform.key_enter, 0, '')
-					open_command_palette(mut editor, 'Toggle Read-Only Mode')
-					send(mut editor, platform.key_enter, 0, '')
-					assert editor.document().read_only && editor.document().bookmark_rows() == [0]
+					mark_read_only_search_result(mut editor)
 					send(mut editor, `w`, cmd, '')
 					editor.open_path(path.clone())!
 					assert editor.document().read_only && editor.document().bookmark_rows() == [0]
@@ -2375,6 +2379,9 @@ fn check_project_replacement_history(root &string) ! {
 						open_picker(mut editor, 'note.txt')
 						send(mut editor, platform.key_enter, platform.mod_alt, '')
 						assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+						if route in ['saved preview', 'closed preview'] {
+							mark_read_only_search_result(mut editor)
+						}
 						if route.starts_with('closed ') {
 							if route == 'closed middle preview' {
 								editor.open_path(os.join_path(project, 'other.txt'))!
@@ -2393,6 +2400,8 @@ fn check_project_replacement_history(root &string) ! {
 							if route == 'missing during preview' { os.rename(moved, path)! }
 						}
 						editor.open_path(path.clone())!
+						assert !editor.document().read_only, route
+						assert editor.document().bookmark_rows().len == 0, route
 					} else {
 						open_project_match(mut editor)
 					}
