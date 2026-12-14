@@ -1619,6 +1619,54 @@ fn check_search_after_save_as(root &string) ! {
 	}
 }
 
+fn check_search_tab_order_during_scan(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'search tab order')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'a.txt'), 'needle')!
+		for n in 0 .. 64 {
+			os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+		}
+		source := os.join_path(project, 'z.txt')
+		os.write_file(source, 'disk')!
+		for route in ['close', 'move', 'reopen'] {
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if route == 'reopen' {
+				editor.open_path(source.clone())!
+				send(mut editor, `w`, cmd, '')
+			}
+			send(mut editor, `f`, platform.mod_control | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'needle')
+			// Wait until the scan has passed the open tabs but hasn't reached z.txt.
+			for _ in 0 .. 10 {
+				editor.handle_event(&platform.Event{ kind: .none })!
+				if editor.project_match_paths().len > 0 { break }
+			}
+			assert editor.project_match_paths() == ['a.txt']
+			if route == 'reopen' {
+				send(mut editor, `1`, cmd, '')
+				send(mut editor, `t`, cmd | platform.mod_shift, '')
+			} else {
+				editor.open_path(source.clone())!
+			}
+			assert editor.document().text() == 'disk', route
+			send(mut editor, 0, 0, 'needle ')
+			if route == 'close' {
+				send(mut editor, `1`, cmd, '')
+				send(mut editor, `w`, cmd, '')
+			} else if route == 'move' {
+				open_command_palette(mut editor, 'Move Tab Left')
+				send(mut editor, platform.key_enter, 0, '')
+			}
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == ['a.txt', 'z.txt'], route
+			assert editor.search_tab_unsaved() && os.read_file(source)! == 'disk'
+		}
+	}
+}
+
 fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -4355,6 +4403,7 @@ fn check_project_search_replace(root &string) ! {
 	check_search_after_save_as(root)!
 	check_search_save_as_pending_paths(root)!
 	check_search_drafts_during_refresh(root)!
+	check_search_tab_order_during_scan(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

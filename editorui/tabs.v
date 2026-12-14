@@ -193,6 +193,11 @@ fn (mut editor Editor) insert_file_tab(tab Tab, index int) {
 }
 
 fn (mut editor Editor) recheck_opened_file(index int) {
+	// Reopened files and replacement previews can occupy a slot the scan
+	// already passed, even when it hasn't seen this path yet.
+	if editor.project_search_pending() {
+		editor.project_search.next_tab = imin(editor.project_search.next_tab, index)
+	}
 	// The disk scan may have read an older version before this tab opened.
 	// Transferred drafts already belong to the search and retain their history.
 	if !editor.project_search.has_pending_files() || editor.tabs[index].document.is_dirty() { return }
@@ -303,6 +308,11 @@ fn (mut editor Editor) swap_tab_slots(index int, target int) {
 
 fn (mut editor Editor) swap_tabs(index int, target int) {
 	editor.swap_tab_slots(index, target)
+	// Revisit an unsearched tab that crossed into the scanned range.
+	first := imin(index, target)
+	if first < editor.project_search.next_tab && imax(index, target) >= editor.project_search.next_tab {
+		editor.project_search.next_tab = first
+	}
 	if editor.active_tab == index {
 		editor.active_tab = target
 	} else if editor.active_tab == target {
@@ -462,6 +472,8 @@ fn (mut editor Editor) remove_tab(index int) {
 	} else {
 		editor.tabs.delete(index)
 	}
+	// Keep the next unsearched tab in view as later slots shift left.
+	if index < editor.project_search.next_tab { editor.project_search.next_tab-- }
 	if index < editor.active_tab {
 		editor.active_tab--
 	} else if index == editor.active_tab {
