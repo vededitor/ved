@@ -1,0 +1,165 @@
+{
+  "module": "chromiumprovider",
+  "rank": 1003,
+  "source_path": "crates/git_hosting_providers/src/providers/chromium.rs",
+  "source_blob": "3ab6e557f1b37210428d2b3280032dec75b8b272",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      192
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "pull_request_regex",
+      "source_line": 19,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "pull_request_regex"
+      ]
+    },
+    {
+      "rust_owner": "impl Chromium",
+      "rust": "fetch_chromium_commit_author",
+      "source_line": 46,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "fetch_chromium_commit_author"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "name",
+      "source_line": 85,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "base_url",
+      "source_line": 89,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "base_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "supports_avatars",
+      "source_line": 93,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "supports_avatars"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "format_line_number",
+      "source_line": 97,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "format_line_number"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "format_line_numbers",
+      "source_line": 101,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "format_line_numbers"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "parse_remote_url",
+      "source_line": 105,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "parse_remote_url"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "build_commit_permalink",
+      "source_line": 123,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "build_commit_permalink"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "build_permalink",
+      "source_line": 134,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "build_permalink"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "extract_pull_request",
+      "source_line": 154,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "extract_pull_request"
+      ]
+    },
+    {
+      "rust_owner": "impl GitHostingProvider for Chromium",
+      "rust": "commit_author_avatar_url",
+      "source_line": 167,
+      "file": "chromiumprovider/chromium.v",
+      "symbols": [
+        "commit_author_avatar_url",
+        "AvatarTask.run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// Parses Gerrit URLs like",
+      "file": "chromiumprovider/chromium.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// https://chromium-review.googlesource.com/c/chromium/src/+/3310961.",
+      "file": "chromiumprovider/chromium.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html",
+      "file": "chromiumprovider/chromium.v"
+    },
+    {
+      "source_line": 74,
+      "text": "// Remove XSSI protection prefix.",
+      "file": "chromiumprovider/chromium.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The URL adapter uses net.urllib and supports scp-style remotes. The review parser matches the literal Chromium review host and ASCII change numbers.",
+    "AvatarTask.run executes the injected HTTP callback and releases the shared client on completion. Tests use fixture responses without contacting Gerrit."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 d2a07f9",
+    "compiler_revision": "d2a07f923da0f1dc7aca61ba249c44864254adc9",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "chromiumprovider/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal and ASan/UBSan with leak detection disabled",
+    "ownership_positive": "chromiumprovider/ownership_fixtures/positive_remote.v.txt",
+    "ownership_rejection": "chromiumprovider/ownership_fixtures/reject_remote_move.v.txt"
+  }
+}

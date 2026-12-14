@@ -1,0 +1,10 @@
+module main
+import chromiumprovider
+
+fn main() {
+	remote := chromiumprovider.ParsedGitRemote{repo: 'chromium/src'.to_owned()}
+	params := chromiumprovider.BuildPermalinkParams{sha: 'abc', path: 'file'}
+	link := chromiumprovider.Chromium{}.build_permalink(remote, params)
+	assert link.text.len > 0
+	println(remote.repo)
+}
