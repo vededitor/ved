@@ -1,0 +1,268 @@
+{
+  "module": "uicircularprogress",
+  "rank": 1058,
+  "source_path": "crates/ui/src/components/progress/circular_progress.rs",
+  "source_blob": "26e38258f9496b122d55b7fbb7b6ec3a78fd4a7b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      231
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "new",
+      "source_line": 20,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "value",
+      "source_line": 32,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "value"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "max_value",
+      "source_line": 38,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "max_value"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "size",
+      "source_line": 44,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "size"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "stroke_width",
+      "source_line": 50,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "stroke_width"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "radius",
+      "source_line": 56,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "radius"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "bg_color",
+      "source_line": 66,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "bg_color"
+      ]
+    },
+    {
+      "rust_owner": "impl CircularProgress",
+      "rust": "progress_color",
+      "source_line": 72,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "progress_color"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for CircularProgress",
+      "rust": "render",
+      "source_line": 80,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for CircularProgress",
+      "rust": "scope",
+      "source_line": 185,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for CircularProgress",
+      "rust": "description",
+      "source_line": 189,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "impl Component for CircularProgress",
+      "rust": "preview",
+      "source_line": 194,
+      "file": "uicircularprogress/progress.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// A circular progress indicator that displays progress as an arc growing clockwise from the top.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Sets the current progress value.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// Sets the maximum value for the progress indicator.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Sets the size (diameter) of the circular progress indicator.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Sets the stroke width of the circular progress indicator.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// Sets the ring radius explicitly, decoupling it from the layout box.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 57,
+      "text": "///",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// By default the radius is derived from the size and stroke width so",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// the ring fills the box. Set it explicitly to draw a smaller ring",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// inside the box, e.g. to match the padding of an icon glyph.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Sets the background circle color.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Sets the progress arc color.",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 97,
+      "text": "// Draw background circle (full 360 degrees)",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 100,
+      "text": "// Start at rightmost point",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// Draw full circle using two 180-degree arcs",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 124,
+      "text": "// Draw progress arc if there's any progress",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 129,
+      "text": "// Handle 100% progress as a special case by drawing a full circle",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 131,
+      "text": "// Start at rightmost point",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 134,
+      "text": "// Draw full circle using two 180-degree arcs",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 151,
+      "text": "// Start at 12 o'clock (top) position",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 156,
+      "text": "// Calculate the end point of the arc based on progress",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// Progress sweeps clockwise from -90\u00b0 (top)",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 162,
+      "text": "// Use large_arc flag when progress > 0.5 (more than 180 degrees)",
+      "file": "uicircularprogress/progress.v"
+    },
+    {
+      "source_line": 169,
+      "text": "// sweep clockwise",
+      "file": "uicircularprogress/progress.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Canvas.paint receives bounds, pathbuilder.GeometryApi and a window paint callback. The theme provides GPUI HSLA colors. The update button exposes a progress canvas for download icons."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "uicircularprogress/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "uiupdatebutton/behavior_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Tested raw path geometry, preview values and paint order with a recording window and fixture geometry adapter. Native rasterization was not tested.",
+    "ownership_positive": "uicircularprogress/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "uicircularprogress/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

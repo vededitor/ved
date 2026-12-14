@@ -48,3 +48,17 @@ fn test_owned_callbacks_repeat_and_disabled_main_click() {
 	assert context.actions.len == 2
 	assert preview(&theme).len == 6
 }
+
+fn test_download_progress_canvas_preserves_glyph_geometry_and_alpha() {
+	theme := Theme{text: Rgba{r: 1, a: 0.5}}
+	plain := checking().render(&theme)
+	assert plain.icon.progress_canvas() == none
+	view := downloading(f32(0.25)).render(&theme)
+	canvas := view.icon.progress_canvas()?
+	assert canvas.fraction == 0.25
+	assert canvas.size == 12 && canvas.radius == 3.75
+	assert math.abs(canvas.stroke_width - f32(0.9)) < 0.000001
+	assert canvas.background.a == f32(0.1)
+	assert canvas.foreground.a == f32(0.5)
+	assert canvas.foreground.to_rgb().r == 1
+}
