@@ -199,12 +199,17 @@ fn (d &Document) has_canonical_parent() bool {
 	return is_canonical_path(&parent)
 }
 
+// Screen cached documents without rereading file contents on every query.
+pub fn (d &Document) disk_stamp_is_current() bool {
+	stamp := d.observed_disk or { return false }
+	return d.has_disk_snapshot && d.disk_status_value == .current && stamp.status == .current
+		&& disk_stamp(&d.path) == stamp && is_canonical_path(&d.path)
+}
+
 // A cached document can stand in for a fresh open only while its file and
 // saved contents still match. A replacement at the same path starts fresh.
 pub fn (d &Document) disk_snapshot_is_current() bool {
-	stamp := d.observed_disk or { return false }
-	if !d.has_disk_snapshot || d.disk_status_value != .current || stamp.status != .current
-		|| disk_stamp(&d.path) != stamp || !is_canonical_path(&d.path) { return false }
+	if !d.disk_stamp_is_current() { return false }
 	bytes := read_document_file(&d.path) or { return false }
 	defer { drop_owned(bytes) }
 	return bytes == d.disk_bytes

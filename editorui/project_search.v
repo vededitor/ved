@@ -81,9 +81,10 @@ mut:
 struct SearchViewBuffer implements Owned {
 mut:
 	// A buffer can outlive the search root that first displayed it.
-	absolute_path string
-	document      editorapp.Document
-	highlights    editorapp.SyntaxHighlights
+	absolute_path     string
+	document          editorapp.Document
+	highlights        editorapp.SyntaxHighlights
+	saved_replacement bool
 }
 
 fn (mut editor Editor) begin_project_search(root string, folder_label string) {
@@ -192,9 +193,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	editor.project_search.fold_pending = false
-	// A new search reads files that changed on disk again, but keeps the
-	// replacements not yet saved.
-	editor.keep_unsaved_search_buffers()
+	editor.retain_search_edits()
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.expansions = []SearchExpansion{}
 	editor.project_search.truncated = false
@@ -206,14 +205,17 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.status = ''
 }
 
-fn (mut editor Editor) keep_unsaved_search_buffers() {
+fn (mut editor Editor) retain_search_edits() {
 	// Snapshot paths because opening a result can transfer its buffer to a
 	// tab between search batches. A fresh disk scan may miss deleted files.
 	editor.project_search.pending_paths = []string{}
 	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
 		if editor.project_search.buffers[index].document.is_dirty() {
 			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
-		} else {
+		} else if !editor.project_search.buffers[index].saved_replacement
+			|| !editor.project_search.buffers[index].document.disk_stamp_is_current() {
+			// Keep undo history for unchanged saved replacements. Only dirty
+			// documents belong in the queue ahead of the regular disk scan.
 			editor.project_search.buffers.delete(index)
 		}
 	}
@@ -304,6 +306,7 @@ fn (mut editor Editor) save_search_batch(mut progress SaveAll) ! {
 		editor.project_search.buffers[index].document.save() or {
 			return error('Cannot save ${editor.project_search.buffers[index].document.path}. ${err.msg()}')
 		}
+		editor.project_search.buffers[index].saved_replacement = true
 		progress.saved++
 	}
 }

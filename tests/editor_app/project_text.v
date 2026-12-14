@@ -2056,7 +2056,8 @@ fn check_reopened_save_failure(mut editor editorui.Editor, alias &string, filena
 fn check_project_replacement_history(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for route in ['path', 'result', 'preview', 'saved result', 'changed after save', 'recreated after save'] {
+		for route in ['path', 'result', 'preview', 'saved result', 'refreshed result',
+			'changed after save', 'recreated after save', 'changed before refresh'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2069,16 +2070,32 @@ fn check_project_replacement_history(root &string) ! {
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, 0, '')
 			send(mut editor, platform.key_enter, 0, '')
-			if route in ['saved result', 'changed after save', 'recreated after save'] {
+			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
-				if route == 'saved result' {
+				if route in ['saved result', 'refreshed result'] {
+					if route == 'refreshed result' {
+						send(mut editor, platform.key_f5, 0, '')
+						settle_project_search(mut editor)
+						assert editor.project_match_paths().len == 0
+						find_project_text(mut editor, 'dog')
+						assert editor.project_match_paths() == ['note.txt', 'note.txt']
+					}
 					open_project_match(mut editor)
 					assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'cat cat' && os.read_file(path)! == 'dog dog'
+				} else if route == 'changed before refresh' {
+					os.write_file(path, 'external cat')!
+					send(mut editor, platform.key_f5, 0, '')
+					settle_project_search(mut editor)
+					assert editor.project_match_paths() == ['note.txt'] && !editor.search_tab_unsaved()
+					open_project_match(mut editor)
+					assert editor.document().selected_text() == 'cat'
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().text() == 'external cat' && !editor.document().is_dirty()
 				} else {
 					// A new file at this path must not inherit the old file's history.
 					if route == 'recreated after save' {
