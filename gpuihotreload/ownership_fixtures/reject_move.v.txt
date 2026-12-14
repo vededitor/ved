@@ -1,0 +1,13 @@
+module main
+
+import gpuihotreload as hot
+
+fn consume(table hot.JumpTable) {
+	assert table.lib == 'unused'
+}
+
+fn main() {
+	table := hot.JumpTable{lib: 'unused'.to_owned()}
+	consume(table)
+	assert table.lib == 'unused'
+}

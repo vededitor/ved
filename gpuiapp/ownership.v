@@ -98,6 +98,7 @@ fn (mut core AppCore) drop() {
 }
 
 fn clear_app(mut app App) {
+	app.hot_reload.shutdown()
 	app.windows_by_id.clear()
 	app.window_handles.clear()
 	app.entities.clear()

@@ -4,6 +4,7 @@ module gpuiapp
 
 import sync.arc
 import gpuiplatform
+import gpuihotreload
 
 pub const shutdown_timeout_ms = 200
 
@@ -563,6 +564,7 @@ pub:
 @[heap]
 pub struct App implements Owned {
 pub mut:
+	hot_reload gpuihotreload.HotReload
 	platform PlatformHost
 mut:
 	window_new     fn (WindowHandle, WindowOptions, mut App) !Window = missing_window_new

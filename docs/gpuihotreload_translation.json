@@ -1,0 +1,84 @@
+{
+  "module": "gpuihotreload",
+  "rank": 1028,
+  "source_path": "crates/gpui/src/hot_reload.rs",
+  "source_blob": "e92c6254bbf7f84666d4d6d0d231a7e9e41075ce",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      109
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 15,
+      "file": "gpuihotreload/gpuihotreload.v",
+      "symbols": [
+        "init_hot_reload"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "receive_patches",
+      "source_line": 61,
+      "file": "gpuihotreload/gpuihotreload.v",
+      "symbols": [
+        "receive_patches"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "patch_for_process",
+      "source_line": 95,
+      "file": "gpuihotreload/gpuihotreload.v",
+      "symbols": [
+        "patch_for_process"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 32,
+      "text": "// Resolve the executable anchor on the foreground thread before any patch can load.",
+      "file": "gpuihotreload/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "// Patches are executable code from the developer's trusted dx server. Applying",
+      "file": "gpuihotreload/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "// them between foreground updates avoids replacing code during a render.",
+      "file": "gpuihotreload/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The platform supplies dx configuration, the executable reference, TCP and websocket operations, logging and native patch application through Config and Host. Tests use inert data.",
+    "App owns the reload state. The host serializes readiness polls and foreground updates. App.apply_hot_reload refreshes windows after successful application. App teardown shuts down the stream.",
+    "The decoder retains routing and jump table data. Templates and assets are unused by GPUI."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "gpuihotreload/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. Sanitizer leak detection disabled.",
+    "integration": [
+      "gpuiapp/hot_reload_test.v",
+      "gpuiapp/behavior_test.v",
+      "gpuifacade/facade_test.v"
+    ],
+    "ownership_positive": "gpuihotreload/ownership_fixtures/positive_table.v.txt",
+    "ownership_rejection": "gpuihotreload/ownership_fixtures/reject_move.v.txt"
+  }
+}

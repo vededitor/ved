@@ -53,7 +53,7 @@ pub fn export_bindings() []ExportBinding {
 		ExportBinding{rust_module: 'seeds', v_module: 'test-only seed adapter'},
 		ExportBinding{rust_module: 'test', v_module: 'test-only UI2 harness'},
 		ExportBinding{rust_module: 'debug_overlay', v_module: 'gpuidebugoverlay'},
-		ExportBinding{rust_module: 'hot_reload', v_module: 'UI2 hot-reload adapter'},
+		ExportBinding{rust_module: 'hot_reload', v_module: 'gpuihotreload'},
 		ExportBinding{rust_module: '_accessibility', v_module: 'gpuiaccessibility'},
 		ExportBinding{rust_module: '_ownership_and_data_flow', v_module: 'V ownership guide'},
 		ExportBinding{rust_module: 'accesskit', v_module: 'UI2 accessibility adapter'},
