@@ -1,5 +1,7 @@
 module vscodethemeconverter
 
+import unicode as unicode_props
+
 // Supporting adapter for vscode/syntax.rs at the same pinned Rust revision.
 // This supplies its 39-token order, exact matching weights and fallback table.
 struct SyntaxToken {
@@ -75,10 +77,27 @@ fn syntax_by_name(name &string) ?SyntaxToken {
 	return none
 }
 
+// Rust str::trim recognizes Unicode whitespace on both edges.
+fn trimmed_scope(part &string) string {
+	if part.is_pure_ascii() { return part.trim_space() }
+	chars := part.runes()
+	mut start := 0
+	mut end := chars.len
+	for start < end && unicode_props.is_space(chars[start]) { start++ }
+	for end > start && unicode_props.is_space(chars[end - 1]) { end-- }
+	return chars[start..end].string()
+}
+
 // Match the comma-separated scopes after trimming whitespace. A scope-less
 // entry is not a candidate; an empty or unmatched scope has rank zero.
 fn rank_match(syntax &SyntaxToken, token &TokenColor) ?int {
 	scope := token.scope or { return none }
+	mut candidates := map[string]bool{}
+	for candidate in scope.values {
+		for part in candidate.split(',') {
+			candidates[trimmed_scope(&part)] = true
+		}
+	}
 	mut rank := 0
 	for scope_index in 0 .. syntax.scopes.len {
 		// Assign each entry a weight that is inversely proportional to its
@@ -86,13 +105,7 @@ fn rank_match(syntax &SyntaxToken, token &TokenColor) ?int {
 		//
 		// Entries towards the front are weighted higher than those towards the end.
 		weight := syntax.scopes.len - scope_index
-		mut matched := false
-		for candidate in scope.values {
-			for part in candidate.split(',') {
-				if part.trim_space() == syntax.scopes[scope_index] { matched = true }
-			}
-		}
-		if matched { rank += 1 + weight }
+		if syntax.scopes[scope_index] in candidates { rank += 1 + weight }
 	}
 	return rank
 }
@@ -103,9 +116,9 @@ fn find_best_token_color_match(syntax &SyntaxToken, tokens &[]TokenColor) int {
 	mut best_index := -1
 	mut best_rank := 0
 	for index in 0 .. tokens.len {
-		token := tokens[index].clone()
+		token := &(*tokens)[index]
 		if token.settings.foreground == none { continue }
-		rank := rank_match(syntax, &token) or { continue }
+		rank := rank_match(syntax, token) or { continue }
 		// Rust max_by_key selects the last entry when ranks tie.
 		if rank > 0 && rank >= best_rank {
 			best_rank = rank

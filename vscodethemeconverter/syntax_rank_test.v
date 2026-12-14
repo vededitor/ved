@@ -25,3 +25,12 @@ fn test_rank_match_filters_foreground_and_keeps_last_tie() {
 	assert find_best_token_color_match(&syntax, &tokens) == 2
 	assert tokens[2].settings.foreground? == '#333'
 }
+
+fn test_rank_match_trims_unicode_whitespace_and_preserves_internal_spaces() {
+	name := 'emphasis.strong'
+	syntax := syntax_by_name(&name) or { panic('missing emphasis token') }
+	token := TokenColor{scope: TokenScope{values: [
+		'\u00a0markup.bold\u2003,\u3000markup.italic markup.bold\u0085,markup.bold  markup.italic',
+	]}}
+	assert rank_match(&syntax, &token)? == 7
+}

@@ -4,7 +4,7 @@
   "source_path": "crates/theme_importer/src/vscode/syntax.rs",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "source_blob": "7b134089b70d30b1a7b49e42cadc86f2235cdc03",
-  "status": "pending_ownership_validation",
+  "status": "completed",
   "baseline": "01728f6139b2fe32d1b0f0ffbf7ac59986c28c75",
   "production_ranges": [
     [
@@ -12,7 +12,7 @@
       310
     ]
   ],
-  "scope": "Completes the supporting syntax adapter; no new parallel implementation. The native V compiler is unavailable in the editing environment; tests are added but not executed. Do not count this record as a validated primary port.",
+  "scope": "Syntax token names, fallback and scope catalogs, Unicode trimming, weighted ranking and winner selection in the existing theme converter.",
   "functions": [
     {
       "source_line": 71,
@@ -38,7 +38,8 @@
       "rust_owner": "ZedSyntaxToken",
       "file": "vscodethemeconverter/syntax_adapter.v",
       "symbols": [
-        "rank_match"
+        "rank_match",
+        "trimmed_scope"
       ]
     },
     {
@@ -104,9 +105,34 @@
       "file": "vscodethemeconverter/syntax_adapter.v"
     }
   ],
-  "ownership": "Borrowed token/catalog inputs; explicit owned scope copies from optional borrowed field, and scalar winning index rather than a returned reference into a local. The existing converter borrows the winning entry.",
+  "ownership": "Borrowed token and catalog inputs. The winner is an index into the caller’s token array.",
   "validation": {
-    "status": "not_run",
-    "command": "v -ownership -gc none -no-skip-unused -W test vscodethemeconverter"
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "vscodethemeconverter/behavior_test.v",
+      "vscodethemeconverter/syntax_rank_test.v"
+    ],
+    "test_functions": 11,
+    "execution": "Compiled and executed each test file directly. The directory test runner failed ownership checking in upstream vtest.",
+    "source_check": "Verified pinned Git blob, mapped Rust declarations and comments, and V targets. Compared all 39 names in order, scope lists and 11 fallback lists.",
+    "ownership_fixtures": {
+      "expected_move_rejections": [
+        "converter_move",
+        "input_move"
+      ],
+      "positive_runs": [
+        "native_positive"
+      ]
+    },
+    "sanitizers": {
+      "status": "passed",
+      "flags": "-cc clang -cflags \"-fsanitize=address,undefined -fno-omit-frame-pointer\" -ldflags \"-fsanitize=address,undefined\"",
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    }
   }
 }
