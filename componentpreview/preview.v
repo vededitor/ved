@@ -198,8 +198,7 @@ pub fn new(registry &Registry, dependencies Dependencies, selected_index ?int, a
 	if host.fail_input_creation { return error('native InputField construction failed') }
 	mut components := registry.components.clone()
 	components.sort(a.sort_name < b.sort_name)
-	mut component_map := map[string]ComponentMetadata{}
-	for component in components { component_map[component.id.clone()] = component.clone() }
+	component_map := registry.component_map()
 	host.next_focus++
 	filter_focus := host.next_focus
 	host.next_focus++
@@ -282,7 +281,7 @@ pub fn (preview &ComponentPreview) scope_ordered_entries() []PreviewEntry {
 	mut entries := []PreviewEntry{}
 	// Always show all components first
 	entries << PreviewEntry{ kind: .all_components }
-	mut scopes := groups.keys().filter(it != 'None' && it != '')
+	mut scopes := groups.keys().filter(it !in ['Unsorted', 'None', ''])
 	scopes.sort()
 	for scope in scopes {
 		mut group := (groups[scope] or { continue }).clone()
@@ -293,7 +292,7 @@ pub fn (preview &ComponentPreview) scope_ordered_entries() []PreviewEntry {
 		entries << group
 	}
 	// Add uncategorized components last
-	for key in ['None', ''] {
+	for key in ['Unsorted', 'None', ''] {
 		if key !in groups { continue }
 		mut group := (groups[key] or { continue }).clone()
 		if group.len == 0 { continue }

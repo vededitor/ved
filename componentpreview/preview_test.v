@@ -81,3 +81,23 @@ fn test_page_status_and_registration_lifecycle() {
 	live := new_page(ComponentMetadata{}, 0)
 	assert live.render_component_status() == none
 }
+
+fn render_registered(mut _ Host) Node {
+	return Node{kind: 'registered'}
+}
+
+fn test_registry_snapshot_groups_by_scope_and_sorts_by_override() ! {
+	data := init_components([]ComponentFn{})
+	data.register_component(Component{name: 'Alpha', sort_name: 'Z', scope: .editor, description: '', preview: render_registered})
+	data.register_component(Component{name: 'Zulu', sort_name: 'A', scope: .editor, description: '', preview: render_registered})
+	data.register_component(Component{name: 'Other', description: '', preview: render_registered})
+	reg := data.snapshot()
+	workspace := arc.new(Workspace{id: 12})
+	mut host := Host{}
+	preview := new(&reg, fixture_dependencies(&workspace), none, none, mut host)!
+	assert preview.entries[2].title == 'Editor'
+	assert preview.entries[3].component.name == 'Zulu'
+	assert preview.entries[4].component.name == 'Alpha'
+	assert preview.entries[6].title == 'Uncategorized'
+	assert preview.entries[7].component.name == 'Other'
+}

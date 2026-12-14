@@ -60,11 +60,8 @@ pub fn deserialize(registry &Registry, dependencies Dependencies, workspace_id u
 	value := selected.value or { default_active_page_id().value }
 	mut page := PreviewPage{}
 	if value != default_active_page_id().value {
-		for component in registry.components {
-			if component.id == value {
-				page = PreviewPage{ all_components: false, component_id: component.id.clone() }
-				break
-			}
+		if component := registry.get(&value) {
+			page = PreviewPage{ all_components: false, component_id: component.id.clone() }
 		}
 	}
 	return DeserializeTask{ registry: registry.clone(), dependencies: dependencies, page: page }

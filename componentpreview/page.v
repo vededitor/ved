@@ -23,12 +23,7 @@ pub fn (page &ComponentPreviewPage) render_component_status() ?Node {
 		.work_in_progress { 'warning' }
 	}
 	if status == .live { return none }
-	label := match status {
-		.deprecated { 'Deprecated' }
-		.engineering_ready { 'Engineering Ready' }
-		.live { 'Live' }
-		.work_in_progress { 'Work in Progress' }
-	}
+	label := status.label()
 	return Node{
 		kind:       'button_like'
 		id:         'component_status'
