@@ -244,19 +244,23 @@ pub fn (mut state LongDecodeRequest) next_response(mut codecs Codecs) !StreamIte
 	return StreamItem{ eof: true }
 }
 
-pub fn completion_error_from_response(status u16, headers &[]wire.Header, body &string, mut codecs Codecs) core.LanguageModelCompletionError {
-	mut retry_after := ?f64(none)
+fn retry_after_seconds(headers &[]wire.Header) ?f64 {
 	for header in headers {
 		if header.name.to_lower() != 'retry-after' { continue }
 		// HeaderValue::to_str accepts visible ASCII and horizontal tab only.
-		if header.value.any((it < 32 && it != 9) || it > 126) { break }
+		if header.value.any((it < 32 && it != 9) || it > 126) { return none }
 		raw := header.value.bytestr()
 		digits := if raw.starts_with('+') { raw[1..] } else { raw.clone() }
 		if digits.len > 0 && digits.bytes().all(it.is_digit()) {
-			if seconds := strconv.parse_uint(digits, 10, 64) { retry_after = f64(seconds) }
+			if seconds := strconv.parse_uint(digits, 10, 64) { return f64(seconds) }
 		}
-		break
+		return none
 	}
+	return none
+}
+
+pub fn completion_error_from_response(status u16, headers &[]wire.Header, body &string, mut codecs Codecs) core.LanguageModelCompletionError {
+	retry_after := retry_after_seconds(headers)
 	mut message := body.clone()
 	mut code := ?string(none)
 	mut invalid_detail := false
