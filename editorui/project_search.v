@@ -142,10 +142,34 @@ fn (mut editor Editor) search_project_copy(destination &string, folder bool) {
 
 fn (mut editor Editor) refresh_search_after_save_as(source &string, destination &string) {
 	if editor.project_search.searched.len == 0 || *source == *destination { return }
+	// Follow a chosen match in the saved tab, or a pending F5 selection.
+	// Keep an unrelated selection in place while the two paths are rescanned.
+	old_path := editor.project_search_relative(source) or { ''.to_owned() }
+	new_path := editor.project_search_relative(destination) or { ''.to_owned() }
+	defer {
+		drop_owned(old_path)
+		drop_owned(new_path)
+	}
+	selected := editor.project_search.selected
+	if editor.project_search.chosen && selected >= 0 && selected < editor.project_search.matches.len {
+		path := &editor.project_search.matches[selected].path
+		if *path == old_path || *path == new_path {
+			editor.project_search.remember_project_match(selected)
+			editor.project_search.chosen = false
+		}
+	}
+	restore := editor.project_search.refresh_path.len > 0
+		&& (editor.project_search.refresh_path == old_path || editor.project_search.refresh_path == new_path)
 	// The old path now reads from disk. The new path uses the saved tab.
 	// Either can be outside a folder search.
 	old_in_search := editor.invalidate_search_path(source, false)
 	new_in_search := editor.invalidate_search_path(destination, false)
+	if restore {
+		editor.project_search.refresh_path = if new_path.len > 0 && editor.project_search.included(&new_path)
+			&& !editor.project_search_skips_ignored(destination) {
+			new_path.clone()
+		} else { old_path.clone() }
+	}
 	if old_in_search || new_in_search {
 		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
@@ -331,6 +355,22 @@ fn (mut editor Editor) toggle_project_search_option(key u64) {
 	editor.needs_redraw = true
 }
 
+fn (mut search ProjectTextSearch) remember_project_match(selected int) {
+	result := &search.matches[selected]
+	search.refresh_path = result.path.clone()
+	search.refresh_start = result.range.start
+	search.refresh_column = result.location.column
+	// Replacements retain old excerpts, and an unfinished file can hide
+	// duplicates. Neither provides a unique context for tracking a move.
+	search.refresh_excerpt = if result.replacement == none
+		&& search.file_scan_complete(&result.path)
+		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
+		result.excerpt.clone()
+	} else { ''.to_owned() }
+	search.refresh_ignore_indent = search.refresh_excerpt.len > 0
+		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
+}
+
 // Rerun the stored query without changing the field being edited. F5 also
 // rebuilds the file list so newly created and moved files participate.
 fn (mut editor Editor) restart_project_search(refresh_files bool) {
@@ -361,19 +401,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		editor.project_search.folded = []string{}
 	} else if selected >= 0 && selected < editor.project_search.matches.len
 		&& (editor.project_search.refresh_path.len == 0 || editor.project_search.chosen) {
-		result := &editor.project_search.matches[selected]
-		editor.project_search.refresh_path = result.path.clone()
-		editor.project_search.refresh_start = result.range.start
-		editor.project_search.refresh_column = result.location.column
-		// Replacements retain old excerpts, and an unfinished file can hide
-		// duplicates. Neither provides a unique context for tracking a move.
-		editor.project_search.refresh_excerpt = if result.replacement == none
-			&& editor.project_search.file_scan_complete(&result.path)
-			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
-			result.excerpt.clone()
-		} else { ''.to_owned() }
-		editor.project_search.refresh_ignore_indent = editor.project_search.refresh_excerpt.len > 0
-			&& editor.project_search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
+		editor.project_search.remember_project_match(selected)
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false

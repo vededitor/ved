@@ -1506,6 +1506,7 @@ fn check_search_after_save_as(root &string) ! {
 			source := os.join_path(project, 'source.txt')
 			target := os.join_path(project, 'target.txt')
 			os.write_file(source, 'original')!
+			os.write_file(os.join_path(project, 'earlier.txt'), 'cat')!
 			if overwrite { os.write_file(target, 'cat')! }
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
@@ -1514,6 +1515,7 @@ fn check_search_after_save_as(root &string) ! {
 			find_project_text(mut editor, 'cat')
 			before := editor.project_match_paths()
 			assert before.filter(it == 'source.txt').len == 2
+			select_project_match_in(mut editor, 'source.txt', 1)
 			send(mut editor, `2`, platform.mod_super, '')
 			assert editor.document().path == os.real_path(source)
 			send(mut editor, `s`, platform.mod_super | platform.mod_shift, '')
@@ -1528,7 +1530,11 @@ fn check_search_after_save_as(root &string) ! {
 			settle_project_search(mut editor)
 			assert os.read_file(source)! == 'original'
 			assert os.read_file(target)! == 'cat cat original'
-			assert editor.project_match_paths() == ['target.txt', 'target.txt']
+			assert editor.project_match_paths() == ['earlier.txt', 'target.txt', 'target.txt']
+			send(mut editor, `3`, platform.mod_super, '')
+			open_project_match(mut editor)
+			assert editor.document().path == os.real_path(target)
+			assert editor.document().anchor == 'cat '.len
 		}
 	}
 }
