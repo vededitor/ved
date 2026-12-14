@@ -3,6 +3,7 @@ module vimdigraphinput
 
 import strconv
 import sync.arc
+import vimdigraph
 
 const empty_text = ''
 
@@ -24,12 +25,11 @@ pub:
 	has_action bool
 }
 
-// Default digraph data and custom settings are supplied by the translated Vim
-// settings modules; map values retain Rust Arc<str>'s shared ownership.
+// Keep the index with the settings so repeated lookups share the same Arc values.
 pub struct Digraphs {
 pub:
 	custom map[string]arc.Arc[string]
-	defaults map[string]arc.Arc[string]
+	defaults map[string]arc.Arc[string] = builtin_digraphs()
 }
 
 pub struct Digraph {
@@ -39,13 +39,22 @@ pub:
 	codepoint u32
 }
 
+fn builtin_digraphs() map[string]arc.Arc[string] {
+	mut result := map[string]arc.Arc[string]{}
+	fill_builtin_digraphs(mut result)
+	return result
+}
+
+fn fill_builtin_digraphs(mut result map[string]arc.Arc[string]) {
+	for entry in vimdigraph.default_digraphs {
+		result['${entry.first}${entry.second}'] = arc.new(rune(entry.codepoint).str())
+	}
+}
+
 pub fn default_digraphs(entries &[]Digraph, mut result map[string]arc.Arc[string]) {
 	for entry in entries {
 		assert valid_scalar(entry.codepoint)
-		key := '${entry.first}${entry.second}'
-        text := rune(entry.codepoint).str()
-        value := arc.new(text)
-        result[key] = value
+		result['${entry.first}${entry.second}'] = arc.new(rune(entry.codepoint).str())
 	}
 }
 

@@ -2,6 +2,7 @@
 module vimdigraphinput
 
 import sync.arc
+import vimdigraph
 
 struct TestHost {
 mut:
@@ -82,4 +83,43 @@ fn test_keystrokes_flush_pending_literals_and_defer_bindings() {
 	assert host.inserted == '\te' && host.deferred.len == 2
 	vim.literal(&Literal{keystroke: 'escape', character: `\x1b`}, mut host)
 	assert host.errors.len == 1
+}
+
+fn test_builtin_table_matches_every_pinned_pair() {
+	settings := Digraphs{}
+	assert settings.defaults.len == vimdigraph.default_count()
+	for entry in vimdigraph.default_digraphs {
+		text := lookup_digraph(entry.first, entry.second, &settings)
+		assert *text.get() == rune(entry.codepoint).str()
+	}
+	forward := lookup_digraph(`o`, `:`, &settings)
+	reverse := lookup_digraph(`:`, `o`, &settings)
+	assert *forward.get() == 'ö'
+	assert arc.ptr_eq(&forward, &reverse)
+	assert *lookup_digraph(`N`, `U`, &settings).get() == '\x00'
+}
+
+fn test_custom_entries_override_only_the_matching_order() {
+	settings := Digraphs{custom: {':o': arc.new('custom'.to_owned())}}
+	assert *lookup_digraph(`o`, `:`, &settings).get() == 'ö'
+	assert *lookup_digraph(`:`, `o`, &settings).get() == 'custom'
+	mut vim := Vim{}
+	mut host := TestHost{}
+	for pair in ["a'", 'e`', 'i:', 'o~', 'u-'] {
+		vim.operators << Operator{kind: .other}
+		vim.insert_digraph(rune(pair[0]), rune(pair[1]), &settings, mut host)
+	}
+	assert host.inserted == 'áèïõū'
+	assert vim.operators.len == 0
+}
+
+fn retained_digraph() arc.Arc[string] {
+	settings := Digraphs{}
+	return lookup_digraph(`o`, `:`, &settings)
+}
+
+fn test_lookup_outlives_builtin_index() {
+	text := retained_digraph()
+	assert *text.get() == 'ö'
+	assert text.strong_count() == 1
 }

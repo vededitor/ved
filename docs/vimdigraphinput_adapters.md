@@ -4,6 +4,11 @@ All seven source functions are translated. The port preserves custom/default loo
 
 `Ui2EditorHost` is the typed boundary for editor insertion, ignored input, keystroke parsing, deferred dispatch, action registration, and error logging. These methods must be connected to the UI2 editor host. The local `Vim` operator stack implements the same push/pop transitions; nonliteral operators use the `other` variant because their behavior belongs to the surrounding Vim module.
 
-The separate `digraph/default` data module is supplied as `[]Digraph`; `default_digraphs` constructs its map through an exclusive mutable borrow. It does not substitute a reduced default table. `Digraphs` stores `sync.arc.Arc[string]` values so lookups clone shared ownership rather than copying or stealing map entries. Direct membership checks plus borrowed `clone()` calls avoid copying a temporary owning Arc out of a map lookup. Incoming Rust `&str` arguments remain borrowed; Rust `String` prefixes move through the state machine.
+A new `Digraphs{}` indexes all 1,363 entries from `vimdigraph.default_digraphs`.
+The index belongs to each settings instance, so the host should reuse that
+instance across keystrokes. Rust uses a process-wide lazy map. An explicit
+`defaults` map replaces the built-in table, and `default_digraphs` remains
+available for constructing one from caller-supplied entries. Values use
+`sync.arc.Arc[string]` so lookups share ownership. Direct membership checks plus borrowed `clone()` calls avoid copying a temporary owning Arc out of a map lookup. Incoming Rust `&str` arguments remain borrowed; Rust `String` prefixes move through the state machine.
 
 Tests cover lookup precedence/reversal, shared lookup reuse, disabled input, numeric forms and error cases, deferred keystrokes, and empty-operator errors. Imported ownership fixtures exercise the public action type.

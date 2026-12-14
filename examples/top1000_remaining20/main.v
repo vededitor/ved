@@ -92,10 +92,7 @@ fn exercise_predictionfim() {
 }
 
 fn exercise_vimdigraphinput() {
-	entries := [vimdigraphinput.Digraph{first: `o`, second: `:`, codepoint: 0xf6}]
-	mut defaults := map[string]arc.Arc[string]{}
-	vimdigraphinput.default_digraphs(&entries, mut defaults)
-	settings := vimdigraphinput.Digraphs{defaults: defaults}
+	settings := vimdigraphinput.Digraphs{}
 	text := vimdigraphinput.lookup_digraph(`:`, `o`, &settings)
 	assert *text.get() == 'ö'
 	again := vimdigraphinput.lookup_digraph(`o`, `:`, &settings)

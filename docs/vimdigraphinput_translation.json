@@ -92,5 +92,23 @@
       "file": "vimdigraphinput/source_comments.v"
     }
   ],
-  "dependency_adapters": "docs/vimdigraphinput_adapters.md"
+  "dependency_adapters": "docs/vimdigraphinput_adapters.md",
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "vimdigraphinput/digraph_test.v",
+      "vimdigraph/behavior_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Both test files, the positive borrow fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, seven production Rust function declarations, V targets and three original comments. Checked all 1363 default pairs.",
+    "ownership_fixture": "vimdigraphinput/ownership_fixtures/use_after_move.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Tests use a fixture editor host. No native UI or Neovim integration tests."
+  }
 }
