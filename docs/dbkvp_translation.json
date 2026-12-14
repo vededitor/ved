@@ -1,0 +1,205 @@
+{
+  "module": "dbkvp",
+  "rank": 1037,
+  "source_path": "crates/db/src/kvp.rs",
+  "source_blob": "a8c4d4dfe55a92f1f2139c689e8395ed9b6ce727",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      147
+    ],
+    [
+      223,
+      279
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "from_app_db",
+      "source_line": 15,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "from_app_db"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Dismissable",
+      "rust": "dismissed",
+      "source_line": 46,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "Dismissable.dismissed"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Dismissable",
+      "rust": "set_dismissed",
+      "source_line": 53,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "Dismissable.set_dismissed"
+      ]
+    },
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "read_kvp",
+      "source_line": 67,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "KeyValueStore.read_kvp"
+      ]
+    },
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "write_kvp",
+      "source_line": 72,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "KeyValueStore.write_kvp"
+      ]
+    },
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "write_kvp_inner",
+      "source_line": 78,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "KeyValueStore.write_kvp_inner"
+      ]
+    },
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "delete_kvp",
+      "source_line": 84,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "KeyValueStore.delete_kvp"
+      ]
+    },
+    {
+      "rust_owner": "impl KeyValueStore",
+      "rust": "scoped",
+      "source_line": 89,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "KeyValueStore.scoped"
+      ]
+    },
+    {
+      "rust_owner": "impl ScopedKeyValueStore<'_>",
+      "rust": "read",
+      "source_line": 103,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "ScopedKeyValueStore.read"
+      ]
+    },
+    {
+      "rust_owner": "impl ScopedKeyValueStore<'_>",
+      "rust": "write",
+      "source_line": 110,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "ScopedKeyValueStore.write"
+      ]
+    },
+    {
+      "rust_owner": "impl ScopedKeyValueStore<'_>",
+      "rust": "delete",
+      "source_line": 122,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "ScopedKeyValueStore.delete"
+      ]
+    },
+    {
+      "rust_owner": "impl ScopedKeyValueStore<'_>",
+      "rust": "delete_all",
+      "source_line": 134,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "ScopedKeyValueStore.delete_all"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for GlobalKeyValueStore",
+      "rust": "deref",
+      "source_line": 238,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "GlobalKeyValueStore.deref"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalKeyValueStore",
+      "rust": "global",
+      "source_line": 253,
+      "file": "dbkvp/database.v",
+      "symbols": [
+        "GlobalDatabase.global"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalKeyValueStore",
+      "rust": "read_kvp",
+      "source_line": 258,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "GlobalKeyValueStore.read_kvp"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalKeyValueStore",
+      "rust": "write_kvp",
+      "source_line": 263,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "GlobalKeyValueStore.write_kvp"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalKeyValueStore",
+      "rust": "write_kvp_inner",
+      "source_line": 269,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "GlobalKeyValueStore.write_kvp_inner"
+      ]
+    },
+    {
+      "rust_owner": "impl GlobalKeyValueStore",
+      "rust": "delete_kvp",
+      "source_line": 275,
+      "file": "dbkvp/kvp.v",
+      "symbols": [
+        "GlobalKeyValueStore.delete_kvp"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The host retains a lazy GlobalDatabase owner for the cross-channel scope. Application stores use the SQLite connection on appdatabase.NativeConnection. The dbkvp.open helper installs this connection and initializes both tables.",
+    "Bound SQLite operations run synchronously. Dismissable submits owned writes to appdatabase.BackgroundHost for scheduling and error logging. StoredValue wraps an optional string so errors remain distinct from missing keys."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "dbkvp/behavior_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS with in-memory and file-backed SQLite. Sanitizer leak detection disabled.",
+    "integration": [
+      "appdatabase/database_test.v",
+      "sqlezstatement/statement_test.v"
+    ],
+    "ownership_positive": "dbkvp/ownership_fixtures/positive_store.v.txt",
+    "ownership_rejection": "dbkvp/ownership_fixtures/reject_move.v.txt"
+  }
+}

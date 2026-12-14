@@ -52,8 +52,14 @@ pub mut:
 	write_capable bool = true
 }
 pub fn open_memory() !Connection {
+	path := ':memory:'
+	return open(&path)
+}
+
+pub fn open(path &string) !Connection {
+	if path.contains('\x00') { return error('nul byte in SQLite path') }
 	mut native := NativeConnection{}
-	unsafe { C.sqlite3_open(c':memory:', &native.raw) }
+	unsafe { C.sqlite3_open(&char(path.str), &native.raw) }
 	native.last_error()!
 	return Connection{native: arc.new(native)}
 }

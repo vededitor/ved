@@ -3,6 +3,7 @@
 module appdatabase
 
 import os
+import sqlezstatement
 import sync.arc
 
 pub const connection_initialize_query = 'PRAGMA foreign_keys=TRUE;'
@@ -61,8 +62,14 @@ pub:
 	id u64
 	@[required]
 	release fn (u64)
+pub mut:
+	// Local SQLite hosts can expose the prepared statement API to domains.
+	sqlite ?sqlezstatement.Connection
 }
-pub fn (mut connection NativeConnection) drop() { connection.release(connection.id) }
+pub fn (mut connection NativeConnection) drop() {
+	connection.sqlite = none
+	connection.release(connection.id)
+}
 
 // The shared database connection backing all domain-specific DB wrappers.
 // Set as an owned UI2 global per-App. Accessors retain a connection Arc because
@@ -197,9 +204,24 @@ pub fn domain_global(context &Ui2Context) DomainConnection {
 	return DomainConnection{connection: context.database.connection.clone()}
 }
 
+// A queued operation can own connection leases and release them even when the
+// task is discarded before execution.
+pub interface WriteOperation {
+	execute() !
+}
+
+struct CallbackWrite {
+	@[required]
+	callback fn () !
+}
+
+fn (write &CallbackWrite) execute() ! {
+	write.callback()!
+}
+
 pub struct WriteTask implements Owned {
 	@[required]
-	action fn () !
+	action WriteOperation
 }
 pub interface BackgroundHost {
 mut:
@@ -207,10 +229,15 @@ mut:
 	log_error(message &string)
 }
 pub fn write_and_log(action fn () !, mut host BackgroundHost) {
+	queue_write(CallbackWrite{callback: action}, mut host)
+}
+
+pub fn queue_write(action WriteOperation, mut host BackgroundHost) {
 	host.detach(WriteTask{action: action})
 }
 pub fn (task WriteTask) run(mut host BackgroundHost) {
-	task.action() or {
+	defer { drop_owned(task) }
+	task.action.execute() or {
 		message := err.msg()
 		host.log_error(&message)
 	}
