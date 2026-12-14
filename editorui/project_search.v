@@ -473,15 +473,19 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.chosen = false
 	editor.project_search.fold_pending = false
 	editor.queue_search_edits(true)
-	editor.project_search.matches = []editorapp.ProjectTextMatch{}
-	editor.project_search.expansions = []SearchExpansion{}
-	editor.project_search.overflow_path = ''
-	editor.project_search.seen = map[string]bool{}
-	editor.project_search.edited_links = map[string]bool{}
-	editor.project_search.next_tab = 0
-	editor.project_search.next_file = 0
-	editor.project_search.selected = 0
+	editor.project_search.reset_scan()
 	editor.status = ''
+}
+
+fn (mut search ProjectTextSearch) reset_scan() {
+	search.matches = []editorapp.ProjectTextMatch{}
+	search.expansions = []SearchExpansion{}
+	search.overflow_path = ''
+	search.seen = map[string]bool{}
+	search.edited_links = map[string]bool{}
+	search.next_tab = 0
+	search.next_file = 0
+	search.selected = 0
 }
 
 fn (mut editor Editor) queue_search_edits(prune_cache bool) {
@@ -869,6 +873,22 @@ fn (search &ProjectTextSearch) has_edited_link(path &string) bool {
 	return key in search.edited_links
 }
 
+// An incremental scan can retain disk rows or later tabs ahead of an edited
+// tab. A fresh scan visits only earlier tabs before this one, so it cannot
+// trigger the same retry. Keep replacement rows tied to their transactions.
+fn (editor &Editor) cached_matches_displace_tab(index int, before int) bool {
+	if editor.project_search.matches.any(it.replacement != none) { return false }
+	for i in 0 .. before {
+		relative := &editor.project_search.matches[i].path
+		if i > 0 && editor.project_search.matches[i - 1].path == *relative { continue }
+		path := os.join_path(editor.project_search.files.root, *relative)
+		defer { drop_owned(path) }
+		tab := editor.tab_for_exact_path(&path) or { return true }
+		if tab > index { return true }
+	}
+	return false
+}
+
 fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	// Search open buffers first so modified and newly named files participate.
 	// The canonical project-relative identity prevents duplicate disk results.
@@ -885,8 +905,19 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
+		before := editor.project_search.matches.len
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
+		if editor.project_search.matches.len > project_search_limit && before > 0
+			&& editor.cached_matches_displace_tab(index, before) {
+			if editor.project_search.chosen && editor.project_search.selected < before {
+				editor.project_search.remember_project_match(editor.project_search.selected)
+			}
+			editor.project_search.chosen = false
+			editor.queue_search_edits(false)
+			editor.project_search.reset_scan()
+			return false
+		}
 		return true
 	}
 	// Only queued edits need a buffer lookup. They precede the disk scan.
