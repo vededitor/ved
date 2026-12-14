@@ -1,0 +1,422 @@
+{
+  "module": "linuxsandboxsys",
+  "rank": 1041,
+  "source_path": "crates/sandbox_linux/src/sys.rs",
+  "source_blob": "fe779a3a0fce457be119733b6a630d5577eeb72f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      258
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "errno",
+      "source_line": 18,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "errno"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "cvt",
+      "source_line": 22,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "cvt"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "cstring",
+      "source_line": 30,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "cstring"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "path_cstring",
+      "source_line": 34,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "path_cstring"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "openat",
+      "source_line": 38,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "openat"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "open",
+      "source_line": 46,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "open"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "proc_self_fd",
+      "source_line": 50,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "proc_self_fd"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "fd_path",
+      "source_line": 56,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "fd_path"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "fstat",
+      "source_line": 64,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "fstat"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "mount",
+      "source_line": 72,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "mount"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "mount_setattr",
+      "source_line": 111,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "mount_setattr"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "duplicate_above",
+      "source_line": 139,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "duplicate_above"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "own_syscall_fd",
+      "source_line": 147,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "own_syscall_fd"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "pidfd_getfd",
+      "source_line": 155,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "pidfd_getfd"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "socket",
+      "source_line": 163,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "socket"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "socket_option",
+      "source_line": 171,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "socket_option"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "set_socket_option",
+      "source_line": 187,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "set_socket_option"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "wait_for",
+      "source_line": 206,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "wait_for"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "set_parent_death_signal",
+      "source_line": 241,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "set_parent_death_signal"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "inherited_fd",
+      "source_line": 247,
+      "file": "linuxsandboxsys/sys.v",
+      "symbols": [
+        "inherited_fd"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Thin wrappers over the raw syscalls the sandbox needs that `libc` / `nix`",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//! don't wrap (or that we want with exact semantics).",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "// Syscalls added after the per-arch tables were unified share one number.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// `openat(2)`. `O_CLOEXEC` is always added.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "// SAFETY: valid NUL-terminated path.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// `/proc/self/fd/N`: opening or operating on this path reaches exactly the",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// object `fd` refers to, through the mount `fd` was opened on.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The path of the object `fd` refers to, as rendered by the kernel.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "///",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// For objects in another mount namespace (e.g. a sandbox's), the kernel",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// renders the path as seen from that namespace's root.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "// SAFETY: `stat` is plain old data, filled in by the kernel.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "// SAFETY: valid fd and pointer to a `stat`.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "// SAFETY: every pointer is null or a valid NUL-terminated string.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "/// `mount_setattr(2)`: add `attributes` to the mount at `target` (and, with",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// `recursive`, every mount beneath it).",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "// SAFETY: valid path and a correctly sized `mount_attr`.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "/// Duplicate `fd` to the lowest free descriptor `>= minimum`, close-on-exec.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "// SAFETY: fcntl on a valid descriptor.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// A duplicate of descriptor `fd` of process `pid` (a thread group leader).",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// SAFETY: plain syscalls; each returns a new descriptor or fails.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "// SAFETY: as above.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// `socket(2)`. `SOCK_CLOEXEC` is always added.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// SAFETY: plain socket call.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "// SAFETY: an int-sized buffer with its length.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "// SAFETY: an int-sized value with its length.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "/// Wait until `fd` has one of `events`, giving up after `timeout` or as",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "/// soon as `keep_waiting` returns false.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 221,
+      "text": "// SAFETY: one valid pollfd.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "// SAFETY: plain prctl.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 247,
+      "text": "/// Take ownership of a descriptor this process inherited at a fixed number.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "///",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 249,
+      "text": "/// # Safety",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "text": "/// `fd` must be open and not owned by anything else in this process.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "// SAFETY: fcntl on a possibly-closed descriptor only reports EBADF.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "// SAFETY: as above.",
+      "file": "linuxsandboxsys/source_comments.v"
+    },
+    {
+      "source_line": 256,
+      "text": "// SAFETY: guaranteed by the caller.",
+      "file": "linuxsandboxsys/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The wrappers reuse sandboxhelper.OwnedFd. linuxsandboxsys/native.h handles the native syscall ABI and returns ENOSYS for Linux-only operations on other Unix hosts."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "linuxsandboxsys/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. Static ARM64 musl build executed on Linux. Mount and pidfd operations tested on failure paths only. Linux parent death signal delivery was not exercised.",
+    "ownership_positive": "linuxsandboxsys/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "linuxsandboxsys/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

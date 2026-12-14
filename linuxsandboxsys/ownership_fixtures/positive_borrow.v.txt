@@ -1,0 +1,8 @@
+module main
+import linuxsandboxsys
+fn main() {
+	path := '/dev/null'
+	fd := linuxsandboxsys.open(&path, 0)!
+	copy := linuxsandboxsys.duplicate_above(&fd, 16)!
+	assert fd.raw() != copy.raw()
+}

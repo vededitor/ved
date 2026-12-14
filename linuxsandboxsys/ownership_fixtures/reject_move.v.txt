@@ -1,0 +1,9 @@
+module main
+import linuxsandboxsys
+fn main() {
+	path := '/dev/null'
+	fd := linuxsandboxsys.open(&path, 0)!
+	moved := fd
+	println(moved.raw())
+	println(fd.raw())
+}
