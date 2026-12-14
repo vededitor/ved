@@ -1,0 +1,93 @@
+{
+  "module": "settingsmigrations",
+  "rank": 1015,
+  "source_path": "crates/migrator/src/migrations.rs",
+  "source_blob": "f962d3b78aabad771442871379d48cdee291c839",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      390
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "migrate_settings",
+      "source_line": 5,
+      "file": "settingsmigrations/migrations.v",
+      "symbols": [
+        "migrate_settings"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "migrate_language_setting",
+      "source_line": 50,
+      "file": "settingsmigrations/migrations.v",
+      "symbols": [
+        "migrate_language_setting"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "apply_to_value_and_languages",
+      "source_line": 57,
+      "file": "settingsmigrations/migrations.v",
+      "symbols": [
+        "apply_to_value_and_languages"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 5,
+      "text": "/// Applies a migration callback to the root settings object as well as all",
+      "file": "settingsmigrations/migrations.v"
+    },
+    {
+      "source_line": 6,
+      "text": "/// nested platform, release-channel, and profile override objects.",
+      "file": "settingsmigrations/migrations.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Applies a migration callback to a value and its `languages` children,",
+      "file": "settingsmigrations/migrations.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// at the root level as well as all nested platform, release-channel, and",
+      "file": "settingsmigrations/migrations.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// profile override objects.",
+      "file": "settingsmigrations/migrations.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Callbacks receive the mutable migrator.JsonDocument and a subtree index. Language callbacks also borrow the logical path.",
+    "The settingscontent and settingsmigrations modules share the release channel and platform key lists in settingsoverrides/keys.v.",
+    "All 46 dated exports match existing descriptors in migrator/catalog.v. Individual dated implementations remain separate translation units."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "settingsmigrations/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "integration_tests": [
+      "settingscontent/behavior_test.v",
+      "migrator/migrator_test.v"
+    ],
+    "execution": "Normal, production and ASan/UBSan runs on macOS with sanitizer leak detection disabled. Existing integration tests passed under Clang with ownership checking.",
+    "ownership_positive": "settingsmigrations/ownership_fixtures/positive_document.v.txt",
+    "ownership_rejection": "settingsmigrations/ownership_fixtures/reject_moved_document.v.txt"
+  }
+}

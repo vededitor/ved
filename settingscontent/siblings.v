@@ -2,6 +2,7 @@
 module settingscontent
 
 import languagecontent
+import settingsoverrides
 import themecontent
 
 // Required typed codec contracts for untranslated siblings. Project's language
@@ -84,8 +85,8 @@ fn decode_box_theme_settings_content(source &string, _ &SiblingCodecs, mut conte
 	return boxed(decode_theme_settings_content(source, mut context)!)
 }
 
-pub const release_channel_override_keys = ['dev', 'nightly', 'preview', 'stable']
-pub const platform_override_keys = ['macos', 'linux', 'windows']
+pub const release_channel_override_keys = settingsoverrides.release_channel_override_keys
+pub const platform_override_keys = settingsoverrides.platform_override_keys
 
 pub fn (value &'a ReleaseChannelOverrides) get_by_key['a](key &string) ?&'a SettingsContent {
 	match *key {

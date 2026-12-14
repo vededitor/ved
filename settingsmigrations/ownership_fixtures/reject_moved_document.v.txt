@@ -1,0 +1,24 @@
+module main
+
+import migrator
+import settingsmigrations
+
+struct Visitor {
+mut:
+	count int
+}
+
+fn (mut v Visitor) migrate_one(mut doc migrator.JsonDocument, index int) ! {
+	assert doc.nodes[index].kind == .object
+	v.count++
+}
+
+fn consume(doc migrator.JsonDocument) { println(doc.nodes.len) }
+
+fn main() {
+	mut doc := migrator.JsonDocument{nodes: [migrator.JsonNode{kind: .object}]}
+	mut visitor := Visitor{}
+	consume(doc)
+	settingsmigrations.migrate_settings(mut doc, mut visitor) or { panic(err) }
+	assert visitor.count == 1
+}
