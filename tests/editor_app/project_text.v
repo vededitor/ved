@@ -2061,7 +2061,9 @@ fn check_project_replacement_history(root &string) ! {
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
 			'permissions before retry', 'same size before open', 'same size before refresh',
 			'same size before retry', 'restored before open', 'restored before refresh',
-			'recreated after disappearance'] {
+			'recreated after disappearance', 'unreadable before open', 'unreadable before refresh',
+			'unreadable then changed'] {
+			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2077,6 +2079,21 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route.starts_with('unreadable ') {
+					os.chmod(path, 0o200)!
+					send(mut editor, platform.key_enter, cmd, '')
+					os.chmod(path, 0o644)!
+					assert editor.status.contains('could not be reloaded'), editor.status
+					assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+					if route == 'unreadable then changed' {
+						// Same file and byte count, but its saved history no longer applies.
+						os.write_file(path, 'new dog')!
+						editor.open_path(path.clone())!
+						send(mut editor, `z`, cmd, '')
+						assert editor.document().text() == 'new dog' && !editor.document().is_dirty()
+						continue
+					}
+				}
 				if route.starts_with('restored ') || route == 'recreated after disappearance' {
 					moved := os.join_path(project, 'moved.txt')
 					os.rename(path, moved)!
@@ -2110,8 +2127,9 @@ fn check_project_replacement_history(root &string) ! {
 					send(mut editor, `z`, cmd, '')
 					assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
 				} else if route in ['saved result', 'refreshed result', 'permissions before open',
-					'permissions before refresh', 'restored before open', 'restored before refresh'] {
-					if route in ['refreshed result', 'permissions before refresh', 'restored before refresh'] {
+					'permissions before refresh', 'restored before open', 'restored before refresh',
+					'unreadable before open', 'unreadable before refresh'] {
+					if route == 'refreshed result' || route.ends_with(' before refresh') {
 						send(mut editor, platform.key_f5, 0, '')
 						settle_project_search(mut editor)
 						assert editor.project_match_paths().len == 0

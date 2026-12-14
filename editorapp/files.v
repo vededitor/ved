@@ -207,9 +207,10 @@ fn (d &Document) has_canonical_parent() bool {
 // Never carry history across a replacement, even with identical bytes.
 fn (d &Document) cached_file_stamp() ?DiskStamp {
 	previous := d.observed_disk or { return none }
-	// A failed preview check records a missing path but retains the last
-	// saved identity. Revalidate that identity if the file has returned.
-	if !d.has_disk_snapshot || d.disk_status_value !in [.current, .missing] || previous.status != .current {
+	// A missing or unreadable preview retains its last saved identity.
+	// Both callers verify the bytes before clearing either error.
+	if !d.has_disk_snapshot || previous.status != .current
+		|| d.disk_status_value !in [.current, .missing, .unavailable] {
 		return none
 	}
 	stamp := disk_stamp(&d.path)
