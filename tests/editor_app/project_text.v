@@ -2064,7 +2064,7 @@ fn check_project_replacement_history(root &string) ! {
 			'recreated after disappearance', 'unreadable before open', 'unreadable before refresh',
 			'unreadable then changed', 'missing during refresh', 'unreadable during refresh',
 			'recreated during refresh', 'unreadable folder during refresh', 'directory during refresh',
-			'symlink during refresh'] {
+			'symlink during refresh', 'missing parent during refresh', 'file as parent during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
 			folder := if route.ends_with(' during refresh') { os.join_path(project, 'src') } else { project.clone() }
@@ -2221,8 +2221,15 @@ fn check_project_replacement_history(root &string) ! {
 fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, route string) ! {
 	$if macos {
 		moved := path.clone() + '.moved'
-		if route == 'unreadable folder during refresh' {
-			os.chmod(os.dir(path.clone()), 0o600)!
+		parent := os.dir(path.clone())
+		moved_parent := parent + '.moved'
+		if route.ends_with('parent during refresh') {
+			os.rename(parent.clone(), moved_parent.clone())!
+			if route == 'file as parent during refresh' {
+				os.write_file(parent.clone(), 'temporary file')!
+			}
+		} else if route == 'unreadable folder during refresh' {
+			os.chmod(parent.clone(), 0o600)!
 		} else if route == 'unreadable during refresh' {
 			os.chmod(path.clone(), 0o200)!
 		} else {
@@ -2239,8 +2246,14 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		assert !editor.search_tab_unsaved()
 		find_project_text(mut editor, 'dog')
 		assert 'src/note.txt' !in editor.project_match_paths()
-		if route == 'unreadable folder during refresh' {
-			os.chmod(os.dir(path.clone()), 0o755)!
+		if route.ends_with('parent during refresh') {
+			if route == 'file as parent during refresh' {
+				assert os.read_file(parent.clone())! == 'temporary file'
+				os.rm(parent.clone())!
+			}
+			os.rename(moved_parent, parent)!
+		} else if route == 'unreadable folder during refresh' {
+			os.chmod(parent.clone(), 0o755)!
 		} else if route == 'unreadable during refresh' {
 			os.chmod(path.clone(), 0o644)!
 		} else if route == 'recreated during refresh' {
@@ -2263,8 +2276,9 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		send(mut editor, `z`, platform.mod_super, '')
 		// A known change of file type invalidates history even if the original
 		// file returns. Temporary lookup failures preserve it.
-		if route in ['recreated during refresh', 'directory during refresh', 'symlink during refresh'] {
-			assert editor.document().text() == 'dog dog' && !editor.document().is_dirty()
+		if route in ['recreated during refresh', 'directory during refresh', 'symlink during refresh',
+			'file as parent during refresh'] {
+			assert editor.document().text() == 'dog dog' && !editor.document().is_dirty(), route
 		} else {
 			assert editor.document().text() == 'dog cat' && editor.document().is_dirty(), route
 		}

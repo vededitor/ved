@@ -217,6 +217,9 @@ fn (d &Document) matches_cached_file(stamp DiskStamp) bool {
 // not authorize opening the cached text. Opening always checks the bytes.
 pub fn (mut d Document) retain_saved_history() bool {
 	stamp := disk_stamp(&d.path)
+	// ENOTDIR confirms a path component changed type. A missing folder
+	// alone can return with the original file and history intact.
+	if stamp.non_dir_parent { return false }
 	// A failed lookup leaves mode unset. A directory or symlink also
 	// reports unavailable, but its mode identifies a different file type.
 	if stamp.status == .missing || (stamp.status == .unavailable && stamp.mode == 0) {

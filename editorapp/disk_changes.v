@@ -24,6 +24,7 @@ pub struct DiskStamp implements Copy {
 	changed_nsec  i64
 	mode          u32
 	status        DiskStatus
+	non_dir_parent bool
 }
 
 pub struct FileIdentity implements Copy {
@@ -78,7 +79,9 @@ $if linux || macos {
 	fn read_native_stamp(path &string, fd int) DiskStamp {
 		mut native := C.zed_v_disk_stamp{}
 		result := C.zed_v_read_stamp(path.str, fd, &native)
-		if result == C.ENOENT || result == C.ENOTDIR { return DiskStamp{ status: .missing } }
+		if result == C.ENOENT || result == C.ENOTDIR {
+			return DiskStamp{ status: .missing, non_dir_parent: result == C.ENOTDIR }
+		}
 		if result != 0 { return DiskStamp{ status: .unavailable } }
 		return DiskStamp{
 			device:        native.device
