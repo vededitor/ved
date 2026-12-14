@@ -1,0 +1,143 @@
+{
+  "module": "inspectorrenderbench",
+  "rank": 1007,
+  "source_path": "crates/gpui_platform/benches/inspector_render.rs",
+  "source_blob": "958916e66d6e965439082fe8a0c2c5ebdb2322c2",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      279
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl fmt::Display for ClosedInspectorInput",
+      "rust": "fmt",
+      "source_line": 22,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "fmt"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "closed_inspector_inputs",
+      "source_line": 35,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "closed_inspector_inputs"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "bare_grid",
+      "source_line": 67,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "bare_grid"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "panel",
+      "source_line": 85,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "panel"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "measure_closed_inspector",
+      "source_line": 94,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "measure_closed_inspector"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for BareGrid",
+      "rust": "render",
+      "source_line": 166,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "BareGrid.render"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel",
+      "rust": "new",
+      "source_line": 202,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "new_panel"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for Panel",
+      "rust": "render",
+      "source_line": 218,
+      "file": "inspectorrenderbench/inspector_render.v",
+      "symbols": [
+        "Panel.render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 105,
+      "text": "// Inputs with open/close cycles or another inspected window exist only with the",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "// `inspector` feature.",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "// Setup checks, before timing: a toggle that stopped working would otherwise",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "// silently measure a different inspector state than the case name says.",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "// Keep the other window alive, with its inspector open, while this one is measured.",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "// Opening the other window activated it, and inactive windows draw at a throttled",
+      "file": "inspectorrenderbench/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "// rate, so give activation back to the measured window.",
+      "file": "inspectorrenderbench/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Registry receives the Criterion configuration and expanded cases. The production build requirement is enforced at registration.",
+    "BenchHost owns windows and drives View.frame during timing. Renderer receives nested div and text calls. Native GPUI timing and GPU presentation require host implementations."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "inspectorrenderbench/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Production checks covered registry settings and scene stats using a test host.",
+    "ownership_positive": "inspectorrenderbench/ownership_fixtures/positive_panel.v.txt",
+    "ownership_rejection": "inspectorrenderbench/ownership_fixtures/reject_moved_panel.v.txt"
+  }
+}

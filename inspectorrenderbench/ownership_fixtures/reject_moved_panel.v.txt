@@ -1,0 +1,13 @@
+module main
+
+import inspectorrenderbench as bench
+
+fn consume(panel bench.Panel) int {
+	return panel.labels.len
+}
+
+fn main() {
+	panel := bench.new_panel(50)
+	assert consume(panel) == 50
+	println(panel.counts.len)
+}
