@@ -1114,6 +1114,34 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_project_refresh_regex_indent(root &string) ! {
+	$if macos {
+		for deepen in [false, true] {
+			project := os.join_path(*root, 'refresh regex indent ${deepen}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			before := if deepen { '' } else { '    ' }
+			after := if deepen { '    ' } else { '' }
+			first := 'needle first\n'
+			line := 'needle then needle\n'
+			os.write_file(path, first + before + line)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, ' *needle')
+			send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 3
+			editor.select_project_match(1)
+			os.write_file(path, first + before + 'needle other\n' + after + line)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			assert editor.document().position(editor.document().anchor).row == 2
+			assert editor.document().selected_text() == after + 'needle'
+		}
+	}
+}
+
 fn check_project_refresh_leading_space(root &string) ! {
 	for deepen in [false, true] {
 		project := os.join_path(*root, 'refresh leading space ${deepen}')
@@ -1371,6 +1399,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_project_refresh_regex_indent(root)!
 	check_project_refresh_leading_space(root)!
 	// Exercise an unclipped line, a cut inside the indentation, and
 	// a preview with the entire indentation outside its visible text.

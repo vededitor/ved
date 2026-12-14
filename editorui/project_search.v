@@ -1118,12 +1118,13 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 		}
 		if original := indent {
 			other := result.indent
-			// A query like ' needle' starts before the first content column.
-			// Spaces and tabs each take one byte, so exclude matches wholly
-			// inside the indentation while allowing a negative relative column.
-			relative := i64(result.location.column) - i64(other.columns) - 1
-			if relative != i64(column) - i64(original.columns) - 1
-				|| -relative >= result.range.end - result.range.start { continue }
+			// A regex can consume varying amounts of indentation. Compare
+			// the first matched content column, ignoring indentation alone.
+			relative := int(result.location.column) - 1 - int(other.columns)
+			previous := int(column) - 1 - int(original.columns)
+			// Each leading space or tab occupies one byte.
+			if -relative >= result.range.end - result.range.start
+				|| imax(0, relative) != imax(0, previous) { continue }
 			// Trailing whitespace alone can add or remove the preview ellipsis.
 			// Compare previews only as a fallback for edits outside the excerpt.
 			if !same_context && result.excerpt[other.excerpt_bytes..].trim_right(' ') != (*excerpt)[original.excerpt_bytes..].trim_right(' ') { continue }
