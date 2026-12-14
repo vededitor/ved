@@ -32,7 +32,7 @@ pub fn sanitize(prompt &string) ?string {
 		} else {
 			consecutive_newline_count = 0
 		}
-		output.write_rune(character)
+		output.write_string(character.str())
 	}
 	if output.len == 0 { return none }
 	return output.str()
@@ -41,9 +41,14 @@ fn is_disallowed_control_character(character rune) bool {
 	return (character <= rune(0x1f) || (character >= rune(0x7f) && character <= rune(0x9f))) && character != `\n` && character != `\t`
 }
 fn is_bidi_control_character(character rune) bool {
-	return character == rune(0x061c) // ALM
-		|| character == rune(0x200e) // LRM
-		|| character == rune(0x200f) // RLM
-		|| (character >= rune(0x202a) && character <= rune(0x202e)) // LRE, RLE, PDF, LRO, RLO
-		|| (character >= rune(0x2066) && character <= rune(0x2069)) // LRI, RLI, FSI, PDI
+	// ALM
+	if character == rune(0x061c) { return true }
+	// LRM
+	if character == rune(0x200e) { return true }
+	// RLM
+	if character == rune(0x200f) { return true }
+	// LRE, RLE, PDF, LRO, RLO
+	if character >= rune(0x202a) && character <= rune(0x202e) { return true }
+	// LRI, RLI, FSI, PDI
+	return character >= rune(0x2066) && character <= rune(0x2069)
 }

@@ -13,9 +13,13 @@ pub struct Session {
 	old_window_ids ?[]u64
 }
 // Missing database, window stack and V UI scheduler services.
+pub struct ReadValue {
+pub:
+	value ?string
+}
 pub interface SessionHost {
 mut:
-	read_kvp(key &string) !?string
+	read_kvp(key &string) !ReadValue
 	write_kvp(key string, value string) !
 	window_stack() ?[]u64
 	log_error(message &string)
@@ -24,15 +28,17 @@ mut:
 }
 pub fn new(session_id string, mut host SessionHost) Session {
 	key := session_id_key
-	old := host.read_kvp(&key) or { none }
+	old_result := host.read_kvp(&key) or { ReadValue{} }
+	mut old := ?string(none)
+	if value := old_result.value { old = value.clone() }
 	host.write_kvp(session_id_key, session_id.clone()) or {
 		message := err.msg()
 		host.log_error(&message)
 	}
 	stack_key := session_window_stack_key
-	encoded := host.read_kvp(&stack_key) or { none }
+	encoded := host.read_kvp(&stack_key) or { ReadValue{} }
 	mut windows := ?[]u64(none)
-	if value := encoded {
+	if value := encoded.value {
 		if ids := json.decode([]u64, value) { windows = ids }
 	}
 	return Session{session_id: session_id, old_session_id: old, old_window_ids: windows}

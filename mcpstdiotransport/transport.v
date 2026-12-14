@@ -20,9 +20,17 @@ pub:
 	sender u64
 	receiver u64
 }
+pub struct LineRead {
+pub:
+	line ?string
+}
+pub struct WorkingDirectory {
+pub:
+	path ?string
+}
 pub interface ReadLine {
 mut:
-	read_line() !?string
+	read_line() !LineRead
 }
 pub interface WritePipe {
 mut:
@@ -42,7 +50,7 @@ mut:
 // not borrowed references to the stack.
 pub interface TransportHost {
 mut:
-	spawn_literal_piped(binary &Binary, working_directory &?string) !PipeSet
+	spawn_literal_piped(binary &Binary, working_directory &WorkingDirectory) !PipeSet
 	channel() ChannelPair
 	start_output(pipe u64, prefix ?[]u8, receiver u64)
 	start_input(pipe u64, sender u64)
@@ -62,7 +70,7 @@ mut:
 	kill_process KillProcess = noop_kill
 }
 fn noop_kill(_ u64) {}
-pub fn new(binary Binary, working_directory &?string, mut host TransportHost, kill_process KillProcess) !StdioTransport {
+pub fn new(binary Binary, working_directory &WorkingDirectory, mut host TransportHost, kill_process KillProcess) !StdioTransport {
 	pipes := host.spawn_literal_piped(&binary, working_directory)!
 	input := host.channel()
 	output := host.channel()
@@ -77,7 +85,7 @@ pub fn new(binary Binary, working_directory &?string, mut host TransportHost, ki
 pub fn handle_input(mut reader ReadLine, mut inbound Sender) {
 	for {
 		maybe_line := reader.read_line() or { break }
-		line := maybe_line or { break }
+		line := maybe_line.line or { break }
 		if line.len == 0 { break }
 		inbound.send(line) or { break }
 	}

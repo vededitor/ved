@@ -1,7 +1,22 @@
 // Zed crates/feedback/src/feedback.rs @ 1ee5d079e0c70319134f3579db345be210b808bb.
 module feedbackactions
 
-import net.urllib
+import strings
+
+fn percent_encode(text &string) string {
+	mut out := strings.new_builder(text.len)
+	hex := '0123456789ABCDEF'
+	for b in text.bytes() {
+		if (b >= `a` && b <= `z`) || (b >= `A` && b <= `Z`) || (b >= `0` && b <= `9`) || b in [`-`, `_`, `.`, `~`] {
+			out.write_u8(b)
+		} else {
+			out.write_u8(`%`)
+			out.write_u8(hex[b >> 4])
+			out.write_u8(hex[b & 15])
+		}
+	}
+	return out.str()
+}
 
 pub enum Action {
 	copy_system_specs
@@ -16,12 +31,12 @@ pub enum Action {
 pub const zed_repo_url = 'https://github.com/zed-industries/zed'
 pub const request_feature_url = 'https://github.com/zed-industries/zed/discussions/new/choose'
 pub fn file_bug_report_url(specs &string) string {
-	encoded := urllib.path_escape(*specs)
+	encoded := percent_encode(specs)
 	return 'https://github.com/zed-industries/zed/issues/new?template=10_bug_report.yml&environment=${encoded}'
 }
 pub fn email_body(specs &string) string {
 	body := '\n\nSystem Information:\n\n${*specs}'
-	return urllib.path_escape(body)
+	return percent_encode(&body)
 }
 pub fn email_zed_url(specs &string) string { return 'mailto:hi@zed.dev?body=${email_body(specs)}' }
 
