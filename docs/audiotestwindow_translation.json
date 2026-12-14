@@ -35,7 +35,9 @@
       "source_line": 72,
       "file": "audiotestwindow/audio_test_window.v",
       "symbols": [
-        "start_test_playback"
+        "start_test_playback",
+        "playback_worker",
+        "PlaybackGuard.stop"
       ]
     },
     {
@@ -53,7 +55,9 @@
       "source_line": 133,
       "file": "audiotestwindow/audio_test_window.v",
       "symbols": [
-        "AudioTestWindow.render"
+        "AudioTestWindow.render",
+        "AudioTestWindow.select_input",
+        "AudioTestWindow.select_output"
       ]
     },
     {
@@ -95,5 +99,22 @@
       "text": "// Keep thread (and output device) alive until stop signal",
       "file": "audiotestwindow/source_comments.v"
     }
-  ]
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "audiotestwindow/behavior_test.v"
+    ],
+    "test_functions": 11,
+    "execution": "Direct behavior tests, positive ownership fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, eight Rust declarations, V targets and two original comments.",
+    "ownership_fixture": "audiotestwindow/ownership_fixtures/reuse_window.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Real V worker thread with simulated devices. No native UI, settings file writes or physical audio devices exercised."
+  }
 }

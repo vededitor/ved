@@ -133,8 +133,10 @@ pub fn (mut window AudioTestWindow) stop_testing() {
 }
 pub fn (mut window AudioTestWindow) toggle_testing(backend AudioBackend, mut spawner PlaybackSpawner, mut host Ui2AudioWindowHost) {
  if window.playback.len != 0 {
-  window.stop_testing()
+  // Rust keeps the taken guard alive through cx.notify().
+  mut guard := window.playback.pop()
   host.notify()
+  guard.stop()
   return
  }
  if guard := start_test_playback(window.input.clone(),window.output.clone(),backend,mut spawner) {

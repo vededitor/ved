@@ -2,12 +2,18 @@
 module audiotestwindow
 
 import sync.arc
+import time
 
 struct QueueSpawner { mut: jobs []PlaybackJob }
 fn (mut spawner QueueSpawner) spawn_playback(job PlaybackJob) ! { spawner.jobs << job }
 struct RejectSpawner {}
 fn (mut _ RejectSpawner) spawn_playback(_ PlaybackJob) ! { return error('thread limit') }
-struct AudioFixture { counts arc.Atomic[int] fail_input bool fail_output bool }
+struct AudioFixture {
+ counts arc.Atomic[int]
+ fail_input bool
+ fail_output bool
+ expect_stopped bool = true
+}
 fn (mut backend AudioFixture) open_input(_ &DeviceId) !AudioInput {
  if backend.fail_input { return error('missing microphone') }
  counter := backend.counts.clone()
@@ -21,7 +27,7 @@ fn (mut backend AudioFixture) open_output(_ &DeviceId) !Output {
 fn (mut backend AudioFixture) mix(_ &Output,mic Microphone) {
  assert mic.sample_rate == 48000 && mic.channels == 2
  assert mic.check_interval_ms == 50 && mic.stoppable && mic.mono_conversion
- assert mic.should_stop()
+ assert mic.should_stop() == backend.expect_stopped
  backend.counts.add(100)
  mut owner := mic
  owner.release()
@@ -104,4 +110,100 @@ fn test_window_scope_exit_stops_playback() {
   assert !spawner.jobs[0].signal.load()
  }
  assert spawner.jobs[0].signal.load()
+}
+
+struct StopObserver {
+ signal arc.Atomic[bool]
+mut:
+ notifications int
+ stopped_during_notify bool
+}
+
+fn (mut host StopObserver) notify() {
+ host.notifications++
+ host.stopped_during_notify = host.signal.load()
+}
+
+fn (mut _ StopObserver) write_device_setting(_ &string, _ &DeviceId) ! { assert false }
+fn (mut _ StopObserver) log_error(_ string) { assert false }
+
+fn test_stop_notifies_before_releasing_playback_guard() {
+ mut window := new(&AudioSettings{}, false, 1)
+ mut spawner := QueueSpawner{}
+ mut host := WindowHost{}
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut host)
+ mut observer := StopObserver{signal: spawner.jobs[0].signal.clone()}
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut observer)
+ assert observer.notifications == 1
+ assert !observer.stopped_during_notify
+ assert !window.is_testing() && observer.signal.load()
+}
+
+fn test_device_selection_affects_next_playback_only() {
+ settings := AudioSettings{
+  input: DeviceId{present: true, value: 'first mic'.to_owned()}
+  output: DeviceId{present: true, value: 'first speaker'.to_owned()}
+ }
+ mut window := new(&settings, true, 9)
+ mut spawner := QueueSpawner{}
+ mut host := WindowHost{}
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut host)
+ window.select_input(DeviceId{}, mut host)
+ window.select_output(DeviceId{present: true, value: 'headphones'.to_owned()}, mut host)
+ assert spawner.jobs.len == 1 && !spawner.jobs[0].signal.load()
+ assert spawner.jobs[0].input.value == 'first mic'
+ assert spawner.jobs[0].output.value == 'first speaker'
+ view := window.render(true)
+ assert view.children.len == 1 && 'pt_10' in view.children[0].styles
+ assert view.children[0].children[0].children[1].selected.value == 'headphones'
+ assert !view.children[0].children[1].children[1].selected.present
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut host)
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut host)
+ assert spawner.jobs.len == 2 && spawner.jobs[0].signal.load()
+ assert !spawner.jobs[1].input.present
+ assert spawner.jobs[1].output.value == 'headphones'
+ assert !spawner.jobs[1].signal.load()
+ window.close()
+ assert spawner.jobs[1].signal.load()
+}
+
+fn test_worker_input_failure_does_not_open_output() {
+ counts := arc.new_atomic(0)
+ playback_worker(PlaybackJob{
+  signal: arc.new_atomic(true)
+  backend: AudioFixture{counts: counts.clone(), fail_input: true}
+ })
+ assert counts.load() == 1000
+}
+
+fn test_rejected_spawn_leaves_window_idle_and_notifies_once() {
+ mut window := new(&AudioSettings{}, false, 1)
+ mut spawner := RejectSpawner{}
+ mut host := WindowHost{}
+ window.toggle_testing(MissingAudioBackend{}, mut spawner, mut host)
+ assert host.notifications == 1 && !window.is_testing()
+ view := window.render(false)
+ button := &view.children[1].children[2].children[0]
+ assert button.text == 'Start Testing' && button.styles == ['filled']
+}
+
+fn wait_for_count(counts &arc.Atomic[int], expected int) {
+ mut timer := time.new_stopwatch()
+ for counts.load() != expected && timer.elapsed() < 5 * time.second {
+  time.sleep(time.millisecond)
+ }
+ assert counts.load() == expected
+}
+
+fn test_thread_keeps_output_open_until_guard_stops() {
+ counts := arc.new_atomic(0)
+ mut spawner := ThreadSpawner{}
+ mut guard := start_test_playback(DeviceId{}, DeviceId{}, AudioFixture{
+  counts: counts.clone()
+  expect_stopped: false
+ }, mut spawner)!
+ // The fixture releases the microphone after mixing. The output is still live.
+ wait_for_count(&counts, 101)
+ guard.stop()
+ wait_for_count(&counts, 111)
 }
