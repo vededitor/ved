@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module markdownparser
 
+import math
+
 fn validate_range(source &string, range SourceRange) ! {
 	if range.start < 0 || range.end < range.start || range.end > source.len {
 		return error('parser adapter returned an invalid source range')
 	}
-	if (range.start < source.len && source[range.start] & 0xc0 == 0x80)
-		|| (range.end < source.len && source[range.end] & 0xc0 == 0x80) {
+	if (range.start < source.len && (*source)[range.start] & 0xc0 == 0x80)
+		|| (range.end < source.len && (*source)[range.end] & 0xc0 == 0x80) {
 		return error('parser adapter returned a range inside a UTF-8 character')
 	}
 }
@@ -45,7 +47,8 @@ fn convert_raw_tag(raw &RawTag) MarkdownTag {
 		.table { tag.alignments = raw.alignments.clone() }
 		else {}
 	}
-	return tag
+	result := tag
+	return result
 }
 
 fn push_spanned(mut state ParseState, item SpannedEvent) {
@@ -93,6 +96,11 @@ fn validate_links(text &string, links &[]SourceRange) ! {
 	}
 }
 
+fn (event &RawSpannedEvent) merged_text() string {
+	if event.kind == .text { return event.text.clone() }
+	return ''
+}
+
 fn emit_merged_text(text &string, mut state ParseState, mut ranges []TextRange,
 	within_link bool, host &ParserHost) ! {
 	mut merged_text := ''
@@ -104,8 +112,7 @@ fn emit_merged_text(text &string, mut state ParseState, mut ranges []TextRange,
 		// Find links in the merged text
 		for link in links {
 			for cursor < ranges.len && ranges[cursor].merged_range.end <= link.start {
-				range := &ranges[cursor]
-				push_spanned(mut state, event_for(text, range.source_range, &range.parsed))
+				push_spanned(mut state, event_for(text, ranges[cursor].source_range, &ranges[cursor].parsed))
 				cursor++
 			}
 			if cursor >= ranges.len { continue }
@@ -117,9 +124,8 @@ fn emit_merged_text(text &string, mut state ParseState, mut ranges []TextRange,
 			mut link_end_in_source := ranges[cursor].source_range.end
 			mut link_events := []SpannedEvent{}
 			for cursor < ranges.len && ranges[cursor].merged_range.end <= link.end {
-				range := &ranges[cursor]
-				link_end_in_source = range.source_range.end
-				link_events << event_for(text, range.source_range, &range.parsed)
+				link_end_in_source = ranges[cursor].source_range.end
+				link_events << event_for(text, ranges[cursor].source_range, &ranges[cursor].parsed)
 				cursor++
 			}
 			if cursor < ranges.len {
@@ -134,8 +140,7 @@ fn emit_merged_text(text &string, mut state ParseState, mut ranges []TextRange,
 				kind: .start
 				tag: autolink_tag(merged_text[link.start..link.end])
 			})
-			for index in 0 .. link_events.len {
-				item := &link_events[index]
+			for item in link_events {
 				state.push_event(item.range, item.event.clone())
 			}
 			state.push_event(link_range, MarkdownEvent{
@@ -145,10 +150,13 @@ fn emit_merged_text(text &string, mut state ParseState, mut ranges []TextRange,
 		}
 	}
 	for cursor < ranges.len {
-		range := &ranges[cursor]
-		push_spanned(mut state, event_for(text, range.source_range, &range.parsed))
+		push_spanned(mut state, event_for(text, ranges[cursor].source_range, &ranges[cursor].parsed))
 		cursor++
 	}
+}
+
+fn (state ParseState) finish() ([]SpannedEvent, []int) {
+	return state.events, state.root_block_starts
 }
 
 pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_slugs bool,
@@ -199,10 +207,11 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 		shifted.range.end += body_start
 		parser << shifted
 	}
+	events := parser
 	mut parser_index := 0
-	for parser_index < parser.len {
-		raw := &parser[parser_index]
-		range := raw.range
+	for parser_index < events.len {
+		raw := &events[parser_index]
+		range := events[parser_index].range
 		parser_index++
 		if within_metadata && !parse_metadata_blocks {
 			if raw.kind == .end && raw.end_tag.kind == .metadata_block {
@@ -221,8 +230,8 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 						result := host.parse_html_block(&html_source, range)!
 						if block := result.block {
 							html_blocks[range.start] = block.clone()
-							for parser_index < parser.len {
-								next := &parser[parser_index]
+							for parser_index < events.len {
+								next := &events[parser_index]
 								parser_index++
 								if next.kind == .end && next.end_tag.kind == .html_block {
 									state.push_event(next.range, MarkdownEvent{kind: .end, end_tag: next.end_tag})
@@ -255,7 +264,7 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 							// Valid to use bytes since multi-byte UTF-8 doesn't use ASCII chars.
 							mut line_count := 0
 							for index in content_range.start .. content_range.end {
-								if text[index] == 10 { line_count++ }
+								if (*text)[index] == 10 { line_count++ }
 							}
 							tag.code_metadata = CodeBlockMetadata{
 								content_range: content_range
@@ -270,7 +279,7 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 							// Languages should never contain a slash, and PathRanges always should.
 							// (Models are told to specify them relative to a workspace root.)
 							} else if info.contains('/') {
-								path_range := host.path_with_range(&info)!
+								path_range := path_with_range(&info)
 								language_paths[path_range.path.copy_text()] = path_range.path.clone()
 								tag.code_kind = .fenced_src
 								tag.code_path = path_range
@@ -318,8 +327,8 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 				if within_metadata {
 					if content_range := metadata_block_content_range {
 						metadata_block_content_range = SourceRange{
-							start: min(content_range.start, range.start)
-							end: max(content_range.end, range.end)
+							start: math.min(content_range.start, range.start)
+							end: math.max(content_range.end, range.end)
 						}
 					} else { metadata_block_content_range = range }
 					state.push_event(range, MarkdownEvent{kind: .text})
@@ -335,13 +344,13 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 					merged_range: SourceRange{end: last_len}
 					parsed: raw.text.clone()
 				}]
-				for parser_index < parser.len {
-					next := &parser[parser_index]
+				for parser_index < events.len {
+					next := &events[parser_index]
 					merge_next := next.kind == .text
 						|| (next.kind == .inline_html && parse_html && !is_br_tag(&next.text))
 					if !merge_next { break }
 					parser_index++
-					next_text := if next.kind == .text { next.text.clone() } else { '' }
+					next_text := next.merged_text()
 					next_len := last_len + next_text.len
 					ranges << TextRange{
 						source_range: next.range
@@ -375,13 +384,14 @@ pub fn parse_markdown_with_options(text &string, parse_html bool, parse_heading_
 			.inline_math, .display_math {}
 		}
 	}
-	heading_slugs := if parse_heading_slugs { build_heading_slugs(text, &state.events, host)! } else { map[string]int{} }
-	footnote_definitions := build_footnote_definitions(&state.events)
+	parsed_events, starts := state.finish()
+	heading_slugs := if parse_heading_slugs { build_heading_slugs(text, &parsed_events, host)! } else { map[string]int{} }
+	footnote_definitions := build_footnote_definitions(&parsed_events)
 	return ParsedMarkdownData{
-		events: state.events
+		events: parsed_events
 		language_names: language_names
 		language_paths: language_paths
-		root_block_starts: state.root_block_starts
+		root_block_starts: starts
 		html_blocks: html_blocks
 		metadata_blocks: metadata_blocks
 		heading_slugs: heading_slugs
@@ -408,5 +418,6 @@ pub fn parse_links_only(text &string, host &ParserHost) ![]SpannedEvent {
 	if text.len > text_start {
 		events << SpannedEvent{range: SourceRange{start: text_start, end: text.len}, event: MarkdownEvent{kind: .text}}
 	}
-	return events
+	result := events
+	return result
 }

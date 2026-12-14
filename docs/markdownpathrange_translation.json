@@ -1,0 +1,160 @@
+{
+  "module": "markdownparser",
+  "rank": 1049,
+  "source_path": "crates/markdown/src/path_range.rs",
+  "source_blob": "f98325c9b5aa45420d4e1990d55888675d160d5f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      92
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl std::fmt::Debug for LineCol",
+      "rust": "fmt",
+      "source_line": 16,
+      "file": "markdownparser/path_range.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "rust_owner": "impl LineCol",
+      "rust": "new",
+      "source_line": 25,
+      "file": "markdownparser/path_range.v",
+      "symbols": [
+        "parse_line_col"
+      ]
+    },
+    {
+      "rust_owner": "impl PathWithRange",
+      "rust": "new",
+      "source_line": 44,
+      "file": "markdownparser/path_range.v",
+      "symbols": [
+        "path_with_range"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 44,
+      "text": "// Note: We could try out this as an alternative, and see how it does on evals.",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 45,
+      "text": "//",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 46,
+      "text": "// The closest to a standard way of including a filename is this:",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 47,
+      "text": "// ```rust filename=\"path/to/file.rs#42:43\"",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 48,
+      "text": "// ```",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 49,
+      "text": "//",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 50,
+      "text": "// or, alternatively,",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 51,
+      "text": "// ```rust filename=\"path/to/file.rs\" lines=\"42:43\"",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 52,
+      "text": "// ```",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 53,
+      "text": "//",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 54,
+      "text": "// Examples where it's used this way:",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 55,
+      "text": "// - https://mdxjs.com/guides/syntax-highlighting/#syntax-highlighting-with-the-meta-field",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 56,
+      "text": "// - https://docusaurus.io/docs/markdown-features/code-blocks",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 57,
+      "text": "// - https://spec.commonmark.org/0.31.2/#example-143",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 60,
+      "text": "// Sometimes the model will include a language at the start,",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 61,
+      "text": "// e.g. \"```rust zed/crates/markdown/src/markdown.rs#L1\"",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 62,
+      "text": "// We just discard that.",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 70,
+      "text": "// Be tolerant to the model omitting the \"L\" prefix, lowercasing it,",
+      "file": "markdownparser/path_range.v"
+    },
+    {
+      "source_line": 71,
+      "text": "// or including it more than once.",
+      "file": "markdownparser/path_range.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "PathWithRange uses markdownparser.SharedText and an optional LineColRange. Fenced source tags parse paths directly and share the path with language lookup."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "markdownparser/parser_test.v",
+      "markdownparser/path_range_test.v"
+    ],
+    "test_functions": 13,
+    "execution": "Normal, Clang -O3 and ASan/UBSan on macOS with sanitizer leak detection disabled. A separate comparison of 10000 generated inputs matched the pinned Rust implementation for paths, optional ranges and formatted endpoints.",
+    "ownership_positive": "markdownparser/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "markdownparser/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

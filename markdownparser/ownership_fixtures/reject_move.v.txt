@@ -1,0 +1,9 @@
+module main
+import markdownparser
+fn consume(parsed markdownparser.PathWithRange) { assert parsed.range != none }
+fn main() {
+	text := 'src/main.v#L9'
+	parsed := markdownparser.path_with_range(&text)
+	consume(parsed)
+	consume(parsed)
+}

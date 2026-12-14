@@ -8,7 +8,6 @@ struct FixtureHost {
 	found_links map[string][]SourceRange
 	html map[int]ParsedHtmlBlock
 	slugs map[string]string
-	paths map[string]PathWithRange
 }
 
 fn (host &FixtureHost) parse(text &string, options ParserOptions) !RawParse {
@@ -37,11 +36,6 @@ fn (host &FixtureHost) parse_html_block(_ &string, range SourceRange) !HtmlParse
 fn (host &FixtureHost) heading_slug(text &string) !string {
 	if slug := host.slugs[*text] { return slug.clone() }
 	return error('unexpected heading text in fixture')
-}
-
-fn (host &FixtureHost) path_with_range(text &string) !PathWithRange {
-	if path := host.paths[*text] { return path.clone() }
-	return error('unexpected code path in fixture')
 }
 
 struct RangeCase {
@@ -124,7 +118,7 @@ fn test_autolinks_cross_decoded_text_and_removed_inline_html() ! {
 		parses: {source.clone(): parsed}
 		found_links: {merged.clone(): [SourceRange{start: 3, end: 22}]}
 	}
-	host := ParserHost(fixture)
+	host := fixture
 	result := parse_markdown_with_options(&source, true, false, false, &host)!
 	assert result.events.len == 11
 	assert result.events[3].event.kind == .start
@@ -140,7 +134,7 @@ fn test_autolinks_cross_decoded_text_and_removed_inline_html() ! {
 fn test_table_code_and_shared_code_language() ! {
 	table := r'| `a\|b` |'
 	code := '```rust\nx\n```\n'
-	host := ParserHost(FixtureHost{parses: {
+	host := FixtureHost{parses: {
 		table.clone(): RawParse{events: [
 			RawSpannedEvent{range: SourceRange{end: table.len}, kind: .start, tag: RawTag{kind: .table}},
 			RawSpannedEvent{range: SourceRange{start: 2, end: 8}, kind: .code, text: 'a|b'},
@@ -151,7 +145,7 @@ fn test_table_code_and_shared_code_language() ! {
 			RawSpannedEvent{range: SourceRange{start: 8, end: 10}, kind: .text, text: 'x\n'},
 			RawSpannedEvent{range: SourceRange{end: code.len}, kind: .end, end_tag: MarkdownTagEnd{kind: .code_block}},
 		]}
-	}})
+	}}
 	table_result := parse_markdown_with_options(&table, false, false, false, &host)!
 	assert table_result.events[2].event.kind == .substituted_code
 	assert table_result.events[2].event.text == 'a|b'
@@ -172,7 +166,7 @@ fn test_frontmatter_restarts_body_parser_and_sorts_reference_spans() ! {
 	source := front + body
 	first := body.index('[x]') or { panic('x') }
 	second := body.index('[y]') or { panic('y') }
-	host := ParserHost(FixtureHost{
+	host := FixtureHost{
 		frontmatter: {front.clone(): RawParse{events: [
 			RawSpannedEvent{range: SourceRange{end: front.len}, kind: .start, tag: RawTag{kind: .metadata_block, metadata_kind: .yaml_style}},
 			RawSpannedEvent{range: SourceRange{start: 4, end: 15}, kind: .text, text: 'key: value\n'},
@@ -186,7 +180,7 @@ fn test_frontmatter_restarts_body_parser_and_sorts_reference_spans() ! {
 			]
 			reference_definitions: [SourceRange{start: second, end: second + 7}, SourceRange{start: first, end: first + 7}]
 		}}
-	})
+	}
 	result := parse_markdown_with_options(&source, false, false, true, &host)!
 	assert result.root_block_starts == [0, front.len]
 	assert result.metadata_blocks.len == 1
@@ -216,7 +210,7 @@ fn test_heading_collision_limit_and_first_footnote_text() ! {
 		events << heading_events(label.clone(), index)
 	}
 	events << heading_events('a', 200)
-	host := ParserHost(FixtureHost{slugs: slug_map})
+	host := FixtureHost{slugs: slug_map}
 	source := ''
 	slugs := build_heading_slugs(&source, &events, &host)!
 	assert slugs.len == 128
@@ -234,13 +228,13 @@ fn test_heading_collision_limit_and_first_footnote_text() ! {
 
 fn test_links_only_and_missing_dependencies_are_explicit() ! {
 	source := 'x https://vlang.io y'
-	host := ParserHost(FixtureHost{found_links: {source.clone(): [SourceRange{start: 2, end: 18}]}})
+	host := FixtureHost{found_links: {source.clone(): [SourceRange{start: 2, end: 18}]}}
 	events := parse_links_only(&source, &host)!
 	assert events.len == 5
 	assert events[0].range == SourceRange{end: 2}
 	assert events[1].event.tag.dest_url.copy_text() == 'https://vlang.io'
 	assert events[4].range == SourceRange{start: 18, end: source.len}
-	missing := ParserHost(MissingParserHost{})
+	missing := MissingParserHost{}
 	if _ := parse_markdown_with_options(&source, false, false, false, &missing) {
 		assert false
 	} else { assert err.msg().contains('pulldown-cmark') }
@@ -263,4 +257,27 @@ fn test_shared_text_survives_cloning_and_owner_drop() {
 	empty_clone := empty.clone()
 	assert empty_clone.copy_text() == ''
 	assert empty.borrow() == none
+}
+
+fn test_fenced_source_uses_native_range_and_shared_path() ! {
+	source := '```rust src/main.rs#L10:5-L20\nx\n```\n'
+	host := FixtureHost{parses: {source.clone(): RawParse{events: [
+		RawSpannedEvent{range: SourceRange{end: source.len}, kind: .start, tag: RawTag{
+			kind: .code_block
+			code_fenced: true
+			code_info: 'rust src/main.rs#L10:5-L20'
+		}},
+		RawSpannedEvent{range: SourceRange{end: source.len}, kind: .end, end_tag: MarkdownTagEnd{kind: .code_block}},
+	]}}}
+	result := parse_markdown_with_options(&source, false, false, false, &host)!
+	tag := &result.events[1].event.tag
+	assert tag.code_kind == .fenced_src
+	assert result.language_names.len == 0
+	assert 'src/main.rs' in result.language_paths
+	assert result.language_paths['src/main.rs'].strong_count() == 2
+	path := tag.code_path or { panic('missing path') }
+	assert path.path.copy_text() == 'src/main.rs'
+	lines := path.range or { panic('missing source range') }
+	assert lines.start.str() == 'L10:5'
+	assert lines.end.str() == 'L20'
 }

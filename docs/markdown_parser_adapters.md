@@ -40,7 +40,9 @@ dependencies explicit and type checked:
 | links | Return ordered, non-overlapping URL-only linkify spans. Do not include email-only links. |
 | parse_html_block | Return a parsed HTML block or no recognized block, preserving the absolute source range and an owned host payload. |
 | heading_slug | Implement util::markdown::generate_heading_slug, including its Unicode alphanumeric/lowercase behavior. |
-| path_with_range | Implement the sibling PathWithRange parser and return a shared path plus optional line/column range. |
+
+Fenced source paths are parsed directly by `path_with_range` in `path_range.v`.
+The parser shares the extracted path between the code tag and language lookup.
 
 MissingParserHost is the compiling placeholder. Each operation returns a clear
 dependency error. It never fabricates a successful Markdown parse. Installing
@@ -49,7 +51,7 @@ real host implementations enables the full translated local state machine.
 The V entry points add a borrowed ParserHost argument and a result error to the
 Rust signatures. Errors cover unavailable dependencies or malformed external
 ranges. Valid provider outputs follow the original behavior. Providers must not
-retain references to their input; their returned tokens, paths and HTML blocks
+retain references to their input; their returned tokens and HTML blocks
 own their data.
 
 The source's BTreeMaps become integer-keyed V maps. Use html_block_offsets() or
@@ -92,9 +94,11 @@ Run, after refreshing the compiler:
     build/toolchain/v/v -ownership -W -gc none -no-skip-unused -shared -o build/markdownparser.so markdownparser
     build/toolchain/v/v -ownership -W -gc none test markdownparser
 
-No local compiler was available to the translating agent. Batch CI results and
-the actual upstream compiler revision must be recorded by the integrator;
-the existence of these commands is not a claim that they have passed.
+The rank 1049 checks passed on V 0.5.3 `ed3f99a`. Both parser_test.v and
+path_range_test.v passed normal, optimized and sanitizer builds. The latter
+covers mixed line and column ranges, malformed fragments, overflow and
+whitespace. See [the validation record](markdownpathrange_translation.json)
+for the compiler revision and ownership checks.
 
 The event fixtures supply only external-library outputs. They test the translated
 state machine and ownership behavior, not the unported native pulldown-cmark,

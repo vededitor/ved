@@ -108,7 +108,6 @@ pub:
 	end LineCol
 }
 
-// Typed contract for the sibling path_range::PathWithRange.
 pub struct PathWithRange implements IClone {
 pub:
 	path SharedText
@@ -332,7 +331,6 @@ pub interface ParserHost {
 	links(text &string) ![]SourceRange
 	parse_html_block(text &string, range SourceRange) !HtmlParseResult
 	heading_slug(text &string) !string
-	path_with_range(text &string) !PathWithRange
 }
 
 pub struct MissingParserHost {}
@@ -349,10 +347,6 @@ pub fn (_ &MissingParserHost) parse_html_block(_ &string, _ SourceRange) !HtmlPa
 pub fn (_ &MissingParserHost) heading_slug(_ &string) !string {
 	return error('util::markdown::generate_heading_slug adapter is not installed')
 }
-pub fn (_ &MissingParserHost) path_with_range(_ &string) !PathWithRange {
-	return error('path_range::PathWithRange adapter is not installed')
-}
-
 // BTreeMap iteration in Rust is ascending; callers use these offsets when
 // traversing the HTML or metadata block tables in document order.
 pub fn (data &ParsedMarkdownData) html_block_offsets() []int {
