@@ -2156,6 +2156,45 @@ fn check_move_out_of_search_folder(root &string) ! {
 	}
 }
 
+fn check_filtered_folder_rename(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'filtered folder rename')
+		os.mkdir_all(os.join_path(project, 'src'))!
+		for name in ['keep.txt', 'skip.txt', 'before.md', 'after.md'] {
+			os.write_file(os.join_path(project, 'src', name), 'needle')!
+		}
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		send(mut editor, `j`, cmd | platform.mod_shift, '')
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, 0, 0, '*.txt, src/before.md, dst/after.md')
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, 0, 0, 'dst/skip.txt')
+		settle_project_search(mut editor)
+		before := ['src/before.md', 'src/keep.txt', 'src/skip.txt']
+		after := ['dst/after.md', 'dst/keep.txt']
+		assert editor.project_match_paths() == before
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_f2, 0, '')
+		assert editor.prompt == .rename_project_entry
+		send(mut editor, 0, 0, 'dst')
+		send(mut editor, platform.key_enter, 0, '')
+		assert os.is_dir(os.join_path(project, 'dst')), editor.status
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == after
+		send(mut editor, `z`, cmd, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == before
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == after
+	}
+}
+
 fn check_move_into_search_folder(root &string) ! {
 	$if macos {
 		for state in ['disk', 'folder', 'search root', 'unsaved', 'unsaved removal', 'search edit'] {
@@ -3092,6 +3131,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
 	check_move_out_of_search_folder(root)!
+	check_filtered_folder_rename(root)!
 	check_move_into_search_folder(root)!
 	check_search_move_destination(root)!
 	check_closed_search_folds(root)!

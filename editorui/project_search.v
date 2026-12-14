@@ -87,19 +87,15 @@ mut:
 	saved_replacement bool
 }
 
-// Drop the excerpts and view state for one end of a move. The search
-// buffers retain their edits and history independently of the results.
-fn (mut search ProjectTextSearch) forget_move_results(move &editorapp.ProjectEntryMove, entry &string) {
-	mut stale := map[string]bool{}
+// Remove hidden excerpts and their view state without dropping edits or
+// undo history held by the search buffers.
+fn (mut search ProjectTextSearch) forget_move_results(stale &map[string]bool) {
+	if stale.len == 0 { return }
 	for i := search.matches.len - 1; i >= 0; i-- {
-		absolute := os.join_path(search.files.root, search.matches[i].path)
-		defer { drop_owned(absolute) }
-		if !move.destination_contains(&absolute, entry) { continue }
-		stale[search.matches[i].path.clone()] = true
+		if search.matches[i].path !in stale { continue }
 		search.matches.delete(i)
 		if i < search.selected { search.selected-- }
 	}
-	if stale.len == 0 { return }
 	if search.refresh_path in stale { search.refresh_path = '' }
 	if search.revealed in stale { search.revealed = '' }
 	search.selected = imax(0, imin(search.selected, search.matches.len - 1))
@@ -139,38 +135,52 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 			editor.project_search.seen.delete(relative.clone())
 		}
 	}
-	// Remove stale destination excerpts before changing the search root.
-	editor.project_search.forget_move_results(move, destination)
+	// Classify each file by its old path before any source takes the name
+	// of a stale destination. Moving the search root keeps paths relative.
+	mut renamed := map[string]string{}
+	mut stale := map[string]bool{}
+	moved_root := move.retarget(&editor.project_search.files.root, destination)
+	for i in 0 .. editor.project_search.matches.len {
+		old := &editor.project_search.matches[i].path
+		if *old in renamed || *old in stale { continue }
+		absolute := os.join_path(editor.project_search.files.root, *old)
+		defer { drop_owned(absolute) }
+		if move.destination_contains(&absolute, destination) {
+			stale[old.clone()] = true
+			continue
+		}
+		if moved_root != none { continue }
+		path := move.retarget(&absolute, destination) or { continue }
+		defer { drop_owned(path) }
+		if relative := editor.project_search_relative(&path) {
+			if editor.project_search.included(&relative) {
+				editor.project_search.seen[relative.clone()] = true
+				renamed[old.clone()] = relative.clone()
+				continue
+			}
+		}
+		stale[old.clone()] = true
+	}
+	editor.project_search.forget_move_results(&stale)
 	// A moved tab or search buffer may have entered the search folder.
 	// Revisit live documents before scanning their on-disk counterparts.
 	editor.project_search.next_tab = 0
 	editor.queue_search_edits(false)
 	// Refresh the file list without discarding replaced excerpts. A folder
 	// search can move along with its root, keeping all paths relative to it.
-	root := move.retarget(&editor.project_search.files.root, destination) or {
+	root := moved_root or {
 		editor.project_search.files.root.clone()
 	}
 	if files := editorapp.project_files(root) {
 		editor.project_search.files = files
 		editor.project_search.next_file = 0
 	}
-	mut renamed := map[string]string{}
-	for i in 0 .. editor.project_search.matches.len {
-		absolute := os.join_path(editor.project_search.files.root, editor.project_search.matches[i].path)
-		defer { drop_owned(absolute) }
-		path := move.retarget(&absolute, destination) or { continue }
-		defer { drop_owned(path) }
-		relative := editor.project_search_relative(&path) or {
-			// The whole entry left the folder. Rerunning the query would
-			// lose replaced excerpts for files that stayed in the folder.
-			editor.project_search.forget_move_results(move, &move.source.path)
-			return
-		}
-		renamed[editor.project_search.matches[i].path.clone()] = relative.clone()
-		editor.project_search.seen[relative.clone()] = true
-		editor.project_search.matches[i].path = relative
-	}
 	if renamed.len == 0 { return }
+	for i in 0 .. editor.project_search.matches.len {
+		if editor.project_search.matches[i].path in renamed {
+			editor.project_search.matches[i].path = renamed[editor.project_search.matches[i].path].clone()
+		}
+	}
 	for i in 0 .. editor.project_search.folded.len {
 		if editor.project_search.folded[i] in renamed {
 			editor.project_search.folded[i] = renamed[editor.project_search.folded[i]].clone()
