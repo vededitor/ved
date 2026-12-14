@@ -164,7 +164,9 @@ pub:
 	repository   string
 	authors      string
 	provides     []ExtensionProvides
-	published_at i64
+	published_at i64 // UTC Unix seconds
+	schema_version ?int
+	wasm_api_version ?string
 }
 
 pub struct StoreSnapshot implements IClone {
@@ -264,6 +266,7 @@ pub enum EffectKind {
 	log_error
 	detach_subscription
 	dispatch_action
+	install_extension
 }
 
 pub struct Effect implements IClone {
@@ -336,6 +339,8 @@ pub interface Host {
 	acquire_entity(kind EntityKind, parent u64) u64
 	release_entity(kind EntityKind, id u64)
 	subscribe(kind SubscriptionKind, source u64, target u64) u64
+	// Check the schema and WASM API against the current release channel.
+	is_version_compatible(version &ExtensionMetadata) bool
 	store_snapshot(store u64) StoreSnapshot
 	extension_themes(store u64, extension_id &string, icons bool) []string
 	query_text(editor u64) string

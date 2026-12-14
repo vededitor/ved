@@ -21,6 +21,8 @@ pub enum UiKind {
 	toggle_button
 	list
 	list_item
+	uniform_picker
+	highlighted_label
 }
 
 pub enum ColorRole {
@@ -115,6 +117,8 @@ pub:
 	severity           Severity
 	style              UiStyle
 	rotation_seconds   ?int
+	disabled           bool
+	positions          []int
 	selected           bool
 	toggle             ToggleState
 	selected_index     int

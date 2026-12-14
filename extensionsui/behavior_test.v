@@ -844,3 +844,99 @@ fn test_upsell_callbacks_and_canceled_settings_write_drop_payloads() {
 	workspace.drop()
 	assert extension_fixture.live_entities.len == 0
 }
+
+fn (_ FixtureHost) is_version_compatible(version &ExtensionMetadata) bool {
+	return (version.schema_version or { 0 }) <= 1
+}
+
+fn version_effect(services &arc.Arc[Runtime]) Effect {
+	fs := own_entity(services, services.get().api.acquire_entity(.file_system, 0), .file_system)
+	return Effect{kind: .version_selector, entities: [fs], versions: [
+		ExtensionMetadata{id: 'sample', version: '1.2.0', published_at: 86400},
+		ExtensionMetadata{id: 'sample', version: '1.10.0-rc.1', published_at: 0, schema_version: 2},
+		ExtensionMetadata{id: 'sample', version: '1.10.0', published_at: 172800},
+	]}
+}
+
+fn test_version_selector_order_render_and_pin_before_filtering() {
+	reset_fixture()
+	services := runtime(FixtureHost{})
+	modal := fixture_workspace(&services)
+	effect := version_effect(&services)
+	mut view := effect.open_version_selector(&modal)!
+	mut focus := view.focus_handle()
+	assert focus.get().kind == .focus
+	focus.drop()
+	tree := view.render()
+	assert tree.children[0].kind == .uniform_picker && tree.children[0].list_count == 3
+	mut placeholder := view.delegate.placeholder_text()
+	assert placeholder.get().text == 'Select extension version...'
+	placeholder.drop()
+	assert view.delegate.render_match(0, false)?.children[0].text == 'v1.10.0'
+	row := view.delegate.render_match(1, true)?
+	assert row.disabled && row.selected && row.children[0].color == .muted
+	assert row.children[1].children[0].text == 'Incompatible'
+	assert row.children[1].children[1].text == '1970-01-01'
+	view.delegate.set_selected_index(1)
+	view.delegate.confirm(false)
+	assert extension_fixture.write_count == 0 && effects(.install_extension) == 0
+	view.delegate.set_selected_index(2)
+	extension_fixture.settings.extension.value = settingscontent.ExternalValue{
+		kind: .extension_settings_content
+		default_requested: false
+		raw: '{"auto_update_extensions":{"other":true,"sample":true},"keep":7}'
+	}
+	view.delegate.confirm(true)
+	assert extension_fixture.write_count == 1
+	assert extension_fixture.effects.last().kind == .install_extension
+	assert extension_fixture.effects.last().text == 'sample'
+	assert extension_fixture.effects.last().detail == '1.2.0'
+	assert extension_fixture.settings.extension.value.raw == '{"auto_update_extensions":{"other":true,"sample":false},"keep":7}'
+	assert effects(.dismiss_picker) == 0
+}
+
+fn test_version_selector_async_filter_reset_and_dismiss() {
+	reset_fixture()
+	services := runtime(FixtureHost{})
+	modal := fixture_workspace(&services)
+	effect := version_effect(&services)
+	mut view := effect.open_version_selector(&modal)!
+	view.delegate.set_selected_index(2)
+	extension_fixture.pending_polls = 1
+	mut task := view.update_matches('1.2')
+	assert !task.poll_versions(mut view.delegate)
+	assert extension_fixture.requests.last().limit == 100
+	assert task.poll_versions(mut view.delegate)
+	assert view.delegate.match_count() == 1 && view.delegate.selected_index() == 0
+	row := view.delegate.render_match(0, false)?
+	assert row.children[0].positions == [0]
+	assert row.children[1].children[0].text == '1970-01-02'
+	view.delegate.confirm(false)
+	assert extension_fixture.effects.last().detail == '1.2.0'
+	assert extension_fixture.settings.extension.value.raw == '{"auto_update_extensions":{"sample":false}}'
+	mut reset := view.update_matches('')
+	assert reset.poll_versions(mut view.delegate)
+	assert view.delegate.match_count() == 3
+	assert view.delegate.render_match(2, false)?.children[0].positions.len == 0
+	extension_fixture.pending_polls = 0
+	mut empty := view.update_matches('missing')
+	assert empty.poll_versions(mut view.delegate)
+	assert view.delegate.selected_index() == 0 && view.delegate.match_count() == 0
+	assert view.delegate.render_match(0, false) == none
+	view.delegate.confirm(false)
+	assert effects(.dismiss_picker) == 1 && extension_fixture.effects.last().target == modal.get().id
+}
+
+fn test_version_selector_date_fallback_and_expired_modal() {
+	reset_fixture()
+	services := runtime(FixtureHost{})
+	mut modal := fixture_workspace(&services)
+	mut effect := version_effect(&services)
+	effect.versions = [ExtensionMetadata{id: 'sample', version: 'legacy', published_at: 20},
+		ExtensionMetadata{id: 'sample', version: '2.0.0', published_at: 10}]
+	view := effect.open_version_selector(&modal)!
+	assert view.delegate.render_match(0, false)?.children[0].text == 'vlegacy'
+	modal.drop()
+	view.delegate.dismissed()
+	assert effects(.dismiss_picker) == 0
+}

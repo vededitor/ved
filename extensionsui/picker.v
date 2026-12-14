@@ -113,7 +113,16 @@ mut:
 }
 
 pub fn (mut task PickerTask) poll(mut delegate DevExtensionRebuildPickerDelegate) bool {
-	if task.done { return true }
+	matches := task.poll_matches() or { return task.done }
+	delegate.matches = matches
+	maximum := if delegate.matches.len > 0 { delegate.matches.len - 1 } else { 0 }
+	if delegate.selection > maximum { delegate.selection = maximum }
+	return true
+}
+
+// Both extension pickers share cancellation, wake registration and weak-view checks.
+fn (mut task PickerTask) poll_matches() ?[]StringMatch {
+	if task.done { return none }
 	mut matches := []StringMatch{}
 	if task.query.len == 0 {
 		for index, candidate in &task.candidates {
@@ -125,7 +134,7 @@ pub fn (mut task PickerTask) poll(mut delegate DevExtensionRebuildPickerDelegate
 			operation := start_operation(&task.runtime, Request{ kind: .fuzzy, text: task.query.clone(), candidates: task.candidates.clone(), limit: 100 }) or {
 				task.runtime.get().api.effect(Effect{ kind: .log_error, text: owned_error_message(err) })
 				task.done = true
-				return true
+				return none
 			}
 			task.operation = [operation]
 		}
@@ -133,10 +142,10 @@ pub fn (mut task PickerTask) poll(mut delegate DevExtensionRebuildPickerDelegate
 			task.runtime.get().api.effect(Effect{ kind: .log_error, text: owned_error_message(err) })
 			task.done = true
 			task.operation = []Operation{}
-			return true
+			return none
 		}
 		defer { response.drop() }
-		if response.pending { return false }
+		if response.pending { return none }
 		task.operation = []Operation{}
 		matches = take_matches(mut response)
 	}
@@ -144,13 +153,10 @@ pub fn (mut task PickerTask) poll(mut delegate DevExtensionRebuildPickerDelegate
 	mut picker := task.picker.upgrade() or {
 		task.runtime.get().api.effect(Effect{ kind: .log_error, text: 'picker was released' })
 		drop_owned(matches)
-		return true
+		return none
 	}
 	defer { picker.drop() }
-	delegate.matches = matches
-	maximum := if delegate.matches.len > 0 { delegate.matches.len - 1 } else { 0 }
-	if delegate.selection > maximum { delegate.selection = maximum }
-	return true
+	return matches
 }
 
 @[markused]

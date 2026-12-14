@@ -1,0 +1,156 @@
+{
+  "module": "extensionsui",
+  "rank": 1071,
+  "source_path": "crates/extensions_ui/src/extension_version_selector.rs",
+  "source_blob": "694a9b46aa3b72ad87329fe0c9a8372a829a4168",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      253
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Focusable for ExtensionVersionSelector",
+      "rust": "focus_handle",
+      "source_line": 26,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ExtensionVersionSelector",
+      "rust": "render",
+      "source_line": 32,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl ExtensionVersionSelector",
+      "rust": "new",
+      "source_line": 38,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "new_version_selector"
+      ]
+    },
+    {
+      "rust_owner": "impl ExtensionVersionSelectorDelegate",
+      "rust": "new",
+      "source_line": 57,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "new_version_delegate"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "name",
+      "source_line": 95,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "version_selector_name"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "placeholder_text",
+      "source_line": 99,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "match_count",
+      "source_line": 103,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "selected_index",
+      "source_line": 107,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "set_selected_index",
+      "source_line": 111,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "update_matches",
+      "source_line": 120,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "confirm",
+      "source_line": 172,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "dismissed",
+      "source_line": 204,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for ExtensionVersionSelectorDelegate",
+      "rust": "render_match",
+      "source_line": 208,
+      "file": "extensionsui/version_selector.v",
+      "symbols": [
+        "render_match"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The version_selector effect creates a uniform picker using the extensionsui entity and UI adapters. The host checks compatibility against its release channel and receives install_extension with the ID in text and the selected version in detail.",
+    "PickerTask shares the fuzzy search and weak picker lifetime checks with the rebuild picker. Initial candidate IDs use the sorted index instead of the Rust initializer\u2019s constant zero to keep selection correct before the first query.",
+    "Publication times use UTC Unix seconds. SettingsWrite updates auto_update_extensions in the flattened extension settings payload."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "extensionsui/behavior_test.v"
+    ],
+    "test_functions": 17,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. Fixture host tests exercise picker rendering, settings updates and installation requests without installing extensions.",
+    "ownership_positive": "extensionsui/ownership_fixtures/borrow_clone_positive.v.txt",
+    "ownership_rejections": [
+      "extensionsui/ownership_fixtures/manifest_borrow_escape_negative.v.txt",
+      "extensionsui/ownership_fixtures/picker_move_negative.v.txt"
+    ]
+  }
+}
