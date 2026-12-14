@@ -200,8 +200,16 @@ fn (mut editor Editor) recheck_opened_file(index int) {
 	}
 	// The disk scan may have read an older version before this tab opened.
 	// Transferred drafts already belong to the search and retain their history.
-	if !editor.project_search.has_pending_files() || editor.tabs[index].document.is_dirty() { return }
-	editor.recheck_search_tab(index)
+	if editor.tabs[index].document.is_dirty() { return }
+	if editor.project_search.has_pending_files() {
+		editor.recheck_search_tab(index)
+	} else if editor.search_matches_changed(index, count_only: true) {
+		// A completed scan skips paths it has already seen, even when
+		// the newly opened copy crosses the Replace All limit.
+		editor.refresh_search_link(&editor.tabs[index].document.path, index)
+	} else {
+		return
+	}
 	editor.forget_pending_search_save(&editor.tabs[index].document.path)
 }
 

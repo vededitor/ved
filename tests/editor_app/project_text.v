@@ -4997,7 +4997,7 @@ fn check_project_replace_limit_restore(root &string, route string) ! {
 		for disk_count in [101, 99] {
 			// A truncated search already blocks the command before it polls disk.
 			if route == 'replace' && disk_count == 99 { continue }
-			external := route in ['auto reload', 'replace']
+			external := route in ['auto reload', 'replace', 'open']
 			project := os.join_path(*root, 'replace limit ${route} ${disk_count}')
 			os.mkdir_all(project)!
 			source := os.join_path(project, 'source.txt')
@@ -5007,7 +5007,7 @@ fn check_project_replace_limit_restore(root &string, route string) ! {
 			os.write_file(source, if external { initial.clone() } else { saved.clone() })!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
-			editor.open_path(source.clone())!
+			if route != 'open' { editor.open_path(source.clone())! }
 			if !external {
 				send(mut editor, `a`, cmd, '')
 				send(mut editor, 0, 0, initial.clone())
@@ -5016,8 +5016,14 @@ fn check_project_replace_limit_restore(root &string, route string) ! {
 			assert editor.project_match_paths().len == if disk_count == 101 { 99 } else { 100 }
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
-			if route != 'replace' { send(mut editor, `2`, cmd, '') }
-			if route == 'replace' {
+			if route !in ['replace', 'open'] { send(mut editor, `2`, cmd, '') }
+			if route == 'open' {
+				os.write_file(source, saved.clone())!
+				editor.open_path(source.clone())!
+				assert editor.document().text() == saved
+				send(mut editor, `2`, cmd, '')
+				assert editor.prompt == .project_search
+			} else if route == 'replace' {
 				os.write_file(source, saved.clone())!
 			} else if route == 'discard' {
 				send(mut editor, `w`, cmd, '')
@@ -5126,7 +5132,7 @@ fn check_project_replace_limit(root &string) ! {
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
 	check_project_replace_limit_preview(root)!
-	for route in ['discard', 'reload', 'auto reload', 'replace'] {
+	for route in ['discard', 'reload', 'auto reload', 'replace', 'open'] {
 		check_project_replace_limit_restore(root, route)!
 	}
 	for separate in [false, true] {
