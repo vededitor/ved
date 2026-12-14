@@ -29,11 +29,18 @@ pub struct ClickEvent implements Copy {
 pub:
 	button int
 }
+pub struct Download {
+pub:
+	version string
+	progress ?f32
+}
+
 // Typed GPUI context adapter. Hosts interpret emitted actions and tooltip text.
 pub struct Context {
 pub mut:
 	actions []string
 	tooltip_revision int
+	download ?Download
 }
 fn default_click(_ &[]string, _ &ClickEvent, mut _ Context) {}
 fn default_tooltip(_ &[]string, _ &Context) string { return '' }

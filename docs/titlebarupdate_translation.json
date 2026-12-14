@@ -1,0 +1,119 @@
+{
+  "module": "titlebarupdate",
+  "rank": 1065,
+  "source_path": "crates/title_bar/src/update_version.rs",
+  "source_blob": "b5164b23ea11715b781da5443943b9baed29982a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      178
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "new",
+      "source_line": 21,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "show_up_to_date",
+      "source_line": 56,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "show_up_to_date"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "hide_up_to_date",
+      "source_line": 70,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "hide_up_to_date"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "update_simulation",
+      "source_line": 75,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "update_simulation"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "show_update_in_menu_bar",
+      "source_line": 101,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "show_update_in_menu_bar"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "is_dismissed",
+      "source_line": 105,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "is_dismissed"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "dismiss",
+      "source_line": 109,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "dismiss"
+      ]
+    },
+    {
+      "rust_owner": "impl UpdateVersion",
+      "rust": "version_tooltip_message",
+      "source_line": 120,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "version_tooltip_message"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for UpdateVersion",
+      "rust": "render",
+      "source_line": 126,
+      "file": "titlebarupdate/update_version.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The entity host supplies AutoUpdater snapshots, observer registration, timer leases, dismissal persistence, notifications and workspace actions. A generation check ignores stale timer callbacks.",
+    "The existing UpdateButton renders the view. render_tooltip reads the current download at hover time and dispatch consumes the button action context. Tests use a controlled host without a native GPUI window."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "titlebarupdate/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "integration": [
+      "uiupdatebutton/behavior_test.v",
+      "titlebar/behavior_test.v",
+      "autoupdate/behavior_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan with -enable-globals for the timer release fixture and leak detection disabled on macOS. All three related suites passed with ownership checking. The existing autoupdate suite required omitting -W because usize is deprecated at lines 3 and 25."
+  }
+}
