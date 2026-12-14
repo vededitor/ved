@@ -2,6 +2,7 @@
 module predictionrepair
 
 import patchmetrics
+import predictionworddiff
 
 pub fn print_report(examples &[]Example, confidence_threshold u8, mut host Host) {
 	total := examples.len
@@ -62,7 +63,7 @@ pub fn build_repair_message(example &Example, host &Host) !string {
 	feedback := build_qa_feedback(example) or { build_score_feedback(example) or {
 		return error('no quality feedback available (need either QA results or computed scores)')
 	} }
-	word_diff := host.word_diff(&actual)
+	word_diff := predictionworddiff.unified_to_word_diff(&actual)
 	tokens := patchmetrics.count_patch_token_changes(&actual)
 	mut info := '\n## Token Change Statistics\n\n- **Deleted tokens**: ${tokens.deleted_tokens}\n- **Inserted tokens**: ${tokens.inserted_tokens}'
 	if tokens.deleted_tokens > 100 || tokens.inserted_tokens > 100 {

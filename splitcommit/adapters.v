@@ -2,6 +2,7 @@
 module splitcommit
 
 import sync.arc
+import predictionworddiff
 
 // Native context owns its release callback. Its Arc is retained by open readers
 // and random sources; those unique handles close before releasing that Arc.
@@ -43,8 +44,8 @@ pub:
 	extract_edits  fn (&NativeState, &Patch, &[]u64) !PatchPair      = missing_extract
 	locate_edit    fn (&NativeState, &Patch, i64) !OptionalLocation  = missing_locate
 	edit_locations fn (&NativeState, &Patch) ![]EditLocation         = missing_locations
-	tokenize       fn (&NativeState, &string) ![]string              = missing_tokenize
-	diff_tokens    fn (&NativeState, &[]string, &[]string) ![]DiffOp = missing_diff_tokens
+	tokenize       fn (&NativeState, &string) ![]string              = tokenize_words
+	diff_tokens    fn (&NativeState, &[]string, &[]string) ![]DiffOp = compare_words
 	diff_chars     fn (&NativeState, &string, &string) ![]DiffOp     = missing_diff_chars
 	new_rng        fn (&NativeState, ?u64) !u64                      = missing_rng
 	close_rng      fn (&NativeState, u64)                        = no_close
@@ -81,12 +82,22 @@ fn missing_locations(_ &NativeState, _ &Patch) ![]EditLocation {
 	return error('splitcommit: connect reorder_patch.edit_locations')
 }
 
-fn missing_tokenize(_ &NativeState, _ &string) ![]string {
-	return error('splitcommit: connect word_diff.tokenize')
+fn tokenize_words(_ &NativeState, text &string) ![]string {
+	return predictionworddiff.tokenize(text)
 }
 
-fn missing_diff_tokens(_ &NativeState, _ &[]string, _ &[]string) ![]DiffOp {
-	return error('splitcommit: connect similar.TextDiff.from_slices')
+fn compare_words(_ &NativeState, old &[]string, new &[]string) ![]DiffOp {
+	mut result := []DiffOp{}
+	for op in predictionworddiff.diff_tokens(old, new) {
+		tag := match op.tag {
+			.equal { DiffTag.equal }
+			.delete { DiffTag.delete }
+			.insert { DiffTag.insert }
+			.replace { DiffTag.replace }
+		}
+		result << DiffOp{tag, op.old_start, op.old_end, op.new_start, op.new_end}
+	}
+	return result
 }
 
 fn missing_diff_chars(_ &NativeState, _ &string, _ &string) ![]DiffOp {

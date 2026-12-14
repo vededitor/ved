@@ -242,7 +242,6 @@ fn pf_call(_ &Resource, request &Request) !Reply {
 		.finish_hash { return Reply{ value: pf_fixture.hashes[request.objects[0].resource().id] } }
 		.minhash_params { return Reply{ params: MinhashParams{ bands: 1, width: 4 } } }
 		.new_minhash_index { return Reply{ objects: [pf_object(.minhash_index)] } }
-		.tokenize { return Reply{ strings: request.text.split(' ') } }
 		.minhash_signature {
 			joined := join_text(&request.strings, '|')
 			return Reply{ signature: [u32(pf_hash(&joined)), 2, 3, 4] }
@@ -434,6 +433,8 @@ fn pf_case_token_windows_union_find_and_diversity() ! {
 		mut host := pf_host()
 		defer { host.drop() }
 		code := 'a   b c'
+		member := 'a.foo_bar'
+		assert code_token_ngrams(&host, &member, 2) == ['a\x00.', '.\x00foo_bar']
 		grams := code_token_ngrams(&host, &code, 2)
 		assert grams == ['a\x00b', 'b\x00c']
 		blank := ' \u2003 '

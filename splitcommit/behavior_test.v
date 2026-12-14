@@ -734,3 +734,17 @@ fn test_real_native_ownership_close_and_unavailable_adapters() {
 	}
 	assert !has_submodule_gitlink_hunk(&patch)
 }
+
+fn test_default_word_diff_adapters() {
+	api := SiblingApi{}
+	state := NativeState{}
+	before := 'x.foo_bar'
+	after := 'x.baz()'
+	old := api.tokenize(&state, &before)!
+	new := api.tokenize(&state, &after)!
+	assert old == ['x', '.', 'foo_bar']
+	assert api.diff_tokens(&state, &old, &new)! == [
+		DiffOp{.equal, 0, 2, 0, 2},
+		DiffOp{.replace, 2, 3, 2, 5},
+	]
+}

@@ -47,10 +47,12 @@ remain local. The clap adapter must preserve defaults, required arguments,
 help text, value-enum validation and the imported argument JSON payloads.
 `Constants` supplies the imported paths and token-budget constants.
 
+Code deduplication uses `predictionworddiff.tokenize` locally.
+
 The native `call` operations are individual imported operations: filesystem
 open/read/write/flush/rename; stdout/stderr/logging; HTTP/application/service
 construction; progress calls; timestamp fetch functions; FxHasher and
-ExampleSpec hashing; gaoya minhash primitives; word_diff tokenization;
+ExampleSpec hashing; gaoya minhash primitives;
 Example serialization and filename/markdown conversion; provider batch calls;
 and individual imported command/report routines. A request carries typed
 payloads and borrowed access lasts only for that call. Its operation, process

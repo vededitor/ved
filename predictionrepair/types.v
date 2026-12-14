@@ -79,7 +79,6 @@ pub:
 pub fn (mut resource NativeResource) drop() { resource.release(resource.id, resource.kind) }
 
 pub interface Host {
-	word_diff(patch &string) string
 	prompt_asset(name &string) string
 	parse_teacher(example &Example, output &string) !ParseResult
 mut:

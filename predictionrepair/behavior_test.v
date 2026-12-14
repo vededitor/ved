@@ -28,7 +28,6 @@ mut:
 	pending_index int
 	next_id u64 = 1
 }
-fn (_ &FixtureHost) word_diff(patch &string) string { return 'WORD\n${*patch}' }
 fn (_ &FixtureHost) prompt_asset(name &string) string { assert *name == 'repair.md'; return '{actual_patch_word_diff}\n{quality_feedback}\n{token_change_info}' }
 fn (h &FixtureHost) parse_teacher(_ &Example, output &string) !ParseResult {
 	if h.fail_parse { return error('bad teacher format') }
@@ -124,7 +123,7 @@ fn test_prompt_replacements_and_large_token_note() {
 	sample.predictions = [ExamplePrediction{actual_patch: '+${words.join(" ")}\n'}]
 	message := build_repair_message(&sample, &host) or { panic(err) }
 	assert !message.contains('{quality_feedback}')
-	assert message.contains('WORD\n+')
+	assert message.contains('{+value0 value1 ') && message.contains('value109+}')
 	assert message.contains('## Token Change Statistics')
 	assert message.contains('token change count is high')
 }
@@ -195,7 +194,7 @@ fn test_openai_collects_only_assistant_text_in_choice_order() {
 	assert host.requests[0].model == 'gpt-5.2'
 	assert sample.predictions[1].actual_output == 'onetwo'
 	assert sample.predictions[1].actual_patch or { '' } == 'parsed onetwo'
-	parsed_cursor := sample.predictions[1].actual_cursor or { panic('parsed cursor missing') }
+	parsed_cursor := clone_actual_cursor(&sample.predictions[1]) or { panic('parsed cursor missing') }
 	assert parsed_cursor.offset == 40 && (parsed_cursor.editable_region_offset or { 0 }) == 3
 }
 

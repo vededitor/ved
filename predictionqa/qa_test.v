@@ -19,7 +19,6 @@ mut:
 	started int
 	finished int
 }
-fn (_ &Host) unified_to_word_diff(diff &string) string { return diff.clone() }
 fn (_ &Host) extract_cursor_excerpt(_ &Example) !string { return 'cursor'.to_owned() }
 fn (_ &Host) prompt_template() string { return '{edit_history}|{cursor_excerpt}|{actual_patch_word_diff}'.to_owned() }
 fn (mut host Host) run_parse_output(mut _ Example) ! { host.parsed++ }
@@ -44,8 +43,8 @@ fn test_json_codeblock_fallback_types_and_truncating_confidence() {
 
 fn test_prompt_history_order_and_missing_inputs() {
 	mut host := Host{calls: arc.new_atomic(0)}
-	example := Example{predictions: [Prediction{actual_patch: 'patch'}], prompt_inputs: PromptInputs{events: [BufferChange{path: '/new', old_path: '/old', diff: 'diff'}]}}
-	assert build_prompt(&example, &host)! == '--- a/old\n+++ b/new\ndiff\n\n|cursor|patch'
+	example := Example{predictions: [Prediction{actual_patch: '-foo()\n+bar()'}], prompt_inputs: PromptInputs{events: [BufferChange{path: '/new', old_path: '/old', diff: '-a.b\n+a.c'}]}}
+	assert build_prompt(&example, &host)! == '--- a/old\n+++ b/new\na.[-b-]{+c+}\n\n\n|cursor|[-foo-]{+bar+}()\n'
 	empty := Example{}
 	if _ := build_prompt(&empty, &host) { assert false } else { assert err.msg() == 'no predictions available' }
 }
@@ -60,8 +59,7 @@ fn test_client_reuse_short_circuit_and_batch_sync() {
 	assert host.creates == 1 && host.parsed == 1 && host.finished == 1
 	run_qa(mut example, &args, mut runtime, mut host)!
 	assert host.parsed == 1 && host.calls.load() == 1
-	first := example.qa[0] or { panic('missing QA') }
-	assert first.confidence? == 4
+	assert first_confidence(&example)? == 4
 	sync_batches(&args, mut runtime, mut host)!
 	assert host.creates == 1 && host.calls.load() == 11
 	plain := QaArgs{no_batch: true}

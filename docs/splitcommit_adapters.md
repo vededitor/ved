@@ -21,7 +21,8 @@ The port uses 64-bit values for Rust `usize` inputs and counters, matching the s
 | Adapter group | Required native or sibling behavior |
 | --- | --- |
 | `parse_patch`, `render_patch`, `extract_edits`, `locate_edit`, `edit_locations` | The `reorder_patch` parser, renderer and edit-index semantics. Projections preserve hunk ranges, filenames, inherited-filename state, comments and all four patch-line kinds. Edit locations must contain valid hunk/line indices and source/target line numbers. |
-| `tokenize`, `diff_tokens`, `diff_chars` | `word_diff::tokenize` and `similar::TextDiff`, including their token boundaries, diff operation order and old/new ranges. Character diff equal ranges are character counts, not byte counts. |
+| `tokenize`, `diff_tokens` | Default to the local `predictionworddiff` tokenizer and Myers operations with old and new token ranges. |
+| `diff_chars` | Supply `similar::TextDiff` character operations. Equal ranges count Unicode scalars. |
 | `new_rng`, `random_range`, `random_bool`, `shuffle`, `entropy_seed`, `close_rng` | The source's seeded `StdRng` or unseeded thread RNG and its draw/shuffle semantics. Range endpoints are inclusive. `None` selects the unseeded source; `Some(seed)` must preserve the original seeded algorithm for reproducibility. The V module determines every draw's placement and parameters. |
 | `open_reader`, `next_line`, `close_reader` | Stdin for `"-"` or a filesystem buffered reader. `next_line` returns an owned decoded line without its line terminator, a distinct EOF flag, or a read/decoding error. Native path representation and platform filesystem behavior remain the host's responsibility. |
 | `decode_commit`, `encode_example` | Serde-compatible annotated-commit decoding and complete `ExampleSpec` JSON serialization, including the requested pretty/compact mode. Deduplication compares the actual serialized strings supplied by this adapter. |

@@ -3,6 +3,7 @@
 module predictionqa
 
 import json2
+import predictionworddiff
 import strconv
 
 // Quality assessment of predictions using LLM-as-a-judge. The provider client
@@ -70,7 +71,6 @@ mut:
 	sync_batches() !
 }
 pub interface QaHost {
-	unified_to_word_diff(diff &string) string
 	extract_cursor_excerpt(example &Example) !string
 	prompt_template() string
 mut:
@@ -113,13 +113,13 @@ pub fn build_prompt(example &Example, host &QaHost) !string {
 	if example.predictions.len == 0 { return error('no predictions available') }
 	patch := example.predictions[0].actual_patch or { return error('no actual_patch available (run predict first)') }
 	inputs := example.prompt_inputs or { return error('prompt_inputs missing (run context retrieval first)') }
-	actual_diff := host.unified_to_word_diff(&patch)
+	actual_diff := predictionworddiff.unified_to_word_diff(&patch)
 	excerpt := host.extract_cursor_excerpt(example) or { return error('failed to extract cursor excerpt: ${err.msg()}') }
 	mut history := ''
 	for event in inputs.events {
 		history += '--- a${event.old_path}\n'
 		history += '+++ b${event.path}\n'
-		history += host.unified_to_word_diff(&event.diff)
+		history += predictionworddiff.unified_to_word_diff(&event.diff)
 		history += '\n\n'
 	}
 	template := host.prompt_template()
@@ -193,11 +193,17 @@ fn response_text(response &QaResponse, backend BatchProvider) string {
 	return text
 }
 
+// Borrow the cached result and project only the scalar used by the caller.
+fn first_confidence(example &Example) ?u8 {
+	if example.qa.len > 0 {
+		return (example.qa[0] or { return none }).confidence
+	}
+	return none
+}
+
 // Evaluate one example. A pending batch returns none and leaves qa unchanged.
 pub fn run_qa(mut example Example, args &QaArgs, mut runtime QaRuntime, mut host QaHost) ! {
-	if example.qa.len > 0 {
-		if first := example.qa[0] { if _ := first.confidence { return } }
-	}
+	if first_confidence(&example) != none { return }
 	host.run_parse_output(mut example) or { return error('Failed to execute run_parse_output: ${err.msg()}') }
 	if example.prompt_inputs == none { return error('prompt_inputs missing (run context retrieval first)') }
 	progress := host.start_progress()

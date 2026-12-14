@@ -45,7 +45,6 @@ pub enum Operation {
 	minhash_insert
 	minhash_query
 	minhash_similarity
-	tokenize
 	encode_example
 	decode_example
 	spec_filename

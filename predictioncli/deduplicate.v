@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module predictioncli
 
+import predictionworddiff
+
 fn rust_whitespace_only(text &string) bool {
 	for value in text.runes() {
 		if value !in [rune(0x09), 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0, 0x1680, 0x2000, 0x2001,
@@ -12,12 +14,11 @@ fn rust_whitespace_only(text &string) bool {
 	return true
 }
 
-pub fn code_token_ngrams(host &Host, code &string, ngram_size int) []string {
-	mut reply := host.request(Request{ op: .tokenize, text: code.clone() }) or { panic(err.msg()) }
-	defer { reply.drop() }
+pub fn code_token_ngrams(_ &Host, code &string, ngram_size int) []string {
+	words := predictionworddiff.tokenize(code)
 	mut tokens := []string{}
-	for i in 0 .. reply.strings.len {
-		if !rust_whitespace_only(&reply.strings[i]) { tokens << reply.strings[i].clone() }
+	for i in 0 .. words.len {
+		if !rust_whitespace_only(&words[i]) { tokens << words[i].clone() }
 	}
 	if tokens.len < ngram_size { return [join_text(&tokens, '\x00')] }
 	if ngram_size <= 0 { panic('window size must be non-zero') }

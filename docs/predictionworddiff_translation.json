@@ -1,0 +1,213 @@
+{
+  "module": "predictionworddiff",
+  "rank": 1032,
+  "source_path": "crates/edit_prediction_cli/src/word_diff.rs",
+  "source_blob": "496852faa8859d196893dfc999ca1898b88d7805",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      214
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "unified_to_word_diff",
+      "source_line": 5,
+      "file": "predictionworddiff/predictionworddiff.v",
+      "symbols": [
+        "unified_to_word_diff"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "compute_word_diff",
+      "source_line": 72,
+      "file": "predictionworddiff/predictionworddiff.v",
+      "symbols": [
+        "compute_word_diff"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "char_class",
+      "source_line": 133,
+      "file": "predictionworddiff/predictionworddiff.v",
+      "symbols": [
+        "char_class"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "tokenize",
+      "source_line": 147,
+      "file": "predictionworddiff/predictionworddiff.v",
+      "symbols": [
+        "tokenize"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "diff_tokens",
+      "source_line": 191,
+      "file": "predictionworddiff/predictionworddiff.v",
+      "symbols": [
+        "diff_tokens"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Word-diff utilities for converting unified diffs to word-diff format.",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "/// Convert unified diff to word-diff format.",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "///",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "/// This transforms line-based diffs into word-level diffs where:",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "/// - Deletions are marked with `[-...-]`",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "/// - Insertions are marked with `{+...+}`",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "// Strip the leading '-' or '+' from each line",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "// Header lines (diff --git, index, etc.)",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Compute word-level diff between two text blocks.",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "///",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// Words and whitespace are treated as separate tokens. The output uses:",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "/// - `[-...-]` for deleted content",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// - `{+...+}` for inserted content",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "// Split into words while preserving whitespace",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Classify a character into one of three token classes:",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// - 0: identifier (alphanumeric or `_`)",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// - 1: whitespace",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "/// - 2: punctuation (everything else, each character becomes its own token)",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "/// Tokenize text into identifier words, whitespace runs, and individual punctuation characters.",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "///",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "/// This splitting aligns with the syntactic atoms of source code so that the",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "text": "/// LCS-based diff can produce fine-grained, meaningful change regions.",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "// Punctuation: each character is a separate token",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "// Identifier or whitespace: collect contiguous run of same class",
+      "file": "predictionworddiff/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// Compute diff operations between two token sequences using `similar`'s Myers diff.",
+      "file": "predictionworddiff/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The V implementation uses languagetextdiff Unicode properties and reorderpatch line splitting. Tokens are owned strings and operations carry half-open ranges for both sequences.",
+    "predictionworddiff/myers.v adapts the bidirectional Myers search, shift and merge rules and replacement grouping from similar 2.7.0 under Apache-2.0."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "predictionworddiff/behavior_test.v"
+    ],
+    "test_functions": 4,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS. Sanitizer leak detection disabled. QA and repair suites also passed ASan/UBSan.",
+    "comparison": "Byte-for-byte match against pinned word_diff.rs with similar 2.7.0 on all 14641 pairs over a, space and + through length four and 6000 seeded multiline edits.",
+    "integration": [
+      "predictioncli/behavior_test.v",
+      "predictionqa/qa_test.v",
+      "predictionrepair/behavior_test.v",
+      "splitcommit/behavior_test.v"
+    ],
+    "ownership_positive": "predictionworddiff/ownership_fixtures/positive_tokens.v.txt",
+    "ownership_rejection": "predictionworddiff/ownership_fixtures/reject_move.v.txt"
+  }
+}
