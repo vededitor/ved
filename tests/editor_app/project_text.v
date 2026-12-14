@@ -1623,7 +1623,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
-			'undo', 'redo', 'clean'] {
+			'undo', 'redo', 'clean', 'dirty', 'replacement'] {
 			new_tab := route in ['open', 'reopen']
 			save := route.starts_with('save')
 			batch := route in ['save all', 'save search']
@@ -1636,7 +1636,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if route != 'open' { editor.open_path(source.clone())! }
-			if save || route in ['undo', 'redo'] { send(mut editor, 0, 0, 'edited ') }
+			if save || route in ['undo', 'redo', 'dirty'] { send(mut editor, 0, 0, 'edited ') }
 			if route == 'redo' {
 				send(mut editor, `s`, cmd, '')
 				send(mut editor, `z`, cmd, '')
@@ -1646,7 +1646,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert editor.project_match_paths() == ['preview.txt', 'source.txt']
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
-			send(mut editor, platform.key_enter, 0, '')
+			send(mut editor, platform.key_enter, if route == 'replacement' { cmd } else { 0 }, '')
 			send(mut editor, platform.key_f5, 0, '')
 			if route == 'reopen' {
 				send(mut editor, `2`, cmd, '')
@@ -1672,7 +1672,13 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				assert editor.document().text() == 'new contents', editor.status
 			}
 			saved := os.read_file(source)!
-			assert editor.document().text() == saved
+			before := match route {
+				'dirty' { 'edited cat' }
+				'replacement' { 'dog' }
+				else { saved.clone() }
+			}
+			assert editor.document().text() == before
+			assert editor.document().is_dirty() == (route in ['dirty', 'replacement'])
 			send(mut editor, `a`, cmd, '')
 			send(mut editor, 0, 0, 'unrelated draft')
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
