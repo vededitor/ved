@@ -28,3 +28,15 @@ Settings registration, JSON feature-map reader, GNOME layout parsing, theme and 
 | 1303 | a56a68afed3760500323b32de1aeefae8928920e | mermaidaccentcolors/mindmap.v |
 
 Shared strings use Arc[string] rather than SmolStr's inline optimization. Player colors use an explicit palette interface. UIKit event snapshots and callbacks require a V UI native host, and disclosure has a V UI Element render with event dispatch supplied by that host; source icon/tooltip view and accessibility mappings remain approximate. The mindmap port replaces the missing handler in the existing accent processor, using its XML normalization and node-tracking primitives. None of the drafts has been compiled.
+
+## Third batch — draft ports
+
+| Rank | Source blob | V module |
+|---|---|---|
+| 1308 | 70df1af058ee36ce8215b233e51683bba20fa8b8 | mermaidutil |
+| 1315 | 6c0f8df3aa11ea40197be22c11f20428835c7cc5 | uilistsubheader |
+| 1320 | 53c3900a39b95f1f29e603844625244adb4d55fb | editorscrollactions |
+| 1322 | 3178deccbd0363dd05db5a6015420d92978a0511 | languagemodelutil |
+| 1326 | 1c40890c4343415d88ea735346868082637f155c | uiicondecoration |
+
+The Mermaid color math uses the existing gpuicolor module. The list subheader renders a V UI element tree and transfers its owned end element. Scroll actions use an owned cancellable reset-task and generation check; the host supplies the real editor snapshot, timeout and V UI executor. The JSON helper leaves the partial JSON completion library behind a typed boundary. Icon decoration uses V UI with explicit SVG tinting and hover host services. All five are uncompiled drafts.
