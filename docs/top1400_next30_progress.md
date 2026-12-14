@@ -76,3 +76,7 @@ The list transfers owned V UI child elements, with explicit geometry instead of 
 | 1394 | a5e38c97b3613ca735fb4eea8f26472ab3f66049 | htmlextension |
 
 Facepile renders owned V UI elements in reverse stacking order; Avatar image/clipping and component registration require the V UI host. The grammar registry shares the existing native language and config owners, using an asset/grammar host and a TOML decoder; asset embedding and grammar linkage remain external. Evaluation preserves the warm-up, 32-task concurrency contract, processor calls, outcome grouping and threshold assertion; the real background executor/channel is still a sibling interface. Anthropic telemetry preserves provider/key gating, owned detached work, payload shape and HTTP status handling; networking and executor services are host-supplied and no telemetry was sent while porting. HTML language server installation uses typed npm, filesystem and settings adapters. All 30 ranks now have draft implementations; compiler/behavior audits and full integration are still pending.
+
+## Ownership validation
+
+Run `bash scripts/update_v.sh`, `bash scripts/install_ui.sh`, then `bash scripts/check_top1400_next30.sh` from the checkout. The checker covers 28 distinct modules for the 30 source ranks (three migration files share the migrator module), records actual compiler/UI revisions and retains individual -ownership diagnostics. No local compiler run has been performed, so no module is marked as passing.
