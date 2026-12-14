@@ -1162,23 +1162,24 @@ fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 
 fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 	$if macos {
-		for mode in ['literal', 'regex', 'continuation', 'spacing'] {
-			regex := mode != 'literal'
+		for mode in ['literal', 'regex', 'continuation', 'spacing', 'literal case', 'spacing case'] {
+			regex := !mode.starts_with('literal')
+			spacing := mode.starts_with('spacing')
 			project := os.join_path(*root, 'multiline refresh ${mode} ${reindent}')
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'notes.txt')
 			// Results start at the same column on identical lines.
 			// Only the middle of the regex or the final line's suffix differs.
-			first := if mode == 'spacing' {
+			first := if spacing {
 				'needle\nA word\nπ\n'
 			} else if regex { 'needle\nA\nπ\n' } else { 'needle\nπ A\n' }
 			second := first.replace('A', 'B')
-			prefix := if mode in ['continuation', 'spacing'] { first.replace('A', 'C') } else { '' }
+			prefix := if mode == 'continuation' || spacing { first.replace('A', 'C') } else { '' }
 			os.write_file(path, prefix + first + second)!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 			editor.open_path(project.clone())!
 			if regex {
-				find_project_text(mut editor, if mode == 'spacing' {
+				find_project_text(mut editor, if spacing {
 					r'needle\n *[ABC] +word\n *π'
 				} else if mode == 'continuation' {
 					r'needle\n *[ABC]\n *π'
@@ -1194,7 +1195,11 @@ fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 			assert editor.project_match_paths().len == count
 			editor.select_project_match(count - 1)
 			indent := if reindent { '\t' } else { '' }
-			moved := if mode == 'spacing' {
+			moved := if mode == 'literal case' {
+				'NEEDLE\nΠ b\n'
+			} else if mode == 'spacing case' {
+				'NEEDLE\n  b   WORD\n    π\n'
+			} else if spacing {
 				'needle\n  B   word\n    π\n'
 			} else if mode == 'continuation' { 'needle\n  B\n    π\n' } else { second.clone() }
 			os.write_file(path, prefix + indent + moved + first)!
@@ -1202,7 +1207,7 @@ fn check_project_refresh_multiline_match(root &string, reindent bool) ! {
 			settle_project_search(mut editor)
 			open_project_match(mut editor)
 			assert editor.document().anchor == prefix.len + indent.len, editor.status
-			assert editor.document().selected_text() == if regex { moved.trim_right('\n') } else { 'needle\nπ' }
+			assert editor.document().selected_text() == if regex { moved.trim_right('\n') } else { moved.all_before(' ') }
 		}
 	}
 }

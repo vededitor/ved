@@ -241,6 +241,8 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			}
 			spacing_hash = project_spacing_hash(&(*text)[content_start..content_end], trimmed_line_hash)
 		}
+		mut folded_context := folded_line_hash
+		mut folded_spaced_context := folded_spacing_hash
 		mut spaced_context := spacing_hash
 		mut context_hash := line_hash
 		mut trimmed_hash := trimmed_line_hash
@@ -255,6 +257,12 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			continuation := (*text)[line_end..last_end]
 			trimmed_hash = project_context_hash(&continuation, trimmed_line_hash, false)
 			spaced_context = project_context_hash(&continuation, spacing_hash, true)
+			if options.ignore_case {
+				folded := fold_case(&continuation)
+				defer { drop_owned(folded) }
+				folded_spaced_context = project_context_hash(&folded, folded_spacing_hash, true)
+				folded_context = hash.sum64_string(folded, folded_line_hash)
+			}
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
 		excerpt, indent, clipped := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
@@ -266,14 +274,14 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			excerpt_clipped: clipped
 			line_hash: context_hash
 			trimmed_hash: trimmed_hash
-			case_context: if options.ignore_case && found.end <= line_end {
+			case_context: if options.ignore_case {
 				ProjectMatchCase{
-					line_hash: folded_line_hash
+					line_hash: folded_context
 					byte_column: folded_column
 					// Each skipped space or tab occupies one folded byte.
 					spacing: if has_content {
 						ProjectMatchSpacing{
-							line_hash: folded_spacing_hash
+							line_hash: folded_spaced_context
 							column: u32(folded_column) - (column - spacing_column)
 						}
 					} else { ProjectMatchSpacing{} }
