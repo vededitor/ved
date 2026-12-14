@@ -2074,6 +2074,54 @@ fn check_capped_search_joined_lines(root &string) ! {
 	}
 }
 
+fn check_capped_search_multiple_files(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'capped replacements in separate files')
+		os.mkdir_all(project.clone())!
+		source := os.join_path(project, 'source.txt')
+		first := os.join_path(project, 'a.txt')
+		second := os.join_path(project, 'b.txt')
+		os.write_file(source, 'original cat')!
+		os.link(source, os.join_path(project, 'alias.txt'))!
+		os.write_file(first, 'cat\n'.repeat(96))!
+		os.write_file(second, 'cat cat cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		send(mut editor, 0, 0, 'draft ')
+		find_project_text(mut editor, 'cat')
+		select_project_match_in(mut editor, 'a.txt', 95)
+		cmd := platform.mod_super
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'kitten')
+		// Replace across the file boundary, leaving the next match in b.txt selected.
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, 0, 0, 'cat cat cat ')
+		settle_project_search(mut editor)
+		capped := editor.project_match_paths()
+		assert capped.len == 100
+		assert capped.filter(it == 'source.txt').len == 4
+		assert capped.filter(it == 'b.txt').len == 1
+		// The selected match returns only after the earlier file finishes.
+		send(mut editor, `z`, cmd, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().filter(it == 'a.txt').len == 96
+		assert editor.project_match_paths().filter(it == 'b.txt').len == 3
+		send(mut editor, `3`, cmd, '')
+		assert os.read_file(first)! == 'cat\n'.repeat(96)
+		assert os.read_file(second)! == 'cat cat cat'
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(second)
+		assert editor.document().anchor == 'kitten '.len
+		assert editor.document().selected_text() == 'cat'
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert os.read_file(first)! == 'cat\n'.repeat(95) + 'kitten\n'
+		assert os.read_file(second)! == 'kitten cat cat'
+	}
+}
+
 fn check_search_alias_history(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search alias history')
@@ -3776,6 +3824,7 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_replacement_excerpt(root, false)!
 	check_capped_replacement_excerpt(root, true)!
 	check_capped_search_joined_lines(root)!
+	check_capped_search_multiple_files(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
