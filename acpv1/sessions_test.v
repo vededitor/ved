@@ -135,6 +135,7 @@ fn test_abandoned_load_closes_before_replacement_starts() {
 	assert new_operation.thread_id != first_operation.thread_id
 	assert new_operation.request_id != first_operation.request_id
 	assert new_operation.phase == .waiting_reply
+	assert new_operation.title? == 'New'
 	assert (c.thread_snapshot(new_operation.thread_id) or { panic('new thread') }).project_id == 2
 	assert c.rpc.outgoing.len == 3
 }

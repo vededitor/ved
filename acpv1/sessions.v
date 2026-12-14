@@ -16,8 +16,8 @@ pub fn (mut c AcpConnection) new_thread(session_id string, project_id u64, work_
 		session_id:          session_id.clone()
 		project_id:          project_id
 		work_dirs:           work_dirs.clone()
-		title:               title
-		parent_session_id:   parent_session_id
+		title:               cfg_optional_string(title)
+		parent_session_id:   cfg_optional_string(parent_session_id)
 		action_log_id:       c.next_action_log_id
 		// ACP v1 has no per-session or dynamically changing prompt capabilities.
 		prompt_capabilities: c.prompt_capabilities()
