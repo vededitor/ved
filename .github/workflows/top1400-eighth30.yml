@@ -1,0 +1,72 @@
+name: Top1400 eighth 30 ownership
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'modules/gpui/windowpositioningexample/**'
+      - 'modules/gpui/anchorexample/**'
+      - 'modules/gpui/svganimationexample/**'
+      - 'modules/editor/matchingbrackethighlight/**'
+      - 'modules/workspace/toastlayer/**'
+      - 'modules/project/disconnectedoverlay/**'
+      - 'modules/search/searchactionsregistrar/**'
+      - 'modules/agent/agentnotification/**'
+      - 'modules/ui/markdownexample/**'
+      - 'modules/language/languages/csslsp/**'
+      - 'modules/project/devcontainersuggest/**'
+      - 'modules/ui/uitab/**'
+      - 'modules/language/languages/tailwindlsp/**'
+      - 'modules/ui/uiprompt/**'
+      - 'modules/platform/web/canvastext/**'
+      - 'modules/gpui/popoverexample/**'
+      - 'modules/editor/editordocumentlinks/**'
+      - 'modules/ui/diagnostictoolbar/**'
+      - 'modules/language/languages/yamllsp/**'
+      - 'modules/application/basekeymappicker/**'
+      - 'modules/git/gitcloneui/**'
+      - 'tooling/featureflagsmacros/**'
+      - 'modules/settings/iconthemepicker/**'
+      - 'modules/settings/fontpicker/**'
+      - 'modules/ui/uiindicator/**'
+      - 'modules/settings/themepicker/**'
+      - 'modules/application/apikeysonboarding/**'
+      - 'modules/ui/configuredapicard/**'
+      - 'modules/agent/edit_prediction/predictiononboardingmodal/**'
+      - 'modules/settings/enumvariantdropdown/**'
+      - 'modules/settings/settingsnamepicker/**'
+      - 'scripts/check_top1400_eighth30.sh'
+      - 'scripts/update_v.sh'
+      - 'scripts/install_ui.sh'
+      - '.github/workflows/top1400-eighth30.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top1400-eighth30-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V UI native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libcairo2-dev libpango1.0-dev
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Install upstream V UI
+        run: bash scripts/install_ui.sh
+      - name: Check 31 modules and run seven focused test files with ownership mode
+        run: bash scripts/check_top1400_eighth30.sh
+      - name: Retain actual compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top1400-eighth30-ownership
+          path: build/top1400_eighth30/
