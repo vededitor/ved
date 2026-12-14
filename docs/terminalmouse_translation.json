@@ -1,0 +1,189 @@
+{
+  "module": "terminalcore",
+  "rank": 1035,
+  "source_path": "crates/terminal/src/mappings/mouse.rs",
+  "source_blob": "fdfb3083f75aeb989abf21ff63fc38937dfc25ec",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      98
+    ],
+    [
+      140,
+      318
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl MouseFormat",
+      "rust": "from_mode",
+      "source_line": 16,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "from_mode"
+      ]
+    },
+    {
+      "rust_owner": "impl MouseButtonCode",
+      "rust": "from_move_button",
+      "source_line": 42,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "from_move_button"
+      ]
+    },
+    {
+      "rust_owner": "impl MouseButtonCode",
+      "rust": "from_button",
+      "source_line": 52,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "from_button"
+      ]
+    },
+    {
+      "rust_owner": "impl MouseButtonCode",
+      "rust": "from_scroll",
+      "source_line": 61,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "from_scroll"
+      ]
+    },
+    {
+      "rust_owner": "impl MouseButtonCode",
+      "rust": "is_other",
+      "source_line": 74,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "MouseButtonCode.is_other"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "scroll_report",
+      "source_line": 79,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "scroll_report"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "alt_scroll",
+      "source_line": 141,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "alt_scroll"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "mouse_button_report",
+      "source_line": 153,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "mouse_button_report"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "mouse_moved_report",
+      "source_line": 174,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "mouse_moved_report"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "grid_point",
+      "source_line": 194,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "grid_point"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "grid_point_and_side",
+      "source_line": 202,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "grid_point_and_side"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "mouse_report",
+      "source_line": 238,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "mouse_report"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "normal_mouse_report",
+      "source_line": 275,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "normal_mouse_report"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "sgr_mouse_report",
+      "source_line": 306,
+      "file": "terminalcore/mouse_mappings.v",
+      "symbols": [
+        "sgr_mouse_report"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// Most of the code, and specifically the constants, in this are copied from Alacritty,",
+      "file": "terminalcore/mouse_mappings.v"
+    },
+    {
+      "source_line": 5,
+      "text": "/// with modifications for our circumstances",
+      "file": "terminalcore/mouse_mappings.v"
+    },
+    {
+      "source_line": 183,
+      "text": "//Only drags are reported in drag mode, so block NoneMove.",
+      "file": "terminalcore/mouse_mappings.v"
+    },
+    {
+      "source_line": 238,
+      "text": "///Generate the bytes to send to the terminal, from the cell location, a mouse event, and the terminal mode",
+      "file": "terminalcore/mouse_mappings.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "The terminal core supplies modes, button and modifier types, grid geometry and pixel or line deltas. ScrollReports retains one byte array and an unsigned repeat count for the PTY write loop.",
+    "Scroll deltas and line coordinates saturate to the source i32 range. Alternate scrolling rejects output larger than a signed 32-bit array length."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -enable-globals -nocache -cc clang -gc none -no-parallel -W",
+    "tests": [
+      "terminalcore/mouse_mappings_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal, Clang -O3 and ASan/UBSan builds on macOS. Sanitizer leak detection disabled.",
+    "integration": [
+      "examples/terminal_core/main.v",
+      "scripts/check_terminal_core_ownership.py"
+    ],
+    "limitations": "The deterministic host captures PTY writes. Existing callback and returned-field borrow probes are still accepted by the compiler."
+  }
+}

@@ -294,12 +294,11 @@ fn (t &Terminal) selection_text() ?string {
 }
 
 fn (t &Terminal) grid_point(position PixelPoint) Point {
-	return (t.host.call(NativeRequest{ op: .grid_point, position: position, bounds: t.last_content.terminal_bounds, number: t.last_content.display_offset }) or { panic(err) }).point
+	return grid_point(position, t.last_content.terminal_bounds, t.last_content.display_offset)
 }
 
 fn (t &Terminal) grid_point_and_side(position PixelPoint) (Point, SelectionSide) {
-	r := t.host.call(NativeRequest{ op: .grid_point_and_side, position: position, bounds: t.last_content.terminal_bounds, number: t.last_content.display_offset }) or { panic(err) }
-	return r.point, r.side
+	return grid_point_and_side(position, t.last_content.terminal_bounds, t.last_content.display_offset)
 }
 
 fn secondary(m Modifiers, c &UiContext) bool { return if c.macos { m.platform } else { m.control } }

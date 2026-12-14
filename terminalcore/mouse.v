@@ -43,8 +43,9 @@ pub fn (mut t Terminal) mouse_move(e MouseEvent, mode MouseInputMode, c &UiConte
 		if t.mouse_down_hyperlink == none {
 			point, side := t.grid_point_and_side(position)
 			if t.mouse_changed(point, side) {
-				r := t.host.call(NativeRequest{ op: .mouse_moved_report, point: point, button: e.pressed_button, modifiers: e.modifiers, mode: t.last_content.mode }) or { panic(err) }
-				if r.ready { t.write_to_pty(r.bytes) }
+				if report := mouse_moved_report(point, e.pressed_button, e.modifiers, t.last_content.mode) {
+					t.write_to_pty(report)
+				}
 			}
 		}
 		mut on_pressed_link := false
@@ -155,8 +156,9 @@ pub fn (mut t Terminal) mouse_down(e MouseEvent, mode MouseInputMode, c &UiConte
 		if t.mouse_down_hyperlink != none { return }
 	}
 	if t.mouse_mode(e.modifiers.shift, mode) {
-		r := t.host.call(NativeRequest{ op: .mouse_button_report, point: point, button: e.button, modifiers: e.modifiers, boolean: true, mode: t.last_content.mode }) or { panic(err) }
-		if r.ready { t.write_to_pty(r.bytes) }
+		if report := mouse_button_report(point, e.button, e.modifiers, true, t.last_content.mode) {
+			t.write_to_pty(report)
+		}
 		return
 	}
 	match e.button {
@@ -215,8 +217,9 @@ pub fn (mut t Terminal) mouse_up(e MouseEvent, mode MouseInputMode, c &UiContext
 		}
 	}
 	if t.mouse_mode(e.modifiers.shift, mode) {
-		r := t.host.call(NativeRequest{ op: .mouse_button_report, point: t.grid_point(position), button: e.button, modifiers: e.modifiers, boolean: false, mode: t.last_content.mode }) or { panic(err) }
-		if r.ready { t.write_to_pty(r.bytes) }
+		if report := mouse_button_report(t.grid_point(position), e.button, e.modifiers, false, t.last_content.mode) {
+			t.write_to_pty(report)
+		}
 	} else {
 		if e.button == .left && c.settings.copy_on_select { t.copy(true) }
 		if t.selection_phase == .ended {
@@ -251,11 +254,11 @@ pub fn (mut t Terminal) scroll_wheel(e ScrollEvent, multiplier f32, mode MouseIn
 		if lines == 0 { return }
 		if mouse_mode {
 			position := relative_point(e.position, t.last_content.terminal_bounds.bounds.origin)
-			r := t.host.call(NativeRequest{ op: .scroll_report, point: t.grid_point(position), number: lines, scroll_event: e, mode: t.last_content.mode }) or { panic(err) }
-			for i in 0 .. r.reports.len { t.write_to_pty(r.reports[i].clone()) }
+			if reports := scroll_report(t.grid_point(position), lines, e, t.last_content.mode) {
+				for _ in 0 .. reports.count { t.write_to_pty(reports.bytes.clone()) }
+			}
 		} else if mode == .report_to_terminal && t.last_content.mode.contains(mode_alt_screen.bitor(mode_alternate_scroll)) && !e.shift {
-			r := t.host.call(NativeRequest{ op: .alt_scroll, number: lines }) or { panic(err) }
-			t.write_to_pty(r.bytes)
+			t.write_to_pty(alt_scroll(lines) or { return })
 		} else {
 			t.events << InternalEvent{ kind: .scroll, scroll: Scroll{ kind: .delta, amount: lines } }
 		}

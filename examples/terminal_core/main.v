@@ -156,30 +156,7 @@ fn call(_ u64, r &tc.NativeRequest) !tc.NativeReply {
 		.format_clipboard { return tc.NativeReply{ text: 'clipboard:' + r.text } }
 		.format_color { return tc.NativeReply{ text: 'color:${r.rgb.r},${r.rgb.g},${r.rgb.b}' } }
 		.format_bounds { return tc.NativeReply{ text: 'bounds:${r.bounds.num_columns()}' } }
-		.grid_point, .grid_point_and_side {
-			return tc.NativeReply{
-				point: tc.Point{ line: int(r.position.y / r.bounds.line_height) - r.number, column: int(r.position.x / r.bounds.cell_width) }
-				side:  if int(r.position.x) % int(r.bounds.cell_width) < int(r.bounds.cell_width) / 2 {
-					.left
-				} else {
-					.right
-				}
-			}
-		}
 		.find_from_terminal_point { return tc.NativeReply{ hyperlink: mock.hyperlink } }
-		.mouse_button_report {
-			return tc.NativeReply{
-				ready: true
-				bytes: if r.boolean {
-					'press'.bytes()
-				} else {
-					'release'.bytes()
-				}
-			}
-		}
-		.mouse_moved_report { return tc.NativeReply{ ready: true, bytes: 'move'.bytes() } }
-		.scroll_report { return tc.NativeReply{ reports: ['scroll'.bytes()] } }
-		.alt_scroll { return tc.NativeReply{ bytes: 'alternate'.bytes() } }
 		.to_esc_str {
 			if r.keystroke.key == 'enter' { return tc.NativeReply{ optional_text: '\r' } }
 		}
@@ -273,8 +250,30 @@ fn pure_checks() {
 	}
 }
 
+fn check_mouse_reports(mut terminal tc.Terminal) {
+	terminal.last_content.terminal_bounds = tc.TerminalBounds.default()
+	terminal.last_content.mode = tc.mode_mouse_motion.bitor(tc.mode_sgr_mouse)
+	before := mock.writes.len
+	position := tc.PixelPoint{x: 11, y: 6}
+	context := tc.UiContext{}
+	terminal.mouse_down(tc.MouseEvent{position: position}, .report_to_terminal, &context)
+	terminal.mouse_move(tc.MouseEvent{position: position, pressed_button: .left}, .report_to_terminal, &context)
+	terminal.mouse_up(tc.MouseEvent{position: position}, .report_to_terminal, &context)
+	terminal.scroll_wheel(tc.ScrollEvent{position: position, touch_phase: .moved, delta_y: -2, delta_is_lines: true}, 3, .report_to_terminal)
+	assert mock.writes.len == before + 5
+	for i, expected in ['0;3;2M', '32;3;2M', '0;3;2m', '65;3;2M', '65;3;2M'] {
+		assert mock.writes[before + i] == ('\x1b[<' + expected).bytes()
+	}
+	terminal.last_content.mode = tc.mode_alt_screen.bitor(tc.mode_alternate_scroll)
+	terminal.scroll_wheel(tc.ScrollEvent{touch_phase: .moved, delta_y: 1, delta_is_lines: true}, 2, .report_to_terminal)
+	assert mock.writes.len == before + 6
+	assert mock.writes.last() == '\x1bOA\x1bOA'.bytes()
+}
+
 fn handshake_and_history() ! {
 	mut terminal := pty(tc.TerminalMode.interactive())!
+	check_mouse_reports(mut terminal)
+	terminal.last_content.mode = tc.mode_none
 	mut waiter := terminal.start_init_command_startup_handshake()
 	assert !waiter.poll().ready
 	marker := terminal.init_command_startup_marker or { panic('missing marker') }

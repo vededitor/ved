@@ -190,11 +190,11 @@ pub fn (mut t Terminal) process_terminal_event(e &InternalEvent, mode MouseInput
 		}
 		.update_selection {
 			metrics := t.metrics()
-			reply := t.host.call(NativeRequest{ op: .grid_point_and_side, position: e.position, bounds: t.last_content.terminal_bounds, number: metrics.display_offset }) or { panic(err) }
-			updated := t.host.call(NativeRequest{ op: .update_selection, id: t.term.id, point: reply.point, side: reply.side }) or { panic(err) }
+			point, side := grid_point_and_side(e.position, t.last_content.terminal_bounds, metrics.display_offset)
+			updated := t.host.call(NativeRequest{ op: .update_selection, id: t.term.id, point: point, side: side }) or { panic(err) }
 			if updated.boolean {
 				t.write_primary(c)
-				t.selection_head = reply.point
+				t.selection_head = point
 				t.host.emit(Event{ kind: .selections_changed })
 			}
 		}
@@ -223,7 +223,7 @@ pub fn (mut t Terminal) process_terminal_event(e &InternalEvent, mode MouseInput
 		}
 		.find_hyperlink {
 			metrics := t.metrics()
-			point := (t.host.call(NativeRequest{ op: .grid_point, position: e.position, bounds: t.last_content.terminal_bounds, number: metrics.display_offset }) or { panic(err) }).point
+			point := grid_point(e.position, t.last_content.terminal_bounds, metrics.display_offset)
 			if link := t.find_hyperlink_at_point(point) {
 				t.process_hyperlink(link, e.open, metrics.history_size, c)
 			} else {
