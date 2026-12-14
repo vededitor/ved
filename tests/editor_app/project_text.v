@@ -3202,7 +3202,57 @@ fn check_project_search_replace(root &string) ! {
 		assert editor.document().is_dirty() && os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
 	}
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
+	check_project_search_ignore_changes(root)!
 	check_project_search_ignored(root)!
+}
+
+fn wait_for_search_ignore_state(mut editor editorui.Editor, path &string, ignored bool) ! {
+	deadline := time.sys_mono_now() + 4 * time.second
+	for editor.project_ignores(os.real_path(*path)) != ignored && time.sys_mono_now() < deadline {
+		editor.run_step()!
+	}
+	assert editor.project_ignores(os.real_path(*path)) == ignored
+	settle_project_search(mut editor)
+}
+
+fn check_project_search_ignore_changes(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'search ignore changes')
+		os.mkdir_all(os.join_path(project, 'build'))!
+		if !init_project_test_repository(&project)! { return }
+		rules := os.join_path(project, '.gitignore')
+		disk := os.join_path(project, 'build', 'disk.txt')
+		draft := os.join_path(project, 'build', 'draft.txt')
+		kept := os.join_path(project, 'keep.txt')
+		os.write_file(rules, 'build/\n')!
+		os.write_file(disk, 'needle')!
+		os.write_file(draft, 'draft')!
+		os.write_file(kept, 'needle')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(draft.clone())!
+		send(mut editor, 0, 0, 'needle ')
+		wait_for_search_ignore_state(mut editor, &disk, true)!
+		find_project_text(mut editor, 'needle')
+		assert editor.project_match_paths() == ['keep.txt']
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'replacement')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		for ignored in [false, true, false] {
+			os.write_file(rules, if ignored { 'build/\n' } else { '' })!
+			wait_for_search_ignore_state(mut editor, &disk, ignored)!
+			if ignored {
+				assert editor.project_match_paths() == ['keep.txt']
+			} else {
+				assert editor.project_match_paths() == ['build/disk.txt', 'build/draft.txt', 'keep.txt']
+			}
+		}
+		editor.open_path(kept.clone())!
+		assert editor.document().text() == 'replacement'
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == 'needle'
+	}
 }
 
 fn check_move_to_ignored_path(mut editor editorui.Editor, project &string, relative string) ! {
@@ -3218,12 +3268,7 @@ fn check_move_to_ignored_path(mut editor editorui.Editor, project &string, relat
 	target := os.join_path(*project, relative)
 	assert os.exists(target), editor.status
 	// A new filename pattern is recognized by the next Git status scan.
-	deadline := time.sys_mono_now() + 4 * time.second
-	for !editor.project_ignores(os.real_path(target)) && time.sys_mono_now() < deadline {
-		editor.run_step()!
-	}
-	assert editor.project_ignores(os.real_path(target))
-	settle_project_search(mut editor)
+	wait_for_search_ignore_state(mut editor, &target, true)!
 	if editor.search_tab_options().include_ignored {
 		assert editor.project_match_paths() == ['build/main.txt', 'build/out.txt']
 	} else {
@@ -3249,11 +3294,7 @@ fn check_project_search_ignored(root &string) ! {
 		os.write_file(ignored, 'needle\n')!
 		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 		editor.open_path(project.clone())!
-		deadline := time.sys_mono_now() + 4 * time.second
-		for !editor.project_ignores(os.real_path(ignored)) && time.sys_mono_now() < deadline {
-			editor.run_step()!
-		}
-		assert editor.project_ignores(os.real_path(ignored))
+		wait_for_search_ignore_state(mut editor, &ignored, true)!
 		find_project_text(mut editor, 'needle')
 		for destination in ['build/main.txt', 'main.log'] {
 			assert editor.project_match_paths() == ['main.txt']

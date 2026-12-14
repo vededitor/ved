@@ -322,7 +322,7 @@ pub fn (mut editor Editor) run_step() ! {
 		editor.check_disk_changes()
 	}
 	if editor.project.tree.poll_git_status(now, editor.running && editor.project.visible) {
-		editor.remove_ignored_search_results()
+		editor.refresh_search_ignores()
 		editor.needs_redraw = true
 	}
 	if editor.running && editor.prompt == .none { editor.advance_project_expansion() }

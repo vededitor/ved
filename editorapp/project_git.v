@@ -25,6 +25,7 @@ mut:
 	entries    map[string]ProjectGitStatus
 	started    i64
 	next_scan  i64
+	removed_ignore bool
 }
 
 @[markused]
@@ -69,6 +70,7 @@ fn (mut scan ProjectGitScan) start(directory &string, now i64) bool {
 	scan.repository = project_git_repository(directory)
 	if scan.repository.len == 0 {
 		if scan.entries.len == 0 { return false }
+		scan.removed_ignore = true
 		scan.entries = map[string]ProjectGitStatus{}
 		return true
 	}
@@ -116,13 +118,27 @@ pub fn (mut tree ProjectTree) poll_git_status(now i64, visible bool) bool {
 	if !success {
 		tree.git_scan.output.clear()
 		if tree.git_scan.entries.len == 0 { return false }
+		tree.git_scan.removed_ignore = false
 		tree.git_scan.entries = map[string]ProjectGitStatus{}
 		return true
 	}
 	output := tree.git_scan.output.str()
 	defer { drop_owned(output) }
-	tree.git_scan.entries = project_git_entries(&output, &tree.git_scan.repository, &tree.root)
+	entries := project_git_entries(&output, &tree.git_scan.repository, &tree.root)
+	tree.git_scan.removed_ignore = false
+	for path, status in tree.git_scan.entries {
+		if status == .ignored && entries[path] != .ignored {
+			tree.git_scan.removed_ignore = true
+			break
+		}
+	}
+	tree.git_scan.entries = entries
 	return true
+}
+
+// An ignored directory can stand for many files in Git's status output.
+pub fn (tree &ProjectTree) git_ignore_removed() bool {
+	return tree.git_scan.removed_ignore
 }
 
 fn project_git_record(index u8, worktree u8) ProjectGitStatus {

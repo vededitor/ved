@@ -471,17 +471,25 @@ fn (editor &Editor) project_search_skips_ignored(path &string) bool {
 	return editor.project.tree.git_status(path) == .ignored
 }
 
-// A newly moved file can match an ignore rule before Git has reported
-// its new name. Recheck visible excerpts when the asynchronous scan ends.
-fn (mut editor Editor) remove_ignored_search_results() {
-	if editor.project_search_options.include_ignored || editor.project_search.matches.len == 0 { return }
+// Recheck visible excerpts after a Git scan. Ignored candidates stay out
+// of seen so a removed rule can expose them without rerunning replacements.
+fn (mut editor Editor) refresh_search_ignores() {
+	if editor.project_search_options.include_ignored || editor.project_search.searched.len == 0 { return }
+	if editor.project.tree.git_ignore_removed() {
+		editor.project_search.next_tab = 0
+		editor.queue_search_edits(false)
+		editor.project_search.next_file = 0
+	}
 	mut stale := map[string]bool{}
 	for i in 0 .. editor.project_search.matches.len {
 		relative := &editor.project_search.matches[i].path
 		if i > 0 && editor.project_search.matches[i - 1].path == *relative { continue }
 		path := os.join_path(editor.project_search.files.root, *relative)
 		defer { drop_owned(path) }
-		if editor.project_search_skips_ignored(&path) { stale[relative.clone()] = true }
+		if editor.project_search_skips_ignored(&path) {
+			editor.project_search.seen.delete(relative.clone())
+			stale[relative.clone()] = true
+		}
 	}
 	editor.project_search.remove_search_results(&stale)
 }
@@ -660,9 +668,9 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
 		if relative in editor.project_search.seen { return true }
+		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
-		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_probe_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
@@ -676,11 +684,11 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	relative := editor.project_search_relative(&target) or { return true }
 	defer { drop_owned(relative) }
 	if relative in editor.project_search.seen { return true }
+	if editor.project_search_skips_ignored(&target) { return true }
 	editor.project_search.seen[relative.clone()] = true
 	// Only Search Open Files leaves the files no tab has open.
 	if editor.project_search.open_only && editor.project_search.filters { return true }
 	if !editor.project_search.included(&relative) { return true }
-	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
 	if buffer >= 0 {
 		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_probe_limit,
