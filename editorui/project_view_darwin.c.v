@@ -742,8 +742,11 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 				editor.report(err.msg())
 				return
 			}
-			// An open file owns its edits until it is saved and closed.
-			if editor.tabs[tab].document.revision() != before {
+			// A later replacement can still be discarded. Only a successful
+			// save advances the checkpoint for the same search and file.
+			same_origin := editor.tabs[tab].saved_search.tab_id == search_id
+				&& editor.tabs[tab].saved_search.path == editor.tabs[tab].document.path
+			if !same_origin && editor.tabs[tab].document.revision() != before {
 				editor.tabs[tab].saved_search = editor.saved_search_origin(&editor.tabs[tab].document)
 			}
 		} else {

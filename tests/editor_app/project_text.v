@@ -1880,6 +1880,27 @@ fn check_partial_search_undo(root &string) ! {
 				send(mut editor, `z`, cmd | platform.mod_shift, '')
 				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
 			}
+			// A new replacement clears the live redo stack. Discarding it
+			// should recover the history at the previously saved midpoint.
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths() == ['first.txt']
+			send(mut editor, platform.key_tab, 0, '')
+			send(mut editor, `a`, cmd, '')
+			send(mut editor, 0, 0, 'fox')
+			send(mut editor, platform.key_enter, cmd, '')
+			editor.open_path(first.clone())!
+			assert editor.document().text() == 'dog fox'
+			send(mut editor, `w`, cmd, '')
+			assert editor.prompt == .confirm_discard
+			send(mut editor, `d`, 0, '')
+			editor.open_path(first.clone())!
+			assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
+			find_project_text(mut editor, 'unrelated')
+			editor.open_path(first.clone())!
 			// Save before the first replacement, with both edits on the redo stack.
 			send(mut editor, `z`, cmd, '')
 			send(mut editor, `s`, cmd, '')
