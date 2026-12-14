@@ -87,6 +87,32 @@ mut:
 	saved_replacement bool
 }
 
+// The destination may have disappeared since the last search. Remove its
+// old excerpts before the source takes the same name, using the old root
+// so a search scoped to the moved folder keeps its own results.
+fn (mut search ProjectTextSearch) forget_move_destination(move &editorapp.ProjectEntryMove, destination &string) {
+	mut stale := map[string]bool{}
+	for i := search.matches.len - 1; i >= 0; i-- {
+		absolute := os.join_path(search.files.root, search.matches[i].path)
+		defer { drop_owned(absolute) }
+		if !move.destination_contains(&absolute, destination) { continue }
+		stale[search.matches[i].path.clone()] = true
+		search.seen.delete(search.matches[i].path.clone())
+		search.matches.delete(i)
+		if i < search.selected { search.selected-- }
+	}
+	if stale.len == 0 { return }
+	if search.refresh_path in stale { search.refresh_path = '' }
+	if search.revealed in stale { search.revealed = '' }
+	search.selected = imax(0, imin(search.selected, search.matches.len - 1))
+	for i := search.folded.len - 1; i >= 0; i-- {
+		if search.folded[i] in stale { search.folded.delete(i) }
+	}
+	for i := search.expansions.len - 1; i >= 0; i-- {
+		if search.expansions[i].path in stale { search.expansions.delete(i) }
+	}
+}
+
 fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, destination &string) {
 	// A replacement can live in the search tab even after a new query.
 	for i := editor.project_search.buffers.len - 1; i >= 0; i-- {
@@ -104,6 +130,7 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		}
 	}
 	if editor.project_search.files.root.len == 0 { return }
+	editor.project_search.forget_move_destination(move, destination)
 	// Refresh the file list without discarding replaced excerpts. A folder
 	// search can move along with its root, keeping all paths relative to it.
 	root := move.retarget(&editor.project_search.files.root, destination) or {

@@ -2097,6 +2097,67 @@ fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	assert editor.document().text() == 'cat cat' && os.read_file(*path)! == 'dog dog'
 }
 
+fn check_search_move_destination(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for state in ['unsaved', 'saved', 'no source match'] {
+			project := os.join_path(*root, 'search move ' + state)
+			os.mkdir_all(os.join_path(project, 'archive'))!
+			source := os.join_path(project, 'note.txt')
+			target := os.join_path(project, 'archive', 'note.txt')
+			os.write_file(source, if state == 'no source match' { 'unrelated' } else { 'source cat' })!
+			os.write_file(target, 'old cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, platform.key_enter, cmd, '')
+			if state == 'no source match' {
+				assert editor.project_match_paths() == ['archive/note.txt']
+			} else {
+				assert editor.project_match_paths() == ['archive/note.txt', 'note.txt']
+			}
+			if state != 'unsaved' { send(mut editor, `s`, cmd, '') }
+			send(mut editor, `1`, cmd, '')
+			// The old destination disappeared while its search results were visible.
+			os.rm(target)!
+			send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+			send(mut editor, platform.key_end, 0, '')
+			open_command_palette(mut editor, 'Move Project Entry')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .move_project_entry
+			send(mut editor, 0, 0, 'archive/note.txt')
+			send(mut editor, platform.key_enter, 0, '')
+			if state == 'unsaved' {
+				assert editor.prompt == .move_project_entry && editor.status.contains('Unsaved Project Search'), editor.status
+				assert os.exists(source) && !os.exists(target)
+				send(mut editor, platform.key_escape, 0, '')
+				editor.open_path(target.clone())!
+				assert editor.document().text() == 'old dog' && editor.document().is_dirty()
+				continue
+			}
+			if state == 'no source match' {
+				assert !os.exists(source) && os.read_file(target)! == 'unrelated'
+				assert editor.project_match_paths().len == 0
+				continue
+			}
+			assert !os.exists(source) && os.read_file(target)! == 'source dog', editor.status
+			assert editor.project_match_paths() == ['archive/note.txt']
+			send(mut editor, `z`, cmd, '')
+			assert os.exists(source) && editor.project_match_paths() == ['note.txt']
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			assert os.exists(target) && editor.project_match_paths() == ['archive/note.txt']
+			editor.focus_document()
+			send(mut editor, `2`, cmd, '')
+			open_project_match(mut editor)
+			assert editor.document().text() == 'source dog'
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'source cat' && editor.document().is_dirty()
+		}
+	}
+}
+
 fn check_closed_search_folds(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -2913,6 +2974,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
+	check_search_move_destination(root)!
 	check_closed_search_folds(root)!
 	check_project_replacement_history(root)!
 	check_project_replace_scope(root)!
