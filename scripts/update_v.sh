@@ -58,8 +58,11 @@ if [[ "${1:-}" == --reuse && -x "$v_dir/$compiler" && -r "$receipt" ]] &&
 elif [[ "$compiler" == v.exe ]]; then
     (
         cd "$v_dir"
-        MSYS2_ARG_CONV_EXCL='*' cmd.exe /c makev.bat -gcc
-        ./v.exe -prod -d ownership -cc gcc self
+        MSYS2_ARG_CONV_EXCL='*' cmd.exe /c makev.bat -tcc
+        # Build cmd/v directly, as on Unix. The vself helper inherits the
+        # ownership define and can fail before invoking the compiler build.
+        ./v.exe -prod -d ownership -cc gcc -o v_prod.exe cmd/v
+        mv v_prod.exe v.exe
     )
     build_identity > "$receipt"
 else
