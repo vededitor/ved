@@ -1,0 +1,129 @@
+{
+  "module": "agentdiagnostics",
+  "rank": 1064,
+  "source_path": "crates/agent_ui/src/diagnostics.rs",
+  "source_blob": "e49b629b5320c03935b940e1191c77a8854cf0b7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      253
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "codeblock_fence_for_path",
+      "source_line": 12,
+      "file": "agentdiagnostics/diagnostics.v",
+      "symbols": [
+        "codeblock_fence_for_path"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "collect_diagnostics",
+      "source_line": 43,
+      "file": "agentdiagnostics/diagnostics.v",
+      "symbols": [
+        "collect_diagnostics"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "collect_buffer_diagnostics",
+      "source_line": 167,
+      "file": "agentdiagnostics/diagnostics.v",
+      "symbols": [
+        "collect_buffer_diagnostics"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "collect_diagnostic",
+      "source_line": 186,
+      "file": "agentdiagnostics/diagnostics.v",
+      "symbols": [
+        "collect_diagnostic"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 43,
+      "text": "/// Collects project diagnostics into a formatted string.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 44,
+      "text": "///",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Returns `None` if no matching diagnostics were found.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 160,
+      "text": "// Prepend the summary label to the output.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// Collects diagnostics from a buffer snapshot into the text output.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 168,
+      "text": "///",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// Returns `true` if any diagnostics were written.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 186,
+      "text": "/// Formats a single diagnostic entry as a code excerpt with the diagnostic message.",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 187,
+      "text": "///",
+      "file": "agentdiagnostics/diagnostics.v"
+    },
+    {
+      "source_line": 188,
+      "text": "/// Returns `true` if the diagnostic was written (i.e. it matched severity filters).",
+      "file": "agentdiagnostics/diagnostics.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "DiagnosticsTask snapshots the project summaries and runs on the caller\u2019s executor. The Project adapter resolves the project ID and provides buffer snapshots with diagnostic anchors resolved to zero-based rows. Report.text preserves the optional result.",
+    "Directory mentions use the shared fence helper. The fallback title matches MultiBuffer::DEFAULT_TITLE locally because importing multibuffer triggered an undeclared excerpt in generated C on this compiler."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "agentdiagnostics/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "integration": [
+      "diagnosticset/behavior_test.v",
+      "mentionset/behavior_test.v",
+      "utilcore/behavior_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan for agentdiagnostics and diagnosticset with leak detection disabled on macOS. Mention and utility regression suites passed with ownership checking.",
+    "ownership_positive": "agentdiagnostics/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "agentdiagnostics/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

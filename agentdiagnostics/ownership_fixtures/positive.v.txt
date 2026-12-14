@@ -1,0 +1,13 @@
+module main
+
+import agentdiagnostics
+
+fn inspect(options &agentdiagnostics.DiagnosticsOptions) {
+	assert options.include_errors
+}
+
+fn main() {
+	options := agentdiagnostics.DiagnosticsOptions{include_errors: true}
+	inspect(&options)
+	inspect(&options)
+}

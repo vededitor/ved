@@ -101,7 +101,6 @@ pub interface Host {
 	active_repository(project u64) ?u64
 	buffer_snapshot(buffer u64) BufferSnapshot
 	buffer_absolute_path(project u64, buffer u64) ?string
-	codeblock_fence(path &string) string
 	json_pretty(body &[]u8) !string
 	read_file(path &string) ![]u8
 	guess_image_format(bytes &[]u8) ?ImageFormat

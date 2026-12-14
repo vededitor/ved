@@ -101,12 +101,15 @@ pub fn resolve_group[O](group &DiagnosticGroup[Anchor],buffer &BufferSnapshot,co
 fn copy_code(code &languagediagnostic.NumberOrString) languagediagnostic.NumberOrString {
  return match code { int { code } string { code.clone() } }
 }
+fn copy_array(items &[]json2.Any) json2.Any {
+ mut result:=[]json2.Any{cap:items.len}
+ for index in 0 .. items.len { result << copy_json(&(*items)[index]) }
+ return json2.Any(result)
+}
 fn copy_json(value &json2.Any) json2.Any {
  return match value {
   []json2.Any {
-   mut items:=[]json2.Any{}
-   for index in 0 .. value.len { items << copy_json(&value[index]) }
-   json2.Any(items)
+   copy_array(value)
   }
   map[string]json2.Any {
    mut object:=map[string]json2.Any{}

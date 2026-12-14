@@ -45,7 +45,7 @@ fn char_boundary(text &string, index int) bool {
 }
 
 // Rust's lines removes one CR only when it immediately precedes the consumed LF.
-fn line_ranges(text &string) []ByteRange {
+pub fn line_ranges(text &string) []ByteRange {
 	mut result := []ByteRange{}
 	mut start := 0
 	for i in 0 .. text.len {

@@ -187,7 +187,6 @@ fn (_ MentionTestHost) buffer_snapshot(_ u64) BufferSnapshot {
 
 fn (_ MentionTestHost) buffer_absolute_path(_ u64, _ u64) ?string { return '/root/source.v' }
 
-fn (_ MentionTestHost) codeblock_fence(path &string) string { return '```v ${*path}' }
 
 fn (_ MentionTestHost) json_pretty(_ &[]u8) !string {
 	mention_test_fixture.json_calls++

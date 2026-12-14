@@ -1,6 +1,7 @@
 module mentionset
 
 import acpmention
+import agentdiagnostics
 import sync.arc
 
 pub struct DirectoryContent implements IClone { pub: relative_path string full_path string content string }
@@ -27,11 +28,11 @@ pub fn full_mention_for_directory(project &arc.Arc[Entity], path &string) Mentio
 	}
 	return pending_mention(task)
 }
-pub fn render_directory_contents(runtime &arc.Arc[Runtime], entries []DirectoryContent) string {
+pub fn render_directory_contents(_ &arc.Arc[Runtime], entries []DirectoryContent) string {
 	mut output := ''
 	for entry in entries {
-		fence := runtime.get().api.codeblock_fence(&entry.full_path)
-		output += '\n${fence}\n${entry.content}\n```'
+		fence := agentdiagnostics.codeblock_fence_for_path(entry.full_path.clone(), none)
+		output += '\n${fence}${entry.content}\n```'
 	}
 	return output
 }
