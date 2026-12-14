@@ -2,13 +2,14 @@
 // Source: crates/benchmarks/benches/markdown_renderer.rs, Zed 1ee5d079e0c70319134f3579db345be210b808bb.
 module markdownrendererbench
 
+import os
+import encoding.utf8.validate
 import strings
 import sync.arc
 
 pub const seed = u64(1)
 
-// The random stream and Rust fixture generator belong to other crates. A host
-// supplies rand::StdRng's seeded stream when byte-identical Rust fixtures matter.
+// The default runner uses seeded_random. Tests can inject a scripted stream.
 pub interface RandomSource {
 mut:
  range(lower int, upper_exclusive int) int
@@ -65,6 +66,18 @@ pub fn build_markdown(source string, registry arc.Arc[LanguageRegistry]) Markdow
 pub fn (view &MarkdownBenchView) render() Ui2MarkdownNode {
  return Ui2MarkdownNode{document: view.markdown.clone()}
 }
+// Match std::env::var, including an empty value and excluding invalid UTF-8.
+pub fn run_benchmarks(mut host Ui2BenchHost) ! {
+	huge := if value := os.getenv_opt('ZED_BENCH_HUGE') {
+		validate.utf8_data(value.str, value.len)
+	} else {
+		false
+	}
+	for target_size in markdown_sizes(huge) {
+		markdown_render(target_size, seeded_random, mut host)!
+	}
+}
+
 pub fn markdown_render(target_size int, factory SeededRandom, mut host Ui2BenchHost) ! {
  init_context(mut host)
  source := generate_markdown(seed, target_size, factory)
@@ -196,12 +209,14 @@ pub fn push_words(mut markdown strings.Builder, mut rng RandomSource, word_count
   markdown.write_string(random_word(mut rng))
  }
 }
+const words = ['renderer', 'layout', 'markdown', 'paragraph', 'heading', 'table', 'selection', 'syntax', 'highlight', 'window', 'element', 'callback', 'benchmark', 'profile', 'latency', 'throughput', 'scroll', 'wrapping', 'theme', 'language', 'fenced', 'blockquote', 'inline', 'content']
+
 pub fn random_word(mut rng RandomSource) string {
- words := ['renderer', 'layout', 'markdown', 'paragraph', 'heading', 'table', 'selection', 'syntax', 'highlight', 'window', 'element', 'callback', 'benchmark', 'profile', 'latency', 'throughput', 'scroll', 'wrapping', 'theme', 'language', 'fenced', 'blockquote', 'inline', 'content']
  return choose(mut rng, &words)
 }
+const identifiers = ['markdown_renderer', 'layout_cache', 'rendered_text', 'source_range', 'bench_input', 'window_state', 'code_block', 'table_row', 'link_target', 'scroll_handle', 'text_style', 'root_block']
+
 pub fn random_identifier(mut rng RandomSource) string {
- identifiers := ['markdown_renderer', 'layout_cache', 'rendered_text', 'source_range', 'bench_input', 'window_state', 'code_block', 'table_row', 'link_target', 'scroll_handle', 'text_style', 'root_block']
  return choose(mut rng, &identifiers)
 }
 pub fn choose(mut rng RandomSource, items &[]string) string {

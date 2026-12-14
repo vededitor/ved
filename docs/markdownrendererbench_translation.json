@@ -17,7 +17,8 @@
       "source_line": 23,
       "file": "markdownrendererbench/markdown_renderer.v",
       "symbols": [
-        "markdown_render"
+        "markdown_render",
+        "run_benchmarks"
       ]
     },
     {
@@ -207,5 +208,22 @@
       "text": "// Mermaid and embedded resources need their own focused benchmarks.",
       "file": "markdownrendererbench/source_comments.v"
     }
-  ]
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "01d8befb9e5e5d8f5af680fb97f67bf0020b8a49",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "markdownrendererbench/behavior_test.v"
+    ],
+    "test_functions": 7,
+    "execution": "Behavior tests, positive ownership fixture and examples/top1000_remaining20 passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1). ZED_BENCH_HUGE was unset normally and empty under sanitizers.",
+    "source_check": "Verified pinned blob, 21 Rust declarations, V targets and one comment. Eight SHA-256 digests matched the pinned Rust generator using rand 0.9.4.",
+    "ownership_fixture": "markdownrendererbench/ownership_fixtures/reuse_document.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "Renderer configuration tested with a fixture host. Native UI2 rendering performance was not measured."
+  }
 }
