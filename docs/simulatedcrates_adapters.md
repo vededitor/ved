@@ -23,6 +23,7 @@ no internal awaits, so they are exposed as immediate V operations.
 Crate and configuration enumeration explicitly sorts keys to preserve BTreeMap
 order. Exact search matches are stably moved before the other alphabetical
 results. User/team matching and team ID normalization use ASCII-only case folding.
-General search uses V's Unicode lowercase tables; full multi-codepoint Unicode
-case mappings are a platform integration limitation for names outside normal
-ASCII crates.io naming rules.
+Search lowercases the query once and each candidate name with the same rules.
+ASCII text uses V's fast path. Other text uses `textcase.lowercase` for dotted
+I expansion and context-sensitive Greek sigma. Unicode data versions may differ
+from Rust's. Exact-match priority compares the original, case-sensitive text.

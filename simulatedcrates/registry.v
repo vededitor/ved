@@ -4,6 +4,7 @@ module simulatedcrates
 
 import sync
 import sync.arc
+import textcase
 
 pub const max_github_configs_per_crate = 5
 
@@ -249,7 +250,7 @@ fn (mut state CratesIoState) team_id(login &string) i32 {
 // No caller inserts into the crate map while this projection is in use.
 fn (mut state CratesIoState) simulated_crate(name &string) !&SimulatedCrate {
 	if *name !in state.crates {
-		return RegistryError{ kind: .not_found, status: 404, message: 'crate `${name}` does not exist' }
+		return RegistryError{ kind: .not_found, status: 404, message: 'crate `${*name}` does not exist' }
 	}
 	return unsafe { &state.crates[*name] }
 }
@@ -374,6 +375,11 @@ pub fn (client &SimulatedCratesIoClient) get_site_metadata() SiteMetadata {
 	return state.site_metadata.clone()
 }
 
+fn search_lowercase(value &string) string {
+	if value.is_pure_ascii() { return value.to_lower_ascii() }
+	return textcase.lowercase(value)
+}
+
 pub fn (client &SimulatedCratesIoClient) list_crates(query &CrateListQuery) []Crate {
 	mut state := unsafe { client.state.get() }
 	state.guard.mutex.lock()
@@ -382,9 +388,9 @@ pub fn (client &SimulatedCratesIoClient) list_crates(query &CrateListQuery) []Cr
 	names.sort()
 	keyword := (query.keyword or { '' }).clone()
 	search := (query.search or { '' }).clone()
+	lower_search := search_lowercase(&search)
 	category := (query.category or { '' }).clone()
-	mut exact := []Crate{}
-	mut others := []Crate{}
+	mut results := []Crate{}
 	for name in names {
 		krate := unsafe { &state.crates[name] }
 		mut matches_owner := true
@@ -402,7 +408,7 @@ pub fn (client &SimulatedCratesIoClient) list_crates(query &CrateListQuery) []Cr
 			}
 		}
 		if !matches_owner { continue }
-		if query.search != none && !krate.krate.name.to_lower().contains(search.to_lower()) {
+		if query.search != none && !search_lowercase(&krate.krate.name).contains(lower_search) {
 			continue
 		}
 		if query.category != none && category !in (krate.krate.categories or { []string{} }) {
@@ -410,14 +416,12 @@ pub fn (client &SimulatedCratesIoClient) list_crates(query &CrateListQuery) []Cr
 		}
 		if query.exclude_yanked && krate.krate.yanked { continue }
 		if query.search != none && krate.krate.name == search {
-			exact << listed(&krate.krate)
+			results.insert(0, listed(&krate.krate))
 		} else {
-			others << listed(&krate.krate)
+			results << listed(&krate.krate)
 		}
 	}
-	// Keep alphabetical order except for the case-sensitive exact search match.
-	for others.len > 0 { exact << others.pop_left() }
-	return exact
+	return results
 }
 
 pub fn (client &SimulatedCratesIoClient) get_crate(name &string) !CrateDetails {

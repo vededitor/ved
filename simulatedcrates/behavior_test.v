@@ -173,3 +173,37 @@ fn test_registry_owner_releases_payload_after_last_clone() {
 	}
 	assert client.state.strong_count() == 1
 }
+
+fn test_search_expands_dotted_i_and_preserves_exact_match_priority() {
+	client := new_client()
+	for name in ['z-İ', 'a-i\u0307', 'İ', 'plain-i'] {
+		_ = client.test_crate(&name, 1)
+	}
+	results := client.list_crates(&CrateListQuery{ search: 'İ' })
+	assert results.len == 3
+	assert results[0].name == 'İ'
+	assert results[1].name == 'a-i\u0307'
+	assert results[2].name == 'z-İ'
+}
+
+fn test_search_lowercases_sigma_in_context() {
+	client := new_client()
+	for name in ['ΟΣ', 'ΟΣΑ'] {
+		_ = client.test_crate(&name, 1)
+	}
+	final_matches := client.list_crates(&CrateListQuery{ search: 'ος' })
+	assert final_matches.len == 1 && final_matches[0].name == 'ΟΣ'
+	medial_matches := client.list_crates(&CrateListQuery{ search: 'οσ' })
+	assert medial_matches.len == 1 && medial_matches[0].name == 'ΟΣΑ'
+}
+
+fn test_missing_crate_error_includes_requested_name() {
+	client := new_client()
+	name := 'missing-crate'.to_owned()
+	if _ := client.get_crate(&name) {
+		assert false
+	} else {
+		assert err.code() == 404
+		assert err.msg() == 'crate `missing-crate` does not exist'
+	}
+}
