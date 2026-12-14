@@ -48,6 +48,7 @@ mut:
 	refresh_ordinal int
 	refresh_excerpt string
 	refresh_excerpt_unique bool
+	refresh_folded string
 	refresh_copy_count int
 	refresh_copy_index int
 	refresh_variant_count int
@@ -415,7 +416,7 @@ fn (mut editor Editor) invalidate_document_matches(source &string, destination &
 	if editor.project_search.chosen && selected >= 0 && selected < editor.project_search.matches.len {
 		path := &editor.project_search.matches[selected].path
 		if *path == old_path || *path == new_path {
-			editor.project_search.remember_project_match(selected)
+			editor.remember_project_match(selected)
 			editor.project_search.chosen = false
 		}
 	}
@@ -636,7 +637,8 @@ fn (mut search ProjectTextSearch) confirm_default_match() {
 	if search.refresh_path.len == 0 { search.chosen = true }
 }
 
-fn (mut search ProjectTextSearch) remember_project_match(selected int) {
+fn (mut editor Editor) remember_project_match(selected int) {
+	mut search := &editor.project_search
 	result := &search.matches[selected]
 	search.refresh_path = result.path.clone()
 	search.refresh_start = result.range.start
@@ -677,6 +679,13 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		search.refresh_variant_count = variants.len
 		search.refresh_variant_index = variants.index(selected)
 	}
+	search.refresh_folded = ''
+	if editor.project_search_options.ignore_case && search.refresh_excerpt_unique {
+		key := result.folded_excerpt()
+		if key.len > 0 && search.unique_folded_excerpt(&key) == selected {
+			search.refresh_folded = key.clone()
+		}
+	}
 }
 
 // Rerun the stored query without changing the field being edited. F5 also
@@ -712,7 +721,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 		editor.project_search.folded = []string{}
 	} else if selected >= 0 && selected < editor.project_search.matches.len
 		&& (editor.project_search.refresh_path.len == 0 || editor.project_search.chosen) {
-		editor.project_search.remember_project_match(selected)
+		editor.remember_project_match(selected)
 	}
 	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.confirmed = false
@@ -1207,6 +1216,16 @@ fn (search &ProjectTextSearch) matching_excerpt_index() int {
 	return index
 }
 
+fn (search &ProjectTextSearch) unique_folded_excerpt(key &string) int {
+	mut found := -1
+	for index, result in search.matches {
+		if result.path != search.refresh_path || result.folded_excerpt() != *key { continue }
+		if found >= 0 { return -1 }
+		found = index
+	}
+	return found
+}
+
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	mut index := search.matching_excerpt_index()
 	partial := search.refresh_partial || !search.file_scan_complete(&search.refresh_path)
@@ -1219,6 +1238,9 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		if variants.len == search.refresh_variant_count {
 			index = variants[search.refresh_variant_index]
 		}
+	}
+	if index < 0 && search.refresh_folded.len > 0 {
+		index = search.unique_folded_excerpt(&search.refresh_folded)
 	}
 	// Either scan can hide a duplicate past the result limit. Follow a
 	// reordered match only when both scans finished this file.
@@ -1250,6 +1272,7 @@ fn (mut editor Editor) restore_project_match() {
 		if editor.project_search.chosen || !partial {
 			editor.project_search.refresh_path = ''
 			editor.project_search.refresh_excerpt = ''
+			editor.project_search.refresh_folded = ''
 			editor.project_search.refresh_excerpt_unique = false
 			editor.project_search.refresh_variant_count = 0
 		}
@@ -1345,7 +1368,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		if editor.project_search.matches.len > project_search_limit && before > 0 {
 			if !editor.cached_matches_displace_tab(index, before) { return true }
 			if editor.project_search.chosen && editor.project_search.selected < before {
-				editor.project_search.remember_project_match(editor.project_search.selected)
+				editor.remember_project_match(editor.project_search.selected)
 			}
 			mut retained := []editorapp.ProjectTextMatch{}
 			for result in editor.project_search.matches {

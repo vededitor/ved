@@ -111,6 +111,21 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 		&& u64(position.column) + 1 == u64(result.location.column)
 }
 
+// Mark the selected occurrence before folding. Unicode case folding can
+// expand a character before the match and change its source column.
+pub fn (result &ProjectTextMatch) folded_excerpt() string {
+	if result.line_breaks != 0 || result.replacement != none
+		|| result.excerpt.starts_with('…') || result.excerpt.ends_with('…') { return '' }
+	mut text := result.excerpt.runes()
+	at := int(result.location.column) - 1
+	if at < 0 || at >= text.len { return '' }
+	// Document validation excludes NUL from the source.
+	text.insert(at, rune(0))
+	marked := text.string()
+	defer { drop_owned(marked) }
+	return fold_case(&marked)
+}
+
 fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
 	if query.len == 0 || query.contains('\r') { return }
 	validate_document_text(query) or { return }
