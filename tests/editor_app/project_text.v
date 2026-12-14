@@ -1998,9 +1998,9 @@ fn check_capped_adjacent_replacements(root &string) ! {
 	}
 }
 
-fn check_capped_replacement_excerpt(root &string) ! {
+fn check_capped_replacement_excerpt(root &string, multiline bool) ! {
 	$if macos {
-		project := os.join_path(*root, 'capped replacement excerpt')
+		project := os.join_path(*root, 'capped replacement excerpt ${multiline}')
 		os.mkdir_all(project.clone())!
 		path := os.join_path(project, 'source.txt')
 		other := os.join_path(project, 'other.txt')
@@ -2013,13 +2013,17 @@ fn check_capped_replacement_excerpt(root &string) ! {
 		send(mut editor, 0, 0, 'draft ')
 		find_project_text(mut editor, 'cat')
 		cmd := platform.mod_super
+		if multiline {
+			send(mut editor, `x`, cmd | platform.mod_alt, '')
+			settle_project_search(mut editor)
+		}
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
-		send(mut editor, 0, 0, 'catcat')
+		send(mut editor, 0, 0, if multiline { r'π\ncatcat' } else { 'catcat' })
 		send(mut editor, platform.key_enter, 0, '')
 		send(mut editor, `g`, cmd, '')
 		send(mut editor, `g`, cmd, '')
 		send(mut editor, platform.key_enter, 0, '')
-		// Line two now looks like the old line one at the selected column.
+		// The second edited line now matches the first line’s original excerpt.
 		select_project_match_in(mut editor, 'other.txt', 1)
 		send(mut editor, `2`, cmd, '')
 		send(mut editor, 0, 0, 'cat cat ')
@@ -2027,8 +2031,10 @@ fn check_capped_replacement_excerpt(root &string) ! {
 		assert editor.project_match_paths().filter(it == 'other.txt').len == 97
 		send(mut editor, `3`, cmd, '')
 		open_project_match(mut editor)
-		assert editor.document().text() == 'catcatcatcat\ncatcatcat\n' + 'cat\n'.repeat(94)
-		assert editor.document().anchor == 'catcat'.len
+		prefix := if multiline { 'π\n' } else { '' }
+		assert editor.document().text() == prefix + 'catcatcatcat\n' + prefix + 'catcatcat\n' + 'cat\n'.repeat(94)
+		assert editor.document().anchor == prefix.len + 'catcat'.len
+		if multiline { assert editor.cursor_position_label() == '2:10 (3 characters)' }
 		assert editor.document().selected_text() == 'cat'
 	}
 }
@@ -3732,7 +3738,8 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_search_pending_replacement(root, 1)!
 	check_capped_search_pending_replacement(root, 97)!
 	check_capped_adjacent_replacements(root)!
-	check_capped_replacement_excerpt(root)!
+	check_capped_replacement_excerpt(root, false)!
+	check_capped_replacement_excerpt(root, true)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
