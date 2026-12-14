@@ -719,6 +719,16 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 				editor.report(err.msg())
 				return
 			}
+			// A preview may first load after the scan. New matches can
+			// exceed the limit while all recorded ranges still match.
+			if all && buffer >= 0 && editor.document_matches_changed(&editor.project_search.buffers[buffer].document,
+				count_only: true) {
+				absolute := editor.project_search.buffers[buffer].absolute_path.clone()
+				editor.invalidate_document_matches(&absolute, &absolute)
+				editor.project_search.pending_paths << absolute
+				editor.report(project_match_changed_message)
+				return
+			}
 		}
 		result := &editor.project_search.matches[item]
 		current := if tab >= 0 {

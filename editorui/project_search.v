@@ -288,7 +288,11 @@ struct SearchMatchCheck {
 fn (editor &Editor) search_matches_changed(index int, check SearchMatchCheck) bool {
 	search := &editor.project_search
 	if search.searched.len == 0 { return false }
-	document := &editor.tabs[index].document
+	return editor.document_matches_changed(&editor.tabs[index].document, check)
+}
+
+fn (editor &Editor) document_matches_changed(document &editorapp.Document, check SearchMatchCheck) bool {
+	search := &editor.project_search
 	relative := editor.project_search_relative(&document.path) or { return false }
 	defer { drop_owned(relative) }
 	if relative !in search.seen || !search.included(&relative) { return false }
