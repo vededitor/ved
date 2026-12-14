@@ -1,0 +1,102 @@
+{
+  "module": "ropebenchmark",
+  "rank": 1030,
+  "source_path": "crates/rope/benches/rope_benchmark.rs",
+  "source_blob": "707acef1d5d79038aa2ab90e0a1512176d9ee95e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      272
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "generate_random_text",
+      "source_line": 11,
+      "file": "ropebenchmark/ropebenchmark.v",
+      "symbols": [
+        "generate_random_text"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "generate_random_rope",
+      "source_line": 28,
+      "file": "ropebenchmark/ropebenchmark.v",
+      "symbols": [
+        "generate_random_rope"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "generate_random_rope_ranges",
+      "source_line": 35,
+      "file": "ropebenchmark/ropebenchmark.v",
+      "symbols": [
+        "generate_random_rope_ranges"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "generate_random_rope_points",
+      "source_line": 62,
+      "file": "ropebenchmark/ropebenchmark.v",
+      "symbols": [
+        "generate_random_rope_points"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rope_benchmarks",
+      "source_line": 72,
+      "file": "ropebenchmark/ropebenchmark.v",
+      "symbols": [
+        "rope_benchmarks"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Returns a biased random string whose UTF-8 length is close to but no more than `len` bytes.",
+      "file": "ropebenchmark/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "///",
+      "file": "ropebenchmark/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// The string is biased towards characters expected to occur in text or likely to exercise edge",
+      "file": "ropebenchmark/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// cases.",
+      "file": "ropebenchmark/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Uses textrope and the rand 0.9 StdRng fixture from markdownrendererbench. The runner passes the SIMPLE_TEXT setting to the input generator.",
+    "examples/ropebenchmark uses monotonic timing and observable checksums in place of Criterion sampling and black_box. The two 100000-append cases require an explicit name prefix."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 ed3f99a",
+    "compiler_revision": "ed3f99afe3798c08551d01dcb918c3e136c45a34",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "ropebenchmark/behavior_test.v"
+    ],
+    "test_functions": 3,
+    "execution": "Normal, Clang -O3 and ASan/UBSan runs on macOS. Sanitizer leak detection disabled. All 16 standard cases executed at source sizes with default GC and GC disabled. Both stress directions tested at 24 appends per iteration only.",
+    "comparison": "Text SHA-256, range counts and byte totals matched the pinned Rust generator with rand 0.9.4 for both sizes in both text modes.",
+    "ownership_positive": "ropebenchmark/ownership_fixtures/positive_measurement.v.txt",
+    "ownership_rejection": "ropebenchmark/ownership_fixtures/reject_move.v.txt"
+  }
+}
