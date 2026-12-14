@@ -1,0 +1,199 @@
+{
+  "module": "findpathtool",
+  "rank": 1014,
+  "source_path": "crates/agent/src/tools/find_path_tool.rs",
+  "source_blob": "8311da00880b61a52213b7558a26b77851c537ee",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      213
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl From<FindPathToolOutput> for LanguageModelToolResultContent",
+      "rust": "from",
+      "source_line": 56,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "model_content"
+      ]
+    },
+    {
+      "rust_owner": "impl FindPathTool",
+      "rust": "new",
+      "source_line": 96,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for FindPathTool",
+      "rust": "kind",
+      "source_line": 107,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for FindPathTool",
+      "rust": "initial_title",
+      "source_line": 111,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for FindPathTool",
+      "rust": "run",
+      "source_line": 123,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "search_paths",
+      "source_line": 182,
+      "file": "findpathtool/find_path_tool.v",
+      "symbols": [
+        "search_paths"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// Find file paths that match a given pattern.",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "///",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// - Supports glob patterns like \"**/*.js\" or \"src/**/*.ts\"",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// - Returns matching file paths sorted alphabetically",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// - Prefer the `grep` tool to this tool when searching for symbols unless you have specific information about paths.",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// - Use this tool when you need to find files by name patterns",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// - Results are paginated with 50 matches per page. Use the optional 'offset' parameter to request subsequent pages.",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// The glob to match against every path in the project.",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "///",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// <example>",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// If the project has the following root directories:",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "///",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// - directory1/a/something.txt",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// - directory2/a/things.txt",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// - directory3/a/other.txt",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "///",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// You can get back the first two paths by providing a glob of \"*thing*.txt\"",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// </example>",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Optional starting position for paginated results (0-based).",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// When not provided, starts from the beginning.",
+      "file": "findpathtool/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "// Sometimes models try to search for \"\". In this case, return all paths in the project.",
+      "file": "findpathtool/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "Host supplies immutable worktree entries and their absolute paths, the utilpaths glob service, background job handles, cancellation and file mention URIs.",
+    "SearchJob matches root-qualified relative paths in snapshot order. The tests use fixture glob hooks and a polling host in place of native GPUI and ACP services."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 b75fac3",
+    "compiler_revision": "b75fac38d470a18b932ee6c0ebe6656209db4ae2",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "findpathtool/behavior_test.v"
+    ],
+    "test_functions": 7,
+    "execution": "Normal, optimized and ASan/UBSan executions on macOS with sanitizer leak detection disabled.",
+    "ownership_positive": "findpathtool/ownership_fixtures/borrow_arc_positive.v.txt",
+    "ownership_rejections": [
+      "findpathtool/ownership_fixtures/input_move.v.txt",
+      "findpathtool/ownership_fixtures/project_escape.v.txt",
+      "findpathtool/ownership_fixtures/task_move.v.txt"
+    ]
+  }
+}
