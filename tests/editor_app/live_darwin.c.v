@@ -687,6 +687,13 @@ fn check_live_project_paste(directory &string) ! {
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' edited')
 	send(mut editor, `s`, platform.mod_super, '')
+	// Save As to the same path replaces the copy's inode again.
+	send(mut editor, 0, 0, ' again')
+	C.zp_test_select_save_paths(pasted.str, unsafe { nil }, 1)
+	appkit_key(mut editor, 's', 1, platform.mod_super | platform.mod_shift)
+	parent := os.real_path(destination)
+	assert C.zp_test_finish_save_selection(parent.str, c'notes.txt', 1) != 0
+	assert os.read_file(pasted)! == 'saved notes edited again'
 	reveal_active_project_file(mut editor)
 	C.zp_test_answer_alerts(0, 0)
 	appkit_key(mut editor, 'z', 6, platform.mod_super)
@@ -696,7 +703,7 @@ fn check_live_project_paste(directory &string) ! {
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && !os.exists(pasted)
 	assert os.read_file(original)! == 'saved notes'
 	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
-	assert os.read_file(pasted)! == 'saved notes edited'
+	assert os.read_file(pasted)! == 'saved notes edited again'
 	println('editor integration: native AppKit project Copy and Paste copy a file into the selected folder')
 }
 

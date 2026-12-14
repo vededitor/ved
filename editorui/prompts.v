@@ -880,7 +880,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 		editor.begin_prompt(.confirm_overwrite, ''.to_owned())
 		return false
 	}
-	editor.tabs[active].document.save_as(target) or {
+	editor.save_as_target(active, target) or {
 		editor.report(err.msg())
 		return false
 	}
@@ -889,6 +889,15 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 	editor.prompt = .none
 	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
 	return true
+}
+
+fn (mut editor Editor) save_as_target(active int, target string) ! {
+	// Only a write back to the original file continues its project history.
+	if target == editor.tabs[active].document.path && editor.tabs[active].document.has_saved_file() {
+		editor.project.save_tracked_document(mut editor.tabs[active].document)!
+	} else {
+		editor.tabs[active].document.save_as(target)!
+	}
 }
 
 // prompt_regex_query reports whether the keyboard is in a regex query,
