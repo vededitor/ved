@@ -1623,7 +1623,7 @@ fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
 		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
-			'undo', 'redo', 'clean', 'dirty', 'replacement'] {
+			'undo', 'redo', 'clean', 'dirty', 'replacement', 'partial', 'partial matching'] {
 			new_tab := route in ['open', 'reopen']
 			save := route.starts_with('save')
 			batch := route in ['save all', 'save search']
@@ -1647,7 +1647,17 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, if route == 'replacement' { cmd } else { 0 }, '')
+			if route.starts_with('partial') {
+				// Keep the disk scan running after the open tab has been searched.
+				for n in 0 .. 64 {
+					os.write_file(os.join_path(project, 'other-${n}.txt'), 'other')!
+				}
+			}
 			send(mut editor, platform.key_f5, 0, '')
+			if route.starts_with('partial') {
+				editor.handle_event(&platform.Event{ kind: .none })!
+				assert editor.project_match_paths() == ['source.txt']
+			}
 			if route == 'reopen' {
 				send(mut editor, `2`, cmd, '')
 				send(mut editor, `w`, cmd, '')
@@ -1680,7 +1690,8 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert editor.document().text() == before
 			assert editor.document().is_dirty() == (route in ['dirty', 'replacement'])
 			send(mut editor, `a`, cmd, '')
-			send(mut editor, 0, 0, 'unrelated draft')
+			draft := if route == 'partial matching' { 'draft cat' } else { 'unrelated draft' }
+			send(mut editor, 0, 0, draft.clone())
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
 			assert editor.prompt == .project_search && editor.project_match_paths().len == 0
 			send(mut editor, `s`, cmd, '')
@@ -1689,13 +1700,15 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			assert os.read_file(preview)! == 'dog'
 			assert os.read_file(source)! == saved
 			settle_project_search(mut editor)
-			assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
-			editor.open_path(source.clone())!
-			assert editor.document().text() == 'unrelated draft' && editor.document().is_dirty()
-			find_project_text(mut editor, 'draft')
+			if route != 'partial matching' {
+				assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+				editor.open_path(source.clone())!
+				assert editor.document().text() == draft && editor.document().is_dirty()
+				find_project_text(mut editor, 'draft')
+			}
 			assert editor.project_match_paths() == ['source.txt'] && editor.search_tab_unsaved()
 			send(mut editor, `s`, cmd, '')
-			assert os.read_file(source)! == 'unrelated draft' && !editor.search_tab_unsaved()
+			assert os.read_file(source)! == draft && !editor.search_tab_unsaved()
 		}
 	}
 }
