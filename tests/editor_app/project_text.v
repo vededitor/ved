@@ -2039,6 +2039,41 @@ fn check_capped_replacement_excerpt(root &string, multiline bool) ! {
 	}
 }
 
+fn check_capped_search_joined_lines(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'capped search joined lines')
+		os.mkdir_all(project.clone())!
+		source := os.join_path(project, 'source.txt')
+		other := os.join_path(project, 'other.txt')
+		os.write_file(source, 'original cat\nπ')!
+		os.link(source, os.join_path(project, 'alias.txt'))!
+		os.write_file(other, '猫cat\r\nπcat\r\nπ\r\n' + 'cat\r\nπ\r\n'.repeat(97))!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		send(mut editor, 0, 0, 'draft ')
+		find_project_text(mut editor, 'cat\nπ')
+		assert editor.project_match_paths().len == 100
+		cmd := platform.mod_super
+		// Deleting the first match joins two lines. The next match now
+		// starts at the deleted result's offset, just after the UTF-8 prefix.
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, 0, 0, 'cat\nπ cat\nπ ')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().filter(it == 'other.txt').len == 97
+		send(mut editor, `3`, cmd, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(other)
+		assert editor.document().anchor == '猫'.len
+		assert editor.document().selected_text() == 'cat\nπ'
+		assert editor.cursor_position_label() == '2:2 (2 lines, 5 characters)'
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(other)! == '猫' + 'cat\r\nπ\r\n'.repeat(98)
+	}
+}
+
 fn check_search_alias_history(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'search alias history')
@@ -3740,6 +3775,7 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_adjacent_replacements(root)!
 	check_capped_replacement_excerpt(root, false)!
 	check_capped_replacement_excerpt(root, true)!
+	check_capped_search_joined_lines(root)!
 	check_reopened_project_replacements(root)!
 	check_save_as_over_project_replacement(root)!
 	check_search_after_save_as(root)!
