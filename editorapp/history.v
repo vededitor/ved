@@ -196,6 +196,17 @@ pub fn (d &Document) at_checkpoint_since_save(checkpoint &HistoryCheckpoint) boo
 	return d.baseline_generation == checkpoint.baseline_generation && d.at_history_position(checkpoint)
 }
 
+// Undo can return to an earlier search transaction. Redo can also restore
+// a reload or format change, neither of which has an edit location.
+pub fn (d &Document) has_manual_edit_after(checkpoint &HistoryCheckpoint) bool {
+	if d.baseline_generation != checkpoint.baseline_generation || d.undo_depth() <= checkpoint.depth { return false }
+	transaction := d.last_applied_transaction_id() or { return false }
+	key := transaction.key()
+	defer { drop_owned(key) }
+	entry := d.transaction_history[key] or { return false }
+	return entry.project_search_id == 0 && entry.change_anchor != none
+}
+
 fn (d &Document) at_history_position(checkpoint &HistoryCheckpoint) bool {
 	if d.undo_depth() != checkpoint.depth || d.len() != checkpoint.text_len { return false }
 	if checkpoint.depth == 0 { return true }

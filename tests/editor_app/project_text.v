@@ -1630,10 +1630,10 @@ fn enable_open_file_filter(mut editor editorui.Editor) ! {
 	}
 }
 
-fn check_open_file_edit_after_replace(root &string) ! {
+fn check_edit_after_replace(root &string, open_only bool) ! {
 	$if macos {
 		cmd := platform.mod_super
-		project := os.join_path(*root, 'open file edit after replace')
+		project := os.join_path(*root, 'edit after replace ${open_only}')
 		os.mkdir_all(project)!
 		source := os.join_path(project, 'source.txt')
 		os.write_file(source, 'needle')!
@@ -1641,7 +1641,7 @@ fn check_open_file_edit_after_replace(root &string) ! {
 		editor.open_path(project.clone())!
 		editor.open_path(source.clone())!
 		find_project_text(mut editor, 'needle')
-		enable_open_file_filter(mut editor)!
+		if open_only { enable_open_file_filter(mut editor)! }
 		settle_project_search(mut editor)
 		send(mut editor, `h`, cmd | platform.mod_shift, '')
 		send(mut editor, 0, 0, 'changed')
@@ -1656,7 +1656,8 @@ fn check_open_file_edit_after_replace(root &string) ! {
 		send(mut editor, `s`, cmd, '')
 		assert os.read_file(source)! == 'needle'
 		settle_project_search(mut editor)
-		assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
+		assert !editor.search_tab_unsaved()
+		if open_only { assert editor.project_match_paths().len == 0 }
 		send(mut editor, `2`, cmd, '')
 		send(mut editor, `z`, cmd, '')
 		settle_project_search(mut editor)
@@ -4652,7 +4653,8 @@ fn check_project_search_replace(root &string) ! {
 	check_search_discard_during_scan(root)!
 	check_open_files_tab_changes(root)!
 	check_capped_open_file_close(root)!
-	check_open_file_edit_after_replace(root)!
+	check_edit_after_replace(root, true)!
+	check_edit_after_replace(root, false)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!
 	check_project_replacement_link(root)!

@@ -635,10 +635,22 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }
 	if relative in editor.project_search.pending_save_paths { return true }
-	for index_match in 0 .. editor.project_search.matches.len {
-		if editor.project_search.matches[index_match].path == relative { return true }
+	// Save All checks the entire group for conflicts. A search-only save
+	// must not use stale replacement rows to include a later manual draft.
+	document := &editor.tabs[index].document
+	check_draft := editor.pending != .save_all && origin.tab_id != 0 && origin.path == document.path
+		&& document.has_manual_edit_after(&origin.checkpoint)
+	mut matched := false
+	mut replaced := false
+	for result in editor.project_search.matches {
+		if result.path != relative { continue }
+		if !check_draft { return true }
+		matched = true
+		if result.replacement != none { replaced = true }
+		if document.project_match_is_current(&result, &editor.project_search.searched,
+			editor.project_search_options) { return true }
 	}
-	return false
+	return matched && !replaced
 }
 
 // tab_dirty reports whether a tab has unsaved changes; the search tab's are
