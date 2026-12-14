@@ -136,4 +136,9 @@ fn (mut editor Editor) create_project_entry(text &string) {
 			editor.report('Created file but could not open it. ${err.msg()}')
 		}
 	}
+	$if macos {
+		editor.record_project_creation(&target, folder) or {
+			editor.report('Created the entry but could not record Undo. ${err.msg()}')
+		}
+	}
 }

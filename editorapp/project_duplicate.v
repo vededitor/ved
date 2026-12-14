@@ -43,8 +43,11 @@ pub fn (tree &ProjectTree) copy_entry_source(index int) !ProjectCopySource {
 	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder first.') }
 	defer { drop_owned(relative) }
 	entry := tree.entry_target(&relative)!
+	return project_copy_source(entry, tree.entries[index].folder)
+}
+
+fn project_copy_source(entry ProjectEntryTarget, folder bool) !ProjectCopySource {
 	stamp := disk_stamp(&entry.path)
-	folder := tree.entries[index].folder
 	if stamp.inode == 0 || stamp.is_directory() != folder {
 		drop_owned(entry)
 		return error('The selected project entry is unavailable.')

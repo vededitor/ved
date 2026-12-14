@@ -595,6 +595,51 @@ fn check_live_project_trash(directory &string) ! {
 	println('editor integration: AppKit Trash, Undo, and Redo preserve open edits and refuse to overwrite existing files')
 }
 
+fn check_live_creation_history(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit creation history')
+	os.mkdir_all(project.clone())!
+	folder := os.join_path(project, 'drafts')
+	file := os.join_path(folder, 'note.txt')
+	copy := os.join_path(folder, 'note copy.txt')
+	defer {
+		if !os.exists(folder) { C.zp_test_restore_trashed_fixture(folder.str) }
+		if !os.exists(file) { C.zp_test_restore_trashed_fixture(file.str) }
+		if !os.exists(copy) { C.zp_test_restore_trashed_fixture(copy.str) }
+	}
+	window := platform.open('Zed V creation history', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	open_command_palette(mut editor, 'new folder in project')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'drafts')
+	send(mut editor, platform.key_enter, 0, '')
+	assert os.is_dir(folder), editor.status
+	send(mut editor, `n`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'note.txt')
+	send(mut editor, platform.key_enter, 0, '')
+	assert os.exists(file), editor.status
+	send(mut editor, 0, 0, 'draft')
+	send(mut editor, `s`, platform.mod_super, '')
+	reveal_active_project_file(mut editor)
+	send(mut editor, `d`, platform.mod_super, '')
+	wait_for_project_duplicate(mut editor)!
+	assert editor.prompt == .rename_project_entry && os.exists(copy)
+	send(mut editor, platform.key_escape, 0, '')
+	editor.frame()!
+	for path in [copy, file, folder] {
+		C.zp_test_answer_alerts(1, 0)
+		appkit_key(mut editor, 'z', 6, platform.mod_super)
+		assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
+		assert !os.exists(path), editor.status
+	}
+	for path in [folder, file, copy] {
+		appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+		assert os.exists(path), editor.status
+	}
+	assert os.read_file(file)! == 'draft' && os.read_file(copy)! == 'draft'
+}
+
 fn check_live_project_paste(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit project paste')
 	destination := os.join_path(project, 'target')
@@ -620,7 +665,25 @@ fn check_live_project_paste(directory &string) ! {
 	appkit_key(mut editor, 'v', 9, platform.mod_super)
 	assert editor.project_duplicate_pending()
 	wait_for_project_duplicate(mut editor)!
-	assert os.read_file(os.join_path(destination, 'notes.txt'))! == 'saved notes'
+	pasted := os.join_path(destination, 'notes.txt')
+	defer {
+		if !os.exists(pasted) { C.zp_test_restore_trashed_fixture(pasted.str) }
+	}
+	assert os.read_file(pasted)! == 'saved notes'
+	// Saving replaces the inode. Undo must still target the copy.
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' edited')
+	send(mut editor, `s`, platform.mod_super, '')
+	reveal_active_project_file(mut editor)
+	C.zp_test_answer_alerts(0, 0)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && os.exists(pasted)
+	C.zp_test_answer_alerts(1, 0)
+	appkit_key(mut editor, 'z', 6, platform.mod_super)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && !os.exists(pasted)
+	assert os.read_file(original)! == 'saved notes'
+	appkit_key(mut editor, 'Z', 6, platform.mod_super | platform.mod_shift)
+	assert os.read_file(pasted)! == 'saved notes edited'
 	println('editor integration: native AppKit project Copy and Paste copy a file into the selected folder')
 }
 

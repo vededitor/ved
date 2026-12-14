@@ -366,6 +366,7 @@ fn check_live_suite(root &string) {
 		check_live_open_panel(root) or { panic(err) }
 		check_live_reveal_in_finder(root) or { panic(err) }
 		check_live_copy_paths(root) or { panic(err) }
+		check_live_creation_history(root) or { panic(err) }
 		check_live_project_paste(root) or { panic(err) }
 		check_live_project_cut_paste(root) or { panic(err) }
 		check_live_project_trash(root) or { panic(err) }

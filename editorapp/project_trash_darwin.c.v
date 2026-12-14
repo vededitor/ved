@@ -6,9 +6,21 @@ import os
 pub fn plan_project_trash(source ProjectCopySource) !ProjectTrashEntry {
 	parent := source.open_removal_parent()!
 	defer { drop_owned(parent) }
-	source.check_trash_identity(&parent)!
+	identity := source.stamp.identity()
+	source.check_trash_identity(&parent, identity)!
 	stamp := read_native_stamp(&source.entry.path, parent.fd)
-	return ProjectTrashEntry{ source: source, parent_stamp: stamp }
+	return ProjectTrashEntry{ source: source, parent_stamp: stamp, identity: identity }
+}
+
+pub fn (target &ProjectEntryTarget) capture_created_entry(folder bool) !ProjectTrashEntry {
+	source := project_copy_source(target.clone(), folder)!
+	return plan_project_trash(source)
+}
+
+pub fn (mut entry ProjectTrashEntry) track_saved_identity(path &string, before FileIdentity, after FileIdentity) {
+	if entry.source.entry.path == *path && before.inode != 0 && after.inode != 0 && entry.identity == before {
+		entry.identity = after
+	}
 }
 
 // Check the captured entry again after the confirmation sheet closes. Open
@@ -20,11 +32,11 @@ fn (source &ProjectCopySource) open_removal_parent() !FileDescriptor {
 	return source.entry.open_parent(&root, false)
 }
 
-fn (source &ProjectCopySource) check_trash_identity(parent &FileDescriptor) ! {
+fn (source &ProjectCopySource) check_trash_identity(parent &FileDescriptor, identity FileIdentity) ! {
 	name := &source.entry.parts[source.entry.parts.len - 1]
 	mut metadata := C.stat{}
 	if C.fstatat(parent.fd, &char(name.str), &metadata, C.AT_SYMLINK_NOFOLLOW) != 0
-		|| u64(metadata.st_dev) != source.stamp.device || u64(metadata.st_ino) != source.stamp.inode {
+		|| u64(metadata.st_dev) != identity.device || u64(metadata.st_ino) != identity.inode {
 		return error('The project entry changed before it could be moved to Trash.')
 	}
 }
@@ -39,10 +51,10 @@ fn (entry &ProjectTrashEntry) open_original_parent() !FileDescriptor {
 	return parent
 }
 
-pub fn (entry &ProjectTrashEntry) validate_redo() ! {
+pub fn (entry &ProjectTrashEntry) validate_trash() ! {
 	parent := entry.open_original_parent()!
 	defer { drop_owned(parent) }
-	entry.source.check_trash_identity(&parent)!
+	entry.source.check_trash_identity(&parent, entry.identity)!
 }
 
 pub fn (entry &ProjectTrashEntry) restore() ! {
@@ -60,7 +72,7 @@ pub fn (entry &ProjectTrashEntry) restore() ! {
 	defer { drop_owned(trashed_name) }
 	destination := &entry.source.entry.parts[entry.source.entry.parts.len - 1]
 	if C.zed_v_rename_project_entry_checked(trash_fd, trashed_name.str, parent.fd, destination.str,
-		int(entry.source.folder), entry.source.stamp.device, entry.source.stamp.inode) != 0 {
+		int(entry.source.folder), entry.identity.device, entry.identity.inode) != 0 {
 		return error('Cannot restore ${*destination} from Trash: ${os.error_posix()}')
 	}
 }

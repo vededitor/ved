@@ -17,7 +17,7 @@ fn (mut editor Editor) trash_project_entry(confirm bool) ! {
 	entry.trash_path = editor.window.trash_file(&entry.source.entry.path)!
 	clear_clipboard := entry.source.contains_path(&editor.project_copy_source.entry.path)
 	editor.refresh_after_project_trash(&entry.source.entry.path, clear_clipboard)
-	editor.record_project_change(ProjectChange{ kind: .trash, trash: entry })
+	editor.record_project_change(ProjectChange{ kind: .trash, entry: entry })
 }
 
 fn (editor &Editor) has_unsaved_trash_tabs(source &editorapp.ProjectCopySource) bool {
@@ -70,30 +70,30 @@ fn (mut editor Editor) refresh_trashed_search_paths(path &string) {
 }
 
 fn (mut editor Editor) restore_project_trash(index int) ! {
-	editor.project.changes[index].trash.restore()!
+	editor.project.changes[index].entry.restore()!
 	editor.cancel_project_expansion()
 	editor.check_disk_changes()
 	if editor.project_search.searched.len > 0 {
 		editor.rescan_project_paths(editor.project_search.files.root.clone())
 	}
-	if selected := editor.project.tree.reveal_entry(&editor.project.changes[index].trash.source.entry) {
+	if selected := editor.project.tree.reveal_entry(&editor.project.changes[index].entry.source.entry) {
 		editor.project.selected = selected
 		editor.rebuild_project_rows()
 		editor.reveal_project_selection()
 	}
-	editor.report('Restored from Trash: ' + editor.project.changes[index].trash.source.entry.path)
+	editor.report('Restored from Trash: ' + editor.project.changes[index].entry.source.entry.path)
 }
 
-fn (mut editor Editor) redo_project_trash(index int) !bool {
-	path := editor.project.changes[index].trash.source.entry.path.clone()
+fn (mut editor Editor) trash_project_history_entry(index int) !bool {
+	path := editor.project.changes[index].entry.source.entry.path.clone()
 	defer { drop_owned(path) }
 	name := os.file_name(path.clone())
 	defer { drop_owned(name) }
-	dirty := editor.has_unsaved_trash_tabs(&editor.project.changes[index].trash.source)
+	dirty := editor.has_unsaved_trash_tabs(&editor.project.changes[index].entry.source)
 	if !editor.confirm_project_trash(&name, dirty)! { return false }
-	editor.project.changes[index].trash.validate_redo()!
-	editor.project.changes[index].trash.trash_path = editor.window.trash_file(&path)!
-	clear_clipboard := editor.project.changes[index].trash.source.contains_path(&editor.project_copy_source.entry.path)
+	editor.project.changes[index].entry.validate_trash()!
+	editor.project.changes[index].entry.trash_path = editor.window.trash_file(&path)!
+	clear_clipboard := editor.project.changes[index].entry.source.contains_path(&editor.project_copy_source.entry.path)
 	editor.refresh_after_project_trash(&path, clear_clipboard)
 	return true
 }

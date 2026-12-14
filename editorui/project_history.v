@@ -6,11 +6,12 @@ import editorapp
 enum ProjectChangeKind {
 	move
 	trash
+	created
 }
 
 struct ProjectChange implements Owned {
 	kind ProjectChangeKind
 mut:
 	move editorapp.ProjectEntryMove
-	trash editorapp.ProjectTrashEntry
+	entry editorapp.ProjectTrashEntry
 }

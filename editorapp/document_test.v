@@ -371,11 +371,11 @@ fn test_project_trash_restore_checks_the_original_parent_and_redo_checks_the_ent
 		assert os.read_file(file) or { panic(err) } == 'draft on disk'
 		assert !os.exists(trashed)
 
-		entry.validate_redo() or { panic(err) }
+		entry.validate_trash() or { panic(err) }
 		os.rename(file, trashed) or { panic(err) }
 		os.write_file(file, 'replacement') or { panic(err) }
 		rejected = false
-		entry.validate_redo() or { rejected = true }
+		entry.validate_trash() or { rejected = true }
 		assert rejected
 	}
 }

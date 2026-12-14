@@ -8,4 +8,5 @@ pub mut:
 	trash_path string
 mut:
 	parent_stamp DiskStamp
+	identity     FileIdentity
 }
