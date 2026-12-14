@@ -1705,10 +1705,20 @@ fn check_project_save_conflict(root &string) ! {
 		assert editor.search_tab_unsaved()
 		assert os.read_file(first)! == 'external edit'
 		assert os.read_file(last)! == 'cat'
+		// The replacement no longer matches the query after the scan finishes.
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('open.txt'), editor.status
+		assert os.read_file(first)! == 'external edit' && os.read_file(last)! == 'cat'
 		os.write_file(first, 'cat')!
 		send(mut editor, `s`, cmd, '')
 		assert !editor.search_tab_unsaved() && editor.status == 'Saved 2 files.'
 		assert os.read_file(first)! == 'dog' && os.read_file(last)! == 'dog'
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, 0, 0, 'independent edit')
+		settle_project_search(mut editor)
+		assert editor.document().is_dirty() && !editor.search_tab_unsaved()
 	}
 }
 
@@ -1785,6 +1795,10 @@ fn check_project_save_all(root &string) ! {
 		// F5 temporarily clears the result rows while the save group still exists.
 		send(mut editor, platform.key_f5, 0, '')
 		assert editor.project_match_paths().len == 0
+		send(mut editor, `s`, shortcut, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
+		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
+		settle_project_search(mut editor)
 		send(mut editor, `s`, shortcut, '')
 		assert editor.status.contains('Saved 0 files.') && editor.status.contains('preview.txt'), editor.status
 		assert os.read_file(first)! == 'cat' && os.read_file(extra)! == 'cat'
