@@ -89,7 +89,7 @@ mut:
 
 // Remove hidden excerpts and their view state without dropping edits or
 // undo history held by the search buffers.
-fn (mut search ProjectTextSearch) forget_move_results(stale &map[string]bool) {
+fn (mut search ProjectTextSearch) remove_search_results(stale &map[string]bool) {
 	if stale.len == 0 { return }
 	for i := search.matches.len - 1; i >= 0; i-- {
 		if search.matches[i].path !in stale { continue }
@@ -149,11 +149,16 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 			stale[old.clone()] = true
 			continue
 		}
-		if moved_root != none { continue }
+		if root := moved_root {
+			moved := os.join_path(root, *old)
+			defer { drop_owned(moved) }
+			if editor.project_search_skips_ignored(&moved) { stale[old.clone()] = true }
+			continue
+		}
 		path := move.retarget(&absolute, destination) or { continue }
 		defer { drop_owned(path) }
 		if relative := editor.project_search_relative(&path) {
-			if editor.project_search.included(&relative) {
+			if editor.project_search.included(&relative) && !editor.project_search_skips_ignored(&path) {
 				editor.project_search.seen[relative.clone()] = true
 				renamed[old.clone()] = relative.clone()
 				continue
@@ -161,7 +166,7 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		}
 		stale[old.clone()] = true
 	}
-	editor.project_search.forget_move_results(&stale)
+	editor.project_search.remove_search_results(&stale)
 	// A moved tab or search buffer may have entered the search folder.
 	// Revisit live documents before scanning their on-disk counterparts.
 	editor.project_search.next_tab = 0
@@ -464,6 +469,21 @@ fn (mut editor Editor) take_search_document(buffer int) editorapp.Document {
 fn (editor &Editor) project_search_skips_ignored(path &string) bool {
 	if editor.project_search_options.include_ignored { return false }
 	return editor.project.tree.git_status(path) == .ignored
+}
+
+// A newly moved file can match an ignore rule before Git has reported
+// its new name. Recheck visible excerpts when the asynchronous scan ends.
+fn (mut editor Editor) remove_ignored_search_results() {
+	if editor.project_search_options.include_ignored || editor.project_search.matches.len == 0 { return }
+	mut stale := map[string]bool{}
+	for i in 0 .. editor.project_search.matches.len {
+		relative := &editor.project_search.matches[i].path
+		if i > 0 && editor.project_search.matches[i - 1].path == *relative { continue }
+		path := os.join_path(editor.project_search.files.root, *relative)
+		defer { drop_owned(path) }
+		if editor.project_search_skips_ignored(&path) { stale[relative.clone()] = true }
+	}
+	editor.project_search.remove_search_results(&stale)
 }
 
 // record_project_search_history keeps the confirmed search's query and

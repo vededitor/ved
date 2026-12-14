@@ -3205,6 +3205,37 @@ fn check_project_search_replace(root &string) ! {
 	check_project_search_ignored(root)!
 }
 
+fn check_move_to_ignored_path(mut editor editorui.Editor, project &string, relative string) ! {
+	cmd := platform.mod_super
+	send(mut editor, `1`, cmd, '')
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_end, 0, '')
+	open_command_palette(mut editor, 'Move Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .move_project_entry
+	send(mut editor, 0, 0, relative.clone())
+	send(mut editor, platform.key_enter, 0, '')
+	target := os.join_path(*project, relative)
+	assert os.exists(target), editor.status
+	// A new filename pattern is recognized by the next Git status scan.
+	deadline := time.sys_mono_now() + 4 * time.second
+	for !editor.project_ignores(os.real_path(target)) && time.sys_mono_now() < deadline {
+		editor.run_step()!
+	}
+	assert editor.project_ignores(os.real_path(target))
+	settle_project_search(mut editor)
+	if editor.search_tab_options().include_ignored {
+		assert editor.project_match_paths() == ['build/main.txt', 'build/out.txt']
+	} else {
+		assert editor.project_match_paths().len == 0, relative
+	}
+	send(mut editor, `z`, cmd, '')
+	settle_project_search(mut editor)
+	assert os.exists(os.join_path(*project, 'main.txt'))
+	editor.focus_document()
+	send(mut editor, `2`, cmd, '')
+}
+
 // check_project_search_ignored follows Zed's search, which leaves the files
 // Git ignores until the filter row's Include Ignored is on.
 fn check_project_search_ignored(root &string) ! {
@@ -3212,7 +3243,7 @@ fn check_project_search_ignored(root &string) ! {
 		project := os.join_path(*root, 'project search ignored')
 		os.mkdir_all(os.join_path(project, 'build'))!
 		if !init_project_test_repository(&project)! { return }
-		os.write_file(os.join_path(project, '.gitignore'), 'build/\n')!
+		os.write_file(os.join_path(project, '.gitignore'), 'build/\n*.log\n')!
 		os.write_file(os.join_path(project, 'main.txt'), 'needle\n')!
 		ignored := os.join_path(project, 'build', 'out.txt')
 		os.write_file(ignored, 'needle\n')!
@@ -3224,6 +3255,10 @@ fn check_project_search_ignored(root &string) ! {
 		}
 		assert editor.project_ignores(os.real_path(ignored))
 		find_project_text(mut editor, 'needle')
+		for destination in ['build/main.txt', 'main.log'] {
+			assert editor.project_match_paths() == ['main.txt']
+			check_move_to_ignored_path(mut editor, &project, destination.clone())!
+		}
 		assert editor.project_match_paths() == ['main.txt']
 		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
 		editor.frame()!
@@ -3232,6 +3267,7 @@ fn check_project_search_ignored(root &string) ! {
 		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
 		settle_project_search(mut editor)
 		assert editor.search_tab_options().include_ignored
+		check_move_to_ignored_path(mut editor, &project, 'build/main.txt')!
 		assert editor.project_match_paths() == ['build/out.txt', 'main.txt']
 		editor.frame()!
 	}
