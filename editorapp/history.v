@@ -125,6 +125,7 @@ pub fn (mut d Document) toggle_read_only() bool {
 pub struct HistoryCheckpoint implements Owned {
 	transaction tb.Lamport
 	depth       int
+	text_len    int
 mut:
 	undone []tb.HistoryEntry
 }
@@ -134,6 +135,7 @@ pub fn (d &Document) history_checkpoint() ?HistoryCheckpoint {
 	return HistoryCheckpoint{
 		transaction: d.last_applied_transaction_id()?
 		depth: d.undo_depth()
+		text_len: d.len()
 	}
 }
 
@@ -158,13 +160,12 @@ fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
 	return d.buffer.history.undo_stack.last().transaction_id()
 }
 
-// Only for a closing document. Retyping the saved text after Undo leaves
-// the document clean but still requires replaying the saved branch.
+// Only for a closing document. Manual edits can restore the saved text
+// without restoring the original transactions. Reject size changes before
+// replay and verify the full saved content with is_dirty afterward.
 pub fn (mut d Document) restore_saved_checkpoint(checkpoint &HistoryCheckpoint) bool {
+	if checkpoint.text_len != d.saved_text.len { return false }
 	common_depth := checkpoint.depth - checkpoint.undone.len
-	// A clean tab with later transactions and no undone replacements
-	// has its own history. Avoid replaying those edits on close.
-	if checkpoint.undone.len == 0 && d.undo_depth() > common_depth && !d.is_dirty() { return false }
 	if d.undo_depth() < common_depth { return false }
 	for d.undo_depth() > common_depth {
 		if !d.undo() { return false }
