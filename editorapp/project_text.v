@@ -11,6 +11,14 @@ $if !windows {
 
 const project_text_max_bytes = 4 * 1024 * 1024
 
+// Leading spaces and tabs each occupy one source column. Clipping can
+// hide some or all of them behind the excerpt's ellipsis.
+pub struct ProjectMatchIndent {
+pub:
+	columns u32
+	excerpt_bytes int
+}
+
 pub struct ProjectTextMatch implements IClone {
 pub mut:
 	path     string
@@ -18,6 +26,7 @@ pub:
 	// Zero-based occurrence within the file, stable across replacements.
 	ordinal  int
 	excerpt  string
+	indent   ProjectMatchIndent
 	location FileLocation
 	range    SelectionRange
 	// Project search keeps replaced results, including empty deletions.
@@ -119,6 +128,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	mut line_start := 0
+	mut content_start := 0
 	mut line_end := text.index('\n') or { text.len }
 	mut line := u32(1)
 	mut column := u32(1)
@@ -128,6 +138,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 		// A match beginning on the newline belongs to the preceding line.
 		for found.start > line_end {
 			line_start = line_end + 1
+			content_start = line_start
 			line_end = text.index_after('\n', line_start) or { text.len }
 			line++
 			column = 1
@@ -137,10 +148,13 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			column_at = next_scalar(text, column_at)
 			column++
 		}
+		for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
+		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
-			excerpt: project_match_excerpt(text, line_start, line_end, found.start)
+			excerpt: excerpt
+			indent: indent
 			location: FileLocation{ line: line, column: column }
 			range: found
 			line_breaks: if found.end > line_end { (*text)[found.start..found.end].count('\n') } else { 0 }
@@ -148,10 +162,15 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	}
 }
 
-fn project_match_excerpt(text &string, start int, end int, offset int) string {
+fn project_match_excerpt(text &string, start int, content_start int, end int, offset int) (string, ProjectMatchIndent) {
 	left := floor_boundary(text, imax(start, offset - 64))
 	right := floor_boundary(text, imin(end, offset + 160))
 	prefix := if left > start { '…' } else { '' }
 	suffix := if right < end { '…' } else { '' }
-	return prefix + (*text)[left..right].replace('\t', ' ') + suffix
+	// Keep the ellipsis when it stands for clipped content.
+	indent := ProjectMatchIndent{
+		columns: u32(content_start - start)
+		excerpt_bytes: if left <= content_start { prefix.len + imin(content_start, right) - left } else { 0 }
+	}
+	return prefix + (*text)[left..right].replace('\t', ' ') + suffix, indent
 }

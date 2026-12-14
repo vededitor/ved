@@ -973,13 +973,14 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
-fn check_project_refresh_indentation(root &string, capped bool) ! {
-	project := os.join_path(*root, 'refresh indentation ${capped}')
+fn check_project_refresh_indentation(root &string, capped bool, width int) ! {
+	project := os.join_path(*root, 'refresh indentation ${capped} ${width}')
 	os.mkdir_all(project)!
 	path := os.join_path(project, 'notes.txt')
 	tail := if capped { 'needle filler\n'.repeat(100) } else { '' }
 	first := 'needle first\n'
-	line := 'π needle then needle\n'
+	prefix := 'π'.repeat(width) + ' needle '
+	line := prefix + 'then needle\n'
 	os.write_file(path, first + '\t' + line + tail)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
@@ -993,7 +994,7 @@ fn check_project_refresh_indentation(root &string, capped bool) ! {
 	send(mut editor, platform.key_f5, 0, '')
 	settle_project_search(mut editor)
 	open_project_match(mut editor)
-	assert editor.document().anchor == first.len + '    π needle then '.len
+	assert editor.document().anchor == first.len + '    '.len + prefix.len + 'then '.len
 	assert editor.document().selected_text() == 'needle'
 	// Two differently indented copies are ambiguous. Keep the old offset.
 	find_project_text(mut editor, 'needle')
@@ -1002,11 +1003,11 @@ fn check_project_refresh_indentation(root &string, capped bool) ! {
 	}
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_down, 0, '')
-	os.write_file(path, first + '    π needle plus needle\n' + line + '\t' + line + tail)!
+	os.write_file(path, first + '    ' + prefix + 'plus needle\n' + line + '\t' + line + tail)!
 	send(mut editor, platform.key_f5, 0, '')
 	settle_project_search(mut editor)
 	open_project_match(mut editor)
-	assert editor.document().anchor == first.len + '    π needle plus '.len
+	assert editor.document().anchor == first.len + '    '.len + prefix.len + 'plus '.len
 	assert editor.document().selected_text() == 'needle'
 }
 
@@ -1203,8 +1204,12 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
-	check_project_refresh_indentation(root, false)!
-	check_project_refresh_indentation(root, true)!
+	// Exercise an unclipped line, a cut inside the indentation, and
+	// a preview with the entire indentation outside its visible text.
+	for width in [1, 25, 48] {
+		check_project_refresh_indentation(root, false, width)!
+		check_project_refresh_indentation(root, true, width)!
+	}
 	check_project_refresh_moved_match(root)!
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!

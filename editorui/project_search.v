@@ -49,7 +49,7 @@ mut:
 	refresh_excerpt string
 	refresh_partial bool
 	refresh_column u32
-	refresh_ignore_indent bool
+	refresh_indent ?editorapp.ProjectMatchIndent
 	// macOS's search tab: its scroll offset in points, whether the results
 	// have the keyboard, and the files it shows that no tab has open.
 	scroll          f64
@@ -640,11 +640,13 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 		&& result.location.line - it.location.line <= u32(it.line_breaks))
 	search.refresh_partial = !search.file_scan_complete(&result.path)
 	search.refresh_excerpt = if !edited_line
-		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, false) == selected {
+		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, none) == selected {
 		result.excerpt.clone()
 	} else { ''.to_owned() }
-	search.refresh_ignore_indent = search.refresh_excerpt.len > 0
-		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, true) == selected
+	search.refresh_indent = if search.refresh_excerpt.len > 0
+		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
+		result.indent
+	} else { ?editorapp.ProjectMatchIndent(none) }
 }
 
 // Rerun the stored query without changing the field being edited. F5 also
@@ -1096,24 +1098,15 @@ fn (mut editor Editor) retain_dirty_search_paths() {
 	editor.project_search.pending_save_paths = pending
 }
 
-// Excerpts render each tab as one space. Count only leading indentation,
-// never whitespace inside the match or a clipped line's visible fragment.
-fn excerpt_indent(text &string) int {
-	mut indent := 0
-	for indent < text.len && (*text)[indent] == ` ` { indent++ }
-	return indent
-}
-
-fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32, ignore_indent bool) int {
-	indent := if ignore_indent { excerpt_indent(excerpt) } else { 0 }
-	if column <= u32(indent) { return -1 }
+fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, column u32, indent ?editorapp.ProjectMatchIndent) int {
 	mut found := -1
 	for index, result in search.matches {
 		if result.path != *path { continue }
-		if ignore_indent {
-			other := excerpt_indent(&result.excerpt)
-			if result.location.column <= u32(other) || result.location.column - u32(other) != column - u32(indent)
-				|| result.excerpt[other..] != (*excerpt)[indent..] { continue }
+		if original := indent {
+			other := result.indent
+			if column <= original.columns || result.location.column <= other.columns
+				|| result.location.column - other.columns != column - original.columns
+				|| result.excerpt[other.excerpt_bytes..] != (*excerpt)[original.excerpt_bytes..] { continue }
 		} else if result.location.column != column || result.excerpt != *excerpt { continue }
 		if found >= 0 { return -1 }
 		found = index
@@ -1123,9 +1116,9 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 	if search.refresh_excerpt.len == 0 { return -1 }
-	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, false)
-	if index < 0 && search.refresh_ignore_indent {
-		index = search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, true)
+	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, none)
+	if index < 0 && search.refresh_indent != none {
+		index = search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, search.refresh_indent)
 	}
 	if index >= 0 && search.refresh_partial && search.matches[index].ordinal != search.refresh_ordinal {
 		return -1
