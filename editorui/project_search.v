@@ -305,13 +305,14 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 	mut renamed := map[string]string{}
 	mut stale := map[string]bool{}
 	moved_root := move.retarget(&editor.project_search.files.root, destination)
-	// F5 retains folds and selection before their files have been scanned.
+	// F5 retains pending saves, folds and selection before their files have been scanned.
 	// Only paths with live matches can skip the scan at their new location.
 	mut has_matches := map[string]bool{}
 	defer { drop_owned(has_matches) }
 	if editor.project_search.refresh_path.len > 0 {
 		has_matches[editor.project_search.refresh_path.clone()] = false
 	}
+	for path, _ in editor.project_search.pending_save_paths { has_matches[path.clone()] = false }
 	for path in editor.project_search.folded { has_matches[path.clone()] = false }
 	for result in editor.project_search.matches { has_matches[result.path.clone()] = true }
 	for old, matched in has_matches {
@@ -346,6 +347,20 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 		editor.project_search.forget_scanned_path(&relative, folder)
 	}
 	editor.project_search.remove_search_results(&stale)
+	// Rebuild from the old names so a stale destination cannot remove
+	// the pending save that just moved into its place.
+	if editor.project_search.pending_save_paths.len > 0 && (renamed.len > 0 || stale.len > 0) {
+		mut pending := map[string]bool{}
+		for old, _ in editor.project_search.pending_save_paths {
+			if old in stale { continue }
+			if old in renamed {
+				pending[renamed[old].clone()] = true
+			} else {
+				pending[old.clone()] = true
+			}
+		}
+		editor.project_search.pending_save_paths = pending
+	}
 	if editor.project_search.refresh_path in renamed {
 		editor.project_search.refresh_path = renamed[editor.project_search.refresh_path].clone()
 	}

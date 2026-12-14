@@ -802,6 +802,50 @@ fn check_project_refresh_rename(root &string) ! {
 	}
 }
 
+fn check_project_refresh_rename_save(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		project := os.join_path(*root, 'rename during pending save')
+		os.mkdir_all(project)!
+		first := os.join_path(project, 'first.txt')
+		moved := os.join_path(project, 'moved.txt')
+		last := os.join_path(project, 'last.txt')
+		os.write_file(first, 'cat')!
+		os.write_file(last, 'cat')!
+		mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		editor.focus_document()
+		send(mut editor, 0, 0, 'draft ')
+		assert editor.document().text() == 'draft cat', editor.document().text()
+		find_project_text(mut editor, 'cat')
+		select_project_match_in(mut editor, 'last.txt', 0)
+		send(mut editor, `h`, cmd | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'dog')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, `1`, cmd, '')
+		send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_f2, 0, '')
+		assert editor.prompt == .rename_project_entry
+		send(mut editor, 0, 0, 'moved')
+		send(mut editor, platform.key_enter, 0, '')
+		editor.focus_document()
+		assert editor.document().path == os.real_path(moved), editor.document().path
+		assert editor.document().text() == 'draft cat', editor.document().text()
+		send(mut editor, `2`, cmd, '')
+		assert editor.project_match_paths().len == 0
+		os.write_file(moved, 'external')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status.contains('Saved 0 files.') && editor.status.contains('moved.txt'), editor.status
+		assert os.read_file(moved)! == 'external' && os.read_file(last)! == 'cat'
+		os.write_file(moved, 'cat')!
+		send(mut editor, `s`, cmd, '')
+		assert editor.status == 'Saved 2 files.' && !os.exists(first), editor.status
+		assert os.read_file(moved)! == 'draft cat' && os.read_file(last)! == 'dog'
+	}
+}
+
 fn check_project_refresh_moved_match(root &string) ! {
 	project := os.join_path(*root, 'refresh moved match')
 	os.mkdir_all(project)!
@@ -1124,6 +1168,7 @@ fn check_project_text_search(root &string) ! {
 	check_capped_refresh_excerpt(root)!
 	check_project_refresh_selection(root)!
 	check_project_refresh_rename(root)!
+	check_project_refresh_rename_save(root)!
 	check_open_project_match_disk_changes(root)!
 	check_project_search_refresh(root)!
 	check_project_stale_link(root)!
@@ -1838,7 +1883,7 @@ fn check_partial_search_undo(root &string) ! {
 		for transfer in [false, true] {
 			project := os.join_path(*root, 'partial search undo ${transfer}')
 			os.mkdir_all(project)!
-			first := os.join_path(project, 'first.txt')
+			mut first := os.join_path(project, 'first.txt')
 			last := os.join_path(project, 'last.txt')
 			os.write_file(first, 'cat cat')!
 			os.write_file(last, 'cat')!
@@ -1890,6 +1935,20 @@ fn check_partial_search_undo(root &string) ! {
 				send(mut editor, `a`, cmd, '')
 				send(mut editor, 0, 0, 'fox')
 				send(mut editor, platform.key_enter, cmd, '')
+				if close_first {
+					// Move the cached replacement before transferring it to a tab.
+					send(mut editor, `1`, cmd, '')
+					send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+					send(mut editor, platform.key_home, 0, '')
+					send(mut editor, platform.key_f2, 0, '')
+					assert editor.prompt == .rename_project_entry
+					send(mut editor, 0, 0, 'moved')
+					send(mut editor, platform.key_enter, 0, '')
+					editor.focus_document()
+					assert !os.exists(first)
+					first = os.join_path(project, 'moved.txt')
+					assert os.read_file(first)! == 'dog cat'
+				}
 				editor.open_path(first.clone())!
 				assert editor.document().text() == 'dog fox'
 				send(mut editor, `w`, cmd, '')
@@ -1928,7 +1987,7 @@ fn check_partial_search_undo(root &string) ! {
 			assert editor.project_match_paths().len == 0
 			os.write_file(first, 'external')!
 			send(mut editor, `s`, cmd, '')
-			assert editor.status.contains('Saved 0 files.') && editor.status.contains('first.txt'), editor.status
+			assert editor.status.contains('Saved 0 files.') && editor.status.contains('moved.txt'), editor.status
 			assert os.read_file(first)! == 'external' && editor.search_tab_unsaved()
 			os.write_file(first, 'cat cat')!
 			send(mut editor, `s`, cmd, '')
