@@ -1756,10 +1756,10 @@ fn check_search_draft_save_before_rescan(root &string, refresh_first bool) ! {
 	}
 }
 
-fn check_search_replacement_after_format(root &string) ! {
+fn check_search_replacement_after_format(root &string, refresh bool) ! {
 	$if macos {
 		cmd := platform.mod_super
-		project := os.join_path(*root, 'formatted replacement')
+		project := os.join_path(*root, 'formatted replacement ${refresh}')
 		os.mkdir_all(project)!
 		source := os.join_path(project, 'source.txt')
 		os.write_file(source, 'needle\n')!
@@ -1777,13 +1777,28 @@ fn check_search_replacement_after_format(root &string) ! {
 		assert editor.document().line_ending_label() == 'CRLF'
 		assert editor.search_tab_unsaved()
 		send(mut editor, `3`, cmd, '')
-		send(mut editor, platform.key_f5, 0, '')
-		settle_project_search(mut editor)
-		assert editor.project_match_paths().len == 0
-		assert editor.search_tab_unsaved()
+		if refresh {
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0
+			assert editor.search_tab_unsaved()
+		}
 		send(mut editor, `s`, cmd, '')
 		assert os.read_file(source)! == 'changed\r\n'
 		assert !editor.search_tab_unsaved()
+		// A stale replacement row must not save a draft after a formatted save.
+		send(mut editor, `2`, cmd, '')
+		send(mut editor, 0, 0, 'draft')
+		send(mut editor, `3`, cmd, '')
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == 'changed\r\n'
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().is_dirty()
+		send(mut editor, `z`, cmd, '')
+		assert !editor.document().is_dirty()
+		send(mut editor, `z`, cmd | platform.mod_shift, '')
+		assert editor.document().is_dirty() && !editor.search_tab_unsaved()
 	}
 }
 
@@ -4826,7 +4841,8 @@ fn check_project_search_replace(root &string) ! {
 	}
 	check_search_draft_save_before_rescan(root, false)!
 	check_search_draft_save_before_rescan(root, true)!
-	check_search_replacement_after_format(root)!
+	check_search_replacement_after_format(root, true)!
+	check_search_replacement_after_format(root, false)!
 	check_search_edit_after_undo(root)!
 	check_search_after_excluded_save_as(root)!
 	check_folder_search_after_external_save_as(root)!

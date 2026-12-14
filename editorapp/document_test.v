@@ -883,8 +883,16 @@ fn test_project_replacement_skips_format_changes_but_stops_at_manual_text() {
 	document.change_line_ending(.windows) or { panic(err) }
 	assert document.at_project_replacement(7)
 	assert !document.at_project_replacement(8)
+	checkpoint := document.project_history_checkpoint(7) or { panic('missing formatted replacement') }
+	assert document.at_checkpoint_since_save(&checkpoint)
+	assert document.project_history_checkpoint(8) == none
+	assert document.undo()
+	assert !document.at_checkpoint_since_save(&checkpoint)
+	assert document.redo()
+	assert document.at_checkpoint_since_save(&checkpoint)
 	document.insert('later') or { panic(err) }
 	document.change_line_ending(.unix) or { panic(err) }
+	assert document.project_history_checkpoint(7) == none
 	assert !document.at_project_replacement(7)
 	assert document.undo() && document.undo()
 	assert document.at_project_replacement(7)

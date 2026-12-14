@@ -159,8 +159,10 @@ pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoin
 	// step alone can associate this save point with the search.
 	transaction := d.last_applied_transaction_id() or { tb.Lamport{} }
 	if start == redo.len {
-		if d.undo_depth() == 0 { return none }
-		key := transaction.key()
+		// The text edit identifies the search, but the checkpoint must
+		// include any subsequent line-ending changes in the saved file.
+		text_transaction := d.last_text_transaction_id() or { return none }
+		key := text_transaction.key()
 		defer { drop_owned(key) }
 		current := d.transaction_history[key] or { return none }
 		if current.project_search_id != search_id { return none }
@@ -239,6 +241,14 @@ pub fn (mut checkpoint HistoryCheckpoint) record_history_move(d &Document, redo 
 	if d.undo_depth() + 1 != common_depth { return }
 	if d.buffer.history.redo_stack.len == 0 { return }
 	checkpoint.undone << d.buffer.history.redo_stack.last().clone()
+}
+
+fn (d &Document) last_text_transaction_id() ?tb.Lamport {
+	for index := d.undo_depth() - 1; index >= 0; index-- {
+		step := &d.buffer.history.undo_stack[index]
+		if step.transaction.edit_ids.len > 0 { return step.transaction_id() }
+	}
+	return none
 }
 
 fn (d &Document) last_applied_transaction_id() ?tb.Lamport {
