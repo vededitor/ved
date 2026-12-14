@@ -228,9 +228,12 @@ fn (editor &Editor) retained_search_draft(path &string) bool {
 }
 
 fn (mut editor Editor) refresh_discarded_search_tab(path &string) {
-	if editor.project_search_pending() || editor.retained_search_draft(path) {
-		if relative := editor.project_search_relative(path) {
-			drop_owned(relative)
+	// A completed scan may have used the draft instead of the disk file,
+	// even when the draft had no matches or supplied the overflow match.
+	if relative := editor.project_search_relative(path) {
+		defer { drop_owned(relative) }
+		if editor.project_search_pending() || relative in editor.project_search.seen
+			|| relative in editor.project_search.pending_save_paths {
 			editor.refresh_search_link(path, none)
 			return
 		}

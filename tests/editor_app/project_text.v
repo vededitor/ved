@@ -4991,6 +4991,47 @@ fn check_project_replace_limit_paste(root &string, separate bool, close_after_sa
 	}
 }
 
+fn check_project_replace_limit_discard(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for disk_count in [101, 99] {
+			project := os.join_path(*root, 'replace limit discard ${disk_count}')
+			os.mkdir_all(project)!
+			source := os.join_path(project, 'source.txt')
+			saved := 'cat\n'.repeat(disk_count)
+			os.write_file(source, saved.clone())!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			editor.open_path(source.clone())!
+			send(mut editor, `a`, cmd, '')
+			draft_count := if disk_count == 101 { 99 } else { 101 }
+			send(mut editor, 0, 0, 'cat\n'.repeat(draft_count))
+			find_project_text(mut editor, 'cat')
+			assert editor.project_match_paths().len == if disk_count == 101 { 99 } else { 100 }
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			send(mut editor, `2`, cmd, '')
+			send(mut editor, `w`, cmd, '')
+			assert editor.prompt == .confirm_discard
+			send(mut editor, `d`, 0, '')
+			// Replace All must wait for the disk results after discard.
+			send(mut editor, platform.key_enter, cmd, '')
+			assert !editor.search_tab_unsaved()
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == if disk_count == 101 { 100 } else { 99 }
+			send(mut editor, platform.key_enter, cmd, '')
+			if disk_count == 101 {
+				assert editor.status.contains('More than 100 matches'), editor.status
+				assert !editor.search_tab_unsaved() && os.read_file(source)! == saved
+			} else {
+				assert editor.search_tab_unsaved(), editor.status
+				send(mut editor, `s`, cmd, '')
+				assert os.read_file(source)! == 'dog\n'.repeat(disk_count)
+			}
+		}
+	}
+}
+
 fn check_project_replace_limit(root &string) ! {
 	$if macos {
 		project := os.join_path(*root, 'replace limit')
@@ -5031,6 +5072,7 @@ fn check_project_replace_limit(root &string) ! {
 // without a tab, unsaved, until Cmd+S saves them.
 fn check_project_search_replace(root &string) ! {
 	check_project_replace_limit(root)!
+	check_project_replace_limit_discard(root)!
 	for separate in [false, true] {
 		check_project_replace_limit_paste(root, separate, false, 99)!
 		check_project_replace_limit_paste(root, separate, true, 99)!
