@@ -1872,6 +1872,7 @@ fn check_partial_search_undo(root &string) ! {
 				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
 				send(mut editor, `z`, cmd | platform.mod_shift, '')
 				assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
+				assert editor.search_tab_unsaved()
 				send(mut editor, `z`, cmd, '')
 				assert editor.document().text() == 'dog cat' && !editor.document().is_dirty()
 				send(mut editor, `z`, cmd, '')
@@ -1889,12 +1890,26 @@ fn check_partial_search_undo(root &string) ! {
 				assert editor.document().text() == 'cat cat' && !editor.document().is_dirty()
 				send(mut editor, `z`, cmd | platform.mod_shift, '')
 				assert editor.document().text() == 'dog cat' && editor.document().is_dirty()
+				assert editor.search_tab_unsaved()
 				send(mut editor, `z`, cmd | platform.mod_shift, '')
-				assert editor.document().text() == 'dog dog'
+				assert editor.document().text() == 'dog dog' && editor.search_tab_unsaved()
 				send(mut editor, `z`, cmd, '')
 				send(mut editor, `z`, cmd, '')
 				assert editor.document().text() == 'cat cat' && !editor.document().is_dirty()
 			}
+			// The current query has no rows. Saving from Search must still
+			// check the redone replacement against the file on disk.
+			send(mut editor, `z`, cmd | platform.mod_shift, '')
+			find_project_text(mut editor, 'unrelated')
+			assert editor.project_match_paths().len == 0
+			os.write_file(first, 'external')!
+			send(mut editor, `s`, cmd, '')
+			assert editor.status.contains('Saved 0 files.') && editor.status.contains('first.txt'), editor.status
+			assert os.read_file(first)! == 'external' && editor.search_tab_unsaved()
+			os.write_file(first, 'cat cat')!
+			send(mut editor, `s`, cmd, '')
+			assert editor.status == 'Saved 1 file.' && !editor.search_tab_unsaved(), editor.status
+			assert os.read_file(first)! == 'dog cat'
 		}
 	}
 }

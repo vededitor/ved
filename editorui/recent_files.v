@@ -41,8 +41,9 @@ fn (mut editor Editor) save_tab(index int) ! {
 	// Check before atomic replacement gives the tab a new file identity.
 	refresh_links := editor.project_search.has_edited_link(&editor.tabs[index].document.path)
 	editor.project.save_tracked_document(mut editor.tabs[index].document)!
-	if editor.tabs[index].saved_search.tab_id != 0 {
-		if checkpoint := editor.tabs[index].document.project_history_checkpoint(editor.tabs[index].saved_search.tab_id) {
+	search_id := editor.tabs[index].saved_search.tab_id
+	if search_id != 0 {
+		if checkpoint := editor.tabs[index].document.checkpoint_after_project_save(search_id) {
 			editor.tabs[index].saved_search.checkpoint = checkpoint
 		}
 	}

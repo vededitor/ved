@@ -176,6 +176,19 @@ pub fn (d &Document) project_history_checkpoint(search_id u64) ?HistoryCheckpoin
 	}
 }
 
+// Only replacements still ahead of the save point become pending again
+// when redone. Leave the saved transactions and unrelated edits alone.
+pub fn (mut d Document) checkpoint_after_project_save(search_id u64) ?HistoryCheckpoint {
+	checkpoint := d.project_history_checkpoint(search_id)?
+	for step in checkpoint.saved_redo {
+		key := step.transaction_id().key()
+		mut entry := d.transaction_history[key]
+		entry.search_baseline = d.baseline_generation
+		d.transaction_history[key] = entry
+	}
+	return checkpoint
+}
+
 // Undo and Redo can return to the same transaction at a new revision.
 // A separate edit at the same depth has a different transaction ID.
 pub fn (d &Document) at_checkpoint_since_save(checkpoint &HistoryCheckpoint) bool {
