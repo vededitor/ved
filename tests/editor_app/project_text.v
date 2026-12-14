@@ -1114,6 +1114,38 @@ fn check_capped_refresh_excerpt(root &string) ! {
 	}
 }
 
+fn check_project_refresh_spacing(root &string) ! {
+	$if macos {
+		for mode in ['unique', 'duplicate before', 'duplicate after'] {
+			project := os.join_path(*root, 'refresh spacing ${mode}')
+			os.mkdir_all(project)!
+			path := os.join_path(project, 'notes.txt')
+			first := 'needle first\n'
+			line := 'π needle then needle\n'
+			extra := 'π  needle then needle\n'
+			before := if mode == 'duplicate before' { extra } else { '' }
+			after := if mode == 'duplicate after' { extra } else { '' }
+			os.write_file(path, first + line + before)!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			find_project_text(mut editor, ' *needle')
+			send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+			settle_project_search(mut editor)
+			editor.select_project_match(2)
+			// The second occurrence in the unrelated line takes the old offset.
+			other := 'π needle plus needle\n'
+			os.write_file(path, first + other + 'π\t   needle then   needle\n' + after)!
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			open_project_match(mut editor)
+			expected := if mode != 'unique' { first.len + 'π needle plus'.len } else {
+				first.len + other.len + 'π\t   needle then'.len
+			}
+			assert editor.document().anchor == expected, project
+		}
+	}
+}
+
 fn check_project_refresh_regex_indent(root &string) ! {
 	$if macos {
 		for deepen in [false, true] {
@@ -1399,6 +1431,7 @@ fn check_project_text_search(root &string) ! {
 	check_project_search_resume_boundary()!
 	check_project_search_newlines(root)!
 	check_project_multiline_query(root)!
+	check_project_refresh_spacing(root)!
 	check_project_refresh_regex_indent(root)!
 	check_project_refresh_leading_space(root)!
 	// Exercise an unclipped line, a cut inside the indentation, and
