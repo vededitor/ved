@@ -2059,7 +2059,8 @@ fn check_project_replacement_history(root &string) ! {
 		for route in ['path', 'result', 'preview', 'saved result', 'refreshed result',
 			'changed after save', 'recreated after save', 'changed before refresh', 'changed before retry',
 			'recreated before retry', 'permissions before open', 'permissions before refresh',
-			'permissions before retry'] {
+			'permissions before retry', 'same size before open', 'same size before refresh',
+			'same size before retry'] {
 			project := os.join_path(*root, 'project replacement history ' + route)
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'note.txt')
@@ -2075,6 +2076,10 @@ fn check_project_replacement_history(root &string) ! {
 			if route !in ['path', 'result', 'preview'] {
 				send(mut editor, `s`, cmd, '')
 				assert !editor.search_tab_unsaved() && os.read_file(path)! == 'dog dog'
+				if route.starts_with('same size ') {
+					check_same_size_search_edit(mut editor, &path, route)!
+					continue
+				}
 				if route.starts_with('permissions ') { os.chmod(path, 0o444)! }
 				if route == 'permissions before retry' {
 					send(mut editor, `a`, cmd, '')
@@ -2167,6 +2172,36 @@ fn check_project_replacement_history(root &string) ! {
 			send(mut editor, `z`, cmd | platform.mod_shift, '')
 			assert editor.document().text() == 'dog dog' && editor.document().is_dirty()
 		}
+	}
+}
+
+// Change just the second match in place. The file still has the same size
+// and identity, but treating this as a permission-only change would lose text.
+fn check_same_size_search_edit(mut editor editorui.Editor, path &string, route string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		os.write_file(*path, 'dog cat')!
+		os.chmod(path.clone(), 0o444)!
+		if route == 'same size before refresh' {
+			send(mut editor, platform.key_f5, 0, '')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths() == ['note.txt']
+			open_project_match(mut editor)
+			assert editor.document().selected_text() == 'cat'
+		} else {
+			if route == 'same size before retry' {
+				send(mut editor, `a`, cmd, '')
+				send(mut editor, 0, 0, 'fox')
+				send(mut editor, platform.key_enter, cmd, '')
+				assert editor.status.contains('match changed'), editor.status
+				assert !editor.search_tab_unsaved()
+			}
+			editor.open_path(path.clone())!
+		}
+		assert editor.document().text() == 'dog cat' && !editor.document().is_dirty(), route
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == 'dog cat' && !editor.document().is_dirty(), route
+		assert os.read_file(*path)! == 'dog cat'
 	}
 }
 
