@@ -1027,15 +1027,22 @@ fn check_project_refresh_trailing_whitespace(root &string) ! {
 
 fn check_project_refresh_whitespace_twins(root &string) ! {
 	$if macos {
-		for reindent in [false, true] {
-			project := os.join_path(*root, 'refresh whitespace twins ${reindent}')
+		// Each pair swaps two results with identical trimmed previews.
+		for scenario in ['trim', 'reindent', 'tabs'] {
+			project := os.join_path(*root, 'refresh whitespace twins ${scenario}')
 			os.mkdir_all(project)!
 			path := os.join_path(project, 'notes.txt')
 			first := 'needle first\n'
-			// Only one end of the line changes. The other still distinguishes
-			// the selected occurrence from its otherwise identical neighbor.
-			before := if reindent { 'needle  \nneedle\n' } else { '  needle \nneedle \n' }
-			after := if reindent { '\tneedle\n\tneedle  \n' } else { 'needle\n  needle\n' }
+			before := match scenario {
+				'trim' { '  needle \nneedle \n' }
+				'reindent' { 'needle  \nneedle\n' }
+				else { '\tneedle\n needle\n' }
+			}
+			after := match scenario {
+				'trim' { 'needle\n  needle\n' }
+				'reindent' { '\tneedle\n\tneedle  \n' }
+				else { ' needle\n\tneedle\n' }
+			}
 			os.write_file(path, first + before)!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 			editor.open_path(project.clone())!

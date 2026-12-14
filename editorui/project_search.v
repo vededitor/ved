@@ -47,6 +47,7 @@ mut:
 	refresh_start int
 	refresh_ordinal int
 	refresh_excerpt string
+	refresh_indent_hash u64
 	refresh_line_hash u64
 	refresh_trimmed_hash u64
 	refresh_partial bool
@@ -635,6 +636,7 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_start = result.range.start
 	search.refresh_ordinal = result.ordinal
 	search.refresh_column = result.location.column
+	search.refresh_indent_hash = result.indent.source_hash
 	search.refresh_line_hash = result.line_hash
 	search.refresh_trimmed_hash = result.trimmed_hash
 	// Replacements update ranges and columns but leave the original excerpt
@@ -1123,10 +1125,10 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 			result.line_hash == search.refresh_line_hash
 		}
 		if !same_context { continue }
-		// When trimming makes two lines identical, prefer the one
-		// that kept more of the original whitespace. The column tracks
-		// indentation and the line hash includes trailing whitespace.
-		preserved := int(result.location.column == column) + int(result.line_hash == search.refresh_line_hash)
+		// Identical previews can hide different tabs and spaces. Prefer
+		// matches that preserve the original indentation or trailing whitespace.
+		preserved := int(result.indent.source_hash == search.refresh_indent_hash)
+			+ int(result.line_hash == search.refresh_line_hash)
 		if preserved > best_preserved {
 			best_preserved = preserved
 			same_line = index

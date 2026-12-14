@@ -17,6 +17,7 @@ const project_text_max_bytes = 4 * 1024 * 1024
 pub struct ProjectMatchIndent {
 pub:
 	columns u32
+	source_hash u64
 	excerpt_bytes int
 }
 
@@ -132,6 +133,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 	if matches.len == 0 { return }
 	mut line_start := 0
 	mut content_start := -1
+	mut indent_hash := u64(0)
 	mut line_hash := u64(0)
 	mut trimmed_line_hash := u64(0)
 	mut line_end := text.index('\n') or { text.len }
@@ -156,6 +158,9 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 		if content_start < 0 {
 			content_start = line_start
 			for content_start < line_end && (*text)[content_start] in [` `, `\t`] { content_start++ }
+			// The preview renders tabs as spaces. Keep the original prefix
+			// distinguishable even when it is clipped from the preview.
+			indent_hash = hash.sum64_string((*text)[line_start..content_start], 0)
 			// Hash once per matched line, excluding indentation. A clipped
 			// excerpt can look identical to one from a different line.
 			line_hash = hash.sum64_string((*text)[content_start..line_end], 0)
@@ -181,7 +186,7 @@ fn append_project_segment(text &string, path &string, query &string, options Sea
 			trimmed_hash = continuation_hash(&continuation, trimmed_line_hash)
 			context_hash = hash.sum64_string(continuation, line_hash)
 		}
-		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start)
+		excerpt, indent := project_match_excerpt(text, line_start, content_start, line_end, found.start, indent_hash)
 		results << ProjectTextMatch{
 			ordinal: next_ordinal + index
 			path: path.clone()
@@ -213,7 +218,7 @@ fn continuation_hash(text &string, seed u64) u64 {
 	return hash.sum64(content, seed)
 }
 
-fn project_match_excerpt(text &string, start int, content_start int, end int, offset int) (string, ProjectMatchIndent) {
+fn project_match_excerpt(text &string, start int, content_start int, end int, offset int, indent_hash u64) (string, ProjectMatchIndent) {
 	left := floor_boundary(text, imax(start, offset - 64))
 	right := floor_boundary(text, imin(end, offset + 160))
 	prefix := if left > start { '…' } else { '' }
@@ -221,6 +226,7 @@ fn project_match_excerpt(text &string, start int, content_start int, end int, of
 	// Keep the ellipsis when it stands for clipped content.
 	indent := ProjectMatchIndent{
 		columns: u32(content_start - start)
+		source_hash: indent_hash
 		excerpt_bytes: if left <= content_start { prefix.len + imin(content_start, right) - left } else { 0 }
 	}
 	return prefix + (*text)[left..right].replace('\t', ' ') + suffix, indent
