@@ -1659,6 +1659,7 @@ fn check_edit_after_replace(root &string, open_only bool, replacement string) ! 
 		assert !editor.search_tab_unsaved()
 		if open_only { assert editor.project_match_paths().len == 0 }
 		send(mut editor, `2`, cmd, '')
+		assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
 		send(mut editor, `z`, cmd, '')
 		settle_project_search(mut editor)
 		assert editor.document().text() == replacement && editor.search_tab_unsaved()
@@ -4708,6 +4709,8 @@ fn check_project_search_replace(root &string) ! {
 	check_capped_open_file_close(root)!
 	for open_only in [true, false] {
 		check_edit_after_replace(root, open_only, 'changed')!
+		// The later draft starts with the replacement at the same offset.
+		check_edit_after_replace(root, open_only, 'unrelated')!
 		check_edit_after_replace(root, open_only, '')!
 	}
 	check_search_edit_after_undo(root)!

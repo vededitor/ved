@@ -646,11 +646,11 @@ fn (editor &Editor) search_saves_tab(index int) bool {
 		if result.path != relative { continue }
 		if !check_draft { return true }
 		matched = true
-		if replacement := result.replacement {
+		if result.replacement != none {
+			// A later draft can repeat the replacement at the same offset.
+			// The transaction check above already covers the replacement itself.
 			replaced = true
-			// An empty range matches any text at that position. Only the
-			// deletion transaction itself can qualify this row for saving.
-			if replacement.len == 0 { continue }
+			continue
 		}
 		if document.project_match_is_current(&result, &editor.project_search.searched,
 			editor.project_search_options) { return true }
