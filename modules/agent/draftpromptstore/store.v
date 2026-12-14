@@ -19,7 +19,7 @@ pub const max_label_chars = 250
 // The application adapter supplies KVP, ACP JSON codecs, workspace queries
 // and background persistence. No workspace or editor borrow escapes a call.
 pub interface DraftHost {
- read_value(string, string) !?string
+ read_value(string, string) !OptionalText
  write_value(string, string, string) !
  delete_value(string, string) !
  decode_blocks(string) ![]acpcontent.ContentBlockV2
@@ -29,6 +29,12 @@ pub interface DraftHost {
  agent_display_name(string) ?string
  log_error(string)
 }
+// Distinguish a missing persisted draft from a storage error.
+pub struct OptionalText {
+pub:
+ value ?string
+}
+
 pub struct LiveEditor {
 pub:
  present bool
@@ -40,7 +46,7 @@ pub fn read(host &DraftHost, thread_id string) ?[]acpcontent.ContentBlockV2 {
   host.log_error(err.msg())
   return none
  }
- value := raw or { return none }
+ value := raw.value or { return none }
  return host.decode_blocks(value) or {
   host.log_error(err.msg())
   return none

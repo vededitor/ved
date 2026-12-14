@@ -191,7 +191,7 @@ pub:
     predictions []SettledEditPrediction
 }
 
-pub struct SubmitEditPredictionSettledResponse {
+pub struct EditPredictionRecentFile {
 pub:
     path arc.Arc[string]
     // Rust wire attribute: #[serde(default, skip_serializing_if = "Option::is_none")]

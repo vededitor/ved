@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module lspinputhandler
 
+import encoding.utf8
+
 pub const incoming_queue_capacity = 128
 pub const header_delimiter = '\r\n\r\n'
 pub const content_len_header = 'Content-Length: '
@@ -44,12 +46,12 @@ pub fn read_headers(mut host InputHost) !string {
   line := host.read_until(10)!
   if line.len == 0 { return error('Unexpected EOF reading LSP headers') }
   header << line
-  if header.len >= 4 && header[header.len - 4..] == [u8(13), 10, 13, 10] {
+  if header.len >= 4 && header[header.len - 4] == 13 && header[header.len - 3] == 10 && header[header.len - 2] == 13 && header[header.len - 1] == 10 {
    break
   }
  }
  value := header.bytestr()
- if !value.is_valid_utf8() { return error('Invalid UTF-8 LSP headers') }
+ if !utf8.validate_str(value) { return error('Invalid UTF-8 LSP headers') }
  return value
 }
 
@@ -79,9 +81,9 @@ pub fn read_message(mut host InputHost) ! {
  bytes := host.read_exact(length)!
  if bytes.len != length { return error('Unexpected EOF reading LSP body') }
  value := bytes.bytestr()
- if value.is_valid_utf8() {
-  host.trace(value)
-  host.incoming_io(value)
+ if utf8.validate_str(value) {
+  host.trace(value.clone())
+  host.incoming_io(value.clone())
  }
  if incoming := host.parse_incoming(&bytes) {
   host.send_incoming(incoming)!
@@ -96,7 +98,7 @@ pub fn read_message(mut host InputHost) ! {
   }
   return
  }
- if !value.is_valid_utf8() { return error('Invalid UTF-8 LSP message') }
+ if !utf8.validate_str(value) { return error('Invalid UTF-8 LSP message') }
  host.warn('Failed to parse LSP message: ${value}')
 }
 

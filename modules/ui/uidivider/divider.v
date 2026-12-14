@@ -54,20 +54,20 @@ pub fn (d Divider) resolve_color(theme Theme) u32 {
 
 // Render the one-pixel divider using V UI views, rather than a GPUI path.
 // A dashed line has a four-pixel stroke and a two-pixel gap.
-pub fn (d Divider) render(id string, x f32, y f32, width f32, height f32, rem f32, theme Theme) ui.Element {
+pub fn (d Divider) render(id string, x f64, y f64, width f64, height f64, rem f64, theme Theme) ui.Element {
  color := d.resolve_color(theme)
- inset := if d.inset { rem * 0.375 } else { f32(0) }
+ inset := if d.inset { rem * 0.375 } else { f64(0) }
  horizontal := d.direction == .horizontal
- length := f32(math.max(0, if horizontal { width - 2 * inset } else { height - 2 * inset }))
+ length := f64(math.max(0, if horizontal { width - 2 * inset } else { height - 2 * inset }))
  mut pieces := []ui.Element{}
- mut offset := f32(0)
+ mut offset := f64(0)
  for offset < length {
-  span := if d.style == .solid { length } else { f32(math.min(4, length - offset)) }
+  span := if d.style == .solid { length } else { f64(math.min(4, length - offset)) }
   frame := if horizontal { ui.rect(inset + offset, 0, span, 1) } else { ui.rect(0, inset + offset, 1, span) }
   pieces << ui.view('divider-segment-${offset}', frame, ui.BoxStyle{bg: color}, []ui.Element{})
-  offset += if d.style == .solid { length } else { f32(6) }
+  offset += if d.style == .solid { length } else { f64(6) }
  }
- return ui.view(id, ui.rect(x, y, if horizontal { width } else { f32(1) }, if horizontal { f32(1) } else { height }), ui.BoxStyle{transparent: true}, pieces)
+ return ui.view(id, ui.rect(x, y, if horizontal { width } else { f64(1) }, if horizontal { f64(1) } else { height }), ui.BoxStyle{transparent: true}, pieces)
 }
 
 // Component preview: default, border, inset and dashed in both orientations.
