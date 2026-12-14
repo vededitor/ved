@@ -397,12 +397,7 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 		search := editor.search_view_tab() or { return false }
 		if editor.tabs[search].navigation_id != origin.tab_id
 			|| editor.search_buffer_index(&origin.path) != none { return false }
-		if document.is_dirty() {
-			if !editor.tabs[index].document.restore_discarded_transaction(&origin.checkpoint) { return false }
-		} else {
-			transaction := document.last_applied_transaction_id() or { return false }
-			if transaction != origin.checkpoint.transaction { return false }
-		}
+		if !editor.tabs[index].document.restore_saved_checkpoint(&origin.checkpoint) { return false }
 		return editor.tabs[index].document.retain_saved_history()
 	}
 	return false
@@ -410,8 +405,6 @@ fn (mut editor Editor) can_return_search_document(index int) bool {
 
 fn (mut editor Editor) return_last_tab_to_search() {
 	mut previous := editor.tabs.pop()
-	// Later edits undone in the closing tab do not belong to Project Search.
-	previous.document.discard_redo()
 	editor.project_search.buffers << SearchViewBuffer{
 		absolute_path: previous.document.path.clone()
 		document: previous.document
