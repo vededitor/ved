@@ -1,0 +1,97 @@
+{
+  "module": "remotecommand",
+  "rank": 1066,
+  "source_path": "crates/remote/src/command.rs",
+  "source_blob": "3696a2d4200ad2a1b4de8cd102dce1491f74c8da",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      87
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl RemoteCommand",
+      "rust": "retain_valid_env",
+      "source_line": 16,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "retain_valid_env"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteCommand",
+      "rust": "encode",
+      "source_line": 26,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "encode"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteCommand",
+      "rust": "read",
+      "source_line": 35,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "read"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "stdio_launcher_command",
+      "source_line": 50,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "stdio_launcher_command"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "home_stdio_launcher_command",
+      "source_line": 57,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "home_stdio_launcher_command"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "home_relative_path",
+      "source_line": 74,
+      "file": "remotecommand/command.v",
+      "symbols": [
+        "home_relative_path"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "V io.Reader and io.read_full consume exactly the length header and JSON payload. Strict json2 decoding and the shared utiljson field check enforce the required fields and reject duplicate command fields.",
+    "The WSL transport now uses the command encoder, environment name filtering and shellutil quoting directly. The tests inspect command templates and frames without launching WSL."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "remotecommand/behavior_test.v"
+    ],
+    "test_functions": 6,
+    "integration": [
+      "wsltransport/transport_test.v",
+      "shellutil/behavior_test.v",
+      "clienttelemetry/telemetry_test.v",
+      "collabeventsapi/behavior_test.v"
+    ],
+    "execution": "Normal and ASan/UBSan for remotecommand and WSL transport with leak detection disabled on macOS. Shell and telemetry regression suites passed with ownership checking.",
+    "ownership_positive": "remotecommand/ownership_fixtures/positive.v.txt",
+    "ownership_rejections": [
+      "remotecommand/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}

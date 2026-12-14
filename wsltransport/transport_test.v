@@ -1,5 +1,6 @@
 module wsltransport
 
+import encoding.binary
 import json2
 import relpath
 import remotetransport
@@ -48,7 +49,6 @@ mut:
 	downloads       []OptionalText
 	versions        Globals = Globals{ channel: .stable, version: '1.2.3', server_directory: '.local/share/zed' }
 	directory_tasks []DirectoryTask
-	encoded         []RemoteCommand
 	proxy_spawned   int
 	ticks           u64
 	env             map[string]string
@@ -207,30 +207,6 @@ fn (mut host TestHost) await_directory(task &WslResource) ! {
 	assert task.id == 9 && host.directory_tasks.len == 1
 	work := host.directory_tasks.pop()
 	run_directory_upload(work, mut host)!
-}
-
-fn (mut host TestHost) retain_valid_env(mut command RemoteCommand) {
-	for key in command.env.keys() {
-		if key.contains('=') || key.contains('\x00') || command.env[key].contains('\x00') {
-			command.env.delete(key)
-		}
-	}
-}
-
-fn (mut host TestHost) home_stdio_launcher(kind shellutil.ShellKind, home &OptionalText, binary &string) !string {
-	if value := home.value {
-		path := '${value.trim_right('/')}/${*binary}'
-		quoted := kind.try_quote(&path) or { return error('quote failed') }
-		return 'exec ${quoted.to_string()} exec'
-	}
-	quoted := kind.try_quote(binary) or { return error('quote failed') }
-	if kind == .nushell { return 'exec (\$env.HOME | path join ${quoted.to_string()}) exec' }
-	return 'exec "\$HOME"/${quoted.to_string()} exec'
-}
-
-fn (mut host TestHost) encode_remote_command(command &RemoteCommand) ![]u8 {
-	host.encoded << command.clone()
-	return json2.encode(*command).bytes()
 }
 
 fn fixture_connection() WslRemoteConnection {
@@ -431,9 +407,10 @@ fn check_stdio_case(value &StdioCase) {
 	assert result.template.args.contains(value.working or { '~' })
 	assert result.template.args.contains('--user') == (value.user != none)
 	assert !result.template.args.join(' ').contains('secret')
-	assert host.encoded.len == 1 && host.encoded[0].working_dir == none && host.encoded[0].env.len == 1
-	assert host.encoded[0].args == ['--token=argument-secret'] && host.encoded[0].env['API_KEY'] == 'agent-secret'
-	decoded := json2.decode[RemoteCommand](result.payload.bytestr()) or { panic(err) }
+	assert binary.little_endian_u32(result.payload) == result.payload.len - 4
+	decoded := json2.decode[RemoteCommand](result.payload[4..].bytestr(), strict: true) or { panic(err) }
+	assert decoded.program == 'agent' && decoded.args == ['--token=argument-secret']
+	assert decoded.env['API_KEY'] == 'agent-secret'
 	assert decoded.working_dir == none && decoded.env.len == 1
 }
 

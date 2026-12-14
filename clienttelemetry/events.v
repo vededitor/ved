@@ -4,6 +4,7 @@ module clienttelemetry
 
 import eventcoalescer
 import json2
+import utiljson
 import encoding.utf8
 import math
 import strconv
@@ -88,7 +89,7 @@ pub fn (event &EventWrapper) clone() EventWrapper {
 pub fn parse_flexible_event(text &string) !FlexibleEvent {
 	object := json2.decode[map[string]json2.Any](*text, strict: true)!
 	known := ['event_type', 'event_properties']
-	reject_duplicate_fields(text, &known)!
+	utiljson.reject_duplicate_fields(text, &known)!
 	event_type := object['event_type'] or { return error('missing event_type') }
 	properties := object['event_properties'] or { return error('missing event_properties') }
 	if event_type !is string || properties !is map[string]json2.Any {
@@ -101,7 +102,7 @@ pub fn parse_flexible_event(text &string) !FlexibleEvent {
 pub fn parse_event_wrapper(text &string) !EventWrapper {
 	object := json2.decode[map[string]json2.Any](*text, strict: true)!
 	known := ['signed_in', 'milliseconds_since_first_event', 'type', 'event_type', 'event_properties']
-	reject_duplicate_fields(text, &known)!
+	utiljson.reject_duplicate_fields(text, &known)!
 	has_milliseconds := 'milliseconds_since_first_event' in object
 	kind := object['type'] or { return error('missing type') }
 	signed_in := object['signed_in'] or { return error('missing signed_in') }
@@ -115,47 +116,6 @@ pub fn parse_event_wrapper(text &string) !EventWrapper {
 	}
 	milliseconds := strconv.parse_int(wire.milliseconds_since_first_event.raw, 10, 64)!
 	return EventWrapper{ signed_in: wire.signed_in, milliseconds_since_first_event: milliseconds, event_type: wire.event_type.clone(), event_properties: wire_properties(wire.event_properties) }
-}
-
-// Scan only the already-validated root object. Serde rejects duplicate struct
-// fields but accepts repeated keys inside an event's arbitrary property maps.
-fn reject_duplicate_fields(text &string, known &[]string) ! {
-	mut seen := map[string]bool{}
-	mut depth := 0
-	mut cursor := 0
-	for cursor < text.len {
-		character := (*text)[cursor]
-		if character == `"` {
-			key_start := cursor
-			cursor++
-			for cursor < text.len {
-				if (*text)[cursor] == `\\` {
-					cursor += 2
-					continue
-				}
-				if (*text)[cursor] == `"` {
-					cursor++
-					break
-				}
-				cursor++
-			}
-			if depth == 1 {
-				mut after := cursor
-				for after < text.len && (*text)[after] in [` `, `\t`, `\n`, `\r`] { after++ }
-				if after < text.len && (*text)[after] == `:` {
-					key := json2.decode[string]((*text)[key_start..cursor].clone(), strict: true)!
-					if key in *known {
-						if key in seen { return error('duplicate field `${key}`') }
-						seen[key] = true
-					}
-				}
-			}
-			continue
-		}
-		if character in [`{`, `[`] { depth++ }
-		if character in [`}`, `]`] { depth-- }
-		cursor++
-	}
 }
 
 fn optional_string_json(value ?string) string {

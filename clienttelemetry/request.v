@@ -3,6 +3,7 @@ module clienttelemetry
 
 import encoding.utf8
 import json2
+import utiljson
 
 struct RawBatch {
 	events string @[raw]
@@ -22,7 +23,7 @@ pub fn parse_event_request(bytes &[]u8) !EventRequestBody {
 	known := ['system_id', 'installation_id', 'session_id', 'metrics_id', 'is_staff',
 		'app_version', 'os_name', 'os_version', 'desktop_environment', 'architecture',
 		'release_channel', 'events']
-	reject_duplicate_fields(&text, &known)!
+	utiljson.reject_duplicate_fields(&text, &known)!
 	for key in ['system_id', 'installation_id', 'session_id', 'metrics_id', 'os_version',
 		'desktop_environment', 'release_channel'] {
 		if item := fields[key] {

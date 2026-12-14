@@ -216,9 +216,6 @@ mut:
 	spawn_directory(task DirectoryTask) TaskHandle
 	await_proxy(task &WslResource) !int
 	await_directory(task &WslResource) !
-	retain_valid_env(mut command RemoteCommand)
-	home_stdio_launcher(kind shellutil.ShellKind, home &OptionalText, binary &string) !string
-	encode_remote_command(command &RemoteCommand) ![]u8
 }
 
 fn clone_optional(value ?string) ?string {

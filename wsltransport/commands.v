@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module wsltransport
 
+import remotecommand
 import shellbuilder
 import shellutil
 import sync.arc
@@ -62,17 +63,20 @@ pub fn (connection &WslRemoteConnection) build_stdio_command(input RemoteCommand
 	return build_stdio_command(connection, input, mut host)!
 }
 
-pub fn build_stdio_command(connection &WslRemoteConnection, input RemoteCommand, mut host Host) !StdioCommand {
+pub fn build_stdio_command(connection &WslRemoteConnection, input RemoteCommand, mut _ Host) !StdioCommand {
 	if connection.remote_binary_path.len == 0 { return error('Remote binary path not set') }
-	mut command := input
-	host.retain_valid_env(mut command)
-	directory := command_startup_directory(&command)
-	command.working_dir = none
+	directory := command_startup_directory(&input)
+	// WSL receives the working directory separately through --cd.
+	mut command := remotecommand.RemoteCommand{
+		program: input.program
+		args: input.args
+		env: input.env
+	}
+	command.retain_valid_env()
 	binary := connection.remote_binary_path[0].get().text()
-	home := OptionalText{ value: clone_optional(connection.home_dir) }
-	exec := host.home_stdio_launcher(connection.shell_kind, &home, &binary)!
+	exec := remotecommand.home_stdio_launcher_command(connection.shell_kind, clone_optional(connection.home_dir), &binary)!
 	template := wsl_shell_command(&connection.options, &connection.login_shell, exec, directory)
-	return StdioCommand{ template: template, payload: host.encode_remote_command(&command)! }
+	return StdioCommand{ template: template, payload: command.encode()! }
 }
 
 fn command_startup_directory(command &RemoteCommand) string {

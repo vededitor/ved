@@ -3,7 +3,6 @@ module wsltransport
 
 import os
 import remotetransport
-import shellutil
 
 pub struct MissingHost {}
 
@@ -124,22 +123,5 @@ pub fn (_ &MissingHost) await_proxy(task &WslResource) !int {
 
 pub fn (_ &MissingHost) await_directory(task &WslResource) ! {
 	_ = task.id
-	return missing()
-}
-
-pub fn (_ &MissingHost) retain_valid_env(mut command RemoteCommand) {
-	_ = command.env.len
-	panic('WSL remote command validation adapter is not connected')
-}
-
-pub fn (_ &MissingHost) home_stdio_launcher(kind shellutil.ShellKind, home &OptionalText, binary &string) !string {
-	_ = kind
-	_ = home.value
-	_ = binary.len
-	return missing()
-}
-
-pub fn (_ &MissingHost) encode_remote_command(command &RemoteCommand) ![]u8 {
-	_ = command.program.len
 	return missing()
 }
