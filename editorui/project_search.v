@@ -566,6 +566,11 @@ fn (search &ProjectTextSearch) truncated() bool {
 	return search.overflow_path.len > 0
 }
 
+// A capped scan can resume inside the probe file or reach unseen files.
+fn (search &ProjectTextSearch) may_resume_file(path &string) bool {
+	return search.truncated() && (*path == search.overflow_path || *path !in search.seen)
+}
+
 // The discarded probe may be the first match of a file or follow a
 // partial set of excerpts. Revisit that file before declaring completion.
 fn (mut search ProjectTextSearch) retry_overflow() {
@@ -614,7 +619,8 @@ fn (mut editor Editor) advance_project_search() {
 	$if macos {
 		for i := editor.project_search.folded.len - 1; i >= 0; i-- {
 			path := editor.project_search.folded[i]
-			if !editor.project_search.matches.any(it.path == path) {
+			if !editor.project_search.may_resume_file(&path)
+				&& !editor.project_search.matches.any(it.path == path) {
 				editor.project_search.folded.delete(i)
 			}
 		}
@@ -649,8 +655,11 @@ fn (search &ProjectTextSearch) unique_excerpt(path &string, excerpt &string, col
 
 fn (mut editor Editor) restore_project_match() {
 	defer {
-		editor.project_search.refresh_path = ''
-		editor.project_search.refresh_excerpt = ''
+		if editor.project_search.chosen
+			|| !editor.project_search.may_resume_file(&editor.project_search.refresh_path) {
+			editor.project_search.refresh_path = ''
+			editor.project_search.refresh_excerpt = ''
+		}
 	}
 	// Navigation during the scan takes precedence over the old selection.
 	if editor.project_search.chosen { return }

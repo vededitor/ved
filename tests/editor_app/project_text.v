@@ -3276,6 +3276,7 @@ fn check_project_search_replace(root &string) ! {
 	}
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
 	check_refreshed_project_selection_after_unignore(root)!
+	check_capped_refresh_state(root)!
 	check_resumed_project_deletions(root)!
 	check_project_search_ignore_limit(root)!
 	check_project_search_ignore_changes(root)!
@@ -3316,6 +3317,40 @@ fn check_refreshed_project_selection_after_unignore(root &string) ! {
 		assert editor.project_match_paths() == ['a.txt', 'b.txt', 'b.txt']
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(last)
+		assert editor.document().anchor == 'cat then '.len
+	}
+}
+
+fn check_capped_refresh_state(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'capped refresh state')
+		os.mkdir_all(project.clone())!
+		if !init_project_test_repository(&project)! { return }
+		first := os.join_path(project, 'a.txt')
+		selected := os.join_path(project, 'b.txt')
+		os.write_file(selected, 'cat then cat')!
+		os.write_file(os.join_path(project, 'c.txt'), 'cat')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'cat')
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		assert editor.folded_search_files() == ['b.txt', 'c.txt']
+		editor.select_project_match(1)
+		// F5 stops on the first match in b.txt, before scanning c.txt.
+		os.write_file(first, 'cat\n'.repeat(100))!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().filter(it == 'a.txt').len == 100
+		// Retained folds outside the page must not turn Fold All into Unfold All.
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		assert 'a.txt' in editor.folded_search_files()
+		os.write_file(os.join_path(project, '.gitignore'), 'a.txt\n')!
+		wait_for_search_ignore_state(mut editor, &first, true)!
+		assert editor.project_match_paths() == ['b.txt', 'b.txt', 'c.txt']
+		assert editor.folded_search_files() == ['b.txt', 'c.txt']
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		open_project_match(mut editor)
+		assert editor.document().path == os.real_path(selected)
 		assert editor.document().anchor == 'cat then '.len
 	}
 }

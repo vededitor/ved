@@ -1911,7 +1911,8 @@ pub fn (editor &Editor) project_search_filters_shown() bool { return editor.proj
 pub fn path_glob_matches(relative string, patterns string) bool { return path_matches_any(&relative, &patterns) }
 
 fn (search &ProjectTextSearch) has_folds() bool {
-	return search.fold_pending || search.folded.len > 0
+	// F5 may retain folds beyond the result limit. The toggle acts on visible files.
+	return search.fold_pending || (search.folded.len > 0 && search.matches.any(it.path in search.folded))
 }
 
 // Fold only the newly appended batch before sorting, so manually expanded
