@@ -1310,8 +1310,21 @@ fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
 		&& (index < 0 || (search.matches[index].trimmed_hash != search.refresh_trimmed_hash
 		&& search.matches[index].spacing != search.refresh_spacing)) {
 		mut candidate := search.refresh_case_order.restored_index(search.case_context_copies(false))
-		if candidate < 0 && search.refresh_case_context.spacing.column > 0 {
-			candidate = search.refresh_case_spacing_order.restored_index(search.case_context_copies(true))
+		if search.refresh_case_context.spacing.column > 0
+			&& (candidate < 0 || search.refresh_case_order.count > 1) {
+			variants := search.case_context_copies(true)
+			if search.refresh_case_spacing_order.count == variants.len {
+				if candidate < 0 { candidate = search.refresh_case_spacing_order.restored_index(variants) }
+			} else if search.refresh_case_spacing_order.count > 1 {
+				// A new copy can take a reformatted copy's place among lines
+				// with the old spacing. Prefer a matching file ordinal then.
+				for variant in variants {
+					if search.matches[variant].ordinal == search.refresh_ordinal {
+						candidate = variant
+						break
+					}
+				}
+			}
 		}
 		if candidate >= 0 { index = candidate }
 	}
