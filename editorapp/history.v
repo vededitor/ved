@@ -207,8 +207,14 @@ fn (checkpoint &HistoryCheckpoint) common_depth() int {
 // Format-only transactions leave the preceding text edit in effect.
 // A reload changes text but has no manual edit location.
 pub fn (d &Document) has_manual_edit_after(checkpoint &HistoryCheckpoint) bool {
-	if d.baseline_generation != checkpoint.baseline_generation { return false }
-	first := checkpoint.common_depth()
+	// Saving a manual edit leaves the search checkpoint on an older
+	// baseline. Its depth can no longer bound the current branch, so
+	// classify the latest text edit even if it is below that depth.
+	first := if d.baseline_generation == checkpoint.baseline_generation {
+		checkpoint.common_depth()
+	} else {
+		0
+	}
 	for index := d.undo_depth() - 1; index >= first; index-- {
 		transaction := &d.buffer.history.undo_stack[index].transaction
 		if transaction.edit_ids.len == 0 { continue }

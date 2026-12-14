@@ -1799,6 +1799,20 @@ fn check_search_replacement_after_format(root &string, refresh bool) ! {
 		assert !editor.document().is_dirty()
 		send(mut editor, `z`, cmd | platform.mod_shift, '')
 		assert editor.document().is_dirty() && !editor.search_tab_unsaved()
+		// Saving a manual edit in the file tab must not make the old row
+		// eligible to save the next draft.
+		send(mut editor, `s`, cmd, '')
+		saved := os.read_file(source)!
+		assert saved.contains('draft') && !editor.document().is_dirty()
+		send(mut editor, 0, 0, 'more')
+		send(mut editor, `3`, cmd, '')
+		send(mut editor, `s`, cmd, '')
+		assert os.read_file(source)! == saved
+		assert !editor.search_tab_unsaved()
+		send(mut editor, `2`, cmd, '')
+		assert editor.document().is_dirty() && editor.document().text().contains('more')
+		send(mut editor, `s`, cmd | platform.mod_alt, '')
+		assert os.read_file(source)!.contains('more') && !editor.document().is_dirty()
 	}
 }
 
