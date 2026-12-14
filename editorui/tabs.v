@@ -399,7 +399,15 @@ fn (mut editor Editor) remove_tab(index int) {
 	tab := &editor.tabs[index]
 	detach_navigation_locations(mut editor.navigation_back, tab)
 	detach_navigation_locations(mut editor.navigation_forward, tab)
-	editor.tabs.delete(index)
+	if editor.can_return_saved_preview(index) {
+		// Keep the remaining tabs in order and adjust the active index below.
+		for slot in index .. editor.tabs.len - 1 {
+			editor.swap_tab_slots(slot, slot + 1)
+		}
+		editor.return_last_preview_to_search()
+	} else {
+		editor.tabs.delete(index)
+	}
 	if index < editor.active_tab {
 		editor.active_tab--
 	} else if index == editor.active_tab {
