@@ -488,6 +488,9 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			document := &editor.tabs[active].document
 			dirty := document.is_dirty()
 			if dirty != was_dirty {
+				// A fresh draft cannot inherit a pending match from before F5.
+				// Redone replacements are tracked by their own transactions.
+				if dirty { editor.forget_pending_search_save(&document.path) }
 				editor.refresh_search_link_edit(&document.path, dirty)
 			} else if dirty && editor.project_search.has_edited_link(&document.path) {
 				editor.refresh_search_link(&document.path, true)

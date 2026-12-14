@@ -1622,7 +1622,8 @@ fn check_search_after_save_as(root &string) ! {
 fn check_search_drafts_during_refresh(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search'] {
+		for route in ['open', 'reopen', 'reload', 'auto reload', 'save', 'save all', 'save search',
+			'undo', 'redo', 'clean'] {
 			new_tab := route in ['open', 'reopen']
 			save := route.starts_with('save')
 			batch := route in ['save all', 'save search']
@@ -1635,7 +1636,12 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
 			if route != 'open' { editor.open_path(source.clone())! }
-			if save { send(mut editor, 0, 0, 'edited ') }
+			if save || route in ['undo', 'redo'] { send(mut editor, 0, 0, 'edited ') }
+			if route == 'redo' {
+				send(mut editor, `s`, cmd, '')
+				send(mut editor, `z`, cmd, '')
+				assert editor.document().text() == 'cat' && editor.document().is_dirty()
+			}
 			find_project_text(mut editor, 'cat')
 			assert editor.project_match_paths() == ['preview.txt', 'source.txt']
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
@@ -1653,7 +1659,10 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				if batch { assert editor.status == 'Saved 2 files.', editor.status }
 				assert os.read_file(source)! == 'edited cat'
 				editor.open_path(source.clone())!
-			} else if !new_tab {
+			} else if route in ['undo', 'redo'] {
+				send(mut editor, `z`, if route == 'redo' { cmd | platform.mod_shift } else { cmd }, '')
+				assert !editor.document().is_dirty()
+			} else if route in ['reload', 'auto reload'] {
 				os.write_file(source, 'new contents')!
 				if route == 'reload' {
 					send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
@@ -1662,6 +1671,8 @@ fn check_search_drafts_during_refresh(root &string) ! {
 				}
 				assert editor.document().text() == 'new contents', editor.status
 			}
+			saved := os.read_file(source)!
+			assert editor.document().text() == saved
 			send(mut editor, `a`, cmd, '')
 			send(mut editor, 0, 0, 'unrelated draft')
 			send(mut editor, if new_tab { `2` } else { `3` }, cmd, '')
@@ -1670,7 +1681,6 @@ fn check_search_drafts_during_refresh(root &string) ! {
 			expected := if batch { 'Saved 0 files.' } else { 'Saved 1 file.' }
 			assert editor.status == expected, '${route} ${editor.status}'
 			assert os.read_file(preview)! == 'dog'
-			saved := if new_tab { 'cat' } else if save { 'edited cat' } else { 'new contents' }
 			assert os.read_file(source)! == saved
 			settle_project_search(mut editor)
 			assert editor.project_match_paths().len == 0 && !editor.search_tab_unsaved()
