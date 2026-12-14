@@ -50,6 +50,16 @@ fn settle_project_search(mut editor editorui.Editor) {
 	}
 }
 
+fn search_first_project_folder(mut editor editorui.Editor) ! {
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
+	assert editor.prompt == .project_menu
+	// Find in Folder is the seventh entry in both menus: Zed's, which opens
+	// without a selection, and zed.v's own.
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .project_search
+}
+
 fn check_project_folder_search(root &string) ! {
 	project := os.join_path(*root, 'folder search project')
 	folder := os.join_path(project, 'lib')
@@ -69,13 +79,7 @@ fn check_project_folder_search(root &string) ! {
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' needle unsaved')
 	editor.open_path(outside.clone())!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
-	assert editor.prompt == .project_menu
-	// Find in Folder is the seventh entry in both menus: Zed's, which opens
-	// without a selection, and zed.v's own.
-	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
-	send(mut editor, platform.key_enter, 0, '')
-	assert editor.prompt == .project_search
+	search_first_project_folder(mut editor)!
 	send(mut editor, 0, 0, 'outside-only')
 	settle_project_search(mut editor)
 	send(mut editor, platform.key_enter, 0, '')
@@ -2097,6 +2101,64 @@ fn check_saved_replacement_undo(mut editor editorui.Editor, path &string) ! {
 	assert editor.document().text() == 'cat cat' && os.read_file(*path)! == 'dog dog'
 }
 
+fn check_move_into_search_folder(root &string) ! {
+	$if macos {
+		for state in ['disk', 'folder', 'search root', 'unsaved', 'unsaved removal', 'search edit'] {
+			project := os.join_path(*root, 'move into search folder ' + state)
+			folder := state in ['folder', 'search root']
+			relative := if folder { 'incoming/note.txt' } else { 'note.txt' }
+			source := os.join_path(project, relative)
+			target := os.join_path(project, 'archive', relative)
+			os.mkdir_all(os.dir(target))!
+			if folder { os.mkdir(os.dir(source))! }
+			if state == 'folder' {
+				// Without this sibling, Find in Folder on the compact sidebar
+				// row searches archive/incoming itself (the search root case).
+				os.write_file(os.join_path(project, 'archive', 'keep.txt'), 'other')!
+			}
+			os.write_file(source, if state in ['unsaved', 'search edit'] { 'draft' } else { 'needle' })!
+			os.write_file(target, 'unrelated')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+			editor.open_path(project.clone())!
+			if state == 'search edit' {
+				find_project_text(mut editor, 'draft')
+				send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+				send(mut editor, 0, 0, 'needle')
+				send(mut editor, platform.key_enter, 0, '')
+				assert editor.search_tab_unsaved()
+				send(mut editor, `1`, platform.mod_super, '')
+			} else if state in ['unsaved', 'unsaved removal'] {
+				editor.open_path(source.clone())!
+				send(mut editor, `a`, platform.mod_super, '')
+				send(mut editor, 0, 0, if state == 'unsaved' { 'needle' } else { 'removed' })
+				assert editor.document().is_dirty()
+			}
+			search_first_project_folder(mut editor)!
+			send(mut editor, 0, 0, 'needle')
+			settle_project_search(mut editor)
+			assert editor.project_match_paths().len == 0
+			send(mut editor, `1`, platform.mod_super, '')
+			os.rm(target)!
+			if folder { os.rmdir(os.dir(target))! }
+			send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+			send(mut editor, platform.key_end, 0, '')
+			open_command_palette(mut editor, 'Move Project Entry')
+			send(mut editor, platform.key_enter, 0, '')
+			assert editor.prompt == .move_project_entry
+			send(mut editor, 0, 0, if folder { 'archive/incoming' } else { 'archive/note.txt' })
+			send(mut editor, platform.key_enter, 0, '')
+			assert os.exists(target) && !os.exists(source), editor.status
+			settle_project_search(mut editor)
+			if state == 'unsaved removal' {
+				assert editor.project_match_paths().len == 0
+			} else {
+				expected := if state == 'search root' { 'note.txt' } else { relative.clone() }
+				assert editor.project_match_paths() == [expected], state
+			}
+		}
+	}
+}
+
 fn check_search_move_destination(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
@@ -2974,6 +3036,7 @@ fn check_project_search_replace(root &string) ! {
 	check_project_replacement_link(root)!
 	check_project_replacement_rescan(root)!
 	check_project_replacement_recovery(root)!
+	check_move_into_search_folder(root)!
 	check_search_move_destination(root)!
 	check_closed_search_folds(root)!
 	check_project_replacement_history(root)!

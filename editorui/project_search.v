@@ -97,7 +97,6 @@ fn (mut search ProjectTextSearch) forget_move_destination(move &editorapp.Projec
 		defer { drop_owned(absolute) }
 		if !move.destination_contains(&absolute, destination) { continue }
 		stale[search.matches[i].path.clone()] = true
-		search.seen.delete(search.matches[i].path.clone())
 		search.matches.delete(i)
 		if i < search.selected { search.selected-- }
 	}
@@ -124,13 +123,28 @@ fn (mut editor Editor) move_search_paths(move &editorapp.ProjectEntryMove, desti
 			editor.project_search.buffers.delete(i)
 		}
 	}
-	for i in 0 .. editor.project_search.pending_paths.len {
-		if path := move.retarget(&editor.project_search.pending_paths[i], destination) {
-			editor.project_search.pending_paths[i] = path
+	if editor.project_search.files.root.len == 0 { return }
+	// Even a file with no matches was marked seen. Let the incoming file
+	// participate in the new scan unless we carry its excerpts over below.
+	if move.destination_contains(&editor.project_search.files.root, destination) {
+		editor.project_search.seen = map[string]bool{}
+	} else if relative := editor.project_search_relative(destination) {
+		defer { drop_owned(relative) }
+		if os.is_dir(*destination) {
+			mut stale := []string{}
+			for path, _ in editor.project_search.seen {
+				if move.destination_contains(&path, &relative) { stale << path.clone() }
+			}
+			for path in stale { editor.project_search.seen.delete(path.clone()) }
+		} else {
+			editor.project_search.seen.delete(relative.clone())
 		}
 	}
-	if editor.project_search.files.root.len == 0 { return }
 	editor.project_search.forget_move_destination(move, destination)
+	// A moved tab or search buffer may have entered the search folder.
+	// Revisit live documents before scanning their on-disk counterparts.
+	editor.project_search.next_tab = 0
+	editor.queue_search_edits(false)
 	// Refresh the file list without discarding replaced excerpts. A folder
 	// search can move along with its root, keeping all paths relative to it.
 	root := move.retarget(&editor.project_search.files.root, destination) or {
@@ -274,7 +288,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	editor.project_search.fold_pending = false
-	editor.retain_search_edits()
+	editor.queue_search_edits(true)
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.expansions = []SearchExpansion{}
 	editor.project_search.truncated = false
@@ -286,7 +300,7 @@ fn (mut editor Editor) restart_project_search(refresh_files bool) {
 	editor.status = ''
 }
 
-fn (mut editor Editor) retain_search_edits() {
+fn (mut editor Editor) queue_search_edits(prune_cache bool) {
 	// Snapshot paths because opening a result can transfer its buffer to a
 	// tab between search batches. Only dirty documents supply results
 	// before the disk scan. Saved history never supplies missing matches.
@@ -294,8 +308,8 @@ fn (mut editor Editor) retain_search_edits() {
 	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
 		if editor.project_search.buffers[index].document.is_dirty() {
 			editor.project_search.pending_paths << editor.project_search.buffers[index].absolute_path.clone()
-		} else if !editor.project_search.buffers[index].saved_replacement
-			|| !editor.project_search.buffers[index].document.retain_saved_history() {
+		} else if prune_cache && (!editor.project_search.buffers[index].saved_replacement
+			|| !editor.project_search.buffers[index].document.retain_saved_history()) {
 			editor.project_search.buffers.delete(index)
 		}
 	}
@@ -613,6 +627,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		}
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
+		if relative in editor.project_search.seen { return true }
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
 		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
