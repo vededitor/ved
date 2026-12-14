@@ -956,6 +956,33 @@ fn check_project_refresh_existing_duplicates(root &string) ! {
 	}
 }
 
+fn check_project_refresh_duplicate_order(root &string) ! {
+	for mode in ['insert', 'remove', 'extra copy'] {
+		project := os.join_path(*root, 'refresh duplicate order ${mode}')
+		os.mkdir_all(project)!
+		path := os.join_path(project, 'notes.txt')
+		first := 'needle first\n'
+		line := 'needle repeated\n'
+		os.write_file(path, first + line + line)!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		$if macos { send(mut editor, platform.key_enter, 0, '') }
+		send(mut editor, platform.key_down, 0, '')
+		send(mut editor, platform.key_down, 0, '')
+		// An unrelated match changes the file ordinal but leaves the
+		// second copy identifiable. A third copy makes the order ambiguous.
+		prefix := if mode == 'remove' { 'π\n' } else { first + 'needle added\n' }
+		extra := if mode == 'extra copy' { line.clone() } else { '' }
+		os.write_file(path, prefix + line + line + extra)!
+		send(mut editor, platform.key_f5, 0, '')
+		settle_project_search(mut editor)
+		open_project_match(mut editor)
+		expected := if mode == 'extra copy' { prefix.len } else { prefix.len + line.len }
+		assert editor.document().anchor == expected, project
+	}
+}
+
 fn check_project_refresh_clipped_lines(root &string, reindent bool) ! {
 	for left in [false, true] {
 		project := os.join_path(*root, 'clipped search lines ${left} ${reindent}')
@@ -1575,6 +1602,7 @@ fn check_project_text_search(root &string) ! {
 	}
 	check_project_refresh_moved_match(root)!
 	check_project_refresh_existing_duplicates(root)!
+	check_project_refresh_duplicate_order(root)!
 	for reindent in [false, true] {
 		check_project_refresh_clipped_lines(root, reindent)!
 		check_project_refresh_multiline_match(root, reindent)!

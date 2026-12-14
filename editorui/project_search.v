@@ -48,6 +48,8 @@ mut:
 	refresh_ordinal int
 	refresh_excerpt string
 	refresh_excerpt_unique bool
+	refresh_copy_count int
+	refresh_copy_index int
 	refresh_spacing editorapp.ProjectMatchSpacing
 	refresh_spacing_unique bool
 	refresh_indent_hash u64
@@ -653,6 +655,12 @@ fn (mut search ProjectTextSearch) remember_project_match(selected int) {
 	search.refresh_excerpt = if edited_line { ''.to_owned() } else { result.excerpt.clone() }
 	search.refresh_excerpt_unique = search.refresh_excerpt.len > 0
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, none) == selected
+	search.refresh_copy_count = 0
+	if !search.refresh_partial && !search.refresh_excerpt_unique && search.refresh_excerpt.len > 0 {
+		copies := search.refresh_copies()
+		search.refresh_copy_count = copies.len
+		search.refresh_copy_index = copies.index(selected)
+	}
 	search.refresh_indent = if search.refresh_excerpt_unique
 		&& search.unique_excerpt(&result.path, &result.excerpt, result.location.column, result.indent) == selected {
 		result.indent
@@ -1167,8 +1175,27 @@ fn (search &ProjectTextSearch) unique_spacing(key editorapp.ProjectMatchSpacing)
 	return found
 }
 
+fn (search &ProjectTextSearch) refresh_copies() []int {
+	mut copies := []int{}
+	for index, result in search.matches {
+		if result.path == search.refresh_path && search.same_refresh_line(&result) {
+			copies << index
+		}
+	}
+	return copies
+}
+
 fn (search &ProjectTextSearch) refreshed_excerpt_index() int {
-	if !search.refresh_excerpt_unique { return -1 }
+	// Unrelated matches can change the file ordinal without changing
+	// the selected line's position among identical copies.
+	if !search.refresh_excerpt_unique {
+		if search.refresh_copy_count > 1 && search.refresh_copy_index >= 0
+			&& search.file_scan_complete(&search.refresh_path) {
+			copies := search.refresh_copies()
+			if copies.len == search.refresh_copy_count { return copies[search.refresh_copy_index] }
+		}
+		return -1
+	}
 	mut index := search.unique_excerpt(&search.refresh_path, &search.refresh_excerpt, search.refresh_column, none)
 	// A different line can share the preview at the old column after
 	// the original moves. Prefer its full context across indentation.
@@ -1202,6 +1229,10 @@ fn (search &ProjectTextSearch) same_refresh_occurrence(result &editorapp.Project
 	if result.range.start == search.refresh_start { return true }
 	if search.refresh_excerpt.len == 0 { return false }
 	if search.refresh_spacing.column > 0 { return result.spacing == search.refresh_spacing }
+	return search.same_refresh_line(result)
+}
+
+fn (search &ProjectTextSearch) same_refresh_line(result &editorapp.ProjectTextMatch) bool {
 	return result.location.column == search.refresh_column
 		&& result.indent.source_hash == search.refresh_indent_hash
 		&& result.line_hash == search.refresh_line_hash && result.excerpt == search.refresh_excerpt
