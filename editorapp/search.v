@@ -215,6 +215,29 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	return found.len
 }
 
+// Keep each replacement associated with its search tab across Undo, Redo
+// and transfer from a search buffer to a file tab.
+pub fn (mut d Document) replace_project_ranges(ranges &[]SelectionRange, texts &[]string, search_id u64) ! {
+	before := d.revision()
+	d.replace_ranges(ranges, texts)!
+	if d.revision() == before { return }
+	transaction := d.last_applied_transaction_id() or { return }
+	key := transaction.key()
+	mut entry := d.transaction_history[key]
+	entry.project_search_id = search_id
+	entry.search_baseline = d.baseline_generation
+	d.transaction_history[key] = entry
+}
+
+pub fn (d &Document) at_project_replacement(search_id u64) bool {
+	if search_id == 0 { return false }
+	transaction := d.last_applied_transaction_id() or { return false }
+	key := transaction.key()
+	defer { drop_owned(key) }
+	entry := d.transaction_history[key] or { return false }
+	return entry.project_search_id == search_id && entry.search_baseline == d.baseline_generation
+}
+
 // replace_ranges replaces each range, sorted and apart, with its text as
 // one undo step, as Zed's project search replaces matches in a buffer. The
 // selections follow the text they covered.

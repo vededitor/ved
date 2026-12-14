@@ -542,11 +542,11 @@ fn (editor &Editor) project_search_dirty() bool {
 fn (editor &Editor) search_saves_tab(index int) bool {
 	if editor.pending !in [.none, .save_all, .close_tab] { return false }
 	if editor.tabs[index].project_search { return false }
-	// A refresh can remove the last match after a replacement. Keep that
-	// transaction in the save group even after Undo and Redo.
+	// A refresh can remove the last match. Undo may also have returned
+	// to an earlier replacement from the same search tab.
 	origin := &editor.tabs[index].saved_search
 	if origin.tab_id != 0 && origin.path == editor.tabs[index].document.path
-		&& editor.tabs[index].document.at_checkpoint_since_save(&origin.checkpoint) { return true }
+		&& editor.tabs[index].document.at_project_replacement(origin.tab_id) { return true }
 	if editor.project_search.matches.len == 0 && editor.project_search.pending_save_paths.len == 0 { return false }
 	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
 	defer { drop_owned(relative) }

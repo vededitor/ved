@@ -35,6 +35,8 @@ struct LineEndingChange implements Copy {
 
 struct TransactionHistory implements Copy {
 mut:
+	project_search_id u64
+	search_baseline   u64
 	before          SelectionState
 	after           SelectionState
 	before_wordwise bool

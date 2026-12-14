@@ -670,6 +670,7 @@ fn (mut editor Editor) check_project_replace_file(tab int, buffer int) ! {
 // with a tab change there; the others change in the search tab, which
 // holds them unsaved until it saves them.
 fn (mut editor Editor) replace_project_matches(all bool) {
+	search_id := editor.tabs[editor.active_tab].navigation_id
 	count := editor.project_search.matches.len
 	if count == 0 || editor.project_search.searched.len == 0 { return }
 	if editor.project_search_pending() { return }
@@ -735,7 +736,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 		}
 		if tab >= 0 {
 			before := editor.tabs[tab].document.revision()
-			editor.tabs[tab].document.replace_ranges(&ranges, &texts) or {
+			editor.tabs[tab].document.replace_project_ranges(&ranges, &texts, search_id) or {
 				editor.report(err.msg())
 				return
 			}
@@ -744,7 +745,7 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 				editor.tabs[tab].saved_search = editor.saved_search_origin(&editor.tabs[tab].document)
 			}
 		} else {
-			editor.project_search.buffers[buffer].document.replace_ranges(&ranges, &texts) or {
+			editor.project_search.buffers[buffer].document.replace_project_ranges(&ranges, &texts, search_id) or {
 				editor.report(err.msg())
 				return
 			}

@@ -1832,6 +1832,42 @@ fn check_project_save_all(root &string) ! {
 	}
 }
 
+fn check_partial_search_undo(root &string) ! {
+	$if macos {
+		cmd := platform.mod_super
+		for transfer in [false, true] {
+			project := os.join_path(*root, 'partial search undo ${transfer}')
+			os.mkdir_all(project)!
+			first := os.join_path(project, 'first.txt')
+			last := os.join_path(project, 'last.txt')
+			os.write_file(first, 'cat cat')!
+			os.write_file(last, 'cat')!
+			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+			editor.open_path(project.clone())!
+			if !transfer { editor.open_path(first.clone())! }
+			find_project_text(mut editor, 'cat')
+			send(mut editor, `h`, cmd | platform.mod_shift, '')
+			send(mut editor, 0, 0, 'dog')
+			// Three separate transactions, two of them in the first file.
+			for _ in 0 .. 3 { send(mut editor, platform.key_enter, 0, '') }
+			editor.open_path(first.clone())!
+			assert editor.document().text() == 'dog dog'
+			send(mut editor, `z`, cmd, '')
+			assert editor.document().text() == 'dog cat'
+			find_project_text(mut editor, 'unrelated')
+			assert editor.project_match_paths().len == 0
+			os.write_file(first, 'external')!
+			send(mut editor, `s`, cmd, '')
+			assert editor.status.contains('Saved 0 files.') && editor.status.contains('first.txt'), editor.status
+			assert os.read_file(first)! == 'external' && os.read_file(last)! == 'cat'
+			os.write_file(first, 'cat cat')!
+			send(mut editor, `s`, cmd, '')
+			assert editor.status == 'Saved 2 files.' && !editor.search_tab_unsaved(), editor.status
+			assert os.read_file(first)! == 'dog cat' && os.read_file(last)! == 'dog'
+		}
+	}
+}
+
 // Moving a replacement to a file tab must preserve its original disk
 // baseline and its place in the batch even after the result rows disappear.
 fn check_transferred_search_save(root &string) ! {
@@ -4010,6 +4046,7 @@ fn check_project_search_replace(root &string) ! {
 	check_partial_project_save(root)!
 	check_project_save_all(root)!
 	check_transferred_search_save(root)!
+	check_partial_search_undo(root)!
 	check_project_save_all_after_save_as(root)!
 	check_project_save_conflict(root)!
 	check_project_replace_disk_changes(root)!
