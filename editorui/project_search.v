@@ -774,6 +774,9 @@ fn (editor &Editor) project_search_pending() bool {
 }
 
 fn (mut editor Editor) advance_project_search() {
+	// Keep the save group stable until the search tab's close prompt is resolved.
+	if editor.pending == .close_tab && editor.prompt == .confirm_discard
+		&& editor.tabs[editor.active_tab].project_search { return }
 	if !editor.project_search_pending() { return }
 	before := editor.project_search.matches.len
 	query := editor.project_search.searched.clone()

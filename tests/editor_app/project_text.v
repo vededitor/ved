@@ -1793,11 +1793,12 @@ fn check_partial_project_save(root &string) ! {
 	}
 }
 
-// During Close All and Quit, each open file has its own save decision.
+// Closing Project Search saves the group together. Close All and Quit
+// give each open file its own save decision.
 fn check_project_close_decisions(root &string) ! {
 	$if macos {
 		cmd := platform.mod_super
-		for action in ['close all', 'quit', 'open only', 'cancel'] {
+		for action in ['close all', 'quit', 'open only', 'cancel', 'refresh'] {
 			project := os.join_path(*root, 'project close ' + action)
 			os.mkdir_all(project)!
 			open := os.join_path(project, 'open.txt')
@@ -1810,6 +1811,22 @@ fn check_project_close_decisions(root &string) ! {
 			send(mut editor, `h`, cmd | platform.mod_shift, '')
 			send(mut editor, 0, 0, 'dog')
 			send(mut editor, platform.key_enter, cmd, '')
+			if action == 'refresh' {
+				send(mut editor, platform.key_f5, 0, '')
+				send(mut editor, `w`, cmd, '')
+				assert editor.prompt == .confirm_discard
+				// Idle events while deciding must not change which files Save checks.
+				settle_project_search(mut editor)
+				os.write_file(open, 'external')!
+				send(mut editor, `s`, 0, '')
+				assert editor.prompt == .confirm_discard && editor.status.contains('open.txt'), editor.status
+				assert os.read_file(open)! == 'external' && os.read_file(preview)! == 'cat'
+				os.write_file(open, 'cat')!
+				send(mut editor, `s`, 0, '')
+				assert editor.prompt == .none && !editor.document().is_dirty()
+				assert os.read_file(open)! == 'dog' && os.read_file(preview)! == 'dog'
+				continue
+			}
 			send(mut editor, `1`, cmd, '')
 			if action == 'quit' {
 				editor.handle_event(&platform.Event{ kind: .close })!
@@ -3781,6 +3798,11 @@ fn check_refresh_replacements(root &string) ! {
 		send(mut editor, platform.key_enter, 0, '')
 		os.write_file(second, 'CAT')!
 		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, `w`, platform.mod_super, '')
+		assert editor.prompt == .confirm_discard
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
+		send(mut editor, platform.key_escape, 0, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths() == ['second.txt'] && editor.search_tab_unsaved()
 		// Changing Match Case while editing the replacement reruns the query.
