@@ -226,8 +226,11 @@ fn (mut editor Editor) refresh_discarded_search_link(path &string) {
 fn (mut editor Editor) recheck_search_tab(index int) {
 	// Open-file searches follow changes to their buffers after the last batch.
 	// A project-wide scan may also have read the disk copy before the tab opened.
+	// At the limit, even a tab with no visible rows can add or remove
+	// the hidden match that controls whether Replace All is available.
 	document := &editor.tabs[index].document
-	if editor.project_search.only_open_files() || (editor.project_search_pending()
+	if editor.project_search.only_open_files() || editor.project_search.matches.len == project_search_limit
+		|| (editor.project_search_pending()
 		&& (index < editor.project_search.next_tab || editor.project_search.has_pending_files()))
 		|| (editor.retained_search_draft(&document.path) && !document.is_dirty()) {
 		editor.refresh_search_link(&document.path, index)
