@@ -127,13 +127,16 @@ fn (mut editor Editor) read_file_tab_with_buffer(path string, allow_new bool, bu
 	}
 	mut saved_search := SavedSearchOrigin{}
 	$if macos {
-		if source >= 0 && editor.project_search.buffers[source].saved_replacement
-			&& !editor.project_search.buffers[source].document.is_dirty() {
+		// An unsaved replacement may be saved in the tab. Keep the
+		// original document path even when opened through a hard link.
+		if source >= 0 && (editor.project_search.buffers[source].saved_replacement
+			|| editor.project_search.buffers[source].document.is_dirty()) {
 			if search := editor.search_view_tab() {
+				original := &editor.project_search.buffers[source].document
 				saved_search = SavedSearchOrigin{
 					tab_id: editor.tabs[search].navigation_id
-					path: path.clone()
-					revision: editor.project_search.buffers[source].document.revision()
+					path: original.path.clone()
+					revision: original.revision()
 				}
 			}
 		}
