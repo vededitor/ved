@@ -43,3 +43,17 @@ Row chunks and selections reference the existing textbuffer module. Row chunk ca
 | 1400 | df587ecd79fe812fc6af10d2d529400701f7ac8f | gitpendingop |
 
 The hello-world and image status item render through upstream V UI (`import ui`); native browser startup and image observations remain host boundaries. UI needs the managed dependency from scripts/install_ui.sh. The SQL prepared wrappers reuse the existing sqlezstatement module and retain the connection lifetime. The channel index uses shared Arc owners and a scoped batch instead of a Rust insert guard. The operation queue uses an ordered array as a sum-tree adapter. The asset cache requires an app-shared allocator; pending-operation updates use exclusive callback borrows.
+
+### Batch 4 — seven draft ports
+
+| Rank | V module | Zed source blob |
+|---|---|---|
+| 1314 | settingsmergefrom | 661849f0edd017feeb375144c7d4a6464081f761 |
+| 1325 | rpcmessagestream | 7c3f3c17cf9efdccef798a230fefb5b0d2dd59a7 |
+| 1335 | projectcolorextractor | 0a3da0d81ff2e398d0593a349448688523e09d43 |
+| 1349 | windowsresources | 3cc5e5ef7aca9ad751248786240651c261651176 |
+| 1352 | cratesioclient | d110a822a79e679f11c453f4a4992f35973975f9 |
+| 1360 | telemetryevents | de1af3f7f5ae215b1e34c707cf79452c03726898 |
+| 1376 | httpasyncbody | a59a7339db1e4449b875e2c539e98c86b4279365 |
+
+These are unverified ports. Collection merging uses explicit copy/merge callbacks and an owned JSON tree; ordered map sorting is a caller contract. RPC needs real protobuf/Zstd and socket adapters; the HTTP reader needs its transport implementation. The crates.io sibling DTOs are temporary opaque JSON representations; its client interface is not an HTTP implementation. Telemetry still needs the request-level serialization bridge for optional field omission and event flattening. Windows resource compilation needs the native compiler adapter. Color extraction uses the existing gpuicolor types and a V scanner rather than Rust regex. The original CI failure predates this batch (baseline run 49087961815 and first-port run 49238249270).
