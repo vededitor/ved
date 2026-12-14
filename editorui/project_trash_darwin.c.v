@@ -42,13 +42,40 @@ fn (mut editor Editor) refresh_after_project_trash(path &string, clear_clipboard
 		editor.project_cut_pending = false
 	}
 	editor.check_disk_changes()
+	editor.refresh_trashed_search_paths(path)
 	editor.report('Moved to Trash: ' + *path)
+}
+
+// Closed disk results disappear with the entry. Open tabs and unsaved
+// replacements still supply searchable text while the entry is in Trash.
+fn (mut editor Editor) refresh_trashed_search_paths(path &string) {
+	if editor.project_search.searched.len == 0 { return }
+	prefix := *path + '/'
+	defer { drop_owned(prefix) }
+	mut stale := map[string]bool{}
+	defer { drop_owned(stale) }
+	for result in editor.project_search.matches {
+		if result.path in stale { continue }
+		absolute := os.join_path(editor.project_search.files.root, result.path)
+		defer { drop_owned(absolute) }
+		if absolute != *path && !absolute.starts_with(prefix) { continue }
+		if editor.tab_for_exact_path(&absolute) != none || editor.unsaved_search_buffer(&absolute) != none {
+			continue
+		}
+		stale[result.path.clone()] = true
+	}
+	for relative, _ in stale { editor.project_search.seen.delete(relative.clone()) }
+	editor.project_search.remove_search_results(&stale)
+	editor.rescan_project_paths(editor.project_search.files.root.clone())
 }
 
 fn (mut editor Editor) restore_project_trash(index int) ! {
 	editor.project.changes[index].trash.restore()!
 	editor.cancel_project_expansion()
 	editor.check_disk_changes()
+	if editor.project_search.searched.len > 0 {
+		editor.rescan_project_paths(editor.project_search.files.root.clone())
+	}
 	if selected := editor.project.tree.reveal_entry(&editor.project.changes[index].trash.source.entry) {
 		editor.project.selected = selected
 		editor.rebuild_project_rows()

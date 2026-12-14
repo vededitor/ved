@@ -528,6 +528,7 @@ fn check_live_project_trash(directory &string) ! {
 	os.mkdir_all(folder)!
 	os.write_file(file, 'file')!
 	os.write_file(nested, 'folder')!
+	os.write_file(os.join_path(folder, 'closed.txt'), 'folder')!
 	defer {
 		if !os.exists(file) { C.zp_test_restore_trashed_fixture(file.str) }
 		if !os.exists(folder) { C.zp_test_restore_trashed_fixture(folder.str) }
@@ -536,6 +537,10 @@ fn check_live_project_trash(directory &string) ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
 	defer { editor.window.drop() }
 	editor.open_path(project.clone())!
+	find_project_text(mut editor, 'folder')
+	original_matches := editor.project_match_paths()
+	assert original_matches.len == 2
+	send(mut editor, `1`, platform.mod_super, '')
 	editor.open_path(file.clone())!
 	reveal_active_project_file(mut editor)
 	editor.frame()!
@@ -575,9 +580,13 @@ fn check_live_project_trash(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert !os.exists(folder) && editor.document().disk_status() == .missing
+	settle_project_search(mut editor)
+	assert editor.project_match_paths() == [original_matches[1]]
 	assert editor.document().is_dirty() && editor.document().text() == 'folder draft'
 	appkit_key(mut editor, 'z', 6, platform.mod_super)
 	assert os.exists(nested), editor.status
+	settle_project_search(mut editor)
+	assert editor.project_match_paths() == original_matches
 	assert os.read_file(nested.clone())! == 'folder'
 	assert editor.document().disk_status() == .current && editor.document().text() == 'folder draft'
 	assert !os.exists(file)
