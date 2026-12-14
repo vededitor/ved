@@ -135,3 +135,37 @@ fn test_owned_override_snapshot_outlives_sources_and_clones_shared_owners() {
 	assert arc.ptr_eq(&original[0], &snapshot[0])
 	assert original[0].strong_count() == 2
 }
+
+fn test_soft_wrap_serde_names_and_legacy_alias() {
+	for name in ['none', 'prefer_line', 'editor_width', 'bounded'] {
+		mode := deserialize_soft_wrap(&name)!
+		assert mode.serialize() == name
+	}
+	legacy := 'preferred_line_length'
+	assert deserialize_soft_wrap(&legacy)!.serialize() == 'bounded'
+	invalid := 'EditorWidth'
+	if _ := deserialize_soft_wrap(&invalid) {
+		assert false
+	} else {
+		assert err.msg().contains(invalid)
+	}
+}
+
+fn test_bracket_surround_wire_default_and_explicit_false() {
+	assert !BracketPair{}.surround
+	brackets := deserialize_brackets([
+		BracketPairContent{
+			bracket_pair: deserialize_bracket_pair('/*'.to_owned(), '*/'.to_owned(), true, none, true)
+		},
+		BracketPairContent{
+			bracket_pair: deserialize_bracket_pair('«'.to_owned(), '»>'.to_owned(), false, false, false)
+			not_in: ['string'.to_owned(), 'comment'.to_owned()]
+		},
+	])
+	assert brackets.pairs[0].surround && brackets.pairs[0].newline
+	assert !brackets.pairs[1].surround && !brackets.pairs[1].close
+	assert brackets.disabled_scopes_by_bracket_ix[0].len == 0
+	assert brackets.disabled_scopes_by_bracket_ix[1][1] == 'comment'
+	assert brackets.is_closing_brace(`»`)
+	assert !brackets.is_closing_brace(`>`)
+}

@@ -9,7 +9,7 @@ File loading validates UTF-8 before invoking the TOML decoder, preserving Rust's
 TOML/Serde and the Rust `regex` compiler are external crates. `TomlDecoder` and
 `RegexCompiler` are explicit typed function boundaries; `missing_toml_decoder`
 and `missing_regex_compiler` return errors. A host decoder must implement Serde's
-required fields, defaults, aliases (`preferred_line_length`, `documentation`),
+required fields, defaults, the `documentation` alias,
 flattened matcher, nonzero tab sizes, character sets, ordered debugger uniqueness,
 and custom deserializers. It must not silently accept invalid regex syntax.
 `Regex` retains the validated source representation needed by this file; matching
@@ -30,8 +30,10 @@ not accept nested `!?Regex` syntax.
 disabled scopes into corresponding arrays. Legacy block comments receive an
 empty shared prefix and tab size zero, exactly as in the Rust compatibility arm.
 The plain V `BracketPair` default leaves booleans false, as Rust's derived Default
-does; the external Serde decoder must apply `surround = true` when that decoded
-field is omitted.
+does. Decoders can use `deserialize_bracket_pair` to apply `surround = true`
+only when the field is omitted. `deserialize_soft_wrap` accepts the four snake
+case names and the legacy `preferred_line_length` alias. `SoftWrap.serialize`
+writes the canonical `bounded` name for that alias.
 
 ## Ownership adaptation for overrides
 

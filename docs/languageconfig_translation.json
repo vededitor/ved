@@ -6,7 +6,7 @@
   "source_lines": 530,
   "source_blob": "9d88afd1dc6e7f297c45f76a82f9ed597a5d4ba5",
   "production_lines": 530,
-  "status": "reserved",
+  "status": "completed",
   "translation_map": "docs/languageconfig_translation.json",
   "existing_primary_map": false,
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -628,5 +628,21 @@
       "source_line": 482,
       "text": "/// after the prefix (i.e., between prefix and suffix)."
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3",
+    "compiler_revision": "2d2e6e7d30fe4ea0527b43e3a6c672bc70a4b0cc",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-enable-globals -ownership -gc none -no-skip-unused -W",
+    "tests": [
+      "languageconfig/behavior_test.v"
+    ],
+    "test_functions": 10,
+    "execution": "Direct test file and positive ownership fixture passed normally and with Clang ASan and UBSan (detect_leaks=0, halt_on_error=1).",
+    "source_check": "Verified pinned blob, 17 Rust declarations and their V targets, and 114 comments.",
+    "ownership_fixture": "languageconfig/ownership_fixtures/moved_config.v.txt",
+    "expected_move_rejections": 1,
+    "limitations": "TOML and regex engines use fixture adapters. Overrides return owned snapshots. See docs/languageconfig_adapters.md."
+  }
 }

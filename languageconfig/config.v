@@ -15,6 +15,25 @@ pub enum SoftWrap {
 	bounded
 }
 
+pub fn deserialize_soft_wrap(value &string) !SoftWrap {
+	return match *value {
+		'none' { SoftWrap.none }
+		'prefer_line' { SoftWrap.prefer_line }
+		'editor_width' { SoftWrap.editor_width }
+		'bounded', 'preferred_line_length' { SoftWrap.bounded }
+		else { return error('unknown soft wrap mode: ${*value}') }
+	}
+}
+
+pub fn (mode SoftWrap) serialize() string {
+	return match mode {
+		.none { 'none'.to_owned() }
+		.prefer_line { 'prefer_line'.to_owned() }
+		.editor_width { 'editor_width'.to_owned() }
+		.bounded { 'bounded'.to_owned() }
+	}
+}
+
 // Regex compilation and TOML/Serde decoding are external dependencies. The
 // adapters return owned values and must report invalid syntax as an error.
 pub struct Regex implements IClone {
@@ -258,12 +277,21 @@ pub:
 	not_in       []string
 }
 
+// Serde defaults surround to true only when decoding a missing field.
+pub fn deserialize_bracket_pair(start string, end string, close bool, surround ?bool, newline bool) BracketPair {
+	return BracketPair{
+		start: start
+		end: end
+		close: close
+		surround: surround or { default_true() }
+		newline: newline
+	}
+}
+
 pub fn deserialize_brackets(content []BracketPairContent) BracketPairConfig {
-	mut entries := content
-	mut pairs := []BracketPair{}
-	mut scopes := [][]string{}
-	for entries.len > 0 {
-		entry := entries.pop_left()
+	mut pairs := []BracketPair{cap: content.len}
+	mut scopes := [][]string{cap: content.len}
+	for entry in content {
 		pairs << entry.bracket_pair
 		scopes << entry.not_in
 	}
