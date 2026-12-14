@@ -716,8 +716,8 @@ fn check_open_project_match_disk_changes(root &string) ! {
 	find_project_text(mut editor, 'needle')
 	os.write_file(path, 'moved needle')!
 	open_project_match(mut editor)
-	assert editor.prompt == .project_search && editor.status.contains('F5'), editor.status
-	send(mut editor, platform.key_f5, 0, '')
+	assert editor.prompt == .project_search && editor.status.contains('match changed'), editor.status
+	// Retry without F5 after the reloaded tab supplies the new range.
 	settle_project_search(mut editor)
 	open_project_match(mut editor)
 	assert editor.document().text() == 'moved needle' && editor.document().selected_text() == 'needle'
@@ -5024,14 +5024,16 @@ fn check_project_replace_limit_paste(root &string, separate bool, close_after_sa
 
 fn check_project_open_moved_match(root &string) ! {
 	$if macos {
-		for count in [2, 101] {
-			project := os.join_path(*root, 'moved search match ${count}')
+		for route in ['preview', 'tab', 'truncated'] {
+			count := if route == 'truncated' { 101 } else { 2 }
+			project := os.join_path(*root, 'moved search match ${route}')
 			os.mkdir_all(project)!
 			source := os.join_path(project, 'source.txt')
 			text := 'cat first\ncat selected\n' + 'cat other\n'.repeat(count - 2)
 			os.write_file(source, text)!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 			editor.open_path(project.clone())!
+			if route == 'tab' { editor.open_path(source.clone())! }
 			find_project_text(mut editor, 'cat')
 			select_project_match_in(mut editor, 'source.txt', 1)
 			editor.frame()!

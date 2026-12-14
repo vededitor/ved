@@ -1021,7 +1021,7 @@ fn (mut editor Editor) advance_project_search() {
 		}
 	}
 	editor.project_search.edited_tabs.clear()
-	// Recheck after a rejected replacement. An immediate retry may
+	// Recheck after a rejected open or replacement. An immediate retry may
 	// already have restored the file or created replacement history.
 	for path in editor.project_search.stale_paths {
 		if index := editor.tab_for_exact_path(&path) {
@@ -1306,6 +1306,18 @@ fn (mut editor Editor) click_project_match(x f64, y f64) {
 	}
 }
 
+// Recheck a rejected range on idle, keeping replacement rows attached
+// to their original undo history.
+fn (mut editor Editor) queue_stale_search_match(relative &string) {
+	if editor.project_search.matches.any(it.path == *relative && it.replacement != none) {
+		editor.report(project_match_changed_message)
+		return
+	}
+	path := os.join_path(editor.project_search.files.root, *relative)
+	if path !in editor.project_search.stale_paths { editor.project_search.stale_paths << path }
+	editor.report(project_match_refresh_message)
+}
+
 fn (mut editor Editor) refresh_stale_search_file(path string) {
 	editor.invalidate_document_matches(&path, &path)
 	if editor.project_search.truncated() {
@@ -1338,7 +1350,13 @@ fn (mut editor Editor) open_project_match() {
 	origin := editor.navigation_location()
 	if index >= 0 {
 		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {
-			editor.report(project_match_changed_message)
+			// A reload can move the selected occurrence without changing
+			// the count. Only the exact tab supplies results for this path.
+			if exact_tab >= 0 {
+				editor.queue_stale_search_match(&result.path)
+			} else {
+				editor.report(project_match_changed_message)
+			}
 			return
 		}
 		editor.promote_preview_tab(index)
