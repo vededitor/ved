@@ -1,0 +1,8 @@
+module main
+import vimyank
+fn consume(vim vimyank.Vim) { assert vim.selected_register == ?rune(`a`) }
+fn main() {
+	vim := vimyank.Vim{selected_register: `a`}
+	consume(vim)
+	consume(vim)
+}

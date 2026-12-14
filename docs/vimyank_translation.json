@@ -1,0 +1,81 @@
+{
+  "module": "vimyank",
+  "rank": 1059,
+  "source_path": "crates/vim/src/normal/yank.rs",
+  "source_blob": "5ff3f2a08d284bd46fa1eff79f9360d57c49f596",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      245
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Vim",
+      "rust": "yank_motion",
+      "source_line": 17,
+      "file": "vimyank/yank.v",
+      "symbols": [
+        "yank_motion"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "yank_object",
+      "source_line": 62,
+      "file": "vimyank/yank.v",
+      "symbols": [
+        "yank_object"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "yank_selections_content",
+      "source_line": 97,
+      "file": "vimyank/yank.v",
+      "symbols": [
+        "yank_selections_content"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "copy_selections_content",
+      "source_line": 119,
+      "file": "vimyank/yank.v",
+      "symbols": [
+        "copy_selections_content"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust": "copy_ranges",
+      "source_line": 141,
+      "file": "vimyank/yank.v",
+      "symbols": [
+        "copy_ranges"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The editor supplies display motion and object expansion, adjusted byte ranges, anchors, marks and highlight scheduling. The port calls editorclipboard.for_buffer and vimstate.VimGlobals.write_registers directly."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 837e39b",
+    "compiler_revision": "837e39b678a28975f398d2cbfb8b9ed3ba87be82",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "vimyank/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS. The fixture editor records transactions and timer requests. Upstream vfmt failed ownership compilation. Explicit assignment preserves the linewise enum where the compiler emitted a boolean for an if expression.",
+    "ownership_positive": "vimyank/ownership_fixtures/positive_borrow.v.txt",
+    "ownership_rejections": [
+      "vimyank/ownership_fixtures/reject_move.v.txt"
+    ]
+  }
+}
