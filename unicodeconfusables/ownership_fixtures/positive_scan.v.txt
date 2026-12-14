@@ -1,0 +1,15 @@
+module main
+import unicodeconfusables
+
+fn decoded_host() !string {
+	host := 'xn--pple-43d.com'.to_owned()
+	decoded, findings := unicodeconfusables.scan_host(&host)!
+	assert host.starts_with('xn--')
+	assert findings.len == 1
+	return decoded
+}
+
+fn main() {
+	decoded := decoded_host() or { panic(err) }
+	assert decoded == 'аpple.com'
+}

@@ -2,6 +2,7 @@
 module conversation
 
 import acpthread
+import unicodeconfusables
 
 fn (view &ThreadView) te_sandbox_docs_url(section ?string, cx &ViewContext) string {
 	if slug := section { return '${cx.thread_entries.sandbox_docs_url}#${slug}' }
@@ -151,18 +152,11 @@ pub fn (view &ThreadView) render_sandbox_authorization_details(entry_ix int, too
 	}, children)
 }
 
-// Unicode confusables and IDNA are external modules. The host supplies their
-// exact decoded strings and distinct character descriptions, keyed by input.
-// Plain ASCII values need no character scan; unavailable non-ASCII/IDNA scans
-// stay explicit pending inputs rather than silently clearing an allow gate.
+// Pending results stay blocked until the render action scans the exact input.
 fn te_confusable_scan(kind string, value string, cx &ViewContext) ?ConfusableFinding {
-	if scan := cx.thread_entries.confusable_scans['${kind}:${value}'] {
-		if scan.available {
-			if scan.characters.len > 0 {
-				return ConfusableFinding{ display: scan.display.clone(), characters: scan.characters.clone() }
-			}
-			return none
-		}
+	key := '${kind}:${value}'
+	if cx.thread_entries.confusable_scans[key].available {
+		return te_cached_confusable_finding(cx.thread_entries.confusable_scans[key])
 	}
 	if value.bytes().any(it >= 128) || (kind == 'host' && value.to_lower().contains('xn--')) {
 		return ConfusableFinding{ display: value, pending: true }
@@ -170,10 +164,19 @@ fn te_confusable_scan(kind string, value string, cx &ViewContext) ?ConfusableFin
 	return none
 }
 
+fn te_cached_confusable_finding(scan &ConfusableScan) ?ConfusableFinding {
+	if scan.characters.len == 0 { return none }
+	mut characters := []SuspiciousCharacter{cap: scan.characters.len}
+	for item in scan.characters {
+		characters << SuspiciousCharacter{codepoint: item.codepoint, description: item.description.clone()}
+	}
+	return ConfusableFinding{display: scan.display.clone(), characters: characters}
+}
+
 pub fn ThreadView.sandbox_confusable_findings(details &acpthread.SandboxAuthorizationDetails, cx &ViewContext) []ConfusableFinding {
 	mut findings := []ConfusableFinding{}
 	for host in details.network_hosts {
-		if finding := te_confusable_scan('host', host, cx) { findings << finding }
+		if finding := te_confusable_scan('host', host.clone(), cx) { findings << finding }
 	}
 	for granted in details.write_paths {
 		mut displays := [granted.requested.clone()]
@@ -181,7 +184,7 @@ pub fn ThreadView.sandbox_confusable_findings(details &acpthread.SandboxAuthoriz
 		if resolved != granted.requested { displays << resolved }
 		displays.sort()
 		for display in displays {
-			if finding := te_confusable_scan('path', display, cx) { findings << finding }
+			if finding := te_confusable_scan('path', display.clone(), cx) { findings << finding }
 		}
 	}
 	return findings
@@ -349,12 +352,12 @@ fn te_captioned_path(caption string, path string) UiElement {
 pub fn (view &ThreadView) request_thread_confusable_scans(tool_call_id string, mut cx ViewContext) {
 	_, call := view.thread.tool_call(tool_call_id) or { return }
 	details := call.sandbox_authorization_details or { return }
-	for host in details.network_hosts { te_request_confusable_scan('host', host, mut cx) }
+	for host in details.network_hosts { te_request_confusable_scan('host', host.clone(), mut cx) }
 	for granted in details.write_paths {
 		te_request_confusable_scan('path', granted.requested.clone(), mut cx)
 		if resolved := granted.resolved {
 			if resolved != granted.requested {
-				te_request_confusable_scan('path', resolved, mut cx)
+				te_request_confusable_scan('path', resolved.clone(), mut cx)
 			}
 		}
 	}
@@ -363,21 +366,40 @@ pub fn (view &ThreadView) request_thread_confusable_scans(tool_call_id string, m
 fn te_request_confusable_scan(kind string, value string, mut cx ViewContext) {
 	key := '${kind}:${value}'
 	if cx.thread_entries.confusable_scan_requests[key] { return }
-	if scan := cx.thread_entries.confusable_scans[key] {
-		if scan.available { return }
-	}
+	if cx.thread_entries.confusable_scans[key].available { return }
 	if !value.bytes().any(it >= 128) && !(kind == 'host' && value.to_lower().contains('xn--')) {
 		return
 	}
-	cx.thread_entries.confusable_scan_requests[key] = true
-	cx.effect(HostEffect{
-		kind:    'unicode_confusables.scan'
-		payload: {
-			'kind':       kind
-			'value':      value
-			'completion': 'complete_thread_confusable_scan'
+	mut display := value.clone()
+	mut findings := []unicodeconfusables.SuspiciousChar{}
+	if kind == 'host' {
+		decoded, characters := unicodeconfusables.scan_host(&value) or {
+			// Keep the check pending if the local ICU service is unavailable.
+			cx.thread_entries.confusable_scan_requests[key] = true
+			cx.effect(HostEffect{
+				kind: 'unicode_confusables.scan'
+				payload: {
+					'kind': kind
+					'value': value
+					'completion': 'complete_thread_confusable_scan'
+				}
+			})
+			return
 		}
-	})
+		display = decoded
+		findings << characters
+	} else {
+		findings = unicodeconfusables.scan(&value)
+	}
+	mut characters := []SuspiciousCharacter{cap: findings.len}
+	for finding in findings {
+		characters << SuspiciousCharacter{codepoint: finding.character, description: finding.description()}
+	}
+	complete_thread_confusable_scan(kind, value, ConfusableScan{
+		available: true
+		display: display
+		characters: characters
+	}, mut cx)
 }
 
 pub fn complete_thread_confusable_scan(kind string, value string, scan ConfusableScan, mut cx ViewContext) {

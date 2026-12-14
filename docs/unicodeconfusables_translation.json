@@ -1,0 +1,379 @@
+{
+  "module": "unicodeconfusables",
+  "rank": 1006,
+  "source_path": "crates/agent_ui/src/unicode_confusables.rs",
+  "source_blob": "3b1ea11eb21b2c52bfe07e5ca72e0cfa06945431",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      169
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl SuspiciousChar",
+      "rust": "description",
+      "source_line": 35,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "scan",
+      "source_line": 60,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "scan"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "scan_host",
+      "source_line": 79,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "scan_host"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "classify",
+      "source_line": 92,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "classify"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_bidi_control",
+      "source_line": 102,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "is_bidi_control"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_invisible",
+      "source_line": 112,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "is_invisible"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_non_ascii_space",
+      "source_line": 128,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "is_non_ascii_space"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "well_known_name",
+      "source_line": 141,
+      "file": "unicodeconfusables/confusables.v",
+      "symbols": [
+        "well_known_name"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Detection of \"surprising\" Unicode characters in the domains and paths shown",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//! in sandbox privilege-escalation prompts.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//!",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Homoglyph/confusable attacks (a Cyrillic `\u0430` standing in for a Latin `a`),",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! invisible characters (zero-width spaces), and bidirectional overrides can",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! make a requested domain or path look like something it is not, tricking the",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! user into granting access to the wrong target. Domains reach the prompt in",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Punycode (`xn--\u2026`) ASCII form, so a lookalike host is decoded back to",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Unicode before scanning; paths are scanned as they are displayed.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// Why a character in a domain or path is considered surprising.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// A bidirectional control that can visually reorder surrounding text (for",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// example U+202E RIGHT-TO-LEFT OVERRIDE) \u2014 the classic \"Trojan Source\"",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// trick.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// A zero-width, invisible, or non-ASCII whitespace formatting character.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// A visible non-ASCII character that can be confused with ASCII (a",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// homoglyph) or that mixes an unexpected script into otherwise-ASCII text.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// A single surprising character discovered while scanning a domain or path.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// A human-readable, one-line description for the approval banner, such as",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// `\u2018\u0430\u2019 (U+0430 Cyrillic)` or `U+202E right-to-left override`.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "// Bidi controls and invisible characters have no meaningful glyph to",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "// show (and printing them could itself reorder the banner text), so",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "// we render only the codepoint and a name.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// Scan a raw string for surprising Unicode characters, returning each distinct",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// offending character once, in order of first appearance.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Scan a host for surprising characters, first decoding any IDN/Punycode",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// (`xn--\u2026`) labels back to Unicode so a lookalike domain that reaches us as",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// ASCII is still caught. Returns the decoded (Unicode) host \u2014 which is what the",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// banner shows the user \u2014 alongside the findings. When nothing is surprising",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// the returned host equals the input.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "// `domain_to_unicode` never fails destructively: on error it still returns a",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "// best-effort decoding, which is exactly what we want to scan and show.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "// ARABIC LETTER MARK",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "// LEFT-TO-RIGHT MARK",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "// RIGHT-TO-LEFT MARK",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "// LRE, RLE, PDF, LRO, RLO",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "// LRI, RLI, FSI, PDI",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// SOFT HYPHEN",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// MONGOLIAN VOWEL SEPARATOR",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "// ZERO WIDTH SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "// ZERO WIDTH NON-JOINER",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "// ZERO WIDTH JOINER",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "// WORD JOINER",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 120,
+      "text": "// invisible math operators",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "// ZERO WIDTH NO-BREAK SPACE (BOM)",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "// Any remaining control/format character (categories Cc/Cf) is",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "// invisible for our purposes.",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "// NO-BREAK SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "// OGHAM SPACE MARK",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "// EN QUAD \u2026 HAIR SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "// NARROW NO-BREAK SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "// MEDIUM MATHEMATICAL SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "// IDEOGRAPHIC SPACE",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "/// Friendly names for the invisible/bidi characters most likely to show up in an",
+      "file": "unicodeconfusables/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// attack, so the banner reads better than a bare codepoint.",
+      "file": "unicodeconfusables/source_comments.v"
+    }
+  ],
+  "status": "completed",
+  "adapters": [
+    "ICU supplies Unicode script names and UTS #46 nontransitional host decoding. Results can vary with the installed ICU version.",
+    "The conversation render action scans locally and retains a pending host fallback if ICU fails."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 a2eb1a5",
+    "compiler_revision": "a2eb1a5622c7d6c98eabd90fa3fc21557fd4332c",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "unicodeconfusables/confusables_test.v"
+    ],
+    "test_functions": 6,
+    "execution": "Normal and ASan/UBSan with leak detection disabled on macOS",
+    "ownership_positive": "unicodeconfusables/ownership_fixtures/positive_scan.v.txt",
+    "ownership_rejection": "unicodeconfusables/ownership_fixtures/reject_moved_findings.v.txt",
+    "integration": "conversation/confusable_scan_test.v with -ownership -gc none -enable-globals -nocache -no-parallel -cc clang, normal and ASan/UBSan"
+  }
+}

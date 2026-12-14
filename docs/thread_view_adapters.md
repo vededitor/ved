@@ -38,7 +38,7 @@ The host reads `ViewContext.effects`, executes the requested operation in the ex
 | Consent persistence or model fallback | `view.complete_thread_control_action(id, failure, mut cx)` |
 | Open a tool-call location | `view.complete_open_tool_call_location(id, result, mut window, mut cx)` |
 | Markdown parsing | `complete_thread_markdown_parse(markdown, original_source, language, mut cx)` |
-| Unicode/IDNA confusable scan | `complete_thread_confusable_scan(kind, value, scan, mut cx)` with the captured input and the actual scanner result |
+| Unicode/IDNA scan fallback if ICU fails | `complete_thread_confusable_scan(kind, value, scan, mut cx)` with the captured input and the actual scanner result |
 
 Pending, successful, failed, cancelled and stale operations remain distinct. `ThreadPending[T]` represents a continuation with no result yet. The main draft callback includes a generation, rejects replaced or duplicate completions, checks read-only state again before writing, and preserves whitespace-only editor content. A read-only source draft stays intact until an explicit discard.
 
@@ -58,11 +58,11 @@ The list scroll handler calls `defer_thread_scroll`. `flush_deferred_thread_scro
 
 `EntryViewState` describes external editor, diff and terminal children. Missing widgets remain absent until the host materializes them. The translated entry functions retain source ordering, grouping, collapse rules, thought auto-expansion, subagent state and permission gates. Search-bar operations are external sibling-module calls; opening, closing, focus routing, entry expansion and refreshing search after expansion are retained locally.
 
-`ThreadControlsContext` supplies native model/provider/settings, project rules, sandbox and diff snapshots. `ThreadEntryContext` supplies terminal output, patch previews, model labels, telemetry availability, organization feedback settings and Unicode scan results. Per-view project/workspace availability is held in `ThreadCoreState`. These are external facts, not synthesized successful results.
+`ThreadControlsContext` supplies native model/provider/settings, project rules, sandbox and diff snapshots. `ThreadEntryContext` supplies terminal output, patch previews, model labels, telemetry availability, organization feedback settings and cached Unicode scan results. Per-view project/workspace availability is held in `ThreadCoreState`. These are external facts, not synthesized successful results.
 
 Native controls require the actual native-thread identity as well as the controls snapshot. Config options take precedence over legacy model/mode selectors. Retention consent retries only after settings persistence and the in-memory change complete; fallback model retries only after model selection succeeds.
 
-Unicode confusable detection and IDNA conversion belong to external modules. ASCII input can use the source's fast path. Unresolved non-ASCII or encoded hostname checks are explicitly pending and request a scanner result. Acknowledging a pending check cannot turn it into a clean scan. Supplied findings use the original warning, acknowledgment and setting behavior.
+The render action scans non-ASCII paths and decodes internationalized hosts locally with `unicodeconfusables`. Results are cached by input kind and original text. If ICU fails, the check remains pending and the host receives a scan request. Acknowledging a pending check cannot clear it.
 
 Numbered read-file output parses a single fenced block, validates contiguous `u32` line numbers, strips only the source line endings and renders a right-aligned gutter with the original code text. Markdown parsing is requested once per source revision; stale parsing completions are rejected. The host supplies the first fenced block's language and code highlight spans. Syntax styles overlay the base code style, while code-block styles refine the container. Retained spinner IDs keep animation state across parent rerenders.
 
