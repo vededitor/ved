@@ -1,0 +1,156 @@
+{
+  "module": "debuggermodulelist",
+  "rank": 1010,
+  "source_path": "crates/debugger_ui/src/session/running/module_list.rs",
+  "source_blob": "7d0228fc6851185d10a3a237257d6244d5a90c76",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      164
+    ],
+    [
+      170,
+      286
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "new",
+      "source_line": 27,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "schedule_rebuild",
+      "source_line": 59,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "schedule_rebuild"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "open_module",
+      "source_line": 72,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "open_module"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "render_entry",
+      "source_line": 124,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "render_entry"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "confirm",
+      "source_line": 171,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "select_ix",
+      "source_line": 183,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "select_ix"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "select_next",
+      "source_line": 192,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "select_next"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "select_previous",
+      "source_line": 207,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "select_previous"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "select_first",
+      "source_line": 227,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "select_first"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "select_last",
+      "source_line": 241,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "select_last"
+      ]
+    },
+    {
+      "rust_owner": "impl ModuleList",
+      "rust": "render_list",
+      "source_line": 250,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "render_list"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for ModuleList",
+      "rust": "focus_handle",
+      "source_line": 264,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ModuleList",
+      "rust": "render",
+      "source_line": 270,
+      "file": "debuggermodulelist/module_list.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [],
+  "status": "completed",
+  "adapters": [
+    "The Modules pane accepts debuggerrunning.ChildInit. Host supplies subscription and task handles, delivers debuggersession events and returns decoded dapprotoconversions.Module snapshots. Generation checks reject stale rebuild callbacks.",
+    "View and Row describe the visible range, styles and input bindings. The host dispatches actions and clicks and schedules OpenJob. Workspace supplies worktree lookup, buffer resolution and path preview."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.3 1c0a499",
+    "compiler_revision": "1c0a49939e4a36439b2aef1ddc0bcd176a064a87",
+    "compiler_build_flags": "-prod -d ownership -prealloc -parallel-cc -cflags -fno-lto",
+    "flags": "-ownership -nocache -cc gcc -cflags -pipe -gc none -no-parallel -no-skip-unused -W",
+    "tests": [
+      "debuggermodulelist/behavior_test.v"
+    ],
+    "test_functions": 5,
+    "execution": "Normal, production and ASan/UBSan with leak detection disabled on macOS. Tested with a simulated session and workspace. Native GPUI rendering and live debugger sessions were not exercised.",
+    "ownership_positive": "debuggermodulelist/ownership_fixtures/positive_row.v.txt",
+    "ownership_rejection": "debuggermodulelist/ownership_fixtures/reject_moved_row.v.txt"
+  }
+}
