@@ -2063,11 +2063,12 @@ fn check_project_replacement_history(root &string) ! {
 			'same size before retry', 'restored before open', 'restored before refresh',
 			'recreated after disappearance', 'unreadable before open', 'unreadable before refresh',
 			'unreadable then changed', 'missing during refresh', 'unreadable during refresh',
-			'recreated during refresh'] {
+			'recreated during refresh', 'unreadable folder during refresh'] {
 			if route.starts_with('unreadable ') && os.getuid() == 0 { continue }
 			project := os.join_path(*root, 'project replacement history ' + route)
-			os.mkdir_all(project)!
-			path := os.join_path(project, 'note.txt')
+			folder := if route.ends_with(' during refresh') { os.join_path(project, 'src') } else { project.clone() }
+			os.mkdir_all(folder.clone())!
+			path := os.join_path(folder, 'note.txt')
 			os.write_file(path, 'cat cat')!
 			os.write_file(os.join_path(project, 'other.txt'), 'other')!
 			mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
@@ -2219,7 +2220,9 @@ fn check_project_replacement_history(root &string) ! {
 fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, route string) ! {
 	$if macos {
 		moved := path.clone() + '.moved'
-		if route == 'unreadable during refresh' {
+		if route == 'unreadable folder during refresh' {
+			os.chmod(os.dir(path.clone()), 0o600)!
+		} else if route == 'unreadable during refresh' {
 			os.chmod(path.clone(), 0o200)!
 		} else {
 			os.rename(path.clone(), moved)!
@@ -2228,8 +2231,10 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		settle_project_search(mut editor)
 		assert !editor.search_tab_unsaved()
 		find_project_text(mut editor, 'dog')
-		assert 'note.txt' !in editor.project_match_paths()
-		if route == 'unreadable during refresh' {
+		assert 'src/note.txt' !in editor.project_match_paths()
+		if route == 'unreadable folder during refresh' {
+			os.chmod(os.dir(path.clone()), 0o755)!
+		} else if route == 'unreadable during refresh' {
 			os.chmod(path.clone(), 0o644)!
 		} else if route == 'recreated during refresh' {
 			os.write_file(*path, 'dog dog')!
@@ -2238,7 +2243,7 @@ fn check_unavailable_search_refresh(mut editor editorui.Editor, path &string, ro
 		}
 		send(mut editor, platform.key_f5, 0, '')
 		settle_project_search(mut editor)
-		select_project_match_in(mut editor, 'note.txt', 0)
+		select_project_match_in(mut editor, 'src/note.txt', 0)
 		open_project_match(mut editor)
 		assert editor.document().path == os.real_path(path.clone())
 		assert editor.document().disk_status() == .current && !editor.document().is_dirty()
