@@ -1701,12 +1701,27 @@ fn check_search_edit_after_undo(root &string) ! {
 			send(mut editor, `a`, cmd, '')
 			send(mut editor, 0, 0, 'unrelated draft')
 			assert editor.document().undo_depth() == 3 - undo_count
-			send(mut editor, `3`, cmd, '')
-			send(mut editor, `s`, cmd, '')
-			assert os.read_file(source)! == 'before changed'
+			for formatted in [false, true] {
+				if formatted {
+					// Formatting and replaying it must not hide the manual edit.
+					send(mut editor, `l`, platform.mod_control | platform.mod_shift, '')
+					send(mut editor, `c`, 0, '')
+					assert editor.document().line_ending_label() == 'CRLF'
+					assert !editor.search_tab_unsaved()
+					send(mut editor, `z`, cmd, '')
+					assert editor.document().line_ending_label() == 'LF'
+					send(mut editor, `z`, cmd | platform.mod_shift, '')
+					assert editor.document().line_ending_label() == 'CRLF'
+				}
+				send(mut editor, `3`, cmd, '')
+				send(mut editor, `s`, cmd, '')
+				assert os.read_file(source)! == 'before changed'
+				assert !editor.search_tab_unsaved()
+				send(mut editor, `2`, cmd, '')
+				assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
+			}
+			send(mut editor, `z`, cmd, '')
 			assert !editor.search_tab_unsaved()
-			send(mut editor, `2`, cmd, '')
-			assert editor.document().is_dirty() && editor.document().text() == 'unrelated draft'
 			send(mut editor, `z`, cmd, '')
 			assert editor.search_tab_unsaved()
 		}
