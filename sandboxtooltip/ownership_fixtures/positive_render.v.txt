@@ -1,0 +1,10 @@
+module main
+
+import sandboxtooltip
+
+fn main() {
+	icons := map[string]string{}
+	tip := sandboxtooltip.enabled(sandboxtooltip.new_section('Settings'), none)
+	view := tip.render(&icons)
+	assert view.children.len == 2
+}

@@ -18,7 +18,7 @@ pub fn (view &ThreadView) render_codex_windows_warning(cx &ViewContext) UiElemen
 
 // Lower the callout tree to the conversation renderer, binding the action
 // only to its button so the rest of the notice remains selectable.
-fn notice_element(node &uicallout.Element, focus &string) UiElement {
+fn callout_element(node &uicallout.Element, focus ?string) UiElement {
 	mut result := UiElement{
 		kind: node.kind.clone()
 		id: node.id.clone()
@@ -37,14 +37,14 @@ fn notice_element(node &uicallout.Element, focus &string) UiElement {
 	}
 	if tooltip := node.attributes['tooltip'] { result.tooltip = tooltip.clone() }
 	if token := node.attributes['dismiss'] {
-		if token != '' {
+		if token != '' && focus != none {
 			result.actions << ctrl_action('dismiss_notice', {
 				'id': token.clone()
 				'focus_handle': focus.clone()
 			})
 		}
 	}
-	for child in node.children { result.children << notice_element(&child, focus) }
+	for child in node.children { result.children << callout_element(&child, focus) }
 	return result
 }
 
@@ -66,7 +66,7 @@ pub fn (view &ThreadView) render_session_notices(cx &ViewContext) ?UiElement {
 			description: detail
 		}
 		tree := sessionnotice.new('session-notice:${entry.id}', &notice, entry.id.str()).render(f32(cx.thread_entries.line_height))
-		mut row := notice_element(&tree, &focus)
+		mut row := callout_element(&tree, focus)
 		row.kind = 'session_notice'
 		row.style['notice'] = json2.encode(entry.notice)
 		rows << row
