@@ -40,3 +40,15 @@ Shared strings use Arc[string] rather than SmolStr's inline optimization. Player
 | 1326 | 1c40890c4343415d88ea735346868082637f155c | uiicondecoration |
 
 The Mermaid color math uses the existing gpuicolor module. The list subheader renders a V UI element tree and transfers its owned end element. Scroll actions use an owned cancellable reset-task and generation check; the host supplies the real editor snapshot, timeout and V UI executor. The JSON helper leaves the partial JSON completion library behind a typed boundary. Icon decoration uses V UI with explicit SVG tinting and hover host services. All five are uncompiled drafts.
+
+## Fourth batch — draft ports
+
+| Rank | Source blob | V module |
+|---|---|---|
+| 1330 | c8cb491af197c8c149abb9eb46f5d8e8e1a773df | hangmonitor |
+| 1336 | 8d0d3afed48f0c6a00227bc72f148c9039bad08d | webglyphcache |
+| 1344 | f0ce1a475d512534a4363541c2d4535969317545 | uiprogressbar |
+| 1348 | d675e7b2e96c5bb40d8e9bf6408c1413155ac868 | migrator/settings_2025_06_27.v |
+| 1350 | 2bf7658eeb9036c0b1d08d2af446c0aba788d402 | migrator/settings_2025_06_25.v |
+
+The hang monitor worker owns the detector and callback; OS thread, channel and one-shot endpoints still need a native host. The glyph cache uses shared strings, borrowed lookups and a borrowed glyph return; the existing webtextsystem has a separate partial cache, not yet wired to this port. Progress bars render in V UI (shadow approximation). The two tree-sitter migrations use the existing migrator types and a retained node snapshot adapter; the native query dispatcher must be connected. Ownership/compiler checks are pending.
