@@ -291,12 +291,7 @@ pub fn (d &Document) check_save() ! {
 fn (d &Document) checked_save_target(path &string) !string {
 	check_path(path)!
 	target := os.abs_path(*path)
-	if os.is_link(target.clone()) {
-		return error('Save As does not replace symbolic links; choose the resolved target.')
-	}
-	if metadata := os.stat(target) {
-		check_save_metadata(&metadata)!
-	}
+	check_save_target(&target)!
 	if d.has_disk_snapshot && target == d.path {
 		current := os.read_file(target) or {
 			return error('The original file is no longer readable; use Save As. ${err}')
@@ -306,6 +301,15 @@ fn (d &Document) checked_save_target(path &string) !string {
 		}
 	}
 	return target
+}
+
+fn check_save_target(target &string) ! {
+	if os.is_link(*target) {
+		return error('Save As does not replace symbolic links; choose the resolved target.')
+	}
+	if metadata := os.stat(*target) {
+		check_save_metadata(&metadata)!
+	}
 }
 
 fn check_save_metadata(metadata &os.Stat) ! {

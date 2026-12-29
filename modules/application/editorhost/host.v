@@ -41,13 +41,14 @@ mut:
 }
 
 // Only the UI thread accesses Host. The worker owns clones of these atomic
-// handles and posts callbacks through the window dispatcher.
+// handles and requests a build. Only the UI thread dispatches callbacks.
 struct HostTicks {
 mut:
 	queued       arc.Atomic[bool] = arc.new_atomic(false)
 	stopping     arc.Atomic[bool] = arc.new_atomic(false)
 	dragging     arc.Atomic[bool] = arc.new_atomic(false)
 	worker       ?thread
+	dispatched   bool
 }
 
 __global g_host = &Host(unsafe { nil })
@@ -113,7 +114,7 @@ fn window_ready(_ voidptr) {
 		ui.set_window_chrome(.hidden_titlebar)
 	}
 	host.ready = true
-	host.ticks.start(ui.ui_dispatcher())
+	host.ticks.start()
 	pump()
 }
 
@@ -126,9 +127,9 @@ fn window_cleanup() {
 	host.release_image()
 }
 
-fn (mut ticks HostTicks) start(dispatcher ui.UiDispatcher) {
+fn (mut ticks HostTicks) start() {
 	if ticks.worker != none || ticks.stopping.load() { return }
-	ticks.worker = spawn tick_loop(dispatcher, voidptr(ticks), ticks.stopping.clone(),
+	ticks.worker = spawn tick_loop(ticks.stopping.clone(),
 		ticks.queued.clone(), ticks.dragging.clone())
 }
 
@@ -143,8 +144,9 @@ fn (mut ticks HostTicks) stop() {
 
 // AppKit's main queue outlives the window. Compare the opaque timer address
 // without dereferencing it. UI2 cancels its own callbacks on window close.
-fn (ticks &HostTicks) take_tick(context voidptr) bool {
+fn (mut ticks HostTicks) take_tick(context voidptr) bool {
 	if !isnil(context) && context != voidptr(ticks) { return false }
+	ticks.dispatched = false
 	return !ticks.stopping.load() && ticks.queued.swap(false)
 }
 
@@ -155,7 +157,10 @@ fn build_screen() ui.Element {
 	mut background := light_background
 	if !isnil(host) {
 		background = host.background
-		if host.ready { host.upload() }
+		if host.ready {
+			host.ticks.dispatch()
+			host.upload()
+		}
 	}
 	return ui.screen(background, [ui.opengl(surface_id, ui.rect(0, 0, bounds.width, bounds.height))])
 }
@@ -244,27 +249,30 @@ fn (mut host Host) sync_window() ! {
 
 // The previous hosts polled every 30 ms. Ticks run on the UI thread outside
 // UI2's frame: from the main run loop on macOS, before the next frame elsewhere.
-fn tick_loop(dispatcher ui.UiDispatcher, context voidptr, stop arc.Atomic[bool], queued arc.Atomic[bool],
-	dragging arc.Atomic[bool]) {
+fn tick_loop(stop arc.Atomic[bool], queued arc.Atomic[bool], dragging arc.Atomic[bool]) {
 	for !stop.load() {
 		time.sleep((if dragging.load() { 16 } else { 30 }) * time.millisecond)
 		if stop.load() { return }
 		if queued.swap(true) {
 			$if linux {
-				// A post between UI2 draining tasks and starting a frame can
-				// lose its wake to that frame. Wake the loop again without
-				// adding more callbacks while the UI thread is busy.
-				ui.request_paint()
+				// Retry the wake if the previous request raced a frame.
+				ui.request_refresh()
 			}
 			continue
 		}
-		$if macos {
-			editorplatform.main_async(run_tick, context)
-		} $else {
-			if !dispatcher.post(fn () { run_tick(unsafe { nil }) }) {
-				queued.store(false)
-				return
-			}
+		ui.request_refresh()
+	}
+}
+
+fn (mut ticks HostTicks) dispatch() {
+	if ticks.dispatched || !ticks.queued.load() || ticks.stopping.load() { return }
+	ticks.dispatched = true
+	$if macos {
+		editorplatform.main_async(run_tick, voidptr(ticks))
+	} $else {
+		if !ui.ui_dispatcher().post(fn () { run_tick(unsafe { nil }) }) {
+			ticks.dispatched = false
+			ticks.queued.store(false)
 		}
 	}
 }

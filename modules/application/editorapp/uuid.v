@@ -7,7 +7,6 @@ import time
 pub fn (mut d Document) insert_uuid(version_seven bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	mut bytes := rand.bytes(16)!
-	defer { drop_owned(bytes) }
 	if version_seven {
 		// UUIDv7 starts with the Unix millisecond timestamp in network byte order.
 		timestamp := u64(time.now().unix_milli())

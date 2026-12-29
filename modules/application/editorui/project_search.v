@@ -964,6 +964,10 @@ fn (editor &Editor) unsaved_search_file(path &string) ?int {
 	return none
 }
 
+fn restore_search_buffer(mut buffers []SearchViewBuffer, mut tail []SearchViewBuffer) {
+	buffers << tail.pop()
+}
+
 // Transfer the edited document without reopening its disk copy. The original
 // baseline and undo history stay available even if the file disappeared.
 fn (mut editor Editor) take_search_buffer(buffer int) SearchViewBuffer {
@@ -973,7 +977,7 @@ fn (mut editor Editor) take_search_buffer(buffer int) SearchViewBuffer {
 		tail << editor.project_search.buffers.pop()
 	}
 	mut owned := editor.project_search.buffers.pop()
-	for tail.len > 0 { editor.project_search.buffers << tail.pop() }
+	for tail.len > 0 { restore_search_buffer(mut editor.project_search.buffers, mut tail) }
 	owned.document.select_range(0, 0)
 	owned.document.check_disk()
 	return owned

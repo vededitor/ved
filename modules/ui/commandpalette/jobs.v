@@ -44,23 +44,23 @@ fn command_precedes(left &Command, right &Command) bool {
 	return left.name < right.name
 }
 
-fn sort_commands(mut commands []Command) {
-	mut ordered := []Command{}
+fn sort_commands(mut commands []Command) []Command {
+	mut ordered := []Command{cap: commands.len}
 	for commands.len > 0 {
 		command := commands.pop_left()
 		mut index := 0
 		for index < ordered.len && !precedes_at(&command, &ordered, index) { index++ }
 		ordered.insert(index, command)
 	}
-	for ordered.len > 0 { commands << ordered.pop_left() }
+	return ordered
 }
 
 fn precedes_at(command &Command, ordered &[]Command, index int) bool {
 	return command_precedes(command, unsafe { &ordered[index] })
 }
 
-fn sort_used_matches(mut matches []StringMatch, used int) {
-	mut ordered := []StringMatch{}
+fn sort_used_matches(mut matches []StringMatch, used int) []StringMatch {
+	mut ordered := []StringMatch{cap: matches.len}
 	for matches.len > 0 {
 		item := matches.pop_left()
 		mut index := ordered.len
@@ -72,7 +72,7 @@ fn sort_used_matches(mut matches []StringMatch, used int) {
 		}
 		ordered.insert(index, item)
 	}
-	for ordered.len > 0 { matches << ordered.pop_left() }
+	return ordered
 }
 
 pub fn run_background(job BackgroundJob) {
@@ -82,7 +82,7 @@ pub fn run_background(job BackgroundJob) {
 	for i in 0 .. data.commands.len {
 		data.commands[i].usage = usage_for(&data.commands[i].name, &data.usage)
 	}
-	sort_commands(mut data.commands)
+	data.commands = sort_commands(mut data.commands)
 	mut candidates := []Candidate{cap: data.commands.len}
 	for i in 0 .. data.commands.len {
 		candidates << Candidate{ id: i, name: data.commands[i].name.clone() }
@@ -92,7 +92,7 @@ pub fn run_background(job BackgroundJob) {
 	if data.control.canceled() { return }
 	mut used := 0
 	for used < data.commands.len && data.commands[used].usage != none { used++ }
-	sort_used_matches(mut matches, used)
+	matches = sort_used_matches(mut matches, used)
 	mut interception := InterceptResult{}
 	if data.is_link {
 		action := h.make_action(&h.native, UiActionRequest{ kind: .open_zed_url, text: data.query_for_link.clone() })
@@ -159,7 +159,10 @@ fn (mut job HistoryJob) drop() { job.owner.drop() }
 
 pub fn run_history(job HistoryJob) {
 	defer { drop_owned(job) }
-	data := job.owner.get()
+	run_history_data(job.owner.get())
+}
+
+fn run_history_data(data &HistoryData) {
 	h := data.host.get()
 	if data.control.canceled() { return }
 	h.delete_history(&h.native, &data.command_name) or {
@@ -201,7 +204,10 @@ fn (mut job InvocationJob) drop() { job.owner.drop() }
 
 pub fn run_invocation(job InvocationJob) {
 	defer { drop_owned(job) }
-	data := job.owner.get()
+	run_invocation_data(job.owner.get())
+}
+
+fn run_invocation_data(data &InvocationData) {
 	if data.control.canceled() { return }
 	h := data.host.get()
 	h.write_invocation(&h.native, &data.command_name, &data.query) or { data.host.log(err.msg().clone()) }

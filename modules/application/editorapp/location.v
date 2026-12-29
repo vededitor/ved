@@ -85,9 +85,13 @@ pub fn parse_line_location(text &string) ?FileLocation {
 	return FileLocation{ line: parsed.line }
 }
 
+fn missing_literal(path &string) bool {
+	return !os.exists(*path) && !os.is_link(*path)
+}
+
 pub fn resolve_open_target(path &string) !OpenTarget {
 	literal := document_path(path)!
-	if path.contains(':') && !os.exists(literal) && !os.is_link(literal) {
+	if path.contains(':') && missing_literal(&literal) {
 		if is_file_url_reference(path) {
 			drop_owned(literal)
 			return resolve_local_file_url(path)

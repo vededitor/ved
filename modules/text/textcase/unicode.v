@@ -183,9 +183,11 @@ fn write_lowercase_rune(mut result strings.Builder, chars &[]rune, index int, st
 	}
 }
 
+// Keep the four Unicode predicates below grouped in blocks of 64 alternatives.
+// A single chain exceeds V's expression nesting limit during compilation.
 fn editing_case_ignorable(ch rune) bool {
 	value := int(ch)
-	return value == 0x27
+	return (value == 0x27
 		|| value == 0x2e
 		|| value == 0x3a
 		|| value == 0x5e
@@ -248,8 +250,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| value == 0xa3c
 		|| (value >= 0xa41 && value <= 0xa42)
 		|| (value >= 0xa47 && value <= 0xa48)
-		|| (value >= 0xa4b && value <= 0xa4d)
-		|| value == 0xa51
+		|| (value >= 0xa4b && value <= 0xa4d))
+		|| (value == 0xa51
 		|| (value >= 0xa70 && value <= 0xa71)
 		|| value == 0xa75
 		|| (value >= 0xa81 && value <= 0xa82)
@@ -312,8 +314,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0x102d && value <= 0x1030)
 		|| (value >= 0x1032 && value <= 0x1037)
 		|| (value >= 0x1039 && value <= 0x103a)
-		|| (value >= 0x103d && value <= 0x103e)
-		|| (value >= 0x1058 && value <= 0x1059)
+		|| (value >= 0x103d && value <= 0x103e))
+		|| ((value >= 0x1058 && value <= 0x1059)
 		|| (value >= 0x105e && value <= 0x1060)
 		|| (value >= 0x1071 && value <= 0x1074)
 		|| value == 0x1082
@@ -376,8 +378,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0x1cf8 && value <= 0x1cf9)
 		|| (value >= 0x1d2c && value <= 0x1d6a)
 		|| value == 0x1d78
-		|| (value >= 0x1d9b && value <= 0x1dff)
-		|| value == 0x1fbd
+		|| (value >= 0x1d9b && value <= 0x1dff))
+		|| (value == 0x1fbd
 		|| (value >= 0x1fbf && value <= 0x1fc1)
 		|| (value >= 0x1fcd && value <= 0x1fcf)
 		|| (value >= 0x1fdd && value <= 0x1fdf)
@@ -440,8 +442,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0xaa35 && value <= 0xaa36)
 		|| value == 0xaa43
 		|| value == 0xaa4c
-		|| value == 0xaa70
-		|| value == 0xaa7c
+		|| value == 0xaa70)
+		|| (value == 0xaa7c
 		|| value == 0xaab0
 		|| (value >= 0xaab2 && value <= 0xaab4)
 		|| (value >= 0xaab7 && value <= 0xaab8)
@@ -504,8 +506,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0x11127 && value <= 0x1112b)
 		|| (value >= 0x1112d && value <= 0x11134)
 		|| value == 0x11173
-		|| (value >= 0x11180 && value <= 0x11181)
-		|| (value >= 0x111b6 && value <= 0x111be)
+		|| (value >= 0x11180 && value <= 0x11181))
+		|| ((value >= 0x111b6 && value <= 0x111be)
 		|| (value >= 0x111c9 && value <= 0x111cc)
 		|| value == 0x111cf
 		|| (value >= 0x1122f && value <= 0x11231)
@@ -568,8 +570,8 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0x11d31 && value <= 0x11d36)
 		|| value == 0x11d3a
 		|| (value >= 0x11d3c && value <= 0x11d3d)
-		|| (value >= 0x11d3f && value <= 0x11d45)
-		|| value == 0x11d47
+		|| (value >= 0x11d3f && value <= 0x11d45))
+		|| (value == 0x11d47
 		|| (value >= 0x11d90 && value <= 0x11d91)
 		|| value == 0x11d95
 		|| value == 0x11d97
@@ -621,12 +623,12 @@ fn editing_case_ignorable(ch rune) bool {
 		|| (value >= 0x1f3fb && value <= 0x1f3ff)
 		|| value == 0xe0001
 		|| (value >= 0xe0020 && value <= 0xe007f)
-		|| (value >= 0xe0100 && value <= 0xe01ef)
+		|| (value >= 0xe0100 && value <= 0xe01ef))
 }
 
 pub fn is_upper(ch rune) bool {
 	value := int(ch)
-	return (value >= 0x41 && value <= 0x5a)
+	return ((value >= 0x41 && value <= 0x5a)
 		|| (value >= 0xc0 && value <= 0xd6)
 		|| (value >= 0xd8 && value <= 0xde)
 		|| value == 0x100
@@ -689,8 +691,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x174
 		|| value == 0x176
 		|| (value >= 0x178 && value <= 0x179)
-		|| value == 0x17b
-		|| value == 0x17d
+		|| value == 0x17b)
+		|| (value == 0x17d
 		|| (value >= 0x181 && value <= 0x182)
 		|| value == 0x184
 		|| (value >= 0x186 && value <= 0x187)
@@ -753,8 +755,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x21c
 		|| value == 0x21e
 		|| value == 0x220
-		|| value == 0x222
-		|| value == 0x224
+		|| value == 0x222)
+		|| (value == 0x224
 		|| value == 0x226
 		|| value == 0x228
 		|| value == 0x22a
@@ -817,8 +819,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x480
 		|| value == 0x48a
 		|| value == 0x48c
-		|| value == 0x48e
-		|| value == 0x490
+		|| value == 0x48e)
+		|| (value == 0x490
 		|| value == 0x492
 		|| value == 0x494
 		|| value == 0x496
@@ -881,8 +883,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x50a
 		|| value == 0x50c
 		|| value == 0x50e
-		|| value == 0x510
-		|| value == 0x512
+		|| value == 0x510)
+		|| (value == 0x512
 		|| value == 0x514
 		|| value == 0x516
 		|| value == 0x518
@@ -945,8 +947,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x1e4c
 		|| value == 0x1e4e
 		|| value == 0x1e50
-		|| value == 0x1e52
-		|| value == 0x1e54
+		|| value == 0x1e52)
+		|| (value == 0x1e54
 		|| value == 0x1e56
 		|| value == 0x1e58
 		|| value == 0x1e5a
@@ -1009,8 +1011,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x1ed4
 		|| value == 0x1ed6
 		|| value == 0x1ed8
-		|| value == 0x1eda
-		|| value == 0x1edc
+		|| value == 0x1eda)
+		|| (value == 0x1edc
 		|| value == 0x1ede
 		|| value == 0x1ee0
 		|| value == 0x1ee2
@@ -1073,8 +1075,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0x2c84
 		|| value == 0x2c86
 		|| value == 0x2c88
-		|| value == 0x2c8a
-		|| value == 0x2c8c
+		|| value == 0x2c8a)
+		|| (value == 0x2c8c
 		|| value == 0x2c8e
 		|| value == 0x2c90
 		|| value == 0x2c92
@@ -1137,8 +1139,8 @@ pub fn is_upper(ch rune) bool {
 		|| value == 0xa65a
 		|| value == 0xa65c
 		|| value == 0xa65e
-		|| value == 0xa660
-		|| value == 0xa662
+		|| value == 0xa660)
+		|| (value == 0xa662
 		|| value == 0xa664
 		|| value == 0xa666
 		|| value == 0xa668
@@ -1201,8 +1203,8 @@ pub fn is_upper(ch rune) bool {
 		|| (value >= 0xa77d && value <= 0xa77e)
 		|| value == 0xa780
 		|| value == 0xa782
-		|| value == 0xa784
-		|| value == 0xa786
+		|| value == 0xa784)
+		|| (value == 0xa786
 		|| value == 0xa78b
 		|| value == 0xa78d
 		|| value == 0xa790
@@ -1265,8 +1267,8 @@ pub fn is_upper(ch rune) bool {
 		|| (value >= 0x1d5a0 && value <= 0x1d5b9)
 		|| (value >= 0x1d5d4 && value <= 0x1d5ed)
 		|| (value >= 0x1d608 && value <= 0x1d621)
-		|| (value >= 0x1d63c && value <= 0x1d655)
-		|| (value >= 0x1d670 && value <= 0x1d689)
+		|| (value >= 0x1d63c && value <= 0x1d655))
+		|| ((value >= 0x1d670 && value <= 0x1d689)
 		|| (value >= 0x1d6a8 && value <= 0x1d6c0)
 		|| (value >= 0x1d6e2 && value <= 0x1d6fa)
 		|| (value >= 0x1d71c && value <= 0x1d734)
@@ -1276,12 +1278,12 @@ pub fn is_upper(ch rune) bool {
 		|| (value >= 0x1e900 && value <= 0x1e921)
 		|| (value >= 0x1f130 && value <= 0x1f149)
 		|| (value >= 0x1f150 && value <= 0x1f169)
-		|| (value >= 0x1f170 && value <= 0x1f189)
+		|| (value >= 0x1f170 && value <= 0x1f189))
 }
 
 pub fn is_lower(ch rune) bool {
 	value := int(ch)
-	return (value >= 0x61 && value <= 0x7a)
+	return ((value >= 0x61 && value <= 0x7a)
 		|| value == 0xaa
 		|| value == 0xb5
 		|| value == 0xba
@@ -1344,8 +1346,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x16f
 		|| value == 0x171
 		|| value == 0x173
-		|| value == 0x175
-		|| value == 0x177
+		|| value == 0x175)
+		|| (value == 0x177
 		|| value == 0x17a
 		|| value == 0x17c
 		|| (value >= 0x17e && value <= 0x180)
@@ -1408,8 +1410,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x217
 		|| value == 0x219
 		|| value == 0x21b
-		|| value == 0x21d
-		|| value == 0x21f
+		|| value == 0x21d)
+		|| (value == 0x21f
 		|| value == 0x221
 		|| value == 0x223
 		|| value == 0x225
@@ -1472,8 +1474,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x47b
 		|| value == 0x47d
 		|| value == 0x47f
-		|| value == 0x481
-		|| value == 0x48b
+		|| value == 0x481)
+		|| (value == 0x48b
 		|| value == 0x48d
 		|| value == 0x48f
 		|| value == 0x491
@@ -1536,8 +1538,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x505
 		|| value == 0x507
 		|| value == 0x509
-		|| value == 0x50b
-		|| value == 0x50d
+		|| value == 0x50b)
+		|| (value == 0x50d
 		|| value == 0x50f
 		|| value == 0x511
 		|| value == 0x513
@@ -1600,8 +1602,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x1e49
 		|| value == 0x1e4b
 		|| value == 0x1e4d
-		|| value == 0x1e4f
-		|| value == 0x1e51
+		|| value == 0x1e4f)
+		|| (value == 0x1e51
 		|| value == 0x1e53
 		|| value == 0x1e55
 		|| value == 0x1e57
@@ -1664,8 +1666,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x1ed1
 		|| value == 0x1ed3
 		|| value == 0x1ed5
-		|| value == 0x1ed7
-		|| value == 0x1ed9
+		|| value == 0x1ed7)
+		|| (value == 0x1ed9
 		|| value == 0x1edb
 		|| value == 0x1edd
 		|| value == 0x1edf
@@ -1728,8 +1730,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0x2c6c
 		|| value == 0x2c71
 		|| (value >= 0x2c73 && value <= 0x2c74)
-		|| (value >= 0x2c76 && value <= 0x2c7d)
-		|| value == 0x2c81
+		|| (value >= 0x2c76 && value <= 0x2c7d))
+		|| (value == 0x2c81
 		|| value == 0x2c83
 		|| value == 0x2c85
 		|| value == 0x2c87
@@ -1792,8 +1794,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0xa649
 		|| value == 0xa64b
 		|| value == 0xa64d
-		|| value == 0xa64f
-		|| value == 0xa651
+		|| value == 0xa64f)
+		|| (value == 0xa651
 		|| value == 0xa653
 		|| value == 0xa655
 		|| value == 0xa657
@@ -1856,8 +1858,8 @@ pub fn is_lower(ch rune) bool {
 		|| value == 0xa763
 		|| value == 0xa765
 		|| value == 0xa767
-		|| value == 0xa769
-		|| value == 0xa76b
+		|| value == 0xa769)
+		|| (value == 0xa76b
 		|| value == 0xa76d
 		|| (value >= 0xa76f && value <= 0xa778)
 		|| value == 0xa77a
@@ -1920,8 +1922,8 @@ pub fn is_lower(ch rune) bool {
 		|| (value >= 0x118c0 && value <= 0x118df)
 		|| (value >= 0x16e60 && value <= 0x16e7f)
 		|| (value >= 0x1d41a && value <= 0x1d433)
-		|| (value >= 0x1d44e && value <= 0x1d454)
-		|| (value >= 0x1d456 && value <= 0x1d467)
+		|| (value >= 0x1d44e && value <= 0x1d454))
+		|| ((value >= 0x1d456 && value <= 0x1d467)
 		|| (value >= 0x1d482 && value <= 0x1d49b)
 		|| (value >= 0x1d4b6 && value <= 0x1d4b9)
 		|| value == 0x1d4bb
@@ -1951,12 +1953,12 @@ pub fn is_lower(ch rune) bool {
 		|| (value >= 0x1df0b && value <= 0x1df1e)
 		|| (value >= 0x1df25 && value <= 0x1df2a)
 		|| (value >= 0x1e030 && value <= 0x1e06d)
-		|| (value >= 0x1e922 && value <= 0x1e943)
+		|| (value >= 0x1e922 && value <= 0x1e943))
 }
 
 fn editing_cased_property(ch rune) bool {
 	value := int(ch)
-	return (value >= 0x41 && value <= 0x5a)
+	return ((value >= 0x41 && value <= 0x5a)
 		|| (value >= 0x61 && value <= 0x7a)
 		|| value == 0xaa
 		|| value == 0xb5
@@ -2019,8 +2021,8 @@ fn editing_cased_property(ch rune) bool {
 		|| value == 0x2102
 		|| value == 0x2107
 		|| (value >= 0x210a && value <= 0x2113)
-		|| value == 0x2115
-		|| (value >= 0x2119 && value <= 0x211d)
+		|| value == 0x2115)
+		|| ((value >= 0x2119 && value <= 0x211d)
 		|| value == 0x2124
 		|| value == 0x2126
 		|| value == 0x2128
@@ -2083,8 +2085,8 @@ fn editing_cased_property(ch rune) bool {
 		|| (value >= 0x1d4a9 && value <= 0x1d4ac)
 		|| (value >= 0x1d4ae && value <= 0x1d4b9)
 		|| value == 0x1d4bb
-		|| (value >= 0x1d4bd && value <= 0x1d4c3)
-		|| (value >= 0x1d4c5 && value <= 0x1d505)
+		|| (value >= 0x1d4bd && value <= 0x1d4c3))
+		|| ((value >= 0x1d4c5 && value <= 0x1d505)
 		|| (value >= 0x1d507 && value <= 0x1d50a)
 		|| (value >= 0x1d50d && value <= 0x1d514)
 		|| (value >= 0x1d516 && value <= 0x1d51c)
@@ -2112,5 +2114,5 @@ fn editing_cased_property(ch rune) bool {
 		|| (value >= 0x1e900 && value <= 0x1e943)
 		|| (value >= 0x1f130 && value <= 0x1f149)
 		|| (value >= 0x1f150 && value <= 0x1f169)
-		|| (value >= 0x1f170 && value <= 0x1f189)
+		|| (value >= 0x1f170 && value <= 0x1f189))
 }

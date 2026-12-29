@@ -114,8 +114,7 @@ fn boundary_error(text &string, offset int, should_panic bool) {
 	} else {
 		'byte index ${offset} is not a char boundary'
 	}
-	if should_panic { panic(message) }
-	eprintln(message)
+	if should_panic { panic(message) } else { eprintln(message) }
 }
 
 fn coordinate_error(message string) {

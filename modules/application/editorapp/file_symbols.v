@@ -71,7 +71,6 @@ fn (highlights &SyntaxHighlights) file_symbols_named(text &string, name Selectio
 		if highlights.language == .rust && (*text)[start] == `r` && syntax_byte(text, start + 1) == `#` { start += 2 }
 		if symbol.name.end - start != query.len { continue }
 		spelling := (*text)[start..symbol.name.end]
-		defer { drop_owned(spelling) }
 		if spelling == query { matches << symbol }
 	}
 	return matches
@@ -116,7 +115,6 @@ fn (mut highlights SyntaxHighlights) prepare_file_symbols(document &Document) {
 			if span.kind != .keyword { continue }
 			keyword := SelectionRange{ start: line_start + span.start, end: line_start + span.end }
 			word := (*text)[keyword.start..keyword.end]
-			defer { drop_owned(word) }
 			if word !in ['fn', 'struct', 'enum', 'interface', 'trait', 'union', 'type', 'mod'] { continue }
 			if symbol := highlights.symbol_declaration(document, keyword, row, word == 'fn') {
 				highlights.file_symbol_cache << symbol
@@ -143,7 +141,6 @@ fn (mut highlights SyntaxHighlights) symbol_declaration(document &Document, keyw
 	mut end := identifier_end(text, start)
 	if start == name.offset {
 		word := (*text)[start..end]
-		defer { drop_owned(word) }
 		if is_keyword(&word, highlights.language) { return none }
 	}
 	if function {

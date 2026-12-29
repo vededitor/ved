@@ -2,23 +2,22 @@
 module editorhost
 
 import modules.platform.native.editorplatform
-import ui
 
 fn test_tick_worker_stops_once_and_cannot_restart_after_cleanup() {
 	mut ticks := HostTicks{}
-	ticks.start(ui.UiDispatcher{})
+	ticks.start()
 	assert ticks.worker != none
 	ticks.stop()
 	assert ticks.stopping.load()
 	assert ticks.worker == none
 	ticks.stop()
-	ticks.start(ui.UiDispatcher{})
+	ticks.start()
 	assert ticks.worker == none
 }
 
 fn test_late_tick_cannot_consume_another_windows_callback() {
 	mut previous := HostTicks{}
-	current := HostTicks{}
+	mut current := HostTicks{}
 	previous.queued.store(true)
 	previous.stop()
 	assert !previous.queued.load()

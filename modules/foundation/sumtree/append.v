@@ -176,14 +176,14 @@ fn merge_into_right[T, S, C, K](small SumTree[T, S, C, K], mut large SumTree[T, 
 			return none
 		}
 		midpoint := (count + 1) / 2
-		defer {
-			drop_owned(values)
-			drop_owned(summaries)
-		}
-		left_values := clone_values(&values, 0, midpoint, &large.ops)
-		right.values = clone_values(&values, midpoint, count, &large.ops)
+		mut right_values := []T{cap: count - midpoint}
+		for values.len > midpoint { move_last(mut right_values, mut values) }
+		right_values.reverse_in_place()
+		right.values = right_values
+		left_values := values
 		left_summaries := clone_summaries(&summaries, 0, midpoint, &large.ops)
 		right.summaries = clone_summaries(&summaries, midpoint, count, &large.ops)
+		drop_owned(summaries)
 		right.total = sum(&right.summaries, &large.ops, cx)
 		return SumTree[T, S, C, K]{ ops: large.ops, root: new_strong(Node[T, S, C, K]{ total: sum(&left_summaries, &large.ops, cx), values: left_values, summaries: left_summaries }) }
 	}

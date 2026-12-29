@@ -1,8 +1,8 @@
 # Runnable basic text editor
 
 `cmd/editor` is a macOS, Linux, and Windows desktop application over the translated
-`textbuffer` engine. The repository's root `main.v` is the combined module
-demonstration. Both targets use the latest unmodified production build of V
+`textbuffer` engine. The combined module demonstration lives in
+`cmd/native_demo`. Both targets use the latest unmodified production build of V
 with `-ownership` enabled.
 
 ## Build and run

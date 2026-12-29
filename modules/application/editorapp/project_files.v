@@ -182,10 +182,11 @@ pub fn (mut files ProjectFiles) scan(budget int) {
 // relative path, for highlights, or none without a match.
 pub fn (mut search FileSearch) positions(files &ProjectFiles, id int) []int {
 	if !search.has_query { return []int{} }
-	mut query := search.query or { return []int{} }
-	found := query.match_path(&files.files[id].text) or { return []int{} }
-	search.query = query
-	return found.positions.clone()
+	if mut query := search.query {
+		found := query.match_path(&files.files[id].text) or { return []int{} }
+		return found.positions.clone()
+	}
+	return []int{}
 }
 
 pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end int) {
@@ -194,15 +195,14 @@ pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end i
 		for id in first .. end { search.matches << FileMatch{ id: id } }
 		return
 	}
-	mut query := search.query or { return }
-	bag := query.bag()
+	if search.query == none { return }
+	bag := search.query.bag()
 	for id in first .. end {
 		candidate := unsafe { &files.files[id] }
 		if !candidate.bag.is_superset(bag) { continue }
-		found := query.match_path(&candidate.text) or { continue }
+		found := search.query.match_path(&candidate.text) or { continue }
 		search.matches << FileMatch{ id: candidate.id, score: found.score }
 	}
-	search.query = query
 	if search.literal_path.len == 0 { return }
 	// An exact filename may have a suffix that looks like a location.
 	for mut found in search.matches {

@@ -67,7 +67,6 @@ pub fn (mut tree SumTree[T, S, C, K]) remove(key &K, cx &C) ?T {
 
 fn remove_from_tree[T, S, C, K](tree &SumTree[T, S, C, K], key &K, cx &C) (SumTree[T, S, C, K], ?T) {
 	mut cursor := tree.cursor(key_dimension(tree.ops), cx)
-	defer { drop_owned(cursor) }
 	target := key_target(tree.ops, tree.ops.clone_key(key))
 	mut next := cursor.slice(&target, .left)
 	drop_owned(target)
@@ -81,6 +80,7 @@ fn remove_from_tree[T, S, C, K](tree &SumTree[T, S, C, K], key &K, cx &C) (SumTr
 		drop_owned(item_key)
 	}
 	next.append(cursor.suffix(), cx)
+	drop_owned(cursor)
 	return next, removed
 }
 
@@ -174,7 +174,6 @@ pub fn (mut tree SumTree[T, S, C, K]) edit(edits []Edit[T, K], cx &C) []T {
 
 fn edit_by_slicing[T, S, C, K](tree &SumTree[T, S, C, K], edits []Edit[T, K], cx &C) (SumTree[T, S, C, K], []T) {
 	mut cursor := tree.cursor(key_dimension(tree.ops), cx)
-	defer { drop_owned(cursor) }
 	mut result := new_tree(tree.ops, cx)
 	mut buffered := []T{}
 	mut removed := []T{}
@@ -214,6 +213,7 @@ fn edit_by_slicing[T, S, C, K](tree &SumTree[T, S, C, K], edits []Edit[T, K], cx
 	}
 	result.extend(buffered, cx)
 	result.append(cursor.suffix(), cx)
+	drop_owned(cursor)
 	return result, removed
 }
 
@@ -289,25 +289,25 @@ fn (mut tree SumTree[T, S, C, K]) insert_recursive(mut input InsertInput[T, K], 
 				comparison := tree.ops.compare_key(&old_key, &pair.key)
 				drop_owned(old_key)
 				if comparison >= 0 { break }
-				merged << old_items.pop()
+				move_last(mut merged, mut old_items)
 			}
 			if old_items.len > 0 {
 				old_key := tree.ops.item_key(&old_items[old_items.len - 1])
-				if tree.ops.compare_key(&old_key, &pair.key) == 0 { removed << old_items.pop() }
+				if tree.ops.compare_key(&old_key, &pair.key) == 0 { move_last(mut removed, mut old_items) }
 				drop_owned(old_key)
 			}
 			merged << pair.item
 			// The partially moved pair still owns its key.
 			drop_owned(pair.key)
 		}
-		for old_items.len > 0 { merged << old_items.pop() }
+		for old_items.len > 0 { move_last(mut merged, mut old_items) }
 		if merged.len == 0 { return []SumTree[T, S, C, K]{} }
 		sizes := node_sizes(merged.len)
 		merged.reverse_in_place()
 		mut leaves := []SumTree[T, S, C, K]{cap: sizes.len}
 		for size in sizes {
 			mut chunk := []T{cap: size}
-			for _ in 0 .. size { chunk << merged.pop() }
+			for _ in 0 .. size { move_last(mut chunk, mut merged) }
 			leaves << leaf_node(tree.ops, chunk, false, cx)
 		}
 		first := leaves.pop_left()

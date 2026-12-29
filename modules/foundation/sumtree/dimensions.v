@@ -83,11 +83,11 @@ pub:
 }
 
 pub fn dimensions_zero[S, C, A, B, E](first DimensionOps[S, C, A], second DimensionOps[S, C, B], third DimensionOps[S, C, E], cx &C) Dimensions[A, B, E] {
-	return Dimensions[A, B, E]{ first: first.zero(cx), second: second.zero(cx), third: third.zero(cx) }
+	return sumtree.Dimensions[A, B, E]{ first: first.zero(cx), second: second.zero(cx), third: third.zero(cx) }
 }
 
 pub fn dimensions_add[S, C, A, B, E](value &Dimensions[A, B, E], summary &S, first DimensionOps[S, C, A], second DimensionOps[S, C, B], third DimensionOps[S, C, E], cx &C) Dimensions[A, B, E] {
-	return Dimensions[A, B, E]{ first: first.add(&value.first, summary, cx), second: second.add(&value.second, summary, cx), third: third.add(&value.third, summary, cx) }
+	return sumtree.Dimensions[A, B, E]{ first: first.add(&value.first, summary, cx), second: second.add(&value.second, summary, cx), third: third.add(&value.third, summary, cx) }
 }
 
 pub fn dimensions_cmp[C, A, B, E](target &SeekTarget[C, A], position &Dimensions[A, B, E], cx &C) int {

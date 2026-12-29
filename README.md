@@ -18,6 +18,11 @@ make
 ./build/zed-editor .
 ```
 
+Use `make` from the repository root. The editor entry point is in
+`cmd/editor`, so neither `v .` nor `v -prod .` selects it. The build script
+also fetches V UI, sets its module path, and enables ownership checking and
+custom rendering. To build without Make, run `bash scripts/build_editor.sh`.
+
 macOS uses the Apple Command Line Tools and built-in frameworks. Linux needs
 X11 or XWayland, OpenGL/EGL, Cairo, Pango, and fonts, plus the X11 and GL
 development headers to build V UI's window backend.

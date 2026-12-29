@@ -303,7 +303,6 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 	if highlights.language == .plain { return }
 	for row in highlights.lines.len .. imin(end_row, document.line_count()) {
 		line := document.line(row)
-		defer { drop_owned(line) }
 		mut tokens := []SyntaxSpan{}
 		if highlights.language == .markdown {
 			fenced := highlights.state.fence != 0

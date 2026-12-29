@@ -92,7 +92,6 @@ fn (highlights &SyntaxHighlights) quoted_range_at(offset int) ?QuotedRange {
 fn (mut highlights SyntaxHighlights) extend_plain_quotes(document &Document, end_row int) {
 	for row in highlights.plain_quote_rows .. imin(end_row, document.line_count()) {
 		line := document.line(row)
-		defer { drop_owned(line) }
 		scan_plain_quotes(&line, document.line_start(row), mut highlights.quoted_ranges)
 		highlights.plain_quote_rows = row + 1
 	}

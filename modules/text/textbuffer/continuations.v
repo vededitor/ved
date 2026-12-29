@@ -151,13 +151,17 @@ fn (mut b Buffer) publish(edits []Edit[int]) {
 	for i := b.subscriptions.len - 1; i >= 0; i-- {
 		if mut core := b.subscriptions[i].upgrade() {
 			defer { drop_owned(core) }
-			mut value := core.get()
-			lock value.state {
-				value.state.batches << PatchBatch{edits.clone()}
-			}
+			publish_batch(&core, edits.clone())
 		} else {
 			b.subscriptions[i].drop()
 			b.subscriptions.delete(i)
 		}
+	}
+}
+
+fn publish_batch(core &arc.Arc[SubscriptionCore], edits []Edit[int]) {
+	value := core.get()
+	lock value.state {
+		value.state.batches << PatchBatch{edits}
 	}
 }

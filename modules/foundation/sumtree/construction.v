@@ -70,6 +70,11 @@ pub fn from_item[T, S, C, K](ops Operations[T, S, C, K], item T, cx &C) SumTree[
 	return tree
 }
 
+// Transfer the last element of a reversed input to its destination.
+fn move_last[T](mut chunk []T, mut nodes []T) {
+	chunk << nodes.pop()
+}
+
 pub fn from_iter[T, S, C, K](ops Operations[T, S, C, K], items []T, cx &C) SumTree[T, S, C, K] {
 	mut input := items
 	// A reverse/pop cursor moves each owned item exactly once in original order.
@@ -87,7 +92,7 @@ pub fn from_iter[T, S, C, K](ops Operations[T, S, C, K], items []T, cx &C) SumTr
 		mut parents := []SumTree[T, S, C, K]{}
 		for nodes.len > 0 {
 			mut chunk := []SumTree[T, S, C, K]{cap: node_capacity}
-			for chunk.len < node_capacity && nodes.len > 0 { chunk << nodes.pop() }
+			for chunk.len < node_capacity && nodes.len > 0 { move_last(mut chunk, mut nodes) }
 			parents << internal_node(ops, chunk, height, false, cx)
 		}
 		nodes = parents
@@ -117,7 +122,7 @@ pub fn from_par_iter[T, S, C, K](ops Operations[T, S, C, K], items []T, cx &C) S
 		mut parents := []SumTree[T, S, C, K]{}
 		for nodes.len > 0 {
 			mut chunk := []SumTree[T, S, C, K]{cap: node_capacity}
-			for chunk.len < node_capacity && nodes.len > 0 { chunk << nodes.pop() }
+			for chunk.len < node_capacity && nodes.len > 0 { move_last(mut chunk, mut nodes) }
 			parents << internal_node(ops, chunk, height, true, cx)
 		}
 		nodes = parents
@@ -156,7 +161,7 @@ fn group_children[T, S, C, K](ops Operations[T, S, C, K], children []SumTree[T, 
 	mut result := []SumTree[T, S, C, K]{cap: sizes.len}
 	for size in sizes {
 		mut chunk := []SumTree[T, S, C, K]{cap: size}
-		for _ in 0 .. size { chunk << input.pop() }
+		for _ in 0 .. size { move_last(mut chunk, mut input) }
 		result << internal_node(ops, chunk, height, false, cx)
 	}
 	return result

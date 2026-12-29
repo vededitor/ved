@@ -202,7 +202,6 @@ pub fn (mut tree ProjectTree) reveal_moved_entry(index int, move &ProjectEntryMo
 	for row in index .. end {
 		if !tree.entries[row].expanded { continue }
 		suffix := tree.entries[row].path[move.source.path.len..]
-		defer { drop_owned(suffix) }
 		expanded[suffix] = true
 	}
 	mut parent := index - 1
@@ -215,7 +214,6 @@ pub fn (mut tree ProjectTree) reveal_moved_entry(index int, move &ProjectEntryMo
 	for row := selected; row < tree.entries.len; row++ {
 		if row > selected && tree.entries[row].depth <= new_depth { break }
 		suffix := tree.entries[row].path[length..]
-		defer { drop_owned(suffix) }
 		if !tree.entries[row].expanded && suffix in expanded { tree.toggle(row) or {} }
 	}
 	return selected

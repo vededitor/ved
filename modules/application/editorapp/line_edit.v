@@ -376,9 +376,7 @@ fn (mut d Document) remove_duplicate_lines_matching(ignore_case bool) ! {
 	defer { drop_owned(unique) }
 	for row in rows.first .. rows.last + 1 {
 		line := d.line(row)
-		defer { drop_owned(line) }
 		folded := if ignore_case { fold_case(&line) } else { ''.to_owned() }
-		defer { drop_owned(folded) }
 		key := if ignore_case { &folded } else { &line }
 		retained := retained_lines[*key] or {
 			if retained_lines.len > 0 { unique.write_u8(`\n`) }
